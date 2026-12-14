@@ -1,0 +1,16 @@
+{
+  "name": "campus-to-code",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 4173",
+    "check": "node verify.js",
+    "bundle": "esbuild node_modules/@supabase/supabase-js/dist/index.mjs --bundle --minify --platform=browser --format=iife --global-name=StudyCloud --outfile=supabase-client.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@supabase/supabase-js": "^2.120.0",
+    "esbuild": "^0.25.12",
+    "lucide-static": "^1.91.0"
+  }
+}

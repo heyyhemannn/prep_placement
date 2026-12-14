@@ -1,0 +1,15 @@
+# Campus to Code design brief
+
+The app is a personal 90-day placement expedition. The first screen should show today's goal, the session duration and one obvious way to begin. Keep the study material readable offline.
+
+## Generate
+
+Use the Expedition theme in styles.css. Base surfaces use --paper, --white and --line. Use --ink for text, --muted for secondary copy, --violet for actions and --gold for earned rewards. Use Space Grotesk with system fallbacks. Follow a 4 px spacing grid with 12 px control corners and 18 px panels. Use 20 px Lucide icons with accessible control names. Reserve the landscape for the daily objective.
+
+## Critique
+
+Check a 390 px phone and a desktop. Test long titles, a rest day, missed practice, a completed week and an empty account. Keep every section reachable by keyboard. Avoid fake scores, arbitrary badges and duplicate headings. Session completion, topic study and quiz accuracy have distinct meanings.
+
+## Polish and verify
+
+Respect reduced motion. Keep rewards idempotent when replaying a lab or undoing a day. Use the same progress records for both formats. After asset changes update the service worker version and offline file list. Rebuild the standalone file with node build-portable.js, run node verify.js and check the two editions.
