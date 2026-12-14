@@ -1,5 +1,5 @@
-const cacheName = 'campus-to-code-6';
-const shell = ['./','./index.html','./app.js','./sync.js','./supabase-client.js','./videos.js','./labs.js','./plan.js','./lessons.js','./practice.js','./quest.png','./space.woff2','./styles.css','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
+const cacheName = 'campus-to-code-21';
+const shell = ['./','./index.html','./study.bundle.js','./supabase-client.js','./quest.png','./space.woff2','./styles.css','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 
 const audioTracks = [
   ['en','quant',17], ['en','logic',8], ['en','english',10], ['en','technical',32],
@@ -9,7 +9,9 @@ const audio = audioTracks.flatMap(([lang,track,count])=>Array.from({length:count
 const files = [...shell, ...audio];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(files)));
+  event.waitUntil(caches.open(cacheName).then(async cache=>{
+    for(let i=0;i<files.length;i+=4)await cache.addAll(files.slice(i,i+4));
+  }));
 });
 
 self.addEventListener('activate', event => {

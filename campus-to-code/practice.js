@@ -15,7 +15,7 @@ const quantItems = [
   ['A prize bag contains 5 blue and 3 green tokens. What is the chance of drawing a green token?', '3/8', '3/5', '5/8', '1/3', 'There are 3 favorable tokens among 8 total.'],
   ['Five clubs sold 20, 22, 25, 25 and 58 tickets. Which is the median?', '25', '30', '22', '20', 'The third value of the sorted five is 25. The mean is 30.'],
   ['A triangular stage backdrop is 8 m wide with a perpendicular height of 3 m. What is its area?', '12 m²', '24 m²', '11 m²', '16 m²', 'Use base × height / 2.'],
-  ['A recurring standup happens every 9 days. If today’s was on Monday, what is the next meeting day?', 'Wednesday', 'Tuesday', 'Thursday', 'Friday', '9 mod 7 = 2. Move two days ahead from Monday.'],
+  ['A recurring standup happens every 9 days. If today’s was on Monday, what is the next meeting day?', 'Wednesday', 'Tuesday', 'Thursday', 'Friday', 'Remove one full week from 9 days. Two days remain. Move two days ahead from Monday.'],
 ];
 const logicalItems = [
   ['The lab’s issue counts go 3, 7, 13, 21. What is next if differences increase by 2?', '31', '28', '32', '30', 'The gaps are 4, 6 and 8, so the next gap is 10.'],
@@ -33,8 +33,18 @@ export function bonusQuestion(day, attempt) {
   const base = 100 + 20 * ((day.i + attempt * 7) % 21);
   const percent = [5, 10, 15, 20, 25, 30, 40, 50][(day.i + attempt) % 8];
   const answer = base * percent / 100;
+  const mental = {
+    5:'Find 10% by dividing by 10, then halve it.',
+    10:'Divide by 10.',
+    15:'Add 10% and half of that 10%.',
+    20:'Divide by 5.',
+    25:'Divide by 4.',
+    30:'Divide by 10, then multiply by 3.',
+    40:'Divide by 5, then double the result.',
+    50:'Divide by 2.'
+  };
   const units = value => value + ' passes';
-  return ['At ' + plots[attempt % plots.length] + ', ' + base + ' passes were issued. ' + percent + '% were reserved. How many were reserved?', units(answer), units(answer + 5), units(answer + 10), units(answer - 2), 'Convert ' + percent + '% to ' + percent + '/100, then multiply by ' + base + '.'];
+  return ['At ' + plots[attempt % plots.length] + ', ' + base + ' passes were issued. ' + percent + '% were reserved. How many were reserved?', units(answer), units(answer + 5), units(answer + 10), units(answer - 2), mental[percent]+' '+base+' × '+percent+' ÷ 100 = '+units(answer)+'.'];
 }
 
 export function quizFor(day, round = 0) {
@@ -42,7 +52,9 @@ export function quizFor(day, round = 0) {
   return items.map(([question, answer, b, c, d, explanation], index) => {
     const choices = [answer, b, c, d];
     const shift = (day.i + index + round) % choices.length;
-    return { question, answer, choices:[...choices.slice(shift), ...choices.slice(0, shift)], explanation };
+    const quickTrack=index===1?'puzzle':index===0&&!round?'story':'bonus';
+    const quickIndex=index===1?(day.l+round)%logicalItems.length:day.q;
+    return { question, answer, quickTrack,quickIndex, choices:[...choices.slice(shift), ...choices.slice(0, shift)], explanation };
   });
 }
 

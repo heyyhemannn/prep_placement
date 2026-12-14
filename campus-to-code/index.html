@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#10101c">
+  <meta name="theme-color" content="#1B2A41">
   <meta name="description" content="A daily placement and AI engineering study plan with Telugu-first learning resources.">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icon-192.png">
@@ -93,43 +93,69 @@
 </symbol><symbol id="i-arrow-right" viewBox="0 0 24 24">
   <path d="M5 12h14" />
   <path d="m12 5 7 7-7 7" />
-</symbol></svg>
+</symbol><symbol id="i-lock" viewBox="0 0 24 24">
+  <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+</symbol><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol><symbol id="i-percent" viewBox="0 0 24 24"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol></svg>
   <a class="skip" href="#main">Skip to study workspace</a>
-  <aside class="rail">
-    <a class="brand" href="#today"><span class="brand-icon" aria-hidden="true"><svg class="glyph"><use href="#i-mountain"/></svg></span><span>Campus to Code<small>Placement study studio</small></span></a>
-    <nav aria-label="Study sections">
-      <a href="#today"><svg class="glyph" aria-hidden="true"><use href="#i-house"/></svg>Today</a>
-      <a href="#dashboard"><svg class="glyph" aria-hidden="true"><use href="#i-chart-no-axes-column"/></svg>Progress</a>
-      <a href="#plan"><svg class="glyph" aria-hidden="true"><use href="#i-map"/></svg>Study plan</a>
-      <a href="#library"><svg class="glyph" aria-hidden="true"><use href="#i-library"/></svg>Library</a>
-      <a href="#practice"><svg class="glyph" aria-hidden="true"><use href="#i-gamepad-2"/></svg>Practice</a>
-      <a href="#coding"><svg class="glyph" aria-hidden="true"><use href="#i-code-xml"/></svg>Code lab</a>
-      <a href="#ai"><svg class="glyph" aria-hidden="true"><use href="#i-brain"/></svg>AI &amp; ML</a>
-      <a href="#news"><svg class="glyph" aria-hidden="true"><use href="#i-newspaper"/></svg>Tech news</a>
-      <a href="#careers"><svg class="glyph" aria-hidden="true"><use href="#i-briefcase-business"/></svg>Careers</a>
-    </nav>
-    <button class="rail-install" id="cloud-open">Cloud sync</button><div class="rail-footer"><p>PLACEMENT TRACK</p><div class="rail-progress"><span id="rail-count"></span><progress id="rail-bar" max="86" value="0"></progress></div><button class="rail-install" id="install">＋ Add to phone</button></div>
-  </aside>
+  <header class="topbar">
+    <div class="topbar-row">
+      <a class="brand" href="#today"><span class="brand-icon" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#i-mountain"/></svg></span><span>Campus to Code</span></a>
+      <nav class="primary-nav" aria-label="Main sections">
+        <a href="#today"><svg class="glyph" aria-hidden="true"><use href="#i-house"/></svg>Today</a>
+        <a href="#skills"><svg class="glyph" aria-hidden="true"><use href="#i-zap"/></svg>Skill path</a>
+        <a href="#plan"><svg class="glyph" aria-hidden="true"><use href="#i-map"/></svg>Study plan</a>
+        <a href="#practice"><svg class="glyph" aria-hidden="true"><use href="#i-gamepad-2"/></svg>Practice</a>
+        <a href="#news"><svg class="glyph" aria-hidden="true"><use href="#i-newspaper"/></svg>Tech news</a>
+        <button type="button" class="sections-toggle" data-sections-toggle aria-expanded="false" aria-controls="all-sections"><svg class="glyph" aria-hidden="true"><use href="#i-layout-grid"/></svg>All sections<svg class="glyph" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+      </nav>
+      <div class="top-tools">
+        <div class="top-progress" title="Study days finished"><span id="rail-count"></span><progress id="rail-bar" max="86" value="0" aria-label="Study days finished"></progress></div>
+        <button class="tool-btn ai-open" id="ai-open" type="button"><svg class="glyph" aria-hidden="true"><use href="#i-brain"/></svg><span>AI · API</span></button>
+        <button class="tool-btn" id="install" type="button"><svg class="glyph" aria-hidden="true"><use href="#i-smartphone"/></svg><span>Add to phone</span></button>
+        <button class="tool-btn account" id="cloud-open" type="button"><svg class="glyph" aria-hidden="true"><use href="#i-user"/></svg><span id="account-label">Sign in</span></button>
+      </div>
+    </div>
+    <div class="sections-panel" id="all-sections" hidden>
+      <nav aria-label="All sections"><section class="sec-group plan"><h2>Plan and track</h2><a href="#today"><span class="sec-tile"><svg class="glyph" aria-hidden="true"><use href="#i-house"/></svg></span><span><b>Today</b><small>Next lesson, quests and timer</small></span></a><a href="#dashboard"><span class="sec-tile"><svg class="glyph" aria-hidden="true"><use href="#i-chart-no-axes-column"/></svg></span><span><b>Progress</b><small>Heatmap, streaks and results</small></span></a><a href="#plan"><span class="sec-tile"><svg class="glyph" aria-hidden="true"><use href="#i-map"/></svg></span><span><b>Study plan</b><small>The 90-day route, week by week</small></span></a></section><section class="sec-group learn"><h2>Learn</h2><a href="#skills"><span class="sec-tile"><svg class="glyph" aria-hidden="true"><use href="#i-zap"/></svg></span><span><b>Skill path</b><small>Bite-size aptitude and English lessons</small></span></a><a href="#course"><span class="sec-tile"><svg class="glyph" aria-hidden="true"><use href="#i-book-open"/></svg></span><span><b>Study room</b><small>Lessons, notes and flashcards</small></span></a><a href="#library"><span class="sec-tile"><svg class="glyph" aria-hidden="true"><use href="#i-library"/></svg></span><span><b>Library</b><small>Topic-wise resource directory</small></span></a><a href="#paths"><span class="sec-tile"><svg class="glyph" aria-hidden="true"><use href="#i-mountain"/></svg></span><span><b>Python &amp; AI paths</b><small>Guided Python and GenAI labs</small></span></a><a href="#math"><span class="sec-tile"><svg class="glyph" aria-hidden="true"><use href="#i-percent"/></svg></span><span><b>Quant workshop</b><small>Worked methods for aptitude</small></span></a><a href="#ai"><span class="sec-tile"><svg class="glyph" aria-hidden="true"><use href="#i-brain"/></svg></span><span><b>AI &amp; ML</b><small>Core ideas for AI and ML roles</small></span></a></section><section class="sec-group practise"><h2>Practise</h2><a href="#practice"><span class="sec-tile"><svg class="glyph" aria-hidden="true"><use href="#i-gamepad-2"/></svg></span><span><b>Practice</b><small>Timed aptitude and reasoning drills</small></span></a><a href="#coding"><span class="sec-tile"><svg class="glyph" aria-hidden="true"><use href="#i-code-xml"/></svg></span><span><b>Code lab</b><small>Write, run and test solutions</small></span></a><a href="#quests"><span class="sec-tile"><svg class="glyph" aria-hidden="true"><use href="#i-trophy"/></svg></span><span><b>Career quests</b><small>Role-based missions and credentials</small></span></a></section><section class="sec-group career"><h2>Career</h2><a href="#news"><span class="sec-tile"><svg class="glyph" aria-hidden="true"><use href="#i-newspaper"/></svg></span><span><b>Tech news</b><small>Live placement and tech news</small></span></a><a href="#careers"><span class="sec-tile"><svg class="glyph" aria-hidden="true"><use href="#i-briefcase-business"/></svg></span><span><b>Careers</b><small>Roles, companies and applications</small></span></a></section><div class="sec-foot"><button type="button" data-install>Add Campus to Code to your phone</button></div></nav>
+    </div>
+  </header>
+  <nav class="tabbar" aria-label="Quick sections">
+    <a href="#today"><svg class="glyph" aria-hidden="true"><use href="#i-house"/></svg><span>Today</span></a>
+    <a href="#skills"><svg class="glyph" aria-hidden="true"><use href="#i-zap"/></svg><span>Skills</span></a>
+    <a href="#library"><svg class="glyph" aria-hidden="true"><use href="#i-library"/></svg><span>Library</span></a>
+    <a href="#practice"><svg class="glyph" aria-hidden="true"><use href="#i-gamepad-2"/></svg><span>Practice</span></a>
+    <button type="button" data-sections-toggle aria-expanded="false" aria-controls="all-sections"><svg class="glyph" aria-hidden="true"><use href="#i-layout-grid"/></svg><span>More</span></button>
+  </nav>
   <main id="main" tabindex="-1" aria-label="Study workspace"></main>
   <dialog id="install-dialog">
     <div class="dialog-head"><h2>Install Campus to Code</h2><form method="dialog"><button aria-label="Close installation instructions">✕</button></form></div>
     <p>On Android or desktop Chrome, use the browser’s Install app option when offered. On iPhone, open the site in Safari, tap Share and choose Add to Home Screen.</p>
     <p>Installation on a phone requires an HTTPS host or a local secure context. After one online visit, lessons and practice are available offline. External videos and some device voices need a connection.</p>
   </dialog>
-  <dialog id="cloud">
-    <div class="dialog-head"><h2>Study sync</h2><form method="dialog"><button aria-label="Close">✕</button></form></div>
+  <dialog id="cloud" aria-labelledby="cloud-title">
+    <div class="dialog-head"><h2 id="cloud-title">Your study account</h2><form method="dialog"><button aria-label="Close">✕</button></form></div>
+    <svg class="sync-art" viewBox="0 0 310 76" role="img" aria-label="A phone and a laptop showing the same lesson, linked by sync arrows"><rect x="24" y="6" width="40" height="66" rx="8" fill="#1B2A41"/><rect x="29" y="14" width="30" height="44" rx="3" fill="#FFFDF8"/><rect x="33" y="20" width="22" height="5" rx="2" fill="#B23A17"/><rect x="33" y="30" width="16" height="4" rx="2" fill="#C9BFAA"/><rect x="33" y="44" width="22" height="8" rx="3" fill="#E9B949"/><path d="M90 30h110M190 22l10 8-10 8M210 48H100M110 40l-10 8 10 8" fill="none" stroke="#B23A17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="216" y="10" width="78" height="50" rx="5" fill="#1B2A41"/><rect x="222" y="16" width="66" height="38" rx="2" fill="#FFFDF8"/><rect x="228" y="22" width="34" height="5" rx="2" fill="#B23A17"/><rect x="228" y="31" width="26" height="4" rx="2" fill="#C9BFAA"/><rect x="228" y="41" width="40" height="8" rx="3" fill="#E9B949"/><path d="M206 64h98l-6 6h-86z" fill="#3A4D6B"/></svg>
     <p role="status" id="cloud-status">This browser is saving your study progress locally.</p>
     <form id="cloud-form">
-      <p>Use your own Supabase project with the study_progress table. Signing in merges your local progress, drafts and notes with this account. Use a personal device.</p>
-      <label>Project URL<input name="project" type="url" placeholder="https://yourproject.supabase.co" required></label>
-      <label>Publishable key<input name="publishable" placeholder="sb_publishable_…" required></label>
+      <div class="auth-tabs" role="tablist" aria-label="Account">
+        <button type="button" role="tab" id="auth-in" aria-selected="true" data-auth="login">Sign in</button>
+        <button type="button" role="tab" id="auth-up" aria-selected="false" data-auth="register">Create account</button>
+      </div>
+      <p id="auth-note">One account keeps your streak, notes, timer and lessons the same on your phone and laptop. Signing in merges this device’s progress into it.</p>
       <label>Email<input type="email" name="email" autocomplete="username" required></label>
       <label>Password<input type="password" name="password" autocomplete="current-password" required minlength="6"></label>
-      <div class="actions"><button value="login" class="primary">Sign in</button><button value="register">Create study account</button></div>
+      <button value="login" class="primary auth-submit" id="cloud-submit">Sign in</button>
+      <details><summary>Project settings</summary><label>Project URL<input name="project" type="url" value="https://prnnjiqnqpldiexhrjti.supabase.co" required></label>
+      <label>Publishable key<input name="publishable" value="sb_publishable_fW5ieSVnZSEwauazubvAGg_AVCbrHlf" required></label></details>
     </form>
-    <button hidden id="disconnect">Sign out and retain offline progress</button>
+    <button hidden id="disconnect">Sign out and keep offline progress</button>
+  </dialog>
+  <dialog id="ai-dialog" aria-labelledby="ai-title">
+    <div class="dialog-head"><h2 id="ai-title">AI tutor providers</h2><form method="dialog"><button aria-label="Close AI tutor settings">✕</button></form></div>
+    <div id="ai-body"></div>
   </dialog>
   <script src="./supabase-client.js"></script>
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./study.bundle.js"></script>
 </body>
 </html>

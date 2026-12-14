@@ -70,6 +70,40 @@ export const labs = [
             if c <= x:
                 dp[x] = min(dp[x], [[1 + dp[x-c]]])
     return dp[amount] if dp[amount] < inf else -1`,'O(amount × coin count) time, O(amount) space.','([2],3) → -1 • ([3],0) → 0'],
+['Record highs','A training group logs daily scores. Count days that strictly beat all previous scores. Count the first score if present.','[4, 4, 2, 7, 6, 9] → 3. Record days have scores 4, 7 and 9.','Keep the largest earlier score. Count an entry only when it exceeds that maximum. Use an empty sentinel so a negative first score works.','best ← none, count ← 0\nFOR score in scores\n  IF no record OR score > best\n    set best and increment count\nRETURN count',`def solve(scores):
+    best = None
+    count = 0
+    for score in scores:
+        if best is None or [[score > best]]:
+            best = [[score]]
+            count += 1
+    return count`,'O(n) time and O(1) extra space. Equal scores are ties. A starting maximum of zero would miss negative records.','[-5,-3,-3] → 2 • [] → 0'],
+['Repeated digit sum','Take a nonnegative integer n and positive integer r. Imagine its decimal digits repeated r times. Keep summing digits until just one remains.','For n=58, r=3, the first sum is (5+8)×3=39. Then 3+9=12 and 1+2=3.','Avoid constructing a huge repeated string. Sum one copy and multiply by the repeat count. Reduce the result until it is below ten.','s ← digit sum of n times r\nWHILE s ≥ 10\n  s ← digit sum of s\nRETURN s',`def solve(n, r):
+    total = sum(map(int, str(n))) * [[r]]
+    while [[total >= 10]]:
+        total = sum(map(int, str(total)))
+    return total`,'Work scales with the digits processed. String conversion uses temporary space. Stop at a single digit, including zero.','(0,5) → 0 • (9,3) → 9 • (58,3) → 3'],
+['Parity filter','A shuttle allows passes ending in a digit matching the day’s parity. Count rejected passes from a list of integer IDs.','On day 3, [10,23,18,9] rejects 10 and 18. The count is 2.','An integer and its last decimal digit have the same parity. Compare each remainder with the day remainder and accumulate mismatches.','parity ← day modulo 2\nFOR each id\n  IF remainders differ increment rejected\nRETURN rejected',`def solve(ids, day):
+    rejected = 0
+    parity = [[day % 2]]
+    for number in ids:
+        if [[number % 2 != parity]]:
+            rejected += 1
+    return rejected`,'O(n) time and constant auxiliary space. A matching ID is allowed, so count only mismatches.','([0,2,8],2) → 0 • ([1,3],2) → 2'],
+['Maximum subarray','Find the largest sum of a nonempty consecutive segment. Return None on empty input.','[-3, 4, -1, 2, -5] gives 5 from [4,-1,2]. At each step compare extending and restarting.','Maintain the best sum ending exactly here. A negative running prefix can be discarded. Save the largest ending sum seen so far.','start with the first value\nFOR each remaining x\n  end ← max(x, end+x)\n  best ← max(best,end)\nRETURN best',`def solve(nums):
+    if not nums:
+        return None
+    end = best = nums[0]
+    for i in range(1, len(nums)):
+        x = nums[i]
+        end = [[max(x, end + x)]]
+        best = [[max(best, end)]]
+    return best`,'O(n) time and O(1) auxiliary space. Initializing to zero incorrectly permits an empty answer on all-negative input.','[-5,-2,-9] → -2 • [4,-2,3] → 5'],
+['Rotate an array','Return a new list shifted right by k positions, including k larger than the length.','Right-rotate [1,2,3,4] by 6. Two complete positions remain after subtracting 4, so the result is [3,4,1,2].','Handle the empty input before modulo. Reduce the shift and join the suffix to the prefix. Python negative zero behaves like zero.','IF empty return []\nk ← k modulo n\nRETURN suffix of length k followed by prefix',`def solve(a, k):
+    if not a:
+        return []
+    k = [[k % len(a)]]
+    return [[a[-k:] + a[:-k]]]`,'O(n) time and O(n) output space. Pay attention to left versus right rotation.','([1,2,3],0) → [1,2,3] • ([],1) → []'],
 ];
 export function partsFor(lab) {
   return lab[5].split(/\[\[(.*?)\]\](?=[:\n)]|$)/g);

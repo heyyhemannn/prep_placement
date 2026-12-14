@@ -1,0 +1,3 @@
+# Exported copies of the app; rebuild them from campus-to-code instead.
+*.zip
+.DS_Store

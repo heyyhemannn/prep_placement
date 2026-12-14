@@ -1,5 +1,5 @@
 // A clock per study item lets unrelated offline edits converge independently.
-const fields = ['completed','tasks','goals','passed','drafts','studied','history','briefs','review','notes','scores','focusSessions','mistakes'];
+const fields = ['activity','skills','live','questWins','questReviews','buildTasks','credentials','careerPrefs','drills','checkins','completed','tasks','goals','passed','drafts','studied','history','briefs','review','notes','scores','focusSessions','mistakes','bookmarks','studyNotes'];
 export function capture(state, previous, now) {
   const result={...previous};
   for(const field of fields) {
@@ -35,11 +35,11 @@ export function applyEntries(state,entries) {
   state.log=Object.entries(state.mistakes||{}).sort(([a],[b])=>b.localeCompare(a)).flatMap(([,v])=>v).slice(0,30);
 }
 
-export function setupSync(state, persist, repaint) {
+export function setupSync(state, persist, repaint, report=()=>{}) {
   const form=document.querySelector('#cloud-form');
   const status=document.querySelector('#cloud-status');
   const message=text=>{status.textContent=text;};
-  let projectUrl, publicKey, client, owner, active=false, pending=false, retry, debounce;
+  let projectUrl, publicKey, client, owner, email='', active=false, pending=false, retry, debounce;
   let version=0;
   const storage='campus-sync-v1';
   let metadata;
@@ -57,6 +57,7 @@ export function setupSync(state, persist, repaint) {
     if(!Object.keys(next).some(key=>next[key]!==entries[key]))return;
     entries=next;
     version++;
+    if(owner)report('Sync pending');
     try {remember();} catch {message('Local storage full. Keep this tab open.');}
     clearTimeout(debounce);
     debounce=setTimeout(sync,550);
@@ -89,11 +90,14 @@ export function setupSync(state, persist, repaint) {
         entries=merged;
         remember();
         if(different){applyEntries(state,entries);persist();repaint();}
-        message('Synced · '+new Date().toLocaleTimeString('en-IN'));
+        const when=new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'});
+        message('Synced · '+when+' IST'+(email?' · Signed in as '+email:''));
+        report('Synced · '+when+' IST');
         return;
       }
       throw Error('Busy');
     }catch(error){
+      report('Sync paused · Retry pending');
       message(error.code==='PGRST205'?'Run supabase.sql in the project SQL Editor.':'Sync paused. Retrying in 30 seconds.');
       retry=setTimeout(sync,30000);
     }finally{
@@ -109,8 +113,9 @@ export function setupSync(state, persist, repaint) {
     form.elements.project.value=url;
     form.elements.publishable.value=key;
     client.auth.onAuthStateChange((event,session)=>{
-      if(!session){owner=null;return;}
+      if(!session){owner=null;report('Device only');form.hidden=false;document.querySelector('#disconnect').hidden=true;return;}
       const id=session.user.id;
+      email=session.user.email||'';
       if(id===owner)return;
       if(metadata.account && metadata.account!==url+'/'+id){
         message('Different account. Use a separate browser profile to keep progress isolated.');
@@ -121,7 +126,7 @@ export function setupSync(state, persist, repaint) {
       metadata.url=url;
       metadata.key=key;
       remember();
-      owner=id;
+      owner=id;report('Sync pending');message('Signed in as '+email+' · syncing…');
       form.hidden=true;
       document.querySelector('#disconnect').hidden=false;
       setTimeout(()=>{
@@ -156,6 +161,8 @@ export function setupSync(state, persist, repaint) {
   if(metadata.url) init(metadata.url,metadata.key);
   window.addEventListener('online',sync);
   window.addEventListener('focus',sync);
+  // Phones and tablets often resume without a focus event, so sync when the app becomes visible again.
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();});
   setInterval(()=>{if(!document.hidden)sync();},60000);
   return changed;
 }
