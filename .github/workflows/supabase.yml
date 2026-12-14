@@ -1,0 +1,38 @@
+name: Deploy Supabase backend
+
+# Applies the database setup whenever it changes. Both files are safe to re-run:
+# tables use IF NOT EXISTS, policies are dropped and recreated, and the news job is upserted.
+on:
+  push:
+    branches: [main]
+    paths:
+      - campus-to-code/supabase.sql
+      - campus-to-code/news.sql
+      - .github/workflows/supabase.yml
+  workflow_dispatch:
+
+concurrency:
+  group: supabase
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.SUPABASE_DB_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the secret is set
+        run: test -n "$DATABASE_URL" || { echo "Add the SUPABASE_DB_URL repository secret"; exit 1; }
+      - name: Progress table, security rules and realtime
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f campus-to-code/supabase.sql
+      - name: News table, refresh job and first refresh
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f campus-to-code/news.sql
+      - name: Verify
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -At <<'SQL'
+          select 'tables: ' || count(*) from pg_tables where schemaname = 'public' and tablename in ('study_progress', 'tech_editions');
+          select 'realtime: ' || string_agg(tablename, ', ') from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public';
+          select 'news job: ' || schedule from cron.job where jobname = 'placement-morning';
+          select 'news sources: ' || count(*) || ', newest ' || max(updated_at) from public.tech_editions;
+          SQL
