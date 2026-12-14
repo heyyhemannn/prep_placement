@@ -3,15 +3,20 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "dev": "node scripts/copy-classic.mjs && next dev -p 4190",
-    "build": "node scripts/copy-classic.mjs && next build",
-    "start": "npx serve out -l 4191"
+    "dev": "node scripts/copy-classic.mjs && vite",
+    "build": "node scripts/copy-classic.mjs && vite build && node scripts/sw-manifest.mjs",
+    "preview": "vite preview"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
     "framer-motion": "^12.43.0",
-    "next": "^15.5.29",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
-  }
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "vite": "^6.4.6"
+  },
+  "type": "module"
 }

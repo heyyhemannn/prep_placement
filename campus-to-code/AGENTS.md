@@ -13,3 +13,7 @@ Check a 390 px phone and a desktop. Test long titles, a rest day, missed practic
 ## Polish and verify
 
 Respect reduced motion. Keep rewards idempotent when replaying a lab or undoing a day. Use the same progress records for both formats. After asset changes update the service worker version and offline file list. Rebuild the standalone file with node build-portable.js, run node verify.js and check the two editions.
+
+## React edition (web/)
+
+The React + Vite edition in web/ uses its own Ink & teal theme in web/src/styles.css: deep ink surfaces, teal (--accent) for actions, amber (--sun) for earned rewards, ochre instead of red for mistakes. Do not use red there. It reads lessons from the shared modules one folder up and stores progress in the same records, so both editions stay in sync. Run `npm --prefix web run build` before committing; GitHub Actions deploys web/dist to GitHub Pages on every push to main.
