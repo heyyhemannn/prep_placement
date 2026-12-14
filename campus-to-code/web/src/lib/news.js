@@ -2,6 +2,17 @@ import { PROJECT_URL, PUBLISHABLE_KEY, cloudClient } from './cloud';
 import { industryList } from './shared';
 
 const CACHE = 'campus-news-react';
+// Feed thumbnails are often tiny; ask the image CDNs for a card-sized version.
+function sharpen(url) {
+  if (!/^https:\/\//.test(url || '')) return null;
+  return url.replace(/(ichef\.bbci\.co\.uk\/ace\/standard\/)\d+\//, '$1976/').replace(/-\d+x\d+(\.(jpe?g|png|webp))(\?|$)/i, '$1$3');
+}
+// Home pages of every source the server reads, for the sources panel.
+export const newsSources = [
+  ['BBC Technology', 'https://www.bbc.com/innovation/technology'], ['Ars Technica', 'https://arstechnica.com/'], ['WIRED', 'https://www.wired.com/category/business/'],
+  ['TechCrunch', 'https://techcrunch.com/'], ['Google AI', 'https://blog.google/technology/ai/'], ['OpenAI', 'https://openai.com/news/'],
+  ['Microsoft', 'https://news.microsoft.com/source/'], ['AWS ML', 'https://aws.amazon.com/blogs/machine-learning/'], ['NVIDIA', 'https://blogs.nvidia.com/'],
+];
 const plain = (v) => String(v || '').replace(/<[^>]*>/g, ' ').replace(/&#?\w+;/g, (m) => ({ '&amp;': '&', '&quot;': '"', '&#39;': "'", '&lt;': '<', '&gt;': '>', '&nbsp;': ' ' }[m] || ' ')).replace(/\s+/g, ' ').trim();
 
 // India time helpers: editions are published at 09:00 and 16:00 IST.
@@ -25,12 +36,12 @@ export async function fetchNews() {
   if (!response.ok) throw Error('News service returned ' + response.status);
   const rows = await response.json();
   const incoming = rows.flatMap((row) => (row.stories || []).filter((s) => /^https:\/\//.test(s.url)).map((s) => ({
-    source: row.source, title: plain(s.title), url: s.url, summary: plain(s.summary), image: /^https:\/\//.test(s.image || '') ? s.image : null,
+    source: row.source, title: plain(s.title), url: s.url, summary: plain(s.summary), image: sharpen(s.image),
     timestamp: Date.parse(s.published) || 0,
   })));
   if (!incoming.length) throw Error('No stories yet');
   const old = readCache()?.items || [];
-  const items = industryList([...incoming, ...old]).slice(0, 160).map(({ source, title, url, summary, image, timestamp, category, question, company }) => ({ source, title, url, summary, image, timestamp, category, question, company }));
+  const items = industryList([...incoming, ...old]).slice(0, 160).map(({ source, title, url, summary, image, timestamp, category, question, company, lesson }) => ({ source, title, url, summary, image: image && sharpen(image), timestamp, category, question, company, lesson }));
   const feed = { checked: Math.max(...rows.map((r) => Date.parse(r.updated_at))), fetched: Date.now(), items };
   try { localStorage.setItem(CACHE, JSON.stringify(feed)); } catch {}
   return feed;

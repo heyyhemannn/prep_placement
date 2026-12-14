@@ -31,11 +31,28 @@ export function useNews() {
   return { feed, error, busy, load };
 }
 
-export function Story({ s, i, big }) {
+// Sources whose feeds carry no pictures get a designed cover in their own colour instead of a grey box.
+const tones = { 'TechCrunch': ['#0F766E', '#134E4A'], 'OpenAI': ['#1F2937', '#0B1220'], 'Microsoft': ['#1D4ED8', '#0F2A6B'], 'AWS ML': ['#B45309', '#3B2405'], 'NVIDIA': ['#4D7C0F', '#1A2E05'] };
+const catIcon = { 'Reliability': 'shield', 'AI infrastructure': 'layers', 'Business strategy': 'briefcase', 'AI agents': 'sparkles', 'AI & ML': 'brain', 'Enterprise tech': 'grid' };
+function Cover({ s }) {
+  const [a, b] = tones[s.source] || ['#115E59', '#0B1F2A'];
   return (
-    <motion.article className="card story" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-30px' }} transition={{ delay: 0.05 * (i % 6), duration: 0.45 }} whileHover={{ y: -5 }} whileTap={{ scale: 0.985 }}>
+    <div className="cover" style={{ background: 'radial-gradient(120% 90% at 85% 10%, ' + a + ' 0%, ' + b + ' 70%)' }} aria-hidden="true">
+      <svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="rgba(255,255,255,.10)">{[18, 34, 50, 66].map((r) => <circle key={r} cx="140" cy="12" r={r} />)}</g><path d="M0 70 Q40 52 80 64 T160 56 V90 H0Z" fill="rgba(255,255,255,.06)" /></svg>
+      <span className="cover-icon"><Icon name={catIcon[s.category] || 'news'} size={26} /></span>
+      <b>{s.source}</b>
+    </div>
+  );
+}
+const lessonHref = (l) => (l ? '/roadmap/' + l.split('/')[0] : null);
+
+export function Story({ s, i, big }) {
+  const [broken, setBroken] = useState(false);
+  const study = lessonHref(s.lesson);
+  return (
+    <motion.article className="card story" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-30px' }} transition={{ delay: 0.05 * (i % 6), duration: 0.45 }} whileHover={{ y: -5 }}>
       <a href={s.url} target="_blank" rel="noopener noreferrer" style={{ display: 'grid', gap: 10 }}>
-        <div className="photo">{s.image ? <img src={s.image} alt="" loading="lazy" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.remove(); }} /> : s.source}</div>
+        <div className="photo">{s.image && !broken ? <img src={s.image} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setBroken(true)} /> : <Cover s={s} />}</div>
         <div className="body">
           <span className="row" style={{ fontSize: '.78rem', fontWeight: 700 }}><span className="pill accent">{s.category || 'Tech'}</span><span className="muted">{s.source} · {ago(s.timestamp)}{s.earlier ? ' · earlier' : ''}</span></span>
           <h3>{s.title}</h3>
@@ -43,6 +60,12 @@ export function Story({ s, i, big }) {
           {big && s.question && <p style={{ fontSize: '.85rem' }}><b>Interview angle:</b> {s.question}</p>}
         </div>
       </a>
+      {big && (
+        <div className="story-foot">
+          <a href={s.url} target="_blank" rel="noopener noreferrer"><Icon name="external" size={14} />Read on {s.source}</a>
+          {study && <Link href={study}><Icon name="book" size={14} />Study the skill</Link>}
+        </div>
+      )}
     </motion.article>
   );
 }

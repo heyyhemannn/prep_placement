@@ -2,10 +2,17 @@ import { animate, motion, useInView, useMotionValue, useScroll, useSpring, useTr
 import { useEffect, useRef } from 'react';
 
 const ease = [0.2, 0.8, 0.2, 1];
+// `as` may be a tag name or a component such as Link; motion versions of components are created once and reused.
+const made = new WeakMap();
+const motionOf = (as) => {
+  if (typeof as === 'string') return motion[as];
+  if (!made.has(as)) made.set(as, motion.create(as));
+  return made.get(as);
+};
 
 // Fades and lifts content in as it scrolls into view (once).
 export function Reveal({ children, delay = 0, y = 18, className, style, as = 'div', ...rest }) {
-  const M = motion[as];
+  const M = motionOf(as);
   return (
     <M className={className} style={style} initial={{ opacity: 0, y }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.5, delay, ease }} {...rest}>
       {children}
@@ -17,11 +24,11 @@ export function Reveal({ children, delay = 0, y = 18, className, style, as = 'di
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.05, delayChildren: 0.05 } } };
 const child = { hidden: { opacity: 0, y: 14, scale: 0.98 }, show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.4, ease } } };
 export function Stagger({ children, className, style, as = 'div', ...rest }) {
-  const M = motion[as];
+  const M = motionOf(as);
   return <M className={className} style={style} variants={container} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-30px' }} {...rest}>{children}</M>;
 }
 export function Item({ children, className, style, as = 'div', lift = true, ...rest }) {
-  const M = motion[as];
+  const M = motionOf(as);
   return <M className={className} style={style} variants={child} whileHover={lift ? { y: -4, transition: { duration: 0.2 } } : undefined} whileTap={lift ? { scale: 0.985 } : undefined} {...rest}>{children}</M>;
 }
 

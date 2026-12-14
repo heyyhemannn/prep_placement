@@ -17,6 +17,9 @@ import Subject from '@/pages/Subject';
 import Topic from '@/pages/Topic';
 import Roadmap from '@/pages/Roadmap';
 import Careers from '@/pages/Careers';
+import Practice from './pages/Practice';
+import CodeLab from './pages/CodeLab';
+import Quests from './pages/Quests';
 import ScrollTop from '@/components/ScrollTop';
 
 // Hash routes keep deep links working on any static host, including GitHub Pages.
@@ -43,6 +46,13 @@ export default function App() {
                 <Route path="/topic/:track/:i" element={<Topic />} />
                 <Route path="/roadmap/:track" element={<Roadmap />} />
                 <Route path="/careers" element={<Careers />} />
+                <Route path="/practice" element={<Practice />} />
+                <Route path="/code" element={<CodeLab />} />
+                <Route path="/code/:i" element={<CodeLab />} />
+                <Route path="/quests" element={<Quests />} />
+                <Route path="/quests/:area" element={<Quests />} />
+                <Route path="/quests/m/:id" element={<Quests />} />
+                <Route path="/quests/c/:cid" element={<Quests />} />
                 <Route path="*" element={<Today />} />
               </Routes>
             </Shell>

@@ -1,5 +1,4 @@
-// Every section of the app. Three hands-on tools (timed drills, code lab, career quests) still open
-// the classic edition with the same account and progress.
+// Every section of the app.
 export const sectionGroups = [
   { key: 'plan', title: 'Plan and track', items: [
     { label: 'Today', desc: 'Next lesson, quests, coach and timer', icon: 'home', href: '/' },
@@ -19,9 +18,9 @@ export const sectionGroups = [
     { label: 'Python → GenAI', desc: '13-stage roadmap with code', icon: 'mountain', href: '/roadmap/python' },
     { label: 'AI Engineer', desc: 'Evaluate, serve and ship models', icon: 'target', href: '/roadmap/engineer' },
     { label: 'Forward Deployed Eng.', desc: 'Discovery, integration, adoption', icon: 'briefcase', href: '/roadmap/fde' },
-    { label: 'Timed practice', desc: 'Company-style aptitude sprints', icon: 'pad', href: 'classic/index.html#practice', classic: true },
-    { label: 'Code lab', desc: 'Write, run and test solutions', icon: 'code', href: 'classic/index.html#coding', classic: true },
-    { label: 'Career quests', desc: 'Role missions and credentials', icon: 'trophy', href: 'classic/index.html#quests', classic: true },
+    { label: 'Timed practice', desc: 'Company-style aptitude sprints', icon: 'pad', href: '/practice' },
+    { label: 'Code lab', desc: '40 DSA programs, traces and output puzzles', icon: 'code', href: '/code' },
+    { label: 'Career quests', desc: 'Role missions and credentials', icon: 'trophy', href: '/quests' },
   ]},
   { key: 'career', title: 'Career', items: [
     { label: 'Tech news', desc: '9 AM and 4 PM editions, live', icon: 'news', href: '/news' },

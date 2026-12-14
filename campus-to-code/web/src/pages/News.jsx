@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Icon from '@/components/Icon';
 import { PageHero, Scene } from '@/components/Illustrations';
 import { Story, useNews } from '@/components/News';
-import { editionsAt, editionStories } from '@/lib/news';
+import { editionsAt, editionStories, newsSources } from '@/lib/news';
 
 const clock = (t) => new Date(t).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', day: 'numeric', month: 'short' });
 
@@ -31,6 +31,12 @@ export default function NewsPage() {
       {error && <p className="notice" role="status">{error}</p>}
       <p className="muted" style={{ fontSize: '.85rem' }}>{feed ? 'Sources checked ' + clock(feed.checked) + ' IST · next edition ' + ed.next.title.toLowerCase() + ' at ' + clock(ed.next.at) : 'Loading…'}</p>
       {shown.length ? <div className="news-grid">{shown.map((s, i) => <Story key={s.url} s={s} i={i} big />)}</div> : feed && <p className="card muted">{tab === 'latest' ? 'No new stories since this edition yet. They appear here automatically.' : 'No stories in this view.'}</p>}
+      {!feed && !error && <div className="news-grid" aria-busy="true">{[0, 1, 2, 3, 4, 5].map((k) => <div key={k} className="card story skeleton"><div className="photo" /><div className="body"><span /><span /><span /></div></div>)}</div>}
+      <section className="card" style={{ display: 'grid', gap: 10, marginTop: 24 }}>
+        <h2 style={{ fontSize: '1.15rem' }}><Icon name="library" size={18} /> Sources</h2>
+        <p className="muted" style={{ fontSize: '.88rem' }}>The server reads these feeds every 15 minutes and keeps stories about AI, infrastructure, reliability and the tech business. Each story links to the original article.</p>
+        <div className="chips">{newsSources.map(([name, url]) => <a key={name} className="btn small" href={url} target="_blank" rel="noopener noreferrer">{name}<Icon name="external" size={14} /></a>)}</div>
+      </section>
     </div>
   );
 }
