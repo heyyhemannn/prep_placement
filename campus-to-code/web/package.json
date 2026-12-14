@@ -1,0 +1,17 @@
+{
+  "name": "campus-to-code-web",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "node scripts/copy-classic.mjs && next dev -p 4190",
+    "build": "node scripts/copy-classic.mjs && next build",
+    "start": "npx serve out -l 4191"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "framer-motion": "^12.43.0",
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
