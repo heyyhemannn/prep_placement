@@ -1,0 +1,3206 @@
+{
+  "file": "java-python-code",
+  "drills": [
+    {
+      "topic": "java-python:java-strings",
+      "type": "mcq",
+      "q": "String pool vs new: what is printed?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        String a = \"hi\";\n        String b = \"hi\";\n        String c = new String(\"hi\");\n        System.out.println((a == b) + \" \" + (a == c) + \" \" + a.equals(c));\n    }\n}",
+      "options": [
+        "true false false",
+        "true true true",
+        "true false true",
+        "false false true"
+      ],
+      "answer": 2,
+      "why": "Literals \"hi\" share one pooled object, so a == b is true. new String creates a separate object, so a == c is false, while equals compares characters and returns true.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:java-strings",
+      "type": "mcq",
+      "q": "Ignoring the result of concat: what is printed?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        String s = \"Java\";\n        s.concat(\"17\");\n        s.toUpperCase();\n        System.out.println(s);\n    }\n}",
+      "options": [
+        "Java17",
+        "Java",
+        "JAVA",
+        "JAVA17"
+      ],
+      "answer": 1,
+      "why": "Strings are immutable: concat and toUpperCase return new strings that are discarded here, so s still refers to \"Java\".",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:java-strings",
+      "type": "mcq",
+      "q": "Mixing + with numbers and a String: what is printed?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(1 + 2 + \"3\" + 4 + 5);\n    }\n}",
+      "options": [
+        "3345",
+        "15",
+        "12345",
+        "339"
+      ],
+      "answer": 0,
+      "why": "Evaluation is left to right: 1 + 2 = 3, then 3 + \"3\" = \"33\", and from then on every + is concatenation: \"334\", then \"3345\".",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:java-strings",
+      "type": "mcq",
+      "q": "Compile-time constants and the pool: what is printed?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        String s1 = \"ab\";\n        String s2 = \"a\" + \"b\";\n        String p = \"a\";\n        String s3 = p + \"b\";\n        final String f = \"a\";\n        String s4 = f + \"b\";\n        System.out.println((s1 == s2) + \" \" + (s1 == s3) + \" \" + (s1 == s4));\n    }\n}",
+      "options": [
+        "true false false",
+        "true false true",
+        "true true true",
+        "false false false"
+      ],
+      "answer": 1,
+      "why": "\"a\" + \"b\" and f + \"b\" (f is a final constant) are folded at compile time into the pooled \"ab\". p + \"b\" uses a non-final variable, so it builds a new String at run time and == is false.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:java-strings",
+      "type": "mcq",
+      "q": "Chained StringBuilder calls: what is printed?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        StringBuilder sb = new StringBuilder(\"abc\");\n        sb.append(\"d\").reverse().insert(1, \"X\");\n        System.out.println(sb);\n    }\n}",
+      "options": [
+        "aXbcd",
+        "dcbXa",
+        "Xdcba",
+        "dXcba"
+      ],
+      "answer": 3,
+      "why": "StringBuilder is mutable and each call returns the same builder: \"abcd\", reversed to \"dcba\", then \"X\" inserted at index 1 gives \"dXcba\".",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:java-strings",
+      "type": "mcq",
+      "q": "indexOf, lastIndexOf and substring: what is printed?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        String s = \"banana\";\n        System.out.println(s.indexOf(\"an\") + \" \" + s.lastIndexOf('a') + \" \" + s.substring(2, 4));\n    }\n}",
+      "options": [
+        "2 5 na",
+        "1 5 na",
+        "1 6 na",
+        "1 5 nan"
+      ],
+      "answer": 1,
+      "why": "\"an\" first starts at index 1, the last 'a' is at index 5, and substring(2, 4) takes indices 2 and 3, giving \"na\".",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:java-strings",
+      "type": "mcq",
+      "q": "split with empty fields: what is printed?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        String s = \"a,b,,c,,\";\n        System.out.println(s.split(\",\").length);\n    }\n}",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "3"
+      ],
+      "answer": 0,
+      "why": "split produces a, b, \"\", c, \"\", \"\" and then removes trailing empty strings, leaving [a, b, \"\", c]: length 4. The empty string in the middle is kept.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 105
+    },
+    {
+      "topic": "java-python:java-strings",
+      "type": "mcq",
+      "q": "char arithmetic inside println: what is printed?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        char c = 'A';\n        System.out.println((c + 1) + \" \" + c + 1);\n    }\n}",
+      "options": [
+        "66 A1",
+        "B B",
+        "B A1",
+        "66 B"
+      ],
+      "answer": 0,
+      "why": "c + 1 inside the parentheses is int arithmetic: 65 + 1 = 66. After the String \" \" appears, the rest is concatenation, so c prints as A followed by 1.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 105
+    },
+    {
+      "topic": "java-python:java-strings",
+      "type": "mcq",
+      "q": "What happens when this program runs?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        String s = \"abc\";\n        System.out.println(s.charAt(3));\n    }\n}",
+      "options": [
+        "Prints a blank line",
+        "StringIndexOutOfBoundsException is thrown",
+        "Prints c",
+        "ArrayIndexOutOfBoundsException is thrown"
+      ],
+      "answer": 1,
+      "why": "Valid indices of \"abc\" are 0 to 2. charAt(3) throws StringIndexOutOfBoundsException, the String-specific subclass of IndexOutOfBoundsException.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "java-python:java-strings",
+      "type": "mcq",
+      "q": "Which statement does not compile?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        String s = \"abc\";\n        char c = s[0];\n        int n = s.length();\n        boolean b = s.isEmpty();\n        System.out.println(c + n + \" \" + b);\n    }\n}",
+      "options": [
+        "String s = \"abc\";",
+        "int n = s.length();",
+        "char c = s[0];",
+        "boolean b = s.isEmpty();"
+      ],
+      "answer": 2,
+      "why": "A Java String is not an array, so s[0] is a compile error (\"array required, but String found\"). Use s.charAt(0).",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:java-strings",
+      "type": "mcq",
+      "q": "What happens when this switch runs?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        String cmd = null;\n        switch (cmd) {\n            case \"start\": System.out.println(\"go\"); break;\n            default: System.out.println(\"other\");\n        }\n    }\n}",
+      "options": [
+        "Prints other",
+        "Prints nothing",
+        "Compile error: switch on a null variable",
+        "NullPointerException is thrown"
+      ],
+      "answer": 3,
+      "why": "A classic switch on a String calls hashCode() on the value first, so a null selector throws NullPointerException; default does not catch null.",
+      "level": "hard",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 100
+    },
+    {
+      "topic": "java-python:java-strings",
+      "type": "mcq",
+      "q": "Which statement about Java String objects is true?",
+      "options": [
+        "toUpperCase() changes the original String in place",
+        "A String literal is stored on the stack",
+        "They are immutable: methods like replace() return a new String",
+        "Strings can only be created with new"
+      ],
+      "answer": 2,
+      "why": "String is immutable. Every \"modifying\" method returns a new String and leaves the original untouched, which is why pooling literals is safe.",
+      "level": "easy",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:java-strings",
+      "type": "mcq",
+      "q": "How does StringBuffer differ from StringBuilder?",
+      "options": [
+        "StringBuffer has no reverse() method",
+        "StringBuffer methods are synchronized, so it is thread-safe but slower",
+        "StringBuffer is immutable",
+        "StringBuilder cannot be converted to a String"
+      ],
+      "answer": 1,
+      "why": "Both are mutable with the same API. StringBuffer synchronizes its methods; StringBuilder does not, so it is the faster choice for single-threaded code.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "java-python:java-strings",
+      "type": "mcq",
+      "q": "What does s.intern() return?",
+      "options": [
+        "An uppercase copy of s",
+        "A new copy of s on the heap",
+        "The hash code of s",
+        "The canonical String from the pool with the same contents"
+      ],
+      "answer": 3,
+      "why": "intern() looks up the string pool and returns the pooled instance with equal contents, adding s to the pool if none exists, so new String(\"x\").intern() == \"x\" is true.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "java-python:java-classes-constructors",
+      "type": "mcq",
+      "q": "Static counter in a constructor: what is printed?",
+      "code": "class Ticket {\n    static int count = 0;\n    Ticket() { count++; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        new Ticket(); new Ticket(); new Ticket();\n        System.out.println(Ticket.count);\n    }\n}",
+      "options": [
+        "0",
+        "1",
+        "3",
+        "9"
+      ],
+      "answer": 2,
+      "why": "count is static, so all three objects increment the same class-level variable: 3.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:java-classes-constructors",
+      "type": "mcq",
+      "q": "Constructor chaining with this(): what is printed?",
+      "code": "class P {\n    int x;\n    P() { this(5); System.out.print(\"A\"); }\n    P(int x) { this.x = x; System.out.print(\"B\" + x); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        new P();\n    }\n}",
+      "options": [
+        "B0A",
+        "A",
+        "AB5",
+        "B5A"
+      ],
+      "answer": 3,
+      "why": "P() first delegates to P(5), which prints B5, and only then finishes its own body and prints A.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:java-classes-constructors",
+      "type": "mcq",
+      "q": "Passing an object reference to a method: what is printed?",
+      "code": "class Box { int v = 1; }\npublic class Main {\n    static void change(Box b) {\n        b.v = 10;\n        b = new Box();\n        b.v = 20;\n    }\n    public static void main(String[] args) {\n        Box box = new Box();\n        change(box);\n        System.out.println(box.v);\n    }\n}",
+      "options": [
+        "1",
+        "0",
+        "10",
+        "20"
+      ],
+      "answer": 2,
+      "why": "Java passes the reference by value. b.v = 10 changes the shared object; reassigning b only changes the local copy, so the caller still sees 10.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:java-classes-constructors",
+      "type": "mcq",
+      "q": "Static block, instance block and constructor: what is printed?",
+      "code": "class T {\n    static { System.out.print(\"S\"); }\n    { System.out.print(\"I\"); }\n    T() { System.out.print(\"C\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        new T();\n        new T();\n    }\n}",
+      "options": [
+        "ICSIC",
+        "SICIC",
+        "SICSIC",
+        "SCISCI"
+      ],
+      "answer": 1,
+      "why": "The static block runs once when T is first initialised. For each object the instance initializer runs before the constructor body: S, IC, IC.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:java-classes-constructors",
+      "type": "mcq",
+      "q": "Parameter shadowing a field: what is printed?",
+      "code": "class Item {\n    int v = 1;\n    void set(int v) { v = v; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Item it = new Item();\n        it.set(5);\n        System.out.println(it.v);\n    }\n}",
+      "options": [
+        "0",
+        "5",
+        "6",
+        "1"
+      ],
+      "answer": 3,
+      "why": "Inside set, v refers to the parameter, so v = v assigns the parameter to itself. The field keeps 1; this.v = v was needed.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:java-classes-constructors",
+      "type": "mcq",
+      "q": "Static and instance fields through two objects: what is printed?",
+      "code": "class C {\n    static int s;\n    int i;\n}\npublic class Main {\n    public static void main(String[] args) {\n        C c1 = new C(), c2 = new C();\n        c1.s = 5; c1.i = 5;\n        c2.s++;   c2.i++;\n        System.out.println(c1.s + \" \" + c1.i);\n    }\n}",
+      "options": [
+        "6 6",
+        "6 5",
+        "5 6",
+        "5 5"
+      ],
+      "answer": 1,
+      "why": "s is shared by every C, so c2.s++ makes it 6 for c1 too. i belongs to each object, so c1.i stays 5.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:java-classes-constructors",
+      "type": "mcq",
+      "q": "A method named like the class: what is printed?",
+      "code": "class Q {\n    int n = 1;\n    void Q() { n = 2; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(new Q().n);\n    }\n}",
+      "options": [
+        "0",
+        "Compile error",
+        "1",
+        "2"
+      ],
+      "answer": 2,
+      "why": "void Q() has a return type, so it is an ordinary method, not a constructor. The default constructor runs, n stays 1, and the method is never called.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 105
+    },
+    {
+      "topic": "java-python:java-classes-constructors",
+      "type": "mcq",
+      "q": "Initialisation order across two classes: what is printed?",
+      "code": "class Helper {\n    static { System.out.print(\"3\"); }\n    { System.out.print(\"5\"); }\n    Helper() { System.out.print(\"4\"); }\n}\npublic class Main {\n    static { System.out.print(\"1\"); }\n    public static void main(String[] args) {\n        System.out.print(\"2\");\n        new Helper();\n    }\n}",
+      "options": [
+        "12345",
+        "12354",
+        "21354",
+        "13254"
+      ],
+      "answer": 1,
+      "why": "Main is initialised before main runs (1), then main prints 2. new Helper() initialises Helper (3), then runs its instance block (5) before the constructor body (4).",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 105
+    },
+    {
+      "topic": "java-python:java-classes-constructors",
+      "type": "mcq",
+      "q": "Which statement does not compile?",
+      "code": "class A {\n    int x;\n    A(int x) { this.x = x; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        A p = new A(1);\n        A q = new A();\n        int y = p.x;\n        System.out.println(y);\n    }\n}",
+      "options": [
+        "A q = new A();",
+        "System.out.println(y);",
+        "A p = new A(1);",
+        "int y = p.x;"
+      ],
+      "answer": 0,
+      "why": "Because A declares a constructor, the compiler does not add a no-argument one, so new A() has no matching constructor.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "java-python:java-classes-constructors",
+      "type": "mcq",
+      "q": "Static context: which statement does not compile?",
+      "code": "public class Main {\n    int count;\n    static int total;\n    public static void main(String[] args) {\n        total++;\n        count++;\n        Main m = new Main();\n        m.count++;\n    }\n}",
+      "options": [
+        "total++;",
+        "count++;",
+        "Main m = new Main();",
+        "m.count++;"
+      ],
+      "answer": 1,
+      "why": "count is an instance field, and a static method has no this, so count++ is \"non-static variable cannot be referenced from a static context\". m.count++ is fine.",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:java-classes-constructors",
+      "type": "mcq",
+      "q": "What happens when this class is compiled?",
+      "code": "class F {\n    final int v;\n    F() { }\n    F(int a) { v = a; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(new F(3).v);\n    }\n}",
+      "options": [
+        "Compiles and prints 3",
+        "Compile error: variable v might not have been initialized",
+        "Compile error: a class cannot have two constructors",
+        "Compiles; new F() would leave v as 0"
+      ],
+      "answer": 1,
+      "why": "A blank final field must be assigned exactly once in every constructor. F() leaves v unassigned, so the class does not compile.",
+      "level": "hard",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 100
+    },
+    {
+      "topic": "java-python:java-classes-constructors",
+      "type": "mcq",
+      "q": "When does the compiler add a default no-argument constructor?",
+      "options": [
+        "Only when the class has a main method",
+        "Only when the class is declared public",
+        "Always, in every class",
+        "Only when the class declares no constructor at all"
+      ],
+      "answer": 3,
+      "why": "The default constructor is generated only if no constructor is written. Declaring any constructor, even one with parameters, suppresses it.",
+      "level": "easy",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:java-classes-constructors",
+      "type": "mcq",
+      "q": "When does a static initializer block run?",
+      "options": [
+        "Once, when the class is first initialised",
+        "Only when System.gc() is called",
+        "Before every static method call",
+        "Every time an object is created"
+      ],
+      "answer": 0,
+      "why": "Static blocks run once per class, at initialisation, which is triggered by first active use such as creating an object or reading a non-constant static field.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "java-python:java-classes-constructors",
+      "type": "mcq",
+      "q": "Which modifier is not allowed on a constructor?",
+      "options": [
+        "static",
+        "protected",
+        "private",
+        "public"
+      ],
+      "answer": 0,
+      "why": "A constructor initialises an instance, so it cannot be static (nor final or abstract). A private constructor is legal and is used in singletons and utility classes.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "java-python:java-inheritance-polymorphism",
+      "type": "mcq",
+      "q": "Overridden method through a parent reference: what is printed?",
+      "code": "class Animal { String sound() { return \"Hmm\"; } }\nclass Dog extends Animal { String sound() { return \"Woof\"; } }\npublic class Main {\n    public static void main(String[] args) {\n        Animal a = new Dog();\n        System.out.println(a.sound());\n    }\n}",
+      "options": [
+        "HmmWoof",
+        "Hmm",
+        "Compile error",
+        "Woof"
+      ],
+      "answer": 3,
+      "why": "Instance methods are dispatched on the runtime object, which is a Dog, so Dog.sound() runs.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:java-inheritance-polymorphism",
+      "type": "mcq",
+      "q": "Constructor chain of three classes: what is printed?",
+      "code": "class A { A() { System.out.print(\"A\"); } }\nclass B extends A { B() { System.out.print(\"B\"); } }\nclass C extends B { C() { System.out.print(\"C\"); } }\npublic class Main {\n    public static void main(String[] args) {\n        new C();\n    }\n}",
+      "options": [
+        "CBA",
+        "ABC",
+        "C",
+        "AC"
+      ],
+      "answer": 1,
+      "why": "Every constructor implicitly calls super() first, so construction runs top-down: A, then B, then C.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:java-inheritance-polymorphism",
+      "type": "mcq",
+      "q": "Calling super from an override: what is printed?",
+      "code": "class A { String hi() { return \"A\"; } }\nclass B extends A { String hi() { return \"B\" + super.hi(); } }\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(new B().hi());\n    }\n}",
+      "options": [
+        "BA",
+        "BB",
+        "AB",
+        "B"
+      ],
+      "answer": 0,
+      "why": "B.hi() returns \"B\" followed by the parent version, which returns \"A\": \"BA\".",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:java-inheritance-polymorphism",
+      "type": "mcq",
+      "q": "Field hiding vs method overriding: what is printed?",
+      "code": "class A { int x = 10; }\nclass B extends A { int x = 20; }\npublic class Main {\n    public static void main(String[] args) {\n        A o = new B();\n        System.out.println(o.x + \" \" + ((B) o).x);\n    }\n}",
+      "options": [
+        "10 20",
+        "20 10",
+        "10 10",
+        "20 20"
+      ],
+      "answer": 0,
+      "why": "Fields are not polymorphic: the reference type picks the field. o.x uses A's x (10); after the cast, B's x (20) is used.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:java-inheritance-polymorphism",
+      "type": "mcq",
+      "q": "Static method hiding: what is printed?",
+      "code": "class A { static String show() { return \"A\"; } }\nclass B extends A { static String show() { return \"B\"; } }\npublic class Main {\n    public static void main(String[] args) {\n        A o = new B();\n        System.out.println(o.show());\n    }\n}",
+      "options": [
+        "B",
+        "A",
+        "AB",
+        "Compile error"
+      ],
+      "answer": 1,
+      "why": "Static methods are hidden, not overridden. The call is bound at compile time using the declared type A, so A.show() runs.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:java-inheritance-polymorphism",
+      "type": "mcq",
+      "q": "Overload chosen by static type: what is printed?",
+      "code": "public class Main {\n    static void f(Object o) { System.out.print(\"O\"); }\n    static void f(String s) { System.out.print(\"S\"); }\n    public static void main(String[] args) {\n        Object x = \"hi\";\n        f(x);\n        f(\"hi\");\n        f(null);\n    }\n}",
+      "options": [
+        "OSS",
+        "SSS",
+        "SSO",
+        "OSO"
+      ],
+      "answer": 0,
+      "why": "Overloads are chosen at compile time from the declared type: x is an Object, so O. \"hi\" picks String. For null, the most specific applicable type, String, wins.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:java-inheritance-polymorphism",
+      "type": "mcq",
+      "q": "Widening vs boxing vs varargs: what is printed?",
+      "code": "public class Main {\n    static void m(long x)    { System.out.println(\"long\"); }\n    static void m(Integer x) { System.out.println(\"Integer\"); }\n    static void m(int... x)  { System.out.println(\"varargs\"); }\n    public static void main(String[] args) {\n        m(5);\n    }\n}",
+      "options": [
+        "varargs",
+        "long",
+        "int",
+        "Integer"
+      ],
+      "answer": 1,
+      "why": "Overload resolution tries widening before boxing, and boxing before varargs. int to long is widening, so m(long) is chosen.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 105
+    },
+    {
+      "topic": "java-python:java-inheritance-polymorphism",
+      "type": "mcq",
+      "q": "Overridden method called from a superclass constructor: what is printed?",
+      "code": "class P {\n    P() { show(); }\n    void show() { System.out.println(\"P\"); }\n}\nclass C extends P {\n    int v = 5;\n    void show() { System.out.println(\"C\" + v); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        new C();\n    }\n}",
+      "options": [
+        "Pnull",
+        "C0",
+        "C5",
+        "P"
+      ],
+      "answer": 1,
+      "why": "P() dispatches show() to C's override, but C's field initialisers have not run yet, so v still holds its default 0.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 105
+    },
+    {
+      "topic": "java-python:java-inheritance-polymorphism",
+      "type": "mcq",
+      "q": "What happens when this program runs?",
+      "code": "class A { }\nclass B extends A { }\npublic class Main {\n    public static void main(String[] args) {\n        A a = new A();\n        B b = (B) a;\n        System.out.println(\"done\");\n    }\n}",
+      "options": [
+        "Compile error: incompatible types",
+        "ClassCastException is thrown",
+        "NullPointerException is thrown",
+        "Prints done"
+      ],
+      "answer": 1,
+      "why": "The downcast compiles because an A reference could point to a B, but at run time the object is a plain A, so the cast throws ClassCastException.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "java-python:java-inheritance-polymorphism",
+      "type": "mcq",
+      "q": "Which statement does not compile?",
+      "code": "abstract class Shape { abstract double area(); }\nclass Circle extends Shape { double area() { return 3.14; } }\npublic class Main {\n    public static void main(String[] args) {\n        Shape s;\n        Shape c = new Circle();\n        double a = c.area();\n        s = new Shape();\n    }\n}",
+      "options": [
+        "Shape s;",
+        "s = new Shape();",
+        "double a = c.area();",
+        "Shape c = new Circle();"
+      ],
+      "answer": 1,
+      "why": "An abstract class can be used as a reference type but cannot be instantiated, so new Shape() is a compile error.",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:java-inheritance-polymorphism",
+      "type": "mcq",
+      "q": "What happens when this code is compiled?",
+      "code": "class A { public void run() { System.out.println(\"A\"); } }\nclass B extends A { void run() { System.out.println(\"B\"); } }\npublic class Main {\n    public static void main(String[] args) {\n        new B().run();\n    }\n}",
+      "options": [
+        "Runtime error: IllegalAccessError",
+        "Compile error: run() in B has weaker access than in A",
+        "Compiles and prints B",
+        "Compiles and prints A"
+      ],
+      "answer": 1,
+      "why": "An override cannot reduce visibility. A.run() is public and B.run() is package-private, so compilation fails.",
+      "level": "hard",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 100
+    },
+    {
+      "topic": "java-python:java-inheritance-polymorphism",
+      "type": "mcq",
+      "q": "Which feature gives Java runtime polymorphism?",
+      "options": [
+        "Static methods",
+        "Constructor chaining",
+        "Method overriding",
+        "Method overloading"
+      ],
+      "answer": 2,
+      "why": "An overridden method is chosen at run time from the actual object (dynamic dispatch). Overloading is resolved at compile time.",
+      "level": "easy",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:java-inheritance-polymorphism",
+      "type": "mcq",
+      "q": "Which methods can a subclass never override?",
+      "options": [
+        "final methods",
+        "public methods",
+        "protected methods",
+        "abstract methods"
+      ],
+      "answer": 0,
+      "why": "A final method cannot be overridden. Abstract methods must be overridden by a concrete subclass, and public or protected methods can be.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "java-python:java-inheritance-polymorphism",
+      "type": "mcq",
+      "q": "Why can a Java class extend only one class?",
+      "options": [
+        "Because interfaces cannot have methods",
+        "Because constructors cannot be inherited",
+        "Because the JVM has one stack per class",
+        "To avoid ambiguity when two parents define the same state or method"
+      ],
+      "answer": 3,
+      "why": "Single inheritance of classes avoids the diamond problem with fields and implementations. A class may still implement many interfaces.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "java-python:java-wrappers-core-apis",
+      "type": "mcq",
+      "q": "Integer cache and ==: what is printed?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        Integer a = 127, b = 127;\n        Integer c = 128, d = 128;\n        System.out.println((a == b) + \" \" + (c == d));\n    }\n}",
+      "options": [
+        "false true",
+        "true true",
+        "false false",
+        "true false"
+      ],
+      "answer": 3,
+      "why": "Autoboxing uses Integer.valueOf, which caches -128 to 127. a and b share one cached object; 128 creates two objects, so == compares different references.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:java-wrappers-core-apis",
+      "type": "mcq",
+      "q": "Math.round on halves: what is printed?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(Math.round(-2.5) + \" \" + Math.round(2.5));\n    }\n}",
+      "options": [
+        "-3 2",
+        "-2 3",
+        "-2 2",
+        "-3 3"
+      ],
+      "answer": 1,
+      "why": "Math.round adds 0.5 and takes the floor: floor(-2.0) = -2 and floor(3.0) = 3. Halves round towards positive infinity.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:java-wrappers-core-apis",
+      "type": "mcq",
+      "q": "Character helpers: what is printed?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(Character.isLetter('5') + \" \" + Character.toUpperCase('q'));\n    }\n}",
+      "options": [
+        "false q",
+        "true Q",
+        "false Q",
+        "false 81"
+      ],
+      "answer": 2,
+      "why": "'5' is a digit, not a letter, so false. toUpperCase('q') returns the char 'Q', which is printed as a character because a String is already on the left.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:java-wrappers-core-apis",
+      "type": "mcq",
+      "q": "Parsing numbers: what is printed?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        int a = Integer.parseInt(\"1010\", 2);\n        int b = Integer.valueOf(\"12\");\n        System.out.println(a + b);\n    }\n}",
+      "options": [
+        "101012",
+        "1022",
+        "24",
+        "22"
+      ],
+      "answer": 3,
+      "why": "parseInt(\"1010\", 2) reads binary, giving 10. valueOf(\"12\") gives 12 and unboxes into b. Both are ints, so + adds: 22.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:java-wrappers-core-apis",
+      "type": "mcq",
+      "q": "equals across wrapper types: what is printed?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        Integer x = 10;\n        Long y = 10L;\n        System.out.println(x.equals(10) + \" \" + y.equals(10));\n    }\n}",
+      "options": [
+        "false false",
+        "false true",
+        "true false",
+        "true true"
+      ],
+      "answer": 2,
+      "why": "equals first checks the type. 10 boxes to Integer, so x.equals(10) is true, but Long.equals receives an Integer and returns false.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:java-wrappers-core-apis",
+      "type": "mcq",
+      "q": "Negative modulo and floorMod: what is printed?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(Math.floorMod(-7, 3) + \" \" + (-7 % 3) + \" \" + (-7 / 3));\n    }\n}",
+      "options": [
+        "2 -1 -2",
+        "2 -1 -3",
+        "-1 -1 -2",
+        "2 2 -3"
+      ],
+      "answer": 0,
+      "why": "Java's / truncates towards zero (-7 / 3 = -2) and % takes the sign of the dividend (-1). floorMod returns a result with the sign of the divisor: 2.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:java-wrappers-core-apis",
+      "type": "mcq",
+      "q": "Floating-point comparisons: what is printed?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        double d = 0.1 + 0.2;\n        System.out.println((d == 0.3) + \" \" + Double.compare(0.0, -0.0) + \" \" + (0.0 == -0.0));\n    }\n}",
+      "options": [
+        "false 1 true",
+        "false 0 true",
+        "true 0 true",
+        "false 1 false"
+      ],
+      "answer": 0,
+      "why": "0.1 + 0.2 is 0.30000000000000004, so == 0.3 is false. Double.compare treats 0.0 as greater than -0.0 (1), but the primitive == says they are equal.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 105
+    },
+    {
+      "topic": "java-python:java-wrappers-core-apis",
+      "type": "mcq",
+      "q": "Integer overflow and Math.abs: what is printed?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        int big = Integer.MAX_VALUE;\n        System.out.println((big + 1) + \" \" + Math.abs(Integer.MIN_VALUE));\n    }\n}",
+      "options": [
+        "2147483648 2147483648",
+        "-2147483648 2147483648",
+        "2147483647 -2147483648",
+        "-2147483648 -2147483648"
+      ],
+      "answer": 3,
+      "why": "int arithmetic wraps, so MAX_VALUE + 1 is MIN_VALUE. Math.abs(MIN_VALUE) cannot be represented as a positive int and returns MIN_VALUE itself.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 105
+    },
+    {
+      "topic": "java-python:java-wrappers-core-apis",
+      "type": "mcq",
+      "q": "What happens when this program runs?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        Integer n = null;\n        int m = n;\n        System.out.println(m);\n    }\n}",
+      "options": [
+        "Prints null",
+        "NullPointerException is thrown",
+        "Compile error: cannot assign null",
+        "Prints 0"
+      ],
+      "answer": 1,
+      "why": "int m = n auto-unboxes by calling n.intValue(), and n is null, so a NullPointerException is thrown at run time.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "java-python:java-wrappers-core-apis",
+      "type": "mcq",
+      "q": "What happens when parseInt reads this text?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        int v = Integer.parseInt(\"12a\");\n        System.out.println(v);\n    }\n}",
+      "options": [
+        "Prints 0",
+        "IllegalArgumentException is caught and 12 printed",
+        "Prints 12",
+        "NumberFormatException is thrown"
+      ],
+      "answer": 3,
+      "why": "\"12a\" is not a valid decimal integer, so parseInt throws NumberFormatException; it never parses a partial prefix.",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:java-wrappers-core-apis",
+      "type": "mcq",
+      "q": "Which declaration does not compile?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        long a = 5;\n        Long c = 5L;\n        Integer d = 5;\n        Long b = 5;\n        System.out.println(a + b + c + d);\n    }\n}",
+      "options": [
+        "Integer d = 5;",
+        "Long c = 5L;",
+        "Long b = 5;",
+        "long a = 5;"
+      ],
+      "answer": 2,
+      "why": "5 is an int literal. Java can widen int to long or box int to Integer, but not both, so int cannot become a Long without the L suffix.",
+      "level": "hard",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 100
+    },
+    {
+      "topic": "java-python:java-wrappers-core-apis",
+      "type": "mcq",
+      "q": "What is autoboxing?",
+      "options": [
+        "Automatic conversion of a primitive to its wrapper object, such as int to Integer",
+        "Storing an object in an array",
+        "Converting a String to a number",
+        "Casting a long to an int"
+      ],
+      "answer": 0,
+      "why": "Autoboxing turns primitives into wrapper objects (int to Integer); unboxing goes the other way. Both are inserted by the compiler.",
+      "level": "easy",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:java-wrappers-core-apis",
+      "type": "mcq",
+      "q": "Why prefer Integer.valueOf(n) over the deprecated new Integer(n)?",
+      "options": [
+        "new Integer cannot store negative numbers",
+        "valueOf is the only way to parse text",
+        "valueOf returns a primitive int",
+        "valueOf can return a cached instance for values from -128 to 127"
+      ],
+      "answer": 3,
+      "why": "valueOf reuses cached Integer objects for small values, saving memory. The wrapper constructors are deprecated for removal.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "java-python:java-wrappers-core-apis",
+      "type": "mcq",
+      "q": "What range of values can Math.random() return?",
+      "options": [
+        "Any int",
+        "-1.0 to 1.0",
+        "0 to 1, both inclusive",
+        "A double from 0.0 inclusive up to 1.0 exclusive"
+      ],
+      "answer": 3,
+      "why": "Math.random() returns a double in [0.0, 1.0). To get an int in 0..n-1, use (int) (Math.random() * n).",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "java-python:java-exceptions",
+      "type": "mcq",
+      "q": "try, catch, finally and after: what is printed?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        try {\n            System.out.print(\"A\");\n            throw new RuntimeException();\n        } catch (RuntimeException e) {\n            System.out.print(\"B\");\n        } finally {\n            System.out.print(\"C\");\n        }\n        System.out.print(\"D\");\n    }\n}",
+      "options": [
+        "ABC",
+        "AC",
+        "ABD",
+        "ABCD"
+      ],
+      "answer": 3,
+      "why": "A prints, the exception is caught (B), finally always runs (C), and because the exception was handled execution continues to D.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:java-exceptions",
+      "type": "mcq",
+      "q": "Which catch block runs?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        try {\n            int a = 5 / 0;\n            System.out.println(\"ok\");\n        } catch (ArithmeticException e) {\n            System.out.println(\"Arith\");\n        } catch (Exception e) {\n            System.out.println(\"Ex\");\n        }\n    }\n}",
+      "options": [
+        "ok",
+        "Arith Ex",
+        "Arith",
+        "Ex"
+      ],
+      "answer": 2,
+      "why": "Integer division by zero throws ArithmeticException. Only the first matching catch runs, so Arith is printed.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:java-exceptions",
+      "type": "mcq",
+      "q": "Code after a throw: what is printed?",
+      "code": "public class Main {\n    static void f() {\n        System.out.print(\"1\");\n        if (true) throw new IllegalArgumentException();\n        System.out.print(\"2\");\n    }\n    public static void main(String[] args) {\n        try {\n            f();\n            System.out.print(\"3\");\n        } catch (IllegalArgumentException e) {\n            System.out.print(\"4\");\n        }\n    }\n}",
+      "options": [
+        "124",
+        "1234",
+        "14",
+        "134"
+      ],
+      "answer": 2,
+      "why": "f prints 1 and throws, skipping 2. The exception propagates to main, skipping 3, and is caught: 4.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:java-exceptions",
+      "type": "mcq",
+      "q": "return in both try and finally: what is printed?",
+      "code": "public class Main {\n    static int f() {\n        try {\n            return 1;\n        } finally {\n            return 2;\n        }\n    }\n    public static void main(String[] args) {\n        System.out.println(f());\n    }\n}",
+      "options": [
+        "12",
+        "Compile error",
+        "2",
+        "1"
+      ],
+      "answer": 2,
+      "why": "finally runs after the try's return value is computed, and its own return replaces it, so f() returns 2.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:java-exceptions",
+      "type": "mcq",
+      "q": "finally inside a nested try: what is printed?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        try {\n            try {\n                throw new RuntimeException(\"in\");\n            } finally {\n                System.out.print(\"1\");\n            }\n        } catch (RuntimeException e) {\n            System.out.print(\"2\" + e.getMessage());\n        }\n    }\n}",
+      "options": [
+        "2in",
+        "12in",
+        "1",
+        "2in1"
+      ],
+      "answer": 1,
+      "why": "The inner try has no catch, so its finally prints 1 while the exception propagates. The outer catch then prints 2 and the message \"in\".",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:java-exceptions",
+      "type": "mcq",
+      "q": "A custom checked exception: what is printed?",
+      "code": "class LowBalance extends Exception {\n    LowBalance(String m) { super(m); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        try {\n            throw new LowBalance(\"boom\");\n        } catch (Exception e) {\n            System.out.println(e.getMessage() + \" \" + (e instanceof RuntimeException));\n        }\n    }\n}",
+      "options": [
+        "null false",
+        "boom true",
+        "LowBalance false",
+        "boom false"
+      ],
+      "answer": 3,
+      "why": "super(m) stores \"boom\" as the message. LowBalance extends Exception directly, so it is a checked exception, not a RuntimeException.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:java-exceptions",
+      "type": "mcq",
+      "q": "Value returned when finally changes the variable: what is printed?",
+      "code": "public class Main {\n    static int g() {\n        int x = 1;\n        try {\n            return x;\n        } finally {\n            x = 5;\n        }\n    }\n    public static void main(String[] args) {\n        System.out.println(g());\n    }\n}",
+      "options": [
+        "1",
+        "5",
+        "0",
+        "6"
+      ],
+      "answer": 0,
+      "why": "return x evaluates and saves 1 before finally runs. Changing the local x afterwards does not change the saved return value.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 105
+    },
+    {
+      "topic": "java-python:java-exceptions",
+      "type": "mcq",
+      "q": "try-with-resources closing order: what is printed?",
+      "code": "class R implements AutoCloseable {\n    String n;\n    R(String n) { this.n = n; }\n    public void close() { System.out.print(n); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        try (R a = new R(\"a\"); R b = new R(\"b\")) {\n            System.out.print(\"T\");\n        }\n    }\n}",
+      "options": [
+        "abT",
+        "baT",
+        "Tba",
+        "Tab"
+      ],
+      "answer": 2,
+      "why": "Resources are closed automatically after the body, in the reverse order of declaration: T, then b, then a.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 105
+    },
+    {
+      "topic": "java-python:java-exceptions",
+      "type": "mcq",
+      "q": "What happens when this program runs?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        int[] a = new int[3];\n        a[3] = 1;\n        System.out.println(a.length);\n    }\n}",
+      "options": [
+        "IndexOutOfBoundsException is caught by the JVM and ignored",
+        "ArrayIndexOutOfBoundsException is thrown",
+        "Prints 4",
+        "Prints 3"
+      ],
+      "answer": 1,
+      "why": "An array of length 3 has indices 0 to 2. Writing a[3] throws ArrayIndexOutOfBoundsException; arrays never grow.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "java-python:java-exceptions",
+      "type": "mcq",
+      "q": "What happens when this code is compiled?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        try {\n            int x = 10 / 0;\n        } catch (Exception e) {\n            System.out.println(\"Ex\");\n        } catch (ArithmeticException e) {\n            System.out.println(\"Arith\");\n        }\n    }\n}",
+      "options": [
+        "Compiles and prints Ex Arith",
+        "Compiles and prints Ex",
+        "Compile error: ArithmeticException has already been caught",
+        "Compiles and prints Arith"
+      ],
+      "answer": 2,
+      "why": "Catch blocks are checked top-down. Exception already covers ArithmeticException, so the second catch is unreachable and javac rejects it.",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:java-exceptions",
+      "type": "mcq",
+      "q": "Which statement does not compile?",
+      "code": "public class Main {\n    static void read() throws java.io.IOException { }\n    static void check() throws IllegalStateException { }\n    public static void main(String[] args) {\n        try { read(); } catch (java.io.IOException e) { }\n        check();\n        int[] a = new int[2];\n        read();\n    }\n}",
+      "options": [
+        "try { read(); } catch (java.io.IOException e) { }",
+        "read();",
+        "int[] a = new int[2];",
+        "check();"
+      ],
+      "answer": 1,
+      "why": "IOException is checked, so the bare read() must be caught or declared by main. check() declares only an unchecked exception, which needs no handling.",
+      "level": "hard",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 100
+    },
+    {
+      "topic": "java-python:java-exceptions",
+      "type": "mcq",
+      "q": "Which of these is a checked exception?",
+      "options": [
+        "NullPointerException",
+        "ArrayIndexOutOfBoundsException",
+        "ArithmeticException",
+        "IOException"
+      ],
+      "answer": 3,
+      "why": "Checked exceptions extend Exception but not RuntimeException, and must be caught or declared. The other three are RuntimeExceptions.",
+      "level": "easy",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:java-exceptions",
+      "type": "mcq",
+      "q": "When does a finally block not run?",
+      "options": [
+        "When no exception occurs",
+        "When the catch block throws a new exception",
+        "When System.exit() is called inside the try",
+        "When the try block executes return"
+      ],
+      "answer": 2,
+      "why": "finally runs after return, after a new exception and on normal completion. System.exit() stops the JVM, so the finally block never runs.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "java-python:java-exceptions",
+      "type": "mcq",
+      "q": "How does throw differ from throws?",
+      "options": [
+        "throw is only for checked exceptions",
+        "throw raises one exception object; throws declares exceptions a method may raise",
+        "They are interchangeable keywords",
+        "throws raises an exception; throw lists exceptions"
+      ],
+      "answer": 1,
+      "why": "throw is a statement that raises an exception instance. throws appears in a method signature and declares what callers must handle.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "java-python:java-collections",
+      "type": "mcq",
+      "q": "Adding duplicates to a HashSet: what is printed?",
+      "code": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Set<String> s = new HashSet<>();\n        s.add(\"a\"); s.add(\"b\"); s.add(\"a\");\n        System.out.println(s.size() + \" \" + s.add(\"b\"));\n    }\n}",
+      "options": [
+        "2 false",
+        "2 true",
+        "3 false",
+        "3 true"
+      ],
+      "answer": 0,
+      "why": "A Set stores each element once, so the size is 2. add returns false when the element is already present.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:java-collections",
+      "type": "mcq",
+      "q": "TreeMap ordering: what is printed?",
+      "code": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, Integer> m = new TreeMap<>();\n        m.put(\"banana\", 2); m.put(\"apple\", 1); m.put(\"cherry\", 3);\n        System.out.println(m);\n    }\n}",
+      "options": [
+        "{banana=2, apple=1, cherry=3}",
+        "{cherry=3, banana=2, apple=1}",
+        "[apple, banana, cherry]",
+        "{apple=1, banana=2, cherry=3}"
+      ],
+      "answer": 3,
+      "why": "TreeMap keeps keys sorted by natural order, so the map prints alphabetically regardless of insertion order.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:java-collections",
+      "type": "mcq",
+      "q": "Arrays.asList and set: what is printed?",
+      "code": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        String[] arr = {\"x\", \"y\"};\n        List<String> l = Arrays.asList(arr);\n        l.set(0, \"z\");\n        System.out.println(l + \" \" + arr[0]);\n    }\n}",
+      "options": [
+        "[x, y] x",
+        "[z, y] x",
+        "[z, y] z",
+        "[x, y] z"
+      ],
+      "answer": 2,
+      "why": "Arrays.asList returns a fixed-size view backed by the array, so set works and also writes through to arr[0].",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:java-collections",
+      "type": "mcq",
+      "q": "remove(int) vs remove(Object): what is printed?",
+      "code": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        List<Integer> l = new ArrayList<>(List.of(10, 20, 30));\n        l.remove(1);\n        l.remove(Integer.valueOf(10));\n        System.out.println(l);\n    }\n}",
+      "options": [
+        "[30, 20]",
+        "[20, 30]",
+        "[10]",
+        "[30]"
+      ],
+      "answer": 3,
+      "why": "remove(1) uses the int overload and removes index 1 (20). remove(Integer.valueOf(10)) removes the object 10, leaving [30].",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:java-collections",
+      "type": "mcq",
+      "q": "Re-putting a key in a LinkedHashMap: what is printed?",
+      "code": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, Integer> m = new LinkedHashMap<>();\n        m.put(\"b\", 1); m.put(\"a\", 2); m.put(\"c\", 3);\n        m.put(\"b\", 9);\n        System.out.println(m);\n    }\n}",
+      "options": [
+        "{a=2, c=3, b=9}",
+        "{b=9, a=2, c=3}",
+        "{b=1, a=2, c=3, b=9}",
+        "{a=2, b=9, c=3}"
+      ],
+      "answer": 1,
+      "why": "LinkedHashMap keeps insertion order, and replacing the value of an existing key does not move it, so b stays first with value 9.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:java-collections",
+      "type": "mcq",
+      "q": "Counting with merge: what is printed?",
+      "code": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, Integer> m = new TreeMap<>();\n        for (String w : \"c a b a c a\".split(\" \")) m.merge(w, 1, Integer::sum);\n        System.out.println(m);\n    }\n}",
+      "options": [
+        "{c=2, a=3, b=1}",
+        "{a=3, b=1, c=2}",
+        "{a=3, c=2, b=1}",
+        "{a=1, b=1, c=1}"
+      ],
+      "answer": 1,
+      "why": "merge inserts 1 for a new key and otherwise adds 1 to the old value. TreeMap prints keys sorted: a=3, b=1, c=2.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:java-collections",
+      "type": "mcq",
+      "q": "ArrayDeque as stack and queue: what is printed?",
+      "code": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Deque<Integer> d = new ArrayDeque<>();\n        d.push(1); d.push(2); d.offer(3);\n        System.out.println(d.pop() + \" \" + d.pollLast() + \" \" + d.peek());\n    }\n}",
+      "options": [
+        "2 3 1",
+        "3 1 2",
+        "2 1 3",
+        "1 3 2"
+      ],
+      "answer": 0,
+      "why": "push adds at the head ([2, 1]) and offer adds at the tail ([2, 1, 3]). pop takes 2 from the head, pollLast takes 3 from the tail, and peek sees 1.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 105
+    },
+    {
+      "topic": "java-python:java-collections",
+      "type": "mcq",
+      "q": "Removing by index inside a for loop: what is printed?",
+      "code": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        List<Integer> l = new ArrayList<>(List.of(1, 2, 2, 3));\n        for (int i = 0; i < l.size(); i++) {\n            if (l.get(i) == 2) l.remove(i);\n        }\n        System.out.println(l);\n    }\n}",
+      "options": [
+        "[1, 2, 3]",
+        "[1, 2, 2, 3]",
+        "[1, 3]",
+        "ConcurrentModificationException"
+      ],
+      "answer": 0,
+      "why": "Removing index 1 shifts the second 2 into index 1, but i moves on to 2 and skips it. An index loop does not throw ConcurrentModificationException.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 105
+    },
+    {
+      "topic": "java-python:java-collections",
+      "type": "mcq",
+      "q": "What happens when this program runs?",
+      "code": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        List<Integer> l = new ArrayList<>();\n        System.out.println(l.get(0));\n    }\n}",
+      "options": [
+        "NoSuchElementException is thrown",
+        "Prints 0",
+        "IndexOutOfBoundsException is thrown",
+        "Prints null"
+      ],
+      "answer": 2,
+      "why": "get(0) on an empty ArrayList is out of range, so it throws IndexOutOfBoundsException; it does not return null.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "java-python:java-collections",
+      "type": "mcq",
+      "q": "What happens when this loop runs?",
+      "code": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        List<String> l = new ArrayList<>(List.of(\"a\", \"b\", \"c\", \"d\"));\n        for (String s : l) {\n            if (s.equals(\"b\")) l.remove(s);\n        }\n        System.out.println(l);\n    }\n}",
+      "options": [
+        "ConcurrentModificationException is thrown",
+        "UnsupportedOperationException is thrown",
+        "Prints [a, b, c, d]",
+        "Prints [a, c, d]"
+      ],
+      "answer": 0,
+      "why": "The for-each loop uses an iterator. Removing through the list changes modCount, so the next iterator call throws ConcurrentModificationException. Use Iterator.remove or removeIf.",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:java-collections",
+      "type": "mcq",
+      "q": "What happens when a Point is added to the TreeSet?",
+      "code": "import java.util.*;\nclass Point { int x; Point(int x) { this.x = x; } }\npublic class Main {\n    public static void main(String[] args) {\n        Set<Point> s = new TreeSet<>();\n        s.add(new Point(1));\n        System.out.println(s.size());\n    }\n}",
+      "options": [
+        "ClassCastException is thrown",
+        "Compile error: Point must implement Comparable",
+        "Prints 1",
+        "Prints 0"
+      ],
+      "answer": 0,
+      "why": "A TreeSet without a Comparator casts elements to Comparable to order them, even for the first add. Point is not Comparable, so ClassCastException is thrown; the generic type still compiles.",
+      "level": "hard",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 100
+    },
+    {
+      "topic": "java-python:java-collections",
+      "type": "mcq",
+      "q": "Which collection type does not allow duplicate elements?",
+      "options": [
+        "HashSet",
+        "ArrayDeque",
+        "ArrayList",
+        "LinkedList"
+      ],
+      "answer": 0,
+      "why": "Set implementations such as HashSet keep only unique elements as defined by equals and hashCode. Lists and deques allow duplicates.",
+      "level": "easy",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:java-collections",
+      "type": "mcq",
+      "q": "Which statement about HashMap and Hashtable is true?",
+      "options": [
+        "HashMap allows one null key; Hashtable allows none",
+        "Hashtable allows a null key",
+        "Both keep keys sorted",
+        "HashMap is synchronized"
+      ],
+      "answer": 0,
+      "why": "HashMap permits one null key and null values and is not synchronized. Hashtable is synchronized and rejects nulls. Neither keeps keys sorted.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "java-python:java-collections",
+      "type": "mcq",
+      "q": "Why is get(i) faster on an ArrayList than on a LinkedList?",
+      "options": [
+        "ArrayList indexes an array in O(1); LinkedList walks nodes in O(n)",
+        "LinkedList checks for duplicates first",
+        "LinkedList stores elements in sorted order",
+        "ArrayList caches every lookup"
+      ],
+      "answer": 0,
+      "why": "ArrayList is backed by an array, so random access is constant time. LinkedList must follow links from an end to reach index i.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "java-python:python-basics",
+      "type": "mcq",
+      "q": "Floor division and modulo with negatives: what is printed?",
+      "code": "print(7 // 2, -7 // 2, 7 % -3)",
+      "options": [
+        "3 -3 1",
+        "3 -4 1",
+        "3 -4 -2",
+        "3.5 -3.5 -2"
+      ],
+      "answer": 2,
+      "why": "// floors towards negative infinity, so -7 // 2 is -4. The result of % takes the sign of the divisor: 7 % -3 is -2.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:python-basics",
+      "type": "mcq",
+      "q": "String repetition and concatenation: what is printed?",
+      "code": "print(\"ab\" * 3 + \"c\")",
+      "options": [
+        "abababc",
+        "abcabcabc",
+        "abc abc abc",
+        "ab3c"
+      ],
+      "answer": 0,
+      "why": "* binds tighter than +, so \"ab\" * 3 gives \"ababab\" and then \"c\" is appended.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:python-basics",
+      "type": "mcq",
+      "q": "Augmented assignment: what is printed?",
+      "code": "x = 5\nx += x * 2\nprint(x)",
+      "options": [
+        "20",
+        "15",
+        "25",
+        "10"
+      ],
+      "answer": 1,
+      "why": "The right side is evaluated first with the old x: 5 * 2 = 10, then x becomes 5 + 10 = 15.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:python-basics",
+      "type": "mcq",
+      "q": "bool arithmetic and float equality: what is printed?",
+      "code": "print(True + True, 3 == 3.0, 0.1 + 0.2 == 0.3)",
+      "options": [
+        "TrueTrue True False",
+        "2 True True",
+        "2 False False",
+        "2 True False"
+      ],
+      "answer": 3,
+      "why": "bool is a subclass of int, so True + True is 2. 3 == 3.0 compares values (True), but 0.1 + 0.2 is 0.30000000000000004, so the last test is False.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:python-basics",
+      "type": "mcq",
+      "q": "is vs == on lists: what is printed?",
+      "code": "a = [1, 2]\nb = [1, 2]\nc = a\nprint(a == b, a is b, c is a)",
+      "options": [
+        "False False True",
+        "True False True",
+        "True True True",
+        "True False False"
+      ],
+      "answer": 1,
+      "why": "== compares contents, so a == b is True. is compares identity: a and b are two different list objects, while c is just another name for a.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:python-basics",
+      "type": "mcq",
+      "q": "Slicing a string: what is printed?",
+      "code": "s = \"python\"\nprint(s[-3:], s[::-2], s[1:4])",
+      "options": [
+        "hon nhy yth",
+        "hon pto yth",
+        "hon nhy ytho",
+        "on nhy yth"
+      ],
+      "answer": 0,
+      "why": "s[-3:] is the last three characters \"hon\". s[::-2] starts at the end and takes every second character: n, h, y. s[1:4] takes indices 1 to 3: \"yth\".",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:python-basics",
+      "type": "mcq",
+      "q": "Exponent associativity and unary minus: what is printed?",
+      "code": "print(2 ** 3 ** 2, -2 ** 2)",
+      "options": [
+        "64 -4",
+        "512 -4",
+        "64 4",
+        "512 4"
+      ],
+      "answer": 1,
+      "why": "** is right-associative, so 2 ** 3 ** 2 is 2 ** 9 = 512. ** also binds tighter than unary minus, so -2 ** 2 is -(2 ** 2) = -4.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 105
+    },
+    {
+      "topic": "java-python:python-basics",
+      "type": "mcq",
+      "q": "Chained comparisons: what is printed?",
+      "code": "print(1 < 3 > 2, 3 > 2 == True)",
+      "options": [
+        "True True",
+        "False True",
+        "False False",
+        "True False"
+      ],
+      "answer": 3,
+      "why": "Chains expand with and: 1 < 3 and 3 > 2 is True. 3 > 2 == True means 3 > 2 and 2 == True, and 2 == True is False, so the second result is False.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 105
+    },
+    {
+      "topic": "java-python:python-basics",
+      "type": "mcq",
+      "q": "What happens when this concatenation runs?",
+      "code": "age = 21\nprint(\"Age: \" + age)",
+      "options": [
+        "Prints Age: age",
+        "TypeError is raised",
+        "ValueError is raised",
+        "Prints Age: 21"
+      ],
+      "answer": 1,
+      "why": "Python does not convert an int to str implicitly in +. Use str(age) or an f-string.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "java-python:python-basics",
+      "type": "mcq",
+      "q": "What happens when this code runs?",
+      "code": "n = int(\"3.5\")\nprint(n)",
+      "options": [
+        "TypeError is raised",
+        "ValueError is raised",
+        "Prints 4",
+        "Prints 3"
+      ],
+      "answer": 1,
+      "why": "int() on a string accepts only an integer literal. \"3.5\" raises ValueError; int(float(\"3.5\")) would give 3.",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:python-basics",
+      "type": "mcq",
+      "q": "What happens when f() is called?",
+      "code": "x = 10\ndef f():\n    print(x)\n    x = 5\nf()",
+      "options": [
+        "NameError: name x is not defined at module level",
+        "Prints 10",
+        "UnboundLocalError is raised",
+        "Prints 5"
+      ],
+      "answer": 2,
+      "why": "Because f assigns to x, x is local in the whole function. print(x) reads that local before it has a value, so UnboundLocalError is raised.",
+      "level": "hard",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 100
+    },
+    {
+      "topic": "java-python:python-basics",
+      "type": "mcq",
+      "q": "Which built-in type is immutable?",
+      "options": [
+        "list",
+        "tuple",
+        "set",
+        "dict"
+      ],
+      "answer": 1,
+      "why": "A tuple cannot be changed after creation. Lists, dicts and sets can be modified in place.",
+      "level": "easy",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:python-basics",
+      "type": "mcq",
+      "q": "Which statement about Python int is true?",
+      "options": [
+        "Dividing two ints with / returns an int",
+        "It overflows past 2**63 - 1",
+        "It has arbitrary precision, limited only by memory",
+        "It is a 32-bit value on every platform"
+      ],
+      "answer": 2,
+      "why": "Python ints grow as needed, so they never overflow. / always returns a float; // is floor division.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "java-python:python-basics",
+      "type": "mcq",
+      "q": "What does the is operator compare?",
+      "options": [
+        "Types of the two operands",
+        "Hash values of the operands",
+        "Whether both names refer to the same object",
+        "Values, like =="
+      ],
+      "answer": 2,
+      "why": "is tests identity. Use == for value equality and keep is for singletons such as None.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "java-python:python-data-structures",
+      "type": "mcq",
+      "q": "append with a list argument: what is printed?",
+      "code": "l = [1, 2, 3]\nl.append([4, 5])\nprint(len(l))",
+      "options": [
+        "5",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 3,
+      "why": "append adds its argument as one element, so the list becomes [1, 2, 3, [4, 5]] with length 4. extend would add 4 and 5 separately.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:python-data-structures",
+      "type": "mcq",
+      "q": "Updating dict keys: what is printed?",
+      "code": "d = {\"a\": 1, \"b\": 2}\nd[\"c\"] = 3\nd[\"a\"] = 9\nprint(list(d))",
+      "options": [
+        "['c', 'b', 'a']",
+        "[9, 2, 3]",
+        "['a', 'b', 'c']",
+        "['b', 'c', 'a']"
+      ],
+      "answer": 2,
+      "why": "Dicts keep insertion order, and updating an existing key keeps its position. list(d) lists the keys: a, b, c.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:python-data-structures",
+      "type": "mcq",
+      "q": "Set with a duplicate: what is printed?",
+      "code": "s = {3, 1, 2, 3}\nprint(len(s), 2 in s)",
+      "options": [
+        "4 False",
+        "3 False",
+        "4 True",
+        "3 True"
+      ],
+      "answer": 3,
+      "why": "A set keeps unique elements, so the duplicate 3 is dropped and the length is 3. Membership of 2 is True.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:python-data-structures",
+      "type": "mcq",
+      "q": "Shallow copy of a nested list: what is printed?",
+      "code": "a = [[1, 2], [3]]\nb = a.copy()\nb[0].append(9)\nb.append([7])\nprint(a)",
+      "options": [
+        "[[1, 2], [3]]",
+        "[[1, 2], [3], [7]]",
+        "[[1, 2, 9], [3]]",
+        "[[1, 2, 9], [3], [7]]"
+      ],
+      "answer": 2,
+      "why": "copy() makes a new outer list holding the same inner lists. Appending to b[0] changes the shared inner list, while b.append only changes b.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:python-data-structures",
+      "type": "mcq",
+      "q": "Building a grid with *: what is printed?",
+      "code": "grid = [[0] * 2] * 2\ngrid[0][0] = 1\nprint(grid)",
+      "options": [
+        "[[1, 0], [1, 0]]",
+        "[[1, 1], [0, 0]]",
+        "[[1, 1], [1, 1]]",
+        "[[1, 0], [0, 0]]"
+      ],
+      "answer": 0,
+      "why": "The outer * 2 repeats a reference to the same inner list, so both rows are one object and the change appears in each.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:python-data-structures",
+      "type": "mcq",
+      "q": "A list inside a tuple: what is printed?",
+      "code": "t = (1, [2, 3])\nt[1].append(4)\nprint(t)",
+      "options": [
+        "(1, [2, 3])",
+        "(1, [2, 3], 4)",
+        "(1, [2, 3, 4])",
+        "(1, 2, 3, 4)"
+      ],
+      "answer": 2,
+      "why": "The tuple cannot be rebound, but the list it holds is mutable. append changes that list in place, which the tuple shows.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:python-data-structures",
+      "type": "mcq",
+      "q": "Equal keys of different types: what is printed?",
+      "code": "d = {1: \"a\", 1.0: \"b\", True: \"c\"}\nprint(d)",
+      "options": [
+        "{1: 'c'}",
+        "{1: 'a'}",
+        "{1: 'a', 1.0: 'b', True: 'c'}",
+        "{True: 'c'}"
+      ],
+      "answer": 0,
+      "why": "1, 1.0 and True are equal and hash alike, so they are one key. The first key object (1) is kept and each later value overwrites it, ending with \"c\".",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 105
+    },
+    {
+      "topic": "java-python:python-data-structures",
+      "type": "mcq",
+      "q": "Removing items while iterating: what is printed?",
+      "code": "l = [1, 2, 3, 4, 5]\nfor x in l:\n    if x < 4:\n        l.remove(x)\nprint(l)",
+      "options": [
+        "[1, 2, 3, 4, 5]",
+        "[2, 3, 4, 5]",
+        "[2, 4, 5]",
+        "[4, 5]"
+      ],
+      "answer": 2,
+      "why": "Removing 1 shifts 2 into index 0, so the loop next sees 3 at index 1 and removes it. Index 2 is then 5, which is kept: [2, 4, 5].",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 105
+    },
+    {
+      "topic": "java-python:python-data-structures",
+      "type": "mcq",
+      "q": "What happens when this code runs?",
+      "code": "t = (1, 2)\nt[0] = 5\nprint(t)",
+      "options": [
+        "TypeError is raised",
+        "Prints (5, 2)",
+        "AttributeError is raised",
+        "IndexError is raised"
+      ],
+      "answer": 0,
+      "why": "Tuples are immutable and do not support item assignment, so a TypeError is raised.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "java-python:python-data-structures",
+      "type": "mcq",
+      "q": "What happens when remove is called?",
+      "code": "nums = [1, 2, 3]\nnums.remove(4)\nprint(nums)",
+      "options": [
+        "Prints [1, 2, 3]",
+        "KeyError is raised",
+        "ValueError is raised",
+        "IndexError is raised"
+      ],
+      "answer": 2,
+      "why": "list.remove searches by value and raises ValueError when the value is absent. It does not fail silently.",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:python-data-structures",
+      "type": "mcq",
+      "q": "What happens when this loop runs?",
+      "code": "d = {\"a\": 1}\nfor k in d:\n    d[k + \"x\"] = 0\nprint(d)",
+      "options": [
+        "RuntimeError is raised",
+        "Loops forever",
+        "KeyError is raised",
+        "Prints {'a': 1, 'ax': 0}"
+      ],
+      "answer": 0,
+      "why": "Adding a key changes the dict size during iteration, which Python detects and reports as RuntimeError. Iterate over list(d) instead.",
+      "level": "hard",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 100
+    },
+    {
+      "topic": "java-python:python-data-structures",
+      "type": "mcq",
+      "q": "Which value can be used as a dictionary key?",
+      "options": [
+        "{1, 2}",
+        "[1, 2]",
+        "{\"a\": 1}",
+        "(1, 2)"
+      ],
+      "answer": 3,
+      "why": "Keys must be hashable. A tuple of immutable items is hashable; lists, sets and dicts are mutable and are not.",
+      "level": "easy",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:python-data-structures",
+      "type": "mcq",
+      "q": "In Python 3.7 and later, what order does iterating a dict follow?",
+      "options": [
+        "Sorted key order",
+        "Insertion order of the keys",
+        "Ascending hash order",
+        "Random order on every run"
+      ],
+      "answer": 1,
+      "why": "Since Python 3.7 the language guarantees that dicts preserve insertion order.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "java-python:python-data-structures",
+      "type": "mcq",
+      "q": "What is the average time complexity of x in s for a set s?",
+      "options": [
+        "O(n log n)",
+        "O(n)",
+        "O(1)",
+        "O(log n)"
+      ],
+      "answer": 2,
+      "why": "Sets are hash tables, so membership tests take constant time on average. The same test on a list is O(n).",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "java-python:python-functions",
+      "type": "mcq",
+      "q": "Default and keyword arguments: what is printed?",
+      "code": "def f(a, b=2, c=3):\n    return a + b * c\n\nprint(f(1, c=4))",
+      "options": [
+        "12",
+        "10",
+        "7",
+        "9"
+      ],
+      "answer": 3,
+      "why": "a = 1, b keeps its default 2, and c = 4, so 1 + 2 * 4 = 9.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:python-functions",
+      "type": "mcq",
+      "q": "*args and **kwargs: what is printed?",
+      "code": "def g(*args, **kw):\n    return len(args), len(kw)\n\nprint(g(1, 2, x=3))",
+      "options": [
+        "3",
+        "(2, 1)",
+        "(3, 0)",
+        "(2, 0)"
+      ],
+      "answer": 1,
+      "why": "Positional arguments 1 and 2 go into the tuple args; x=3 goes into the dict kw. The function returns the tuple (2, 1).",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:python-functions",
+      "type": "mcq",
+      "q": "A function with no return: what is printed?",
+      "code": "def h():\n    x = 1\n\nprint(h())",
+      "options": [
+        "0",
+        "h",
+        "None",
+        "1"
+      ],
+      "answer": 2,
+      "why": "A function that ends without a return statement returns None.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:python-functions",
+      "type": "mcq",
+      "q": "Mutable default argument: what is printed?",
+      "code": "def add(x, items=[]):\n    items.append(x)\n    return items\n\nadd(1)\nprint(add(2))",
+      "options": [
+        "[1, 2]",
+        "[2, 1]",
+        "[1]",
+        "[2]"
+      ],
+      "answer": 0,
+      "why": "The default list is created once when def runs and is shared across calls, so the second call appends to [1]. Use items=None and create a list inside.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:python-functions",
+      "type": "mcq",
+      "q": "nonlocal in a nested function: what is printed?",
+      "code": "def outer():\n    n = 0\n    def inc():\n        nonlocal n\n        n += 1\n    inc()\n    inc()\n    return n\n\nprint(outer())",
+      "options": [
+        "None",
+        "2",
+        "1",
+        "0"
+      ],
+      "answer": 1,
+      "why": "nonlocal makes inc rebind the n in outer, so two calls raise it to 2.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:python-functions",
+      "type": "mcq",
+      "q": "Unpacking into positional and keyword arguments: what is printed?",
+      "code": "def p(a, b, c):\n    return f\"{a}{b}{c}\"\n\nargs = [1, 2]\nprint(p(*args, c=3))",
+      "options": [
+        "312",
+        "6",
+        "123",
+        "[1, 2]3"
+      ],
+      "answer": 2,
+      "why": "*args spreads 1 and 2 into a and b, and c=3 fills c, so the f-string builds \"123\".",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:python-functions",
+      "type": "mcq",
+      "q": "Lambdas created in a loop: what is printed?",
+      "code": "fs = [lambda: i for i in range(3)]\nprint([f() for f in fs])",
+      "options": [
+        "[0, 0, 0]",
+        "[3, 3, 3]",
+        "[0, 1, 2]",
+        "[2, 2, 2]"
+      ],
+      "answer": 3,
+      "why": "Closures look up i when called, not when created. By then the comprehension has finished with i = 2, so every lambda returns 2. lambda i=i: i captures the value.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 105
+    },
+    {
+      "topic": "java-python:python-functions",
+      "type": "mcq",
+      "q": "+= vs rebinding a parameter: what is printed?",
+      "code": "def m(x):\n    x += [2]\n    x = [9]\n\nl = [1]\nm(l)\nprint(l)",
+      "options": [
+        "[1, 2, 9]",
+        "[1, 2]",
+        "[1]",
+        "[9]"
+      ],
+      "answer": 1,
+      "why": "For lists, x += [2] extends the caller's list in place. x = [9] only rebinds the local name, so the caller sees [1, 2].",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 105
+    },
+    {
+      "topic": "java-python:python-functions",
+      "type": "mcq",
+      "q": "What happens when this code runs?",
+      "code": "def area(w, h):\n    return w * h\n\nprint(area(4))",
+      "options": [
+        "TypeError is raised",
+        "Prints 4",
+        "Prints 0",
+        "NameError is raised"
+      ],
+      "answer": 0,
+      "why": "area needs two positional arguments and has no default for h, so the call raises TypeError (missing 1 required positional argument).",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "java-python:python-functions",
+      "type": "mcq",
+      "q": "What happens when this file is run?",
+      "code": "def f(a=1, b):\n    return a + b\n\nprint(f(2, 3))",
+      "options": [
+        "TypeError is raised when f is called",
+        "Prints 3",
+        "SyntaxError is raised before anything runs",
+        "Prints 5"
+      ],
+      "answer": 2,
+      "why": "A parameter without a default cannot follow one with a default, so the definition is a SyntaxError and the file never runs.",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:python-functions",
+      "type": "mcq",
+      "q": "What happens when f is called with these arguments?",
+      "code": "def f(a, b=0):\n    return a + b\n\nprint(f(1, a=2))",
+      "options": [
+        "TypeError is raised: multiple values for argument a",
+        "SyntaxError is raised",
+        "Prints 2",
+        "Prints 3"
+      ],
+      "answer": 0,
+      "why": "The positional 1 already binds to a, so a=2 supplies a second value for the same parameter and the call raises TypeError.",
+      "level": "hard",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 100
+    },
+    {
+      "topic": "java-python:python-functions",
+      "type": "mcq",
+      "q": "Inside def f(*args), what type is args?",
+      "options": [
+        "tuple",
+        "set",
+        "list",
+        "dict"
+      ],
+      "answer": 0,
+      "why": "Extra positional arguments are packed into a tuple. Extra keyword arguments (**kwargs) are packed into a dict.",
+      "level": "easy",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:python-functions",
+      "type": "mcq",
+      "q": "When are default argument values evaluated?",
+      "options": [
+        "Only when the argument is omitted the first time",
+        "Once, when the def statement runs",
+        "Every time the function is called",
+        "When the module is imported, again for each call"
+      ],
+      "answer": 1,
+      "why": "Defaults are evaluated once at definition time and stored on the function, which is why a mutable default is shared between calls.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "java-python:python-functions",
+      "type": "mcq",
+      "q": "In what order does Python resolve a name inside a nested function?",
+      "options": [
+        "Global, Local, Built-in, Enclosing",
+        "Built-in, Global, Enclosing, Local",
+        "Local, Global, Enclosing, Built-in",
+        "Local, Enclosing, Global, Built-in"
+      ],
+      "answer": 3,
+      "why": "The LEGB rule: the local scope first, then enclosing function scopes, then the module globals, then built-ins.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "java-python:python-comprehensions",
+      "type": "mcq",
+      "q": "Filtered list comprehension: what is printed?",
+      "code": "print([x * x for x in range(5) if x % 2])",
+      "options": [
+        "[0, 4, 16]",
+        "[1, 9]",
+        "[1, 3]",
+        "[1, 4, 9, 16]"
+      ],
+      "answer": 1,
+      "why": "x % 2 is truthy for odd x, so only 1 and 3 pass and their squares are [1, 9].",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:python-comprehensions",
+      "type": "mcq",
+      "q": "Set comprehension: what is printed?",
+      "code": "print({x % 3 for x in range(10)})",
+      "options": [
+        "{3}",
+        "{0, 1, 2, 0, 1, 2, 0, 1, 2, 0}",
+        "[0, 1, 2]",
+        "{0, 1, 2}"
+      ],
+      "answer": 3,
+      "why": "A set comprehension keeps unique values, and x % 3 only takes the values 0, 1 and 2.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:python-comprehensions",
+      "type": "mcq",
+      "q": "Dict comprehension: what is printed?",
+      "code": "print({k: len(k) for k in [\"hi\", \"hey\"]})",
+      "options": [
+        "{'hi': 'hi', 'hey': 'hey'}",
+        "{2: 'hi', 3: 'hey'}",
+        "['hi', 'hey']",
+        "{'hi': 2, 'hey': 3}"
+      ],
+      "answer": 3,
+      "why": "Each word becomes a key and its length the value, in iteration order.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:python-comprehensions",
+      "type": "mcq",
+      "q": "Two for clauses: what is printed?",
+      "code": "print([(i, j) for i in range(2) for j in range(i, 2)])",
+      "options": [
+        "[(0, 1), (1, 1)]",
+        "[(0, 0), (0, 1), (1, 0), (1, 1)]",
+        "[(0, 0), (0, 1), (1, 1)]",
+        "[(0, 0), (1, 1)]"
+      ],
+      "answer": 2,
+      "why": "The clauses nest left to right like loops: i = 0 gives j = 0, 1; i = 1 gives j = 1 only.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:python-comprehensions",
+      "type": "mcq",
+      "q": "Conditional expression in a comprehension: what is printed?",
+      "code": "print([x if x > 2 else 0 for x in [1, 3, 5, 2]])",
+      "options": [
+        "[3, 5]",
+        "[0, 3, 5, 2]",
+        "[1, 0, 0, 2]",
+        "[0, 3, 5, 0]"
+      ],
+      "answer": 3,
+      "why": "x if x > 2 else 0 is applied to every element without filtering: 1 becomes 0, 3 and 5 stay, 2 becomes 0.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:python-comprehensions",
+      "type": "mcq",
+      "q": "Consuming a generator twice: what is printed?",
+      "code": "g = (x * 2 for x in range(3))\nprint(sum(g), sum(g))",
+      "options": [
+        "6 6",
+        "3 3",
+        "6 0",
+        "0 6"
+      ],
+      "answer": 2,
+      "why": "A generator can be iterated only once. The first sum consumes 0 + 2 + 4 = 6; the second finds it exhausted and returns 0.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:python-comprehensions",
+      "type": "mcq",
+      "q": "Flatten with two filters: what is printed?",
+      "code": "m = [[1, 2], [3, 4], [5]]\nprint([y for x in m if len(x) > 1 for y in x if y % 2 == 0])",
+      "options": [
+        "[2, 4, 5]",
+        "[[2], [4]]",
+        "[2, 4]",
+        "[1, 2, 3, 4]"
+      ],
+      "answer": 2,
+      "why": "Rows with more than one item are [1, 2] and [3, 4]; from those only the even values 2 and 4 are kept, in a flat list.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 105
+    },
+    {
+      "topic": "java-python:python-comprehensions",
+      "type": "mcq",
+      "q": "Comprehension variable scope: what is printed?",
+      "code": "x = 10\nl = [x for x in range(3)]\nprint(x, l[-1])",
+      "options": [
+        "3 2",
+        "2 2",
+        "10 10",
+        "10 2"
+      ],
+      "answer": 3,
+      "why": "In Python 3 a comprehension has its own scope, so its loop variable x does not overwrite the outer x, which stays 10. The last element is 2.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 105
+    },
+    {
+      "topic": "java-python:python-comprehensions",
+      "type": "mcq",
+      "q": "What happens when this code runs?",
+      "code": "print([x for x in 5])",
+      "options": [
+        "Prints [5]",
+        "TypeError is raised",
+        "ValueError is raised",
+        "Prints [0, 1, 2, 3, 4]"
+      ],
+      "answer": 1,
+      "why": "An int is not iterable, so for x in 5 raises TypeError. range(5) was intended.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "java-python:python-comprehensions",
+      "type": "mcq",
+      "q": "What happens when this file is run?",
+      "code": "print([x for x in range(3) if x else 0])",
+      "options": [
+        "TypeError is raised",
+        "Prints [0, 1, 2]",
+        "Prints [1, 2]",
+        "SyntaxError is raised"
+      ],
+      "answer": 3,
+      "why": "A filter if at the end cannot have an else. A conditional expression must come before for: [x if x else 0 for x in range(3)].",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:python-comprehensions",
+      "type": "mcq",
+      "q": "What happens when the last line runs?",
+      "code": "g = (i for i in range(2))\nlist(g)\nprint(next(g))",
+      "options": [
+        "Prints 0",
+        "Prints 1",
+        "Prints None",
+        "StopIteration is raised"
+      ],
+      "answer": 3,
+      "why": "list(g) consumes the generator. next() on an exhausted generator raises StopIteration unless a default is passed, as in next(g, None).",
+      "level": "hard",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 100
+    },
+    {
+      "topic": "java-python:python-comprehensions",
+      "type": "mcq",
+      "q": "What does (x * 2 for x in data) create?",
+      "options": [
+        "A list",
+        "A set",
+        "A tuple",
+        "A generator object"
+      ],
+      "answer": 3,
+      "why": "Parentheses around a comprehension create a generator expression, which yields values lazily. There is no tuple comprehension.",
+      "level": "easy",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:python-comprehensions",
+      "type": "mcq",
+      "q": "Why pass a generator expression to sum() instead of a list comprehension?",
+      "options": [
+        "It produces values one at a time, so no full list is stored in memory",
+        "It can be iterated many times",
+        "It returns a different total",
+        "It sorts the values first"
+      ],
+      "answer": 0,
+      "why": "A generator expression is lazy and needs constant memory, while a list comprehension builds the whole list before sum starts.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "java-python:python-comprehensions",
+      "type": "mcq",
+      "q": "A dict comprehension produces the same key twice. Which value is kept?",
+      "options": [
+        "The first value",
+        "The last value",
+        "A KeyError is raised",
+        "Both values in a list"
+      ],
+      "answer": 1,
+      "why": "Each assignment to an existing key overwrites the previous value, so the value from the last iteration wins.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "java-python:python-oop",
+      "type": "mcq",
+      "q": "Class attribute as a counter: what is printed?",
+      "code": "class C:\n    count = 0\n    def __init__(self):\n        C.count += 1\n\nC()\nC()\nprint(C.count)",
+      "options": [
+        "1",
+        "None",
+        "0",
+        "2"
+      ],
+      "answer": 3,
+      "why": "C.count is a class attribute shared by all instances, and each constructor call increments it, so it reaches 2.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:python-oop",
+      "type": "mcq",
+      "q": "__str__ and print: what is printed?",
+      "code": "class P:\n    def __str__(self):\n        return \"P!\"\n\nprint(P())",
+      "options": [
+        "<P object>",
+        "None",
+        "P!",
+        "P"
+      ],
+      "answer": 2,
+      "why": "print calls str() on the object, which uses the __str__ method and prints P!.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:python-oop",
+      "type": "mcq",
+      "q": "isinstance and issubclass: what is printed?",
+      "code": "class A: pass\nclass B(A): pass\n\nprint(isinstance(B(), A), issubclass(A, B))",
+      "options": [
+        "True False",
+        "False True",
+        "False False",
+        "True True"
+      ],
+      "answer": 0,
+      "why": "A B instance is also an A, so isinstance is True. A is the parent, not a subclass of B, so issubclass(A, B) is False.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:python-oop",
+      "type": "mcq",
+      "q": "Instance attribute shadowing a class attribute: what is printed?",
+      "code": "class A:\n    x = 1\n\na, b = A(), A()\na.x = 5\nA.x = 7\nprint(a.x, b.x)",
+      "options": [
+        "5 7",
+        "7 7",
+        "5 1",
+        "5 5"
+      ],
+      "answer": 0,
+      "why": "a.x = 5 creates an instance attribute on a that hides the class attribute. b has none, so it reads A.x, which is now 7.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:python-oop",
+      "type": "mcq",
+      "q": "A mutable class attribute: what is printed?",
+      "code": "class D:\n    items = []\n    def add(self, v):\n        self.items.append(v)\n\nd1, d2 = D(), D()\nd1.add(1)\nd2.add(2)\nprint(d1.items)",
+      "options": [
+        "[2]",
+        "[1]",
+        "[]",
+        "[1, 2]"
+      ],
+      "answer": 3,
+      "why": "self.items finds the single class-level list, and append mutates it, so both objects share [1, 2]. Create the list in __init__ instead.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:python-oop",
+      "type": "mcq",
+      "q": "Overriding __init__ without super(): what is printed?",
+      "code": "class Base:\n    def __init__(self):\n        self.v = 1\n\nclass Sub(Base):\n    def __init__(self):\n        self.w = 2\n\ns = Sub()\nprint(hasattr(s, \"w\"), hasattr(s, \"v\"))",
+      "options": [
+        "False True",
+        "False False",
+        "True False",
+        "True True"
+      ],
+      "answer": 2,
+      "why": "Sub.__init__ replaces Base.__init__ and never calls super().__init__(), so v is never set.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:python-oop",
+      "type": "mcq",
+      "q": "super() in a diamond: what is printed?",
+      "code": "class A:\n    def who(self): return \"A\"\nclass B(A):\n    def who(self): return \"B\" + super().who()\nclass C(A):\n    def who(self): return \"C\" + super().who()\nclass D(B, C):\n    def who(self): return \"D\" + super().who()\n\nprint(D().who())",
+      "options": [
+        "DBCA",
+        "DBACA",
+        "DCBA",
+        "DBA"
+      ],
+      "answer": 0,
+      "why": "The MRO of D is D, B, C, A, object. super() follows that order, so B's super() call goes to C, not A: \"DBCA\".",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 105
+    },
+    {
+      "topic": "java-python:python-oop",
+      "type": "mcq",
+      "q": "Name mangling of double underscore attributes: what is printed?",
+      "code": "class S:\n    def __init__(self):\n        self.__p = 3\n\ns = S()\nprint(hasattr(s, \"__p\"), s._S__p)",
+      "options": [
+        "False 3",
+        "False None",
+        "True 3",
+        "True None"
+      ],
+      "answer": 0,
+      "why": "Inside a class, self.__p is renamed to self._S__p, so there is no attribute literally named __p, but _S__p holds 3.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 105
+    },
+    {
+      "topic": "java-python:python-oop",
+      "type": "mcq",
+      "q": "What happens when this code runs?",
+      "code": "class K:\n    def __init__(self):\n        self.a = 1\n\nprint(K().b)",
+      "options": [
+        "Prints None",
+        "Prints 1",
+        "AttributeError is raised",
+        "NameError is raised"
+      ],
+      "answer": 2,
+      "why": "The object only has attribute a. Reading a missing attribute raises AttributeError, not None.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "java-python:python-oop",
+      "type": "mcq",
+      "q": "What happens when Shape() is called?",
+      "code": "from abc import ABC, abstractmethod\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self):\n        pass\n\ns = Shape()\nprint(\"made\")",
+      "options": [
+        "NotImplementedError is raised",
+        "AttributeError is raised",
+        "Prints made",
+        "TypeError is raised"
+      ],
+      "answer": 3,
+      "why": "A class with an unimplemented abstract method cannot be instantiated, so Shape() raises TypeError.",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "java-python:python-oop",
+      "type": "mcq",
+      "q": "What happens when class C is defined?",
+      "code": "class A: pass\nclass B(A): pass\nclass C(A, B): pass\n\nprint(C.__mro__)",
+      "options": [
+        "TypeError is raised: no consistent MRO",
+        "Prints C, A, B, object",
+        "NameError is raised",
+        "Prints C, B, A, object"
+      ],
+      "answer": 0,
+      "why": "C lists A before B, but B is a subclass of A and must come before it. C3 linearisation cannot satisfy both, so the class statement raises TypeError.",
+      "level": "hard",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 100
+    },
+    {
+      "topic": "java-python:python-oop",
+      "type": "mcq",
+      "q": "In a method def show(self), what is self?",
+      "options": [
+        "The instance the method was called on",
+        "A copy of the object",
+        "The class itself",
+        "A reserved keyword"
+      ],
+      "answer": 0,
+      "why": "obj.show() passes obj as the first argument. Calling it self is a convention, not a keyword.",
+      "level": "easy",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "java-python:python-oop",
+      "type": "mcq",
+      "q": "How does a @classmethod differ from a @staticmethod?",
+      "options": [
+        "A staticmethod receives the instance",
+        "A classmethod cannot be called on the class",
+        "A classmethod receives the class as its first argument; a staticmethod receives nothing extra",
+        "They are identical"
+      ],
+      "answer": 2,
+      "why": "A classmethod gets cls, which suits alternative constructors. A staticmethod is a plain function placed in the class namespace.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "java-python:python-oop",
+      "type": "mcq",
+      "q": "What is the role of __new__ compared to __init__?",
+      "options": [
+        "__new__ is called after __init__",
+        "They are two names for the same method",
+        "__new__ is only for deleting objects",
+        "__new__ creates and returns the instance; __init__ initialises it"
+      ],
+      "answer": 3,
+      "why": "__new__ is a static method that builds the object, and __init__ then sets its attributes. Overriding __new__ is mainly for immutable types and singletons.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    }
+  ]
+}

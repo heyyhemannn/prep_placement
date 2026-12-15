@@ -1,0 +1,3125 @@
+{
+  "file": "c-code",
+  "drills": [
+    {
+      "topic": "c-cpp:c-operators-io",
+      "type": "mcq",
+      "q": "What does this program print for integer division and remainder?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int a = 17, b = 5;\n    printf(\"%d %d\\n\", a / b, a % b);\n    return 0;\n}",
+      "options": [
+        "3.4 2",
+        "3 3",
+        "3 2",
+        "2 3"
+      ],
+      "answer": 2,
+      "why": "Both operands are int, so 17 / 5 truncates to 3 and 17 % 5 is the remainder 2.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-operators-io",
+      "type": "mcq",
+      "q": "What is printed after the post-increment?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int x = 7;\n    int y = x++ + 2;\n    printf(\"%d %d\\n\", x, y);\n    return 0;\n}",
+      "options": [
+        "8 9",
+        "8 10",
+        "7 9",
+        "7 10"
+      ],
+      "answer": 0,
+      "why": "x++ yields the old value 7, so y = 7 + 2 = 9, and x becomes 8 afterwards.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-operators-io",
+      "type": "mcq",
+      "q": "What does this arithmetic expression print?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"%d\\n\", 10 - 4 * 2 + 9 / 3);\n    return 0;\n}",
+      "options": [
+        "15",
+        "9",
+        "7",
+        "5"
+      ],
+      "answer": 3,
+      "why": "* and / bind tighter: 4 * 2 = 8 and 9 / 3 = 3, then left to right 10 - 8 + 3 = 5.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-operators-io",
+      "type": "mcq",
+      "q": "What is printed for a negative dividend?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int a = -7, b = 2;\n    printf(\"%d %d\\n\", a / b, a % b);\n    return 0;\n}",
+      "options": [
+        "-4 1",
+        "-3 -1",
+        "-3 1",
+        "-4 -1"
+      ],
+      "answer": 1,
+      "why": "Since C99 integer division truncates toward zero, so -7 / 2 = -3, and the remainder takes the sign of the dividend: -7 - (-3 * 2) = -1.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-operators-io",
+      "type": "mcq",
+      "q": "What is printed after the short-circuit evaluation?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int i = 5;\n    int r = (i > 3) && (i++ < 10) || (i-- > 0);\n    printf(\"%d %d\\n\", r, i);\n    return 0;\n}",
+      "options": [
+        "1 5",
+        "1 6",
+        "1 7",
+        "0 6"
+      ],
+      "answer": 1,
+      "why": "(i > 3) is true, so i++ < 10 runs (5 < 10, i becomes 6). The && part is true, so || skips i-- entirely: r = 1, i = 6.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "c-cpp:c-operators-io",
+      "type": "mcq",
+      "q": "What do the two printf conversions show?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    double d = 7 / 2;\n    printf(\"%.1f %.1f\\n\", d, 7 / 2.0);\n    return 0;\n}",
+      "options": [
+        "3.5 3.5",
+        "3.0 3.0",
+        "3.5 3.0",
+        "3.0 3.5"
+      ],
+      "answer": 3,
+      "why": "7 / 2 is integer division (3) before it is stored in d; 7 / 2.0 is floating division because one operand is double.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-operators-io",
+      "type": "mcq",
+      "q": "What is printed after the comma operator assignment?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int x = 3, y;\n    y = (x = x * 2, x + 1);\n    printf(\"%d %d\\n\", x, y);\n    return 0;\n}",
+      "options": [
+        "6 7",
+        "3 4",
+        "6 6",
+        "3 7"
+      ],
+      "answer": 0,
+      "why": "The comma operator evaluates x = 6 first, then x + 1, and the whole parenthesised expression has the value of the right operand, 7.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-operators-io",
+      "type": "mcq",
+      "q": "What does this signed/unsigned comparison print?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    unsigned int u = 1;\n    int i = -1;\n    printf(\"%s\\n\", i < u ? \"less\" : \"not less\");\n    return 0;\n}",
+      "options": [
+        "less",
+        "Compile error",
+        "not less",
+        "Nothing is printed"
+      ],
+      "answer": 2,
+      "why": "In i < u the int is converted to unsigned int, so -1 becomes UINT_MAX, which is greater than 1.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 90
+    },
+    {
+      "topic": "c-cpp:c-operators-io",
+      "type": "mcq",
+      "q": "Which marked line has the mistake that stops this program compiling?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int a = 5          // A\n    int b = 6;         // B\n    printf(\"%d\\n\", a + b);  // C\n    return 0;          // D\n}",
+      "options": [
+        "Line A",
+        "Line B",
+        "Line C",
+        "Line D"
+      ],
+      "answer": 0,
+      "why": "Line A is missing the semicolon that ends the declaration. Some compilers report it at the start of line B, but the fix belongs on line A.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-operators-io",
+      "type": "mcq",
+      "q": "Which marked line is not a valid assignment?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int x = 4;         // A\n    x = x + 1;         // B\n    x + 1 = 9;         // C\n    printf(\"%d\\n\", x); // D\n    return 0;\n}",
+      "options": [
+        "Line A",
+        "Line B",
+        "Line C",
+        "Line D"
+      ],
+      "answer": 2,
+      "why": "x + 1 is a value, not an object, so it cannot appear on the left of = (it is not a modifiable lvalue).",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-operators-io",
+      "type": "mcq",
+      "q": "Which marked line uses an operator with the wrong operand type?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    double d = 5.5;      // A\n    int n = 7 % 2;       // B\n    double r = d % 2;    // C\n    printf(\"%d %.1f\\n\", n, r);  // D\n    return 0;\n}",
+      "options": [
+        "Line A",
+        "Line B",
+        "Line D",
+        "Line C"
+      ],
+      "answer": 3,
+      "why": "The % operator needs integer operands; use fmod from math.h for doubles.",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-operators-io",
+      "type": "mcq",
+      "q": "Which statement about ++x++ is true?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int x = 10;\n    ++x++;           // A\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+      "options": [
+        "It prints 12",
+        "It prints 11",
+        "The behaviour is undefined but it compiles",
+        "It does not compile: x++ is not an lvalue, so prefix ++ cannot be applied to it"
+      ],
+      "answer": 3,
+      "why": "Postfix ++ binds tighter, so this is ++(x++). The result of x++ is a plain value, and ++ needs a modifiable lvalue.",
+      "level": "hard",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 90
+    },
+    {
+      "topic": "c-cpp:c-operators-io",
+      "type": "mcq",
+      "q": "Which printf conversion prints an unsigned int in hexadecimal?",
+      "options": [
+        "%o",
+        "%x",
+        "%u",
+        "%h"
+      ],
+      "answer": 1,
+      "why": "%x (or %X for capitals) prints hexadecimal; %o is octal and %u is unsigned decimal.",
+      "level": "easy",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-operators-io",
+      "type": "mcq",
+      "q": "What does scanf return?",
+      "options": [
+        "The number of characters read",
+        "0 on success and -1 on any error",
+        "The number of input items successfully matched and assigned, or EOF if input fails before the first conversion",
+        "The value of the last item read"
+      ],
+      "answer": 2,
+      "why": "Checking the return value, e.g. if (scanf(\"%d\", &n) != 1), is how you detect bad or missing input.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-operators-io",
+      "type": "mcq",
+      "q": "How does C group  a > b ? a : b > c ? b : c ?",
+      "options": [
+        "a > b ? a : (b > c ? b : c)",
+        "(a > b ? a : b) > c ? b : c",
+        "(a > b ? a : b > c) ? b : c",
+        "It is a compile error without parentheses"
+      ],
+      "answer": 0,
+      "why": "The conditional operator associates right to left, so the second ?: becomes the third operand of the first.",
+      "level": "hard",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-control-flow",
+      "type": "mcq",
+      "q": "What does this stepping for loop print?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 0; i < 10; i += 3)\n        printf(\"%d \", i);\n    printf(\"\\n\");\n    return 0;\n}",
+      "options": [
+        "0 3 6 9",
+        "0 3 6 9 12",
+        "3 6 9",
+        "0 3 6"
+      ],
+      "answer": 0,
+      "why": "i takes 0, 3, 6, 9; the next value 12 fails i < 10 and the loop ends.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-control-flow",
+      "type": "mcq",
+      "q": "What does this switch print when k is 2?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int k = 2;\n    switch (k) {\n        case 1: printf(\"A\");\n        case 2: printf(\"B\");\n        case 3: printf(\"C\"); break;\n        default: printf(\"D\");\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+      "options": [
+        "B",
+        "BCD",
+        "BC",
+        "ABC"
+      ],
+      "answer": 2,
+      "why": "Control jumps to case 2 and falls through into case 3 because there is no break, then stops at the break.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-control-flow",
+      "type": "mcq",
+      "q": "What does this while loop compute for 1234?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int n = 1234, s = 0;\n    while (n) {\n        s += n % 10;\n        n /= 10;\n    }\n    printf(\"%d\\n\", s);\n    return 0;\n}",
+      "options": [
+        "4321",
+        "10",
+        "1234",
+        "4"
+      ],
+      "answer": 1,
+      "why": "Each pass adds the last digit and drops it: 4 + 3 + 2 + 1 = 10; the loop stops when n reaches 0.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-control-flow",
+      "type": "mcq",
+      "q": "What does this do-while loop print?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int i = 10;\n    do {\n        printf(\"%d \", i);\n        i++;\n    } while (i < 5);\n    printf(\"end\\n\");\n    return 0;\n}",
+      "options": [
+        "end",
+        "10 11 12 13 14 end",
+        "The loop never ends",
+        "10 end"
+      ],
+      "answer": 3,
+      "why": "A do-while body runs once before the condition is tested; 11 < 5 is false so it stops after one pass.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-control-flow",
+      "type": "mcq",
+      "q": "What does this loop with continue and break print?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 1; i <= 10; i++) {\n        if (i % 3 == 0) continue;\n        if (i > 7) break;\n        printf(\"%d\", i);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+      "options": [
+        "1245710",
+        "124578",
+        "12457",
+        "12457810"
+      ],
+      "answer": 2,
+      "why": "Multiples of 3 are skipped; at i = 8 the break ends the loop, so 1, 2, 4, 5, 7 are printed.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "c-cpp:c-control-flow",
+      "type": "mcq",
+      "q": "How many times does c++ run in these nested loops?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int c = 0;\n    for (int i = 0; i < 4; i++)\n        for (int j = 0; j < 4; j++) {\n            if (j == i) break;\n            c++;\n        }\n    printf(\"%d\\n\", c);\n    return 0;\n}",
+      "options": [
+        "6",
+        "16",
+        "10",
+        "12"
+      ],
+      "answer": 0,
+      "why": "break leaves only the inner loop, which runs i times for each i: 0 + 1 + 2 + 3 = 6.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "c-cpp:c-control-flow",
+      "type": "mcq",
+      "q": "What does this if statement print?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int x = 5;\n    if (x = 0)\n        printf(\"zero %d\\n\", x);\n    else\n        printf(\"nonzero %d\\n\", x);\n    return 0;\n}",
+      "options": [
+        "nonzero 5",
+        "zero 0",
+        "zero 5",
+        "nonzero 0"
+      ],
+      "answer": 3,
+      "why": "x = 0 is an assignment whose value is 0 (false), so the else branch runs, and x is now 0.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-control-flow",
+      "type": "mcq",
+      "q": "What is the final value of s?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int s = 0;\n    for (int i = 0; i < 6; i++) {\n        switch (i % 3) {\n            case 0: s += 1; break;\n            case 1: continue;\n            default: s += 10;\n        }\n        s += 100;\n    }\n    printf(\"%d\\n\", s);\n    return 0;\n}",
+      "options": [
+        "622",
+        "422",
+        "222",
+        "424"
+      ],
+      "answer": 1,
+      "why": "break leaves only the switch while continue skips the s += 100. i = 0 and 3 add 101 each, i = 2 and 5 add 110 each, i = 1 and 4 add nothing: 422.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 120
+    },
+    {
+      "topic": "c-cpp:c-control-flow",
+      "type": "mcq",
+      "q": "Which marked line misuses break?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int x = 3;            // A\n    if (x > 2) {\n        break;            // B\n    }\n    printf(\"%d\\n\", x);    // C\n    return 0;             // D\n}",
+      "options": [
+        "Line A",
+        "Line B",
+        "Line C",
+        "Line D"
+      ],
+      "answer": 1,
+      "why": "break is only allowed inside a loop or switch; an if block is neither.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-control-flow",
+      "type": "mcq",
+      "q": "Which marked line has an invalid case label?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int k = 2;            // A\n    int v = 2;            // B\n    switch (k) {\n        case 1: printf(\"one\\n\"); break;   // C\n        case v: printf(\"two\\n\"); break;   // D\n    }\n    return 0;\n}",
+      "options": [
+        "Line A",
+        "Line B",
+        "Line C",
+        "Line D"
+      ],
+      "answer": 3,
+      "why": "A case label must be an integer constant expression; a variable such as v is not allowed even if its value is known.",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-control-flow",
+      "type": "mcq",
+      "q": "Which marked case label does the compiler reject?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int d = 2;\n    switch (d) {\n        case 1: printf(\"a\\n\"); break;       // A\n        case 2: printf(\"b\\n\"); break;       // B\n        case 1 + 1: printf(\"c\\n\"); break;   // C\n        default: printf(\"d\\n\");             // D\n    }\n    return 0;\n}",
+      "options": [
+        "Line A",
+        "Line B",
+        "Line C",
+        "Line D"
+      ],
+      "answer": 2,
+      "why": "1 + 1 is the constant 2, which duplicates the label on line B; duplicate case values are a compile error.",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-control-flow",
+      "type": "mcq",
+      "q": "Which statement about continue inside this switch is true?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int n = 1;\n    switch (n) {\n        case 1:\n            printf(\"one\\n\");\n            continue;     // A\n        default:\n            printf(\"other\\n\");\n    }\n    return 0;\n}",
+      "options": [
+        "It prints one",
+        "It does not compile because continue is not inside a loop",
+        "It prints one and other",
+        "It prints one, then loops forever"
+      ],
+      "answer": 1,
+      "why": "Unlike break, continue applies only to loops; a switch on its own does not count, so the compiler rejects it.",
+      "level": "hard",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 90
+    },
+    {
+      "topic": "c-cpp:c-control-flow",
+      "type": "mcq",
+      "q": "Which loop always runs its body at least once?",
+      "options": [
+        "for",
+        "while",
+        "Every loop runs at least once",
+        "do-while"
+      ],
+      "answer": 3,
+      "why": "do-while tests its condition after the body, so the body runs once even when the condition is false at the start.",
+      "level": "easy",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-control-flow",
+      "type": "mcq",
+      "q": "Which statement about switch in C is true?",
+      "options": [
+        "The controlling expression must have an integer type, such as int or char",
+        "case labels may be any expression evaluated at run time",
+        "A switch can compare strings directly",
+        "default must be the last label"
+      ],
+      "answer": 0,
+      "why": "switch works on integer values with constant case labels; default may appear anywhere.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-control-flow",
+      "type": "mcq",
+      "q": "What happens with  for (unsigned i = 5; i >= 0; i--) printf(\"%u \", i); ?",
+      "options": [
+        "It prints 5 4 3 2 1 0 and stops",
+        "It prints 5 4 3 2 1 and stops",
+        "It never ends: an unsigned value is always >= 0, so i wraps from 0 to UINT_MAX",
+        "It does not compile"
+      ],
+      "answer": 2,
+      "why": "Unsigned arithmetic wraps around, so i-- at 0 gives the largest unsigned value and the condition can never be false.",
+      "level": "hard",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "c-cpp:c-functions-recursion",
+      "type": "mcq",
+      "q": "What does main print after calling swap?",
+      "code": "#include <stdio.h>\n\nvoid swap(int a, int b) {\n    int t = a;\n    a = b;\n    b = t;\n    printf(\"in swap: %d %d\\n\", a, b);\n}\n\nint main(void) {\n    int x = 1, y = 2;\n    swap(x, y);\n    printf(\"%d %d\\n\", x, y);\n    return 0;\n}",
+      "options": [
+        "in swap: 2 1\n2 1",
+        "in swap: 1 2\n1 2",
+        "in swap: 1 2\n2 1",
+        "in swap: 2 1\n1 2"
+      ],
+      "answer": 3,
+      "why": "C passes copies of the arguments; swap exchanges its own copies, so x and y in main are unchanged.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-functions-recursion",
+      "type": "mcq",
+      "q": "What does f(5) return?",
+      "code": "#include <stdio.h>\n\nint f(int n) {\n    return n <= 1 ? 1 : n * f(n - 1);\n}\n\nint main(void) {\n    printf(\"%d\\n\", f(5));\n    return 0;\n}",
+      "options": [
+        "24",
+        "120",
+        "15",
+        "720"
+      ],
+      "answer": 1,
+      "why": "f computes the factorial: 5 * 4 * 3 * 2 * 1 = 120.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-functions-recursion",
+      "type": "mcq",
+      "q": "What does p(3, 4) return?",
+      "code": "#include <stdio.h>\n\nint p(int b, int e) {\n    return e == 0 ? 1 : b * p(b, e - 1);\n}\n\nint main(void) {\n    printf(\"%d\\n\", p(3, 4));\n    return 0;\n}",
+      "options": [
+        "64",
+        "12",
+        "81",
+        "27"
+      ],
+      "answer": 2,
+      "why": "p multiplies b by itself e times: 3 * 3 * 3 * 3 = 81.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-functions-recursion",
+      "type": "mcq",
+      "q": "What does r(3) print?",
+      "code": "#include <stdio.h>\n\nvoid r(int n) {\n    if (n == 0) return;\n    printf(\"%d\", n);\n    r(n - 1);\n    printf(\"%d\", n);\n}\n\nint main(void) {\n    r(3);\n    printf(\"\\n\");\n    return 0;\n}",
+      "options": [
+        "321123",
+        "321321",
+        "123321",
+        "3210123"
+      ],
+      "answer": 0,
+      "why": "Each call prints n on the way down and again on the way back up after the inner call returns, giving 3 2 1 then 1 2 3.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "c-cpp:c-functions-recursion",
+      "type": "mcq",
+      "q": "What are fib(5) and the number of calls made?",
+      "code": "#include <stdio.h>\n\nint calls = 0;\n\nint fib(int n) {\n    calls++;\n    return n < 2 ? n : fib(n - 1) + fib(n - 2);\n}\n\nint main(void) {\n    int v = fib(5);\n    printf(\"%d %d\\n\", v, calls);\n    return 0;\n}",
+      "options": [
+        "5 15",
+        "5 5",
+        "8 15",
+        "5 9"
+      ],
+      "answer": 0,
+      "why": "fib(5) = 5. The call counts satisfy C(n) = 1 + C(n-1) + C(n-2) with C(0) = C(1) = 1, giving 15 for n = 5.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 90
+    },
+    {
+      "topic": "c-cpp:c-functions-recursion",
+      "type": "mcq",
+      "q": "What does bin(13) print?",
+      "code": "#include <stdio.h>\n\nvoid bin(int n) {\n    if (n > 1)\n        bin(n / 2);\n    printf(\"%d\", n % 2);\n}\n\nint main(void) {\n    bin(13);\n    printf(\"\\n\");\n    return 0;\n}",
+      "options": [
+        "1011",
+        "13",
+        "1101",
+        "0111"
+      ],
+      "answer": 2,
+      "why": "The recursive call happens before printing, so the remainders appear most significant first: 13 is 1101 in binary.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-functions-recursion",
+      "type": "mcq",
+      "q": "What does main print after inc runs on the array?",
+      "code": "#include <stdio.h>\n\nvoid inc(int a[], int n) {\n    for (int i = 0; i < n; i++)\n        a[i]++;\n}\n\nint main(void) {\n    int v[3] = {1, 2, 3};\n    inc(v, 3);\n    printf(\"%d %d %d\\n\", v[0], v[1], v[2]);\n    return 0;\n}",
+      "options": [
+        "1 2 3",
+        "2 3 4",
+        "2 2 3",
+        "Compile error"
+      ],
+      "answer": 1,
+      "why": "An array argument decays to a pointer to its first element, so inc changes the caller's array.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-functions-recursion",
+      "type": "mcq",
+      "q": "What does h(5) return?",
+      "code": "#include <stdio.h>\n\nint h(int n) {\n    return n <= 0 ? 1 : h(n - 1) + h(n - 2);\n}\n\nint main(void) {\n    printf(\"%d\\n\", h(5));\n    return 0;\n}",
+      "options": [
+        "8",
+        "21",
+        "11",
+        "13"
+      ],
+      "answer": 3,
+      "why": "h(0) = h(-1) = 1, then h(1) = 2, h(2) = 3, h(3) = 5, h(4) = 8, h(5) = 13.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 90
+    },
+    {
+      "topic": "c-cpp:c-functions-recursion",
+      "type": "mcq",
+      "q": "Which marked line does not match the prototype of sq?",
+      "code": "#include <stdio.h>\n\nint sq(int x);\n\nint main(void) {\n    int a = sq(4);        // A\n    int b = sq(2, 3);     // B\n    printf(\"%d %d\\n\", a, b);  // C\n    return 0;\n}\n\nint sq(int x) { return x * x; }   // D",
+      "options": [
+        "Line A",
+        "Line B",
+        "Line C",
+        "Line D"
+      ],
+      "answer": 1,
+      "why": "The prototype says sq takes one int; calling it with two arguments violates the prototype.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-functions-recursion",
+      "type": "mcq",
+      "q": "Which marked line uses a name that is out of scope?",
+      "code": "#include <stdio.h>\n\nvoid set(void) {\n    int v = 5;            // A\n    printf(\"%d\\n\", v);    // B\n}\n\nint main(void) {\n    set();                // C\n    printf(\"%d\\n\", v);    // D\n    return 0;\n}",
+      "options": [
+        "Line A",
+        "Line B",
+        "Line C",
+        "Line D"
+      ],
+      "answer": 3,
+      "why": "v is local to set; its name is not in scope inside main, so v is undeclared there.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-functions-recursion",
+      "type": "mcq",
+      "q": "Which marked line conflicts with the declaration of avg?",
+      "code": "#include <stdio.h>\n\nfloat avg(int a, int b);              // A\n\nint main(void) {\n    printf(\"%.1f\\n\", avg(3, 4));      // B\n    return 0;\n}\n\nint avg(int a, int b) {               // C\n    return (a + b) / 2;               // D\n}",
+      "options": [
+        "Line A",
+        "Line B",
+        "Line C",
+        "Line D"
+      ],
+      "answer": 2,
+      "why": "The definition returns int but the earlier prototype declared float, so the types conflict.",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-functions-recursion",
+      "type": "mcq",
+      "q": "What is wrong with make()?",
+      "code": "#include <stdio.h>\n\nint *make(void) {\n    int v = 42;\n    return &v;     // A\n}\n\nint main(void) {\n    int *p = make();\n    printf(\"%p\\n\", (void *)p);\n    return 0;\n}",
+      "options": [
+        "Nothing; v is copied to the heap when make returns",
+        "It is a compile error to return a pointer from a function",
+        "It returns the address of a local variable whose lifetime ends when make returns; using it is undefined",
+        "v is static by default, so the code is fine"
+      ],
+      "answer": 2,
+      "why": "Automatic variables die when their function returns; compilers warn about returning their address, and dereferencing it later is undefined behaviour.",
+      "level": "hard",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 90
+    },
+    {
+      "topic": "c-cpp:c-functions-recursion",
+      "type": "mcq",
+      "q": "How does C pass an int argument to a function?",
+      "options": [
+        "By value: the function receives a copy",
+        "By reference: the function gets the original variable",
+        "By name: the expression is re-evaluated on each use",
+        "It depends on whether the function is recursive"
+      ],
+      "answer": 0,
+      "why": "C always passes by value; to change the caller's variable you pass its address explicitly.",
+      "level": "easy",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-functions-recursion",
+      "type": "mcq",
+      "q": "What usually happens when a recursive function has no reachable base case?",
+      "options": [
+        "The compiler always rejects the function",
+        "The function returns 0 after 1000 calls",
+        "The calls run forever without using memory",
+        "Calls keep nesting until the stack overflows and the program crashes"
+      ],
+      "answer": 3,
+      "why": "Each call needs a new stack frame; without a stopping condition the stack is eventually exhausted.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-functions-recursion",
+      "type": "mcq",
+      "q": "In which return statement is the recursive call a tail call?",
+      "options": [
+        "return n * f(n - 1);",
+        "return f(n - 1, acc * n);",
+        "return f(n - 1) + 1;",
+        "return 1 + f(n - 1, acc);"
+      ],
+      "answer": 1,
+      "why": "A tail call is the last action of the function, with its result returned unchanged; the other forms still multiply or add after the call returns.",
+      "level": "hard",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-bitwise",
+      "type": "mcq",
+      "q": "What do AND, OR and XOR give for 12 and 10?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"%d %d %d\\n\", 12 & 10, 12 | 10, 12 ^ 10);\n    return 0;\n}",
+      "options": [
+        "8 14 2",
+        "8 14 6",
+        "10 12 6",
+        "1 1 0"
+      ],
+      "answer": 1,
+      "why": "1100 & 1010 = 1000 (8), 1100 | 1010 = 1110 (14), 1100 ^ 1010 = 0110 (6).",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-bitwise",
+      "type": "mcq",
+      "q": "What do these shifts print?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"%d %d\\n\", 5 << 2, 40 >> 3);\n    return 0;\n}",
+      "options": [
+        "10 13",
+        "20 13",
+        "7 37",
+        "20 5"
+      ],
+      "answer": 3,
+      "why": "Shifting left by 2 multiplies by 4 (20); shifting right by 3 divides by 8 (5).",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-bitwise",
+      "type": "mcq",
+      "q": "What does this parity test print?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int n = 7;\n    printf(\"%s\\n\", (n & 1) ? \"odd\" : \"even\");\n    return 0;\n}",
+      "options": [
+        "odd",
+        "even",
+        "1",
+        "7"
+      ],
+      "answer": 0,
+      "why": "n & 1 keeps only the lowest bit, which is 1 for odd numbers.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-bitwise",
+      "type": "mcq",
+      "q": "How many set bits does this loop count in 45?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    unsigned x = 45, c = 0;\n    while (x) {\n        c += x & 1;\n        x >>= 1;\n    }\n    printf(\"%u\\n\", c);\n    return 0;\n}",
+      "options": [
+        "3",
+        "5",
+        "4",
+        "6"
+      ],
+      "answer": 2,
+      "why": "45 is 101101 in binary, which has four 1 bits.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-bitwise",
+      "type": "mcq",
+      "q": "What is x & (x - 1) for x = 52?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    unsigned x = 52;\n    printf(\"%u\\n\", x & (x - 1));\n    return 0;\n}",
+      "options": [
+        "51",
+        "4",
+        "52",
+        "48"
+      ],
+      "answer": 3,
+      "why": "x & (x - 1) clears the lowest set bit: 110100 becomes 110000, which is 48.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-bitwise",
+      "type": "mcq",
+      "q": "What does the XOR swap print?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int a = 9, b = 4;\n    a ^= b;\n    b ^= a;\n    a ^= b;\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}",
+      "options": [
+        "9 4",
+        "4 9",
+        "13 9",
+        "0 0"
+      ],
+      "answer": 1,
+      "why": "Three XOR assignments on distinct variables exchange their values without a temporary.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-bitwise",
+      "type": "mcq",
+      "q": "What is printed after complementing an unsigned char?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    unsigned char c = 0xF0;\n    c = ~c;\n    printf(\"%u\\n\", c);\n    return 0;\n}",
+      "options": [
+        "-241",
+        "4294967055",
+        "15",
+        "240"
+      ],
+      "answer": 2,
+      "why": "c is promoted to int before ~, then the result is converted back to unsigned char, keeping only the low 8 bits: 0x0F = 15.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "c-cpp:c-bitwise",
+      "type": "mcq",
+      "q": "What does this nibble manipulation print?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    unsigned x = 0xB6;\n    printf(\"%X\\n\", (x >> 4) | ((x & 0xF) << 4));\n    return 0;\n}",
+      "options": [
+        "6B",
+        "B6",
+        "6",
+        "B60"
+      ],
+      "answer": 0,
+      "why": "x >> 4 is 0xB and (x & 0xF) << 4 is 0x60; OR-ing them swaps the two hex digits to 0x6B.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 90
+    },
+    {
+      "topic": "c-cpp:c-bitwise",
+      "type": "mcq",
+      "q": "Which marked shift does not compile?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int i = 3;               // A\n    double d = 3.0;          // B\n    int a = i << 1;          // C\n    int b = d << 1;          // D\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}",
+      "options": [
+        "Line A",
+        "Line B",
+        "Line C",
+        "Line D"
+      ],
+      "answer": 3,
+      "why": "Shift operators need integer operands; shifting a double is a compile error.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-bitwise",
+      "type": "mcq",
+      "q": "Which marked line contains an operator C does not have?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int x = 6;               // A\n    int y = x <<< 2;         // B\n    int z = x >> 1;          // C\n    printf(\"%d %d\\n\", y, z); // D\n    return 0;\n}",
+      "options": [
+        "Line A",
+        "Line B",
+        "Line C",
+        "Line D"
+      ],
+      "answer": 1,
+      "why": "C has no <<< operator (nor Java's >>>), so line B is a syntax error; only << and >> exist.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-bitwise",
+      "type": "mcq",
+      "q": "Which marked line misuses a bit-field?",
+      "code": "#include <stdio.h>\n\nstruct Flags {\n    unsigned ready : 1;\n    unsigned mode  : 3;\n};\n\nint main(void) {\n    struct Flags f = {1, 5};           // A\n    f.mode = 2;                        // B\n    unsigned *p = &f.ready;            // C\n    printf(\"%u %u\\n\", f.ready, *p);    // D\n    return 0;\n}",
+      "options": [
+        "Line C",
+        "Line A",
+        "Line B",
+        "Line D"
+      ],
+      "answer": 0,
+      "why": "Bit-fields need not start on a byte boundary, so C forbids taking their address with &.",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-bitwise",
+      "type": "mcq",
+      "q": "Assume a 32-bit int. Which statement about this program is true?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int s = 31;\n    int m = 1 << s;\n    printf(\"%d\\n\", m);\n    return 0;\n}",
+      "options": [
+        "The behaviour is undefined because 1 << 31 is not representable in a signed int",
+        "It always prints -2147483648",
+        "It always prints 2147483648",
+        "It does not compile"
+      ],
+      "answer": 0,
+      "why": "Left-shifting a signed value into the sign bit overflows int, which is undefined; use 1u << 31 for an unsigned mask.",
+      "level": "hard",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 90
+    },
+    {
+      "topic": "c-cpp:c-bitwise",
+      "type": "mcq",
+      "q": "Which operator flips every bit of its operand?",
+      "options": [
+        "!",
+        "^",
+        "~",
+        "-"
+      ],
+      "answer": 2,
+      "why": "~ is bitwise NOT; ! is logical NOT and ^ needs two operands.",
+      "level": "easy",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-bitwise",
+      "type": "mcq",
+      "q": "Which expression is 1 exactly when bit k of x is set?",
+      "options": [
+        "x & k",
+        "(x >> k) & 1",
+        "x | (1 << k)",
+        "(x << k) & 1"
+      ],
+      "answer": 1,
+      "why": "Shifting right by k brings bit k to position 0, and & 1 isolates it.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-bitwise",
+      "type": "mcq",
+      "q": "How does C parse  if (x & 1 == 0) ?",
+      "options": [
+        "if ((x & 1) == 0), true for even x",
+        "if ((x & 1) == 0), true for odd x",
+        "It is a compile error",
+        "if (x & (1 == 0)), which is always false"
+      ],
+      "answer": 3,
+      "why": "== has higher precedence than &, so 1 == 0 is evaluated first (0) and x & 0 is always 0; write (x & 1) == 0.",
+      "level": "hard",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "c-cpp:c-arrays-strings",
+      "type": "mcq",
+      "q": "What does this partly initialised array print?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int a[5] = {1, 2};\n    printf(\"%d %d\\n\", a[1], a[4]);\n    return 0;\n}",
+      "options": [
+        "1 0",
+        "2 2",
+        "2 0",
+        "1 2"
+      ],
+      "answer": 2,
+      "why": "a[1] is 2, and elements without an initialiser in a partly initialised array are set to 0.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-arrays-strings",
+      "type": "mcq",
+      "q": "What do sizeof and strlen give for this string?",
+      "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[] = \"hello\";\n    printf(\"%zu %zu\\n\", sizeof s, strlen(s));\n    return 0;\n}",
+      "options": [
+        "6 5",
+        "5 5",
+        "6 6",
+        "5 6"
+      ],
+      "answer": 0,
+      "why": "The array holds the 5 letters plus the terminating '\\0', so sizeof is 6; strlen stops before the '\\0'.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-arrays-strings",
+      "type": "mcq",
+      "q": "What does this 2D array access print?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int g[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    printf(\"%d\\n\", g[1][0] + g[0][2]);\n    return 0;\n}",
+      "options": [
+        "6",
+        "5",
+        "9",
+        "7"
+      ],
+      "answer": 3,
+      "why": "g[1][0] is the first element of the second row (4) and g[0][2] is the last of the first row (3).",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-arrays-strings",
+      "type": "mcq",
+      "q": "What is printed after changing the first character?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    char s[] = \"campus\";\n    s[0] = 'C';\n    printf(\"%s %c\\n\", s, s[5]);\n    return 0;\n}",
+      "options": [
+        "Campus u",
+        "Campus s",
+        "campus s",
+        "Campus \\0"
+      ],
+      "answer": 1,
+      "why": "s is a modifiable array copy of the literal; index 5 is the sixth letter, s.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-arrays-strings",
+      "type": "mcq",
+      "q": "What does this strcmp test print?",
+      "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    printf(\"%d\\n\", strcmp(\"apple\", \"apricot\") < 0);\n    return 0;\n}",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": 1,
+      "why": "The strings first differ at index 2, where 'p' < 'r', so strcmp is negative and the comparison < 0 yields 1.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-arrays-strings",
+      "type": "mcq",
+      "q": "What does this in-place loop print?",
+      "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[] = \"drill\";\n    int n = strlen(s);\n    for (int i = 0; i < n / 2; i++) {\n        char t = s[i];\n        s[i] = s[n - 1 - i];\n        s[n - 1 - i] = t;\n    }\n    printf(\"%s\\n\", s);\n    return 0;\n}",
+      "options": [
+        "drill",
+        "lirdl",
+        "llidr",
+        "llird"
+      ],
+      "answer": 3,
+      "why": "The loop swaps s[0] with s[4] and s[1] with s[3], leaving the middle character, so the string is reversed.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "c-cpp:c-arrays-strings",
+      "type": "mcq",
+      "q": "What is printed after strcat?",
+      "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[10] = \"abc\";\n    strcat(s, \"de\");\n    printf(\"%s %zu\\n\", s, strlen(s));\n    return 0;\n}",
+      "options": [
+        "abcde 5",
+        "abcde 10",
+        "deabc 5",
+        "abc 3"
+      ],
+      "answer": 0,
+      "why": "strcat appends after the existing '\\0'; strlen counts the 5 characters, not the 10-byte buffer.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-arrays-strings",
+      "type": "mcq",
+      "q": "What do sizeof and strlen give for a string with an embedded null?",
+      "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[] = \"ab\\0cd\";\n    printf(\"%zu %zu\\n\", sizeof s, strlen(s));\n    return 0;\n}",
+      "options": [
+        "5 5",
+        "6 5",
+        "6 2",
+        "5 2"
+      ],
+      "answer": 2,
+      "why": "The array holds a, b, \\0, c, d and the final \\0 (6 bytes), but strlen stops at the first \\0 after 2 characters.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 90
+    },
+    {
+      "topic": "c-cpp:c-arrays-strings",
+      "type": "mcq",
+      "q": "Which marked line tries to copy an array illegally?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int a[3] = {1, 2, 3};    // A\n    int b[3];                // B\n    b = a;                   // C\n    printf(\"%d\\n\", b[0]);    // D\n    return 0;\n}",
+      "options": [
+        "Line A",
+        "Line B",
+        "Line C",
+        "Line D"
+      ],
+      "answer": 2,
+      "why": "An array name is not assignable; copy the elements with a loop or memcpy.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-arrays-strings",
+      "type": "mcq",
+      "q": "What does the compiler report about line A?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    char name[5] = \"Hello!\";   // A\n    printf(\"%.5s\\n\", name);\n    return 0;\n}",
+      "options": [
+        "Nothing; the array grows to fit the string",
+        "An error that 5 is not a constant",
+        "A warning that name is unused",
+        "A warning that the initializer string is too long for the 5-element array"
+      ],
+      "answer": 3,
+      "why": "\"Hello!\" needs 7 bytes with its terminator; the extra characters are dropped and the compiler warns.",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-arrays-strings",
+      "type": "mcq",
+      "q": "Which statement about writing to s[0] is true?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    char *s = \"text\";\n    s[0] = 'T';\n    printf(\"%s\\n\", s);\n    return 0;\n}",
+      "options": [
+        "It always prints Text",
+        "It compiles, but writing to a string literal is undefined behaviour",
+        "It does not compile because s is a pointer",
+        "It always prints text"
+      ],
+      "answer": 1,
+      "why": "s points to a string literal, which must not be modified; on most systems it sits in read-only memory and the write crashes. Use char s[] = \"text\" instead.",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-arrays-strings",
+      "type": "mcq",
+      "q": "Which marked line declares an array the compiler rejects?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int n = 3;               // A\n    int a[n];                // B\n    int b[n] = {0};          // C\n    a[0] = b[0];             // D\n    printf(\"%d\\n\", a[0]);\n    return 0;\n}",
+      "options": [
+        "Line A",
+        "Line B",
+        "Line C",
+        "Line D"
+      ],
+      "answer": 2,
+      "why": "b is a variable-length array because n is not a constant, and C11 does not allow a VLA to have an initializer. Declaring a VLA without one (line B) is fine.",
+      "level": "hard",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 90
+    },
+    {
+      "topic": "c-cpp:c-arrays-strings",
+      "type": "mcq",
+      "q": "For  int a[10];  which element is the last valid one?",
+      "options": [
+        "a[10]",
+        "a[11]",
+        "a[9]",
+        "a[1]"
+      ],
+      "answer": 2,
+      "why": "Indices run from 0 to size - 1; a[10] is one past the end.",
+      "level": "easy",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-arrays-strings",
+      "type": "mcq",
+      "q": "What does strlen count?",
+      "options": [
+        "The characters before the first '\\0'",
+        "The size of the array that holds the string",
+        "The characters including the terminating '\\0'",
+        "The printable characters only"
+      ],
+      "answer": 0,
+      "why": "strlen walks from the start until it finds the null terminator and does not count it.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-arrays-strings",
+      "type": "mcq",
+      "q": "Inside  void f(int a[10]) , what does sizeof a give?",
+      "options": [
+        "The size of an int pointer, because the parameter is adjusted to int *",
+        "10 * sizeof(int)",
+        "10",
+        "sizeof(int)"
+      ],
+      "answer": 0,
+      "why": "An array parameter is really a pointer, so the length is lost; pass the length as a separate argument.",
+      "level": "hard",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "c-cpp:c-pointers",
+      "type": "mcq",
+      "q": "What is x after writing through p?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int x = 10;\n    int *p = &x;\n    *p = 20;\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+      "options": [
+        "10",
+        "30",
+        "20",
+        "The address of x"
+      ],
+      "answer": 2,
+      "why": "p holds the address of x, so *p = 20 stores into x itself.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-pointers",
+      "type": "mcq",
+      "q": "What do *(p + 2) and *p + 2 print?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int a[] = {5, 10, 15, 20};\n    int *p = a;\n    printf(\"%d %d\\n\", *(p + 2), *p + 2);\n    return 0;\n}",
+      "options": [
+        "15 15",
+        "15 7",
+        "7 15",
+        "7 7"
+      ],
+      "answer": 1,
+      "why": "*(p + 2) is a[2]; *p + 2 dereferences first (5) and then adds 2.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-pointers",
+      "type": "mcq",
+      "q": "Where does p point after these steps?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int a[] = {1, 2, 3, 4, 5};\n    int *p = a + 1;\n    p++;\n    printf(\"%d\\n\", *p);\n    return 0;\n}",
+      "options": [
+        "2",
+        "4",
+        "1",
+        "3"
+      ],
+      "answer": 3,
+      "why": "a + 1 points to a[1]; p++ moves one int further to a[2], which holds 3.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-pointers",
+      "type": "mcq",
+      "q": "What is the difference between the two pointers?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int a[] = {10, 20, 30, 40};\n    int *p = &a[3], *q = &a[0];\n    printf(\"%td\\n\", p - q);\n    return 0;\n}",
+      "options": [
+        "12",
+        "30",
+        "3",
+        "4"
+      ],
+      "answer": 2,
+      "why": "Subtracting pointers into the same array gives the number of elements between them, not bytes.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-pointers",
+      "type": "mcq",
+      "q": "What is printed after updating through a pointer to pointer?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int x = 3;\n    int *p = &x;\n    int **pp = &p;\n    **pp += 4;\n    printf(\"%d %d\\n\", x, *p);\n    return 0;\n}",
+      "options": [
+        "7 7",
+        "3 7",
+        "7 3",
+        "3 3"
+      ],
+      "answer": 0,
+      "why": "*pp is p and **pp is x, so x becomes 7; *p reads the same x.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-pointers",
+      "type": "mcq",
+      "q": "How far does p walk along the string?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    char s[] = \"pointer\";\n    char *p = s;\n    while (*p)\n        p++;\n    printf(\"%td\\n\", p - s);\n    return 0;\n}",
+      "options": [
+        "8",
+        "6",
+        "0",
+        "7"
+      ],
+      "answer": 3,
+      "why": "p stops on the '\\0' at index 7, so p - s equals the length of the string.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-pointers",
+      "type": "mcq",
+      "q": "What is printed after *p++ and (*p)++?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int a[] = {4, 7, 9};\n    int *p = a;\n    int v = *p++;\n    int w = (*p)++;\n    printf(\"%d %d %d %d\\n\", v, w, a[1], *p);\n    return 0;\n}",
+      "options": [
+        "5 7 8 8",
+        "4 7 8 8",
+        "4 8 8 9",
+        "4 7 7 9"
+      ],
+      "answer": 1,
+      "why": "*p++ reads a[0] (4) and then moves p to a[1]; (*p)++ reads 7 and increments a[1] to 8, which *p now shows.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 90
+    },
+    {
+      "topic": "c-cpp:c-pointers",
+      "type": "mcq",
+      "q": "What does this pointer-to-array expression print?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int m[3][4];\n    for (int i = 0; i < 3; i++)\n        for (int j = 0; j < 4; j++)\n            m[i][j] = i * 4 + j + 1;\n    int (*r)[4] = m;\n    printf(\"%d\\n\", *(*(r + 2) + 1));\n    return 0;\n}",
+      "options": [
+        "4",
+        "10",
+        "7",
+        "11"
+      ],
+      "answer": 1,
+      "why": "r + 2 points to row 2 (each step skips 4 ints), and *(row + 1) is m[2][1] = 2 * 4 + 1 + 1 = 10.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 90
+    },
+    {
+      "topic": "c-cpp:c-pointers",
+      "type": "mcq",
+      "q": "Which marked line takes an address that does not exist?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int x = 5;          // A\n    int *p = &x;        // B\n    int *q = &10;       // C\n    printf(\"%d\\n\", *p + *q);   // D\n    return 0;\n}",
+      "options": [
+        "Line C",
+        "Line A",
+        "Line B",
+        "Line D"
+      ],
+      "answer": 0,
+      "why": "& needs an object (an lvalue); the constant 10 has no address.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-pointers",
+      "type": "mcq",
+      "q": "Which marked line misuses a void pointer?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int x = 8;            // A\n    void *v = &x;         // B\n    int *p = v;           // C\n    printf(\"%d %d\\n\", *p, *v);   // D\n    return 0;\n}",
+      "options": [
+        "Line A",
+        "Line B",
+        "Line C",
+        "Line D"
+      ],
+      "answer": 3,
+      "why": "A void * can be converted to int * (line C), but it cannot be dereferenced directly because void has no size or value.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-pointers",
+      "type": "mcq",
+      "q": "Which marked line writes through a pointer to const?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int a = 1, b = 2;\n    const int *p = &a;    // A\n    p = &b;               // B\n    *p = 5;               // C\n    printf(\"%d\\n\", *p);   // D\n    return 0;\n}",
+      "options": [
+        "Line A",
+        "Line B",
+        "Line C",
+        "Line D"
+      ],
+      "answer": 2,
+      "why": "const int *p is a pointer to const int: p may be re-pointed (line B), but the int cannot be changed through it.",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-pointers",
+      "type": "mcq",
+      "q": "Which statement about *p = 10 here is true?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int *p;\n    *p = 10;      // A\n    printf(\"%d\\n\", *p);\n    return 0;\n}",
+      "options": [
+        "It prints 10",
+        "It does not compile",
+        "p is set to NULL automatically, so it prints 0",
+        "p is uninitialised, so writing through it is undefined behaviour (compilers warn)"
+      ],
+      "answer": 3,
+      "why": "A local pointer has no defined value until assigned; *p writes to an unknown address. Point it at a real object first.",
+      "level": "hard",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 90
+    },
+    {
+      "topic": "c-cpp:c-pointers",
+      "type": "mcq",
+      "q": "What does the unary & operator give when applied to a variable?",
+      "options": [
+        "The address of the variable",
+        "The value stored in the variable",
+        "The size of the variable",
+        "The bitwise AND of the variable with itself"
+      ],
+      "answer": 0,
+      "why": "&x yields a pointer to x; *p goes the other way and reads the object a pointer points to.",
+      "level": "easy",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-pointers",
+      "type": "mcq",
+      "q": "Which statement about  int *p = NULL;  is true?",
+      "options": [
+        "*p reads the value 0",
+        "p points to address 0, which always holds 0",
+        "Dereferencing p is undefined behaviour",
+        "NULL pointers cannot be compared with =="
+      ],
+      "answer": 2,
+      "why": "A null pointer points to no object; check p != NULL before using *p.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-pointers",
+      "type": "mcq",
+      "q": "Given  int a[5]; , what is the type of &a ?",
+      "options": [
+        "int *",
+        "int **",
+        "int *[5], an array of 5 pointers",
+        "int (*)[5], a pointer to an array of 5 ints"
+      ],
+      "answer": 3,
+      "why": "a decays to int * in most expressions, but &a points to the whole array, so &a + 1 skips all 5 ints.",
+      "level": "hard",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-storage-classes",
+      "type": "mcq",
+      "q": "What do three calls to tick() print?",
+      "code": "#include <stdio.h>\n\nvoid tick(void) {\n    static int n = 0;\n    n++;\n    printf(\"%d\", n);\n}\n\nint main(void) {\n    tick(); tick(); tick();\n    printf(\"\\n\");\n    return 0;\n}",
+      "options": [
+        "111",
+        "123",
+        "000",
+        "012"
+      ],
+      "answer": 1,
+      "why": "A static local is initialised once and keeps its value between calls, so n counts 1, 2, 3.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-storage-classes",
+      "type": "mcq",
+      "q": "What do three calls to tock() print?",
+      "code": "#include <stdio.h>\n\nvoid tock(void) {\n    int n = 0;\n    n++;\n    printf(\"%d\", n);\n}\n\nint main(void) {\n    tock(); tock(); tock();\n    printf(\"\\n\");\n    return 0;\n}",
+      "options": [
+        "123",
+        "000",
+        "111",
+        "Garbage values"
+      ],
+      "answer": 2,
+      "why": "An automatic local is created and set to 0 on every call, so each call prints 1.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-storage-classes",
+      "type": "mcq",
+      "q": "Which x does each printf see?",
+      "code": "#include <stdio.h>\n\nint x = 5;\n\nint main(void) {\n    int x = 9;\n    {\n        int x = 2;\n        printf(\"%d \", x);\n    }\n    printf(\"%d\\n\", x);\n    return 0;\n}",
+      "options": [
+        "2 9",
+        "2 5",
+        "5 5",
+        "9 9"
+      ],
+      "answer": 0,
+      "why": "The innermost declaration hides the outer ones inside its block; after the block, main's x (9) is visible again.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-storage-classes",
+      "type": "mcq",
+      "q": "What are the values of these uninitialised file-scope variables?",
+      "code": "#include <stdio.h>\n\nint g;\nstatic int s;\n\nint main(void) {\n    printf(\"%d %d\\n\", g, s);\n    return 0;\n}",
+      "options": [
+        "0 0",
+        "Garbage values",
+        "0 garbage",
+        "Compile error"
+      ],
+      "answer": 0,
+      "why": "Objects with static storage duration (file scope or static) are zero-initialised when not explicitly initialised.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-storage-classes",
+      "type": "mcq",
+      "q": "What do the three calls to f return?",
+      "code": "#include <stdio.h>\n\nint f(int a) {\n    static int sum = 10;\n    sum += a;\n    return sum;\n}\n\nint main(void) {\n    int r1 = f(1);\n    int r2 = f(2);\n    int r3 = f(3);\n    printf(\"%d %d %d\\n\", r1, r2, r3);\n    return 0;\n}",
+      "options": [
+        "11 12 13",
+        "11 11 11",
+        "11 13 16",
+        "1 3 6"
+      ],
+      "answer": 2,
+      "why": "sum starts at 10 once and accumulates: 10 + 1 = 11, + 2 = 13, + 3 = 16.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-storage-classes",
+      "type": "mcq",
+      "q": "What does twice() return?",
+      "code": "#include <stdio.h>\n\nextern int limit;\n\nint twice(void) {\n    return limit * 2;\n}\n\nint limit = 21;\n\nint main(void) {\n    printf(\"%d\\n\", twice());\n    return 0;\n}",
+      "options": [
+        "0",
+        "42",
+        "21",
+        "Compile error"
+      ],
+      "answer": 1,
+      "why": "The extern declaration lets twice use limit before its definition; the definition later sets it to 21.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-storage-classes",
+      "type": "mcq",
+      "q": "What is i after the loop?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int i = 100;\n    for (int i = 0; i < 3; i++) {\n    }\n    printf(\"%d\\n\", i);\n    return 0;\n}",
+      "options": [
+        "3",
+        "2",
+        "Compile error",
+        "100"
+      ],
+      "answer": 3,
+      "why": "The i declared in the for statement is a new variable scoped to the loop; the outer i is untouched.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-storage-classes",
+      "type": "mcq",
+      "q": "What do depth(3) and depth(2) return?",
+      "code": "#include <stdio.h>\n\nint depth(int n) {\n    static int c = 0;\n    c++;\n    if (n > 0)\n        depth(n - 1);\n    return c;\n}\n\nint main(void) {\n    int a = depth(3);\n    int b = depth(2);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}",
+      "options": [
+        "4 3",
+        "1 1",
+        "4 7",
+        "3 5"
+      ],
+      "answer": 2,
+      "why": "All calls share one static c. depth(3) makes 4 calls, so it returns 4; depth(2) makes 3 more, so c reaches 7.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 90
+    },
+    {
+      "topic": "c-cpp:c-storage-classes",
+      "type": "mcq",
+      "q": "Which marked line misuses a register variable?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    register int r = 5;   // A\n    int k = r * 2;        // B\n    int *p = &r;          // C\n    printf(\"%d %d\\n\", k, *p);   // D\n    return 0;\n}",
+      "options": [
+        "Line A",
+        "Line B",
+        "Line C",
+        "Line D"
+      ],
+      "answer": 2,
+      "why": "In C you may not take the address of a register variable, even if the compiler keeps it in memory.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-storage-classes",
+      "type": "mcq",
+      "q": "Which marked line has an initializer that is not allowed?",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int base = 4;                  // A\n    int dbl = base * 2;            // B\n    static int s = base * 2;       // C\n    printf(\"%d %d\\n\", dbl, s);     // D\n    return 0;\n}",
+      "options": [
+        "Line A",
+        "Line B",
+        "Line D",
+        "Line C"
+      ],
+      "answer": 3,
+      "why": "A static variable is initialised before the program runs, so its initializer must be a constant expression; base is a variable.",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-storage-classes",
+      "type": "mcq",
+      "q": "Which marked extern declaration is invalid?",
+      "code": "#include <stdio.h>\n\nint total = 1;                     // A\n\nint main(void) {\n    extern int total = 5;          // B\n    total++;                       // C\n    printf(\"%d\\n\", total);         // D\n    return 0;\n}",
+      "options": [
+        "Line A",
+        "Line B",
+        "Line C",
+        "Line D"
+      ],
+      "answer": 1,
+      "why": "A block-scope extern declaration only refers to an object defined elsewhere, so it cannot have an initializer.",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-storage-classes",
+      "type": "mcq",
+      "q": "Which marked file-scope declaration is invalid?",
+      "code": "#include <stdio.h>\n\nstatic int a = 1;      // A\nextern int b;          // B\nauto int g = 3;        // C\nint b = 2;             // D\n\nint main(void) {\n    printf(\"%d %d %d\\n\", a, b, g);\n    return 0;\n}",
+      "options": [
+        "Line A",
+        "Line B",
+        "Line C",
+        "Line D"
+      ],
+      "answer": 2,
+      "why": "auto means automatic (block) storage, so it is only allowed inside a block; file-scope variables always have static storage.",
+      "level": "hard",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 90
+    },
+    {
+      "topic": "c-cpp:c-storage-classes",
+      "type": "mcq",
+      "q": "What is the initial value of a static local int that has no initializer?",
+      "options": [
+        "0",
+        "A garbage value",
+        "1",
+        "It depends on the caller"
+      ],
+      "answer": 0,
+      "why": "Static storage is zero-initialised before the program starts; only automatic locals start indeterminate.",
+      "level": "easy",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-storage-classes",
+      "type": "mcq",
+      "q": "What does static do to a function or variable defined at file scope?",
+      "options": [
+        "It makes it read-only",
+        "It keeps it in a CPU register",
+        "It allocates it on the heap",
+        "It gives it internal linkage, so it is visible only within that source file"
+      ],
+      "answer": 3,
+      "why": "Without static, file-scope names have external linkage and other files can refer to them with extern.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-storage-classes",
+      "type": "mcq",
+      "q": "What does  extern int count;  at file scope do?",
+      "options": [
+        "It defines count and sets it to 0",
+        "It declares count without defining it; the storage comes from a definition elsewhere",
+        "It makes count visible only in this file",
+        "It allocates count on the stack"
+      ],
+      "answer": 1,
+      "why": "extern announces the name and type; exactly one translation unit must define it (e.g. int count = 0;) or the link fails.",
+      "level": "hard",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-structs",
+      "type": "mcq",
+      "q": "What does this struct program print?",
+      "code": "#include <stdio.h>\n\nstruct P { int x, y; };\n\nint main(void) {\n    struct P p = {3, 4};\n    printf(\"%d\\n\", p.x * p.y);\n    return 0;\n}",
+      "options": [
+        "7",
+        "12",
+        "34",
+        "0"
+      ],
+      "answer": 1,
+      "why": "The initializer sets members in order, x = 3 and y = 4, and 3 * 4 = 12.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-structs",
+      "type": "mcq",
+      "q": "What is printed after copying one struct into another?",
+      "code": "#include <stdio.h>\n\nstruct P { int x, y; };\n\nint main(void) {\n    struct P a = {1, 2};\n    struct P b = a;\n    b.x = 9;\n    printf(\"%d %d\\n\", a.x, b.x);\n    return 0;\n}",
+      "options": [
+        "9 9",
+        "1 1",
+        "9 1",
+        "1 9"
+      ],
+      "answer": 3,
+      "why": "Struct assignment copies every member, so b is an independent copy and changing b leaves a alone.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-structs",
+      "type": "mcq",
+      "q": "What is p.y after the update through q?",
+      "code": "#include <stdio.h>\n\nstruct P { int x, y; };\n\nint main(void) {\n    struct P p = {5, 6};\n    struct P *q = &p;\n    q->y += 10;\n    printf(\"%d\\n\", p.y);\n    return 0;\n}",
+      "options": [
+        "16",
+        "6",
+        "15",
+        "10"
+      ],
+      "answer": 0,
+      "why": "q->y means (*q).y, which is p.y, so it becomes 6 + 10.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-structs",
+      "type": "mcq",
+      "q": "What does main print after byval and byptr?",
+      "code": "#include <stdio.h>\n\nstruct P { int x, y; };\n\nvoid byval(struct P p) { p.x = 100; printf(\"%d \", p.x); }\nvoid byptr(struct P *p) { p->x = 200; }\n\nint main(void) {\n    struct P s = {1, 2};\n    byval(s);\n    printf(\"%d \", s.x);\n    byptr(&s);\n    printf(\"%d\\n\", s.x);\n    return 0;\n}",
+      "options": [
+        "100 100 200",
+        "100 1 1",
+        "100 1 200",
+        "1 1 200"
+      ],
+      "answer": 2,
+      "why": "byval changes its own copy (prints 100) while s.x stays 1; byptr writes through the address, so s.x becomes 200.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-structs",
+      "type": "mcq",
+      "q": "What do the designated initializers produce?",
+      "code": "#include <stdio.h>\n\nstruct D { int a, b, c; };\n\nint main(void) {\n    struct D d = { .c = 7, .a = 2 };\n    printf(\"%d %d %d\\n\", d.a, d.b, d.c);\n    return 0;\n}",
+      "options": [
+        "7 2 0",
+        "2 7 0",
+        "7 0 2",
+        "2 0 7"
+      ],
+      "answer": 3,
+      "why": "Designators set members by name in any order; members not mentioned (b) are zero-initialised.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-structs",
+      "type": "mcq",
+      "q": "Whose name is printed?",
+      "code": "#include <stdio.h>\n\nstruct S { char name[8]; int marks; };\n\nint main(void) {\n    struct S st[3] = {{\"Asha\", 81}, {\"Ravi\", 67}, {\"Meera\", 92}};\n    int best = 0;\n    for (int i = 1; i < 3; i++)\n        if (st[i].marks > st[best].marks)\n            best = i;\n    printf(\"%s\\n\", st[best].name);\n    return 0;\n}",
+      "options": [
+        "Asha",
+        "Meera",
+        "Ravi",
+        "92"
+      ],
+      "answer": 1,
+      "why": "The loop keeps the index of the highest marks: 92 at index 2 beats 81 and 67.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "c-cpp:c-structs",
+      "type": "mcq",
+      "q": "What does this nested struct access print?",
+      "code": "#include <stdio.h>\n\ntypedef struct { int a; } In;\ntypedef struct { In in; int b; } Out;\n\nint main(void) {\n    Out o = {{4}, 5};\n    o.in.a *= 3;\n    printf(\"%d\\n\", o.in.a + o.b);\n    return 0;\n}",
+      "options": [
+        "9",
+        "12",
+        "17",
+        "15"
+      ],
+      "answer": 2,
+      "why": "o.in.a starts at 4 and becomes 12; adding o.b (5) gives 17.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-structs",
+      "type": "mcq",
+      "q": "Assume a 4-byte int with 4-byte alignment and a 1-byte char. What is printed?",
+      "code": "#include <stdio.h>\n\nstruct A { char c; int i; char d; };\nstruct B { int i; char c; char d; };\n\nint main(void) {\n    printf(\"%zu %zu\\n\", sizeof(struct A), sizeof(struct B));\n    return 0;\n}",
+      "options": [
+        "12 8",
+        "6 6",
+        "12 12",
+        "8 8"
+      ],
+      "answer": 0,
+      "why": "In A, 3 padding bytes follow c so i is aligned, and 3 more pad the end to a multiple of 4 (12). B packs both chars after i and pads to 8.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 120
+    },
+    {
+      "topic": "c-cpp:c-structs",
+      "type": "mcq",
+      "q": "Which marked line names the struct type incorrectly?",
+      "code": "#include <stdio.h>\n\nstruct Point { int x; int y; };   // A\n\nint main(void) {\n    struct Point a = {1, 2};       // B\n    Point b = {3, 4};              // C\n    printf(\"%d %d\\n\", a.x, b.y);   // D\n    return 0;\n}",
+      "options": [
+        "Line A",
+        "Line B",
+        "Line C",
+        "Line D"
+      ],
+      "answer": 2,
+      "why": "In C the type is named struct Point; plain Point needs a typedef.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-structs",
+      "type": "mcq",
+      "q": "What stops this program from compiling?",
+      "code": "#include <stdio.h>\n\nstruct Item {\n    int id;\n    int qty;\n}\n\nint main(void) {\n    struct Item it = {1, 5};\n    printf(\"%d\\n\", it.qty);\n    return 0;\n}",
+      "options": [
+        "The semicolon after the closing brace of the struct definition is missing",
+        "Struct members must be initialised inside the definition",
+        "main must be declared before the struct",
+        "A struct cannot have two int members"
+      ],
+      "answer": 0,
+      "why": "A struct definition is a declaration and must end with ; after the closing brace.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-structs",
+      "type": "mcq",
+      "q": "Which marked line uses the wrong member-access operator?",
+      "code": "#include <stdio.h>\n\nstruct P { int x; };\n\nint main(void) {\n    struct P p = {1};       // A\n    struct P *q = &p;       // B\n    q->x = 4;               // C\n    q.x = 5;                // D\n    printf(\"%d\\n\", p.x);\n    return 0;\n}",
+      "options": [
+        "Line A",
+        "Line B",
+        "Line C",
+        "Line D"
+      ],
+      "answer": 3,
+      "why": "q is a pointer, so its members are reached with q->x or (*q).x; the dot operator needs a struct, not a pointer.",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-structs",
+      "type": "mcq",
+      "q": "Which marked member makes the struct definition invalid?",
+      "code": "#include <stdio.h>\n\nstruct Node {\n    int value;               // A\n    struct Node *prev;       // B\n    struct Node next;        // C\n};\n\nint main(void) {\n    printf(\"%d\\n\", 1);       // D\n    return 0;\n}",
+      "options": [
+        "Line A",
+        "Line C",
+        "Line B",
+        "Line D"
+      ],
+      "answer": 1,
+      "why": "struct Node is incomplete inside its own definition, so it cannot contain itself (it would be infinitely large); a pointer to it, as on line B, is fine.",
+      "level": "hard",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 90
+    },
+    {
+      "topic": "c-cpp:c-structs",
+      "type": "mcq",
+      "q": "Which operator reaches a member through a pointer to a struct?",
+      "options": [
+        ".",
+        "::",
+        "->",
+        "*."
+      ],
+      "answer": 2,
+      "why": "p->m is shorthand for (*p).m.",
+      "level": "easy",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-structs",
+      "type": "mcq",
+      "q": "Which statement about a union is true?",
+      "options": [
+        "Each member gets its own storage, like a struct",
+        "All members share the same storage, and its size is at least that of its largest member",
+        "Its size is the sum of its members' sizes",
+        "All members can hold different values at the same time"
+      ],
+      "answer": 1,
+      "why": "Writing one member overwrites the others, so a union holds one value at a time.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-structs",
+      "type": "mcq",
+      "q": "How should you test two struct variables a and b for equality in C?",
+      "options": [
+        "Use a == b",
+        "Use memcmp, which is always reliable for structs",
+        "Use strcmp on their addresses",
+        "Compare the members one by one; == is not defined for structs"
+      ],
+      "answer": 3,
+      "why": "== on structs is a compile error, and memcmp can be fooled by padding bytes with different contents.",
+      "level": "hard",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-dynamic-memory",
+      "type": "mcq",
+      "q": "What does this malloc program print?",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *p = malloc(3 * sizeof *p);\n    if (!p) return 1;\n    for (int i = 0; i < 3; i++)\n        p[i] = (i + 1) * 10;\n    printf(\"%d\\n\", p[0] + p[2]);\n    free(p);\n    return 0;\n}",
+      "options": [
+        "30",
+        "50",
+        "40",
+        "60"
+      ],
+      "answer": 2,
+      "why": "The block holds 10, 20, 30, and p[0] + p[2] = 10 + 30.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-dynamic-memory",
+      "type": "mcq",
+      "q": "What does this calloc program print?",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *p = calloc(4, sizeof *p);\n    if (!p) return 1;\n    printf(\"%d %d\\n\", p[0], p[3]);\n    free(p);\n    return 0;\n}",
+      "options": [
+        "0 0",
+        "Garbage values",
+        "4 4",
+        "1 1"
+      ],
+      "answer": 0,
+      "why": "calloc sets every byte of the block to zero, so all four ints read as 0.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-dynamic-memory",
+      "type": "mcq",
+      "q": "What is printed after growing the block with realloc?",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *p = malloc(2 * sizeof *p);\n    if (!p) return 1;\n    p[0] = 7;\n    p[1] = 8;\n    int *q = realloc(p, 4 * sizeof *q);\n    if (!q) { free(p); return 1; }\n    p = q;\n    p[2] = 9;\n    p[3] = 10;\n    printf(\"%d %d\\n\", p[1], p[3]);\n    free(p);\n    return 0;\n}",
+      "options": [
+        "0 10",
+        "8 0",
+        "7 9",
+        "8 10"
+      ],
+      "answer": 3,
+      "why": "realloc keeps the old contents (7, 8) in the larger block, and the new slots are then set to 9 and 10.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-dynamic-memory",
+      "type": "mcq",
+      "q": "What does this heap string program print?",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    char *s = malloc(6);\n    if (!s) return 1;\n    strcpy(s, \"heap!\");\n    s[0] = 'H';\n    printf(\"%s %zu\\n\", s, strlen(s));\n    free(s);\n    return 0;\n}",
+      "options": [
+        "Heap! 6",
+        "Heap! 5",
+        "heap! 5",
+        "Heap! 8"
+      ],
+      "answer": 1,
+      "why": "The 6 bytes hold \"heap!\" plus its terminator; the heap copy is writable, and strlen counts 5 characters.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-dynamic-memory",
+      "type": "mcq",
+      "q": "What does g[2][1] hold?",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int r = 3, c = 2;\n    int **g = malloc(r * sizeof *g);\n    if (!g) return 1;\n    for (int i = 0; i < r; i++) {\n        g[i] = malloc(c * sizeof **g);\n        if (!g[i]) return 1;\n        for (int j = 0; j < c; j++)\n            g[i][j] = i * c + j;\n    }\n    printf(\"%d\\n\", g[2][1]);\n    for (int i = 0; i < r; i++)\n        free(g[i]);\n    free(g);\n    return 0;\n}",
+      "options": [
+        "3",
+        "5",
+        "4",
+        "6"
+      ],
+      "answer": 1,
+      "why": "g[i][j] = i * c + j, so g[2][1] = 2 * 2 + 1 = 5.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 90
+    },
+    {
+      "topic": "c-cpp:c-dynamic-memory",
+      "type": "mcq",
+      "q": "What does main print after make fills the array?",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nvoid make(int **out, int n) {\n    *out = malloc(n * sizeof **out);\n    if (!*out) return;\n    for (int i = 0; i < n; i++)\n        (*out)[i] = n - i;\n}\n\nint main(void) {\n    int *a = NULL;\n    make(&a, 4);\n    if (!a) return 1;\n    printf(\"%d %d\\n\", a[0], a[3]);\n    free(a);\n    return 0;\n}",
+      "options": [
+        "1 4",
+        "0 3",
+        "4 0",
+        "4 1"
+      ],
+      "answer": 3,
+      "why": "Passing &a lets make store the new block in main's pointer; the values are 4, 3, 2, 1.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "c-cpp:c-dynamic-memory",
+      "type": "mcq",
+      "q": "What is printed after the string grows?",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    char *s = malloc(4);\n    if (!s) return 1;\n    strcpy(s, \"abc\");\n    char *t = realloc(s, 7);\n    if (!t) { free(s); return 1; }\n    strcat(t, \"def\");\n    printf(\"%s %zu\\n\", t, strlen(t));\n    free(t);\n    return 0;\n}",
+      "options": [
+        "abcdef 6",
+        "abcdef 7",
+        "def 3",
+        "abc 3"
+      ],
+      "answer": 0,
+      "why": "realloc preserves \"abc\" in a 7-byte block, which has room for \"abcdef\" plus the terminator.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "c-cpp:c-dynamic-memory",
+      "type": "mcq",
+      "q": "What does this linked-list program print?",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct N { int v; struct N *next; };\n\nint main(void) {\n    struct N *head = NULL;\n    for (int i = 4; i >= 1; i--) {\n        struct N *n = malloc(sizeof *n);\n        if (!n) return 1;\n        n->v = i;\n        n->next = head;\n        head = n;\n    }\n    struct N *prev = NULL, *cur = head;\n    while (cur) {\n        struct N *nx = cur->next;\n        cur->next = prev;\n        prev = cur;\n        cur = nx;\n    }\n    for (struct N *p = prev; p; p = p->next)\n        printf(\"%d\", p->v);\n    printf(\"\\n\");\n    while (prev) {\n        struct N *nx = prev->next;\n        free(prev);\n        prev = nx;\n    }\n    return 0;\n}",
+      "options": [
+        "1234",
+        "4",
+        "4321",
+        "1"
+      ],
+      "answer": 2,
+      "why": "Pushing 4, 3, 2, 1 at the front builds 1->2->3->4; the while loop reverses the links, so printing from prev gives 4321.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 120
+    },
+    {
+      "topic": "c-cpp:c-dynamic-memory",
+      "type": "mcq",
+      "q": "What is wrong with the two calls to free?",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *p = malloc(sizeof *p);\n    if (!p) return 1;\n    *p = 3;\n    printf(\"%d\\n\", *p);\n    free(p);\n    free(p);\n    return 0;\n}",
+      "options": [
+        "malloc needs a cast to int *",
+        "*p cannot be assigned after malloc",
+        "Nothing; free ignores repeated calls",
+        "The block is freed twice, which is undefined behaviour"
+      ],
+      "answer": 3,
+      "why": "After the first free the pointer is dangling; freeing it again corrupts the allocator. Set p = NULL after free.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-dynamic-memory",
+      "type": "mcq",
+      "q": "Which marked line misuses a void pointer from malloc?",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    void *v = malloc(8);    // A\n    if (!v) return 1;       // B\n    v[0] = 1;               // C\n    free(v);                // D\n    return 0;\n}",
+      "options": [
+        "Line A",
+        "Line C",
+        "Line B",
+        "Line D"
+      ],
+      "answer": 1,
+      "why": "void * has no element type, so it cannot be indexed; convert it first, e.g. unsigned char *b = v;.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-dynamic-memory",
+      "type": "mcq",
+      "q": "What is wrong with the final printf?",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *p = malloc(2 * sizeof *p);\n    if (!p) return 1;\n    p[0] = 11;\n    free(p);\n    printf(\"%d\\n\", p[0]);\n    return 0;\n}",
+      "options": [
+        "It prints 11 on every system",
+        "It reads the block after freeing it, which is undefined behaviour",
+        "It leaks memory because free was not called",
+        "p[0] cannot be used on heap memory"
+      ],
+      "answer": 1,
+      "why": "After free the memory no longer belongs to the program; reading it is a use-after-free bug even if it seems to print 11.",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-dynamic-memory",
+      "type": "mcq",
+      "q": "What is wrong with the call free(p)?",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *p = malloc(5 * sizeof *p);\n    if (!p) return 1;\n    for (int i = 0; i < 5; i++)\n        *p++ = i;\n    free(p);\n    return 0;\n}",
+      "options": [
+        "The loop writes past the end of the block",
+        "malloc(5 * sizeof *p) uses p before it exists",
+        "p no longer points to the start of the block, so free(p) is undefined behaviour",
+        "free must be given the size of the block"
+      ],
+      "answer": 2,
+      "why": "*p++ advances p five times, so free receives an address malloc never returned. Keep the original pointer and walk with a copy.",
+      "level": "hard",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 90
+    },
+    {
+      "topic": "c-cpp:c-dynamic-memory",
+      "type": "mcq",
+      "q": "Which standard function allocates memory and sets it to zero?",
+      "options": [
+        "calloc",
+        "malloc",
+        "realloc",
+        "alloca"
+      ],
+      "answer": 0,
+      "why": "calloc(n, size) zero-fills n * size bytes; malloc leaves the contents indeterminate.",
+      "level": "easy",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-dynamic-memory",
+      "type": "mcq",
+      "q": "What is wrong with  p = malloc(100); p = malloc(200);  (no free in between)?",
+      "options": [
+        "The first block is leaked because its only pointer is overwritten",
+        "The second call frees the first block automatically",
+        "The second call fails because p is in use",
+        "Nothing, the two blocks are merged"
+      ],
+      "answer": 0,
+      "why": "Once no pointer refers to a heap block, it can never be freed; call free(p) before reusing p.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-dynamic-memory",
+      "type": "mcq",
+      "q": "If realloc(p, n) fails and returns NULL, what happens to the block p points to?",
+      "options": [
+        "It is freed automatically",
+        "Its contents are cleared to zero",
+        "It is left unchanged and still has to be freed, so p = realloc(p, n) can leak it",
+        "It is shrunk to fit the available memory"
+      ],
+      "answer": 2,
+      "why": "On failure realloc keeps the old block; assign the result to a temporary and only replace p when it is not NULL.",
+      "level": "hard",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "c-cpp:c-preprocessor",
+      "type": "mcq",
+      "q": "What does SQ(2 + 3) evaluate to?",
+      "code": "#include <stdio.h>\n\n#define SQ(x) x * x\n\nint main(void) {\n    printf(\"%d\\n\", SQ(2 + 3));\n    return 0;\n}",
+      "options": [
+        "25",
+        "11",
+        "10",
+        "13"
+      ],
+      "answer": 1,
+      "why": "The macro pastes text: 2 + 3 * 2 + 3 = 11. Writing ((x) * (x)) would give 25.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-preprocessor",
+      "type": "mcq",
+      "q": "What does this object-like macro program print?",
+      "code": "#include <stdio.h>\n\n#define MAX 10\n\nint main(void) {\n    printf(\"%d\\n\", MAX * 2 + 1);\n    return 0;\n}",
+      "options": [
+        "30",
+        "12",
+        "MAX * 2 + 1",
+        "21"
+      ],
+      "answer": 3,
+      "why": "MAX is replaced by 10 before compilation, giving 10 * 2 + 1.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-preprocessor",
+      "type": "mcq",
+      "q": "Which branch survives conditional compilation?",
+      "code": "#include <stdio.h>\n\n#define LEVEL 2\n\nint main(void) {\n#if LEVEL > 1\n    printf(\"high\\n\");\n#else\n    printf(\"low\\n\");\n#endif\n    return 0;\n}",
+      "options": [
+        "low",
+        "highlow",
+        "high",
+        "Nothing is printed"
+      ],
+      "answer": 2,
+      "why": "The preprocessor evaluates 2 > 1 as true and keeps only the first branch.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-preprocessor",
+      "type": "mcq",
+      "q": "What does the # operator produce here?",
+      "code": "#include <stdio.h>\n\n#define STR(x) #x\n\nint main(void) {\n    printf(\"%s\\n\", STR(a + b));\n    return 0;\n}",
+      "options": [
+        "a + b",
+        "ab",
+        "STR(a + b)",
+        "Compile error: a and b are undeclared"
+      ],
+      "answer": 0,
+      "why": "#x turns the macro argument into a string literal, \"a + b\", so a and b are never evaluated.",
+      "level": "easy",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-preprocessor",
+      "type": "mcq",
+      "q": "What does the ## token-pasting program print?",
+      "code": "#include <stdio.h>\n\n#define VAR(n) v##n\n\nint main(void) {\n    int v1 = 4, v2 = 9;\n    printf(\"%d\\n\", VAR(2) - VAR(1));\n    return 0;\n}",
+      "options": [
+        "-5",
+        "1",
+        "13",
+        "5"
+      ],
+      "answer": 3,
+      "why": "## joins tokens, so VAR(2) becomes v2 and VAR(1) becomes v1: 9 - 4 = 5.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-preprocessor",
+      "type": "mcq",
+      "q": "What are m and i after the MAX macro?",
+      "code": "#include <stdio.h>\n\n#define MAX(a, b) ((a) > (b) ? (a) : (b))\n\nint main(void) {\n    int i = 3, j = 5;\n    int m = MAX(i++, j);\n    printf(\"%d %d\\n\", m, i);\n    return 0;\n}",
+      "options": [
+        "5 5",
+        "5 4",
+        "4 4",
+        "3 4"
+      ],
+      "answer": 1,
+      "why": "It expands to ((i++) > (j) ? (i++) : (j)); 3 > 5 is false so only the first i++ runs (i = 4) and m = j = 5.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 90
+    },
+    {
+      "topic": "c-cpp:c-preprocessor",
+      "type": "mcq",
+      "q": "What is a + b after N is redefined?",
+      "code": "#include <stdio.h>\n\n#define N 5\n\nint main(void) {\n    int a = N;\n#undef N\n#define N 8\n    int b = N;\n    printf(\"%d\\n\", a + b);\n    return 0;\n}",
+      "options": [
+        "16",
+        "13",
+        "10",
+        "Compile error"
+      ],
+      "answer": 1,
+      "why": "Macros are replaced in text order: a gets 5, then after #undef and the new #define, b gets 8.",
+      "level": "medium",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-preprocessor",
+      "type": "mcq",
+      "q": "What do STR(VER) and XSTR(VER) print?",
+      "code": "#include <stdio.h>\n\n#define VER 3\n#define STR(x) #x\n#define XSTR(x) STR(x)\n\nint main(void) {\n    printf(\"%s %s\\n\", STR(VER), XSTR(VER));\n    return 0;\n}",
+      "options": [
+        "3 3",
+        "VER VER",
+        "3 VER",
+        "VER 3"
+      ],
+      "answer": 3,
+      "why": "# stringises the argument before it is expanded, so STR(VER) gives \"VER\". XSTR expands VER to 3 first and then passes it to STR.",
+      "level": "hard",
+      "style": "output",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 90
+    },
+    {
+      "topic": "c-cpp:c-preprocessor",
+      "type": "mcq",
+      "q": "What happens when this file is compiled?",
+      "code": "#include <stdio.h>\n\n#define MODE 0\n\n#if MODE == 0\n#error \"MODE must be set to 1 or 2\"\n#endif\n\nint main(void) {\n    printf(\"ready\\n\");\n    return 0;\n}",
+      "options": [
+        "Compilation stops with the #error message",
+        "It prints ready",
+        "It prints MODE must be set to 1 or 2 at run time",
+        "It compiles with a warning and prints ready"
+      ],
+      "answer": 0,
+      "why": "#error makes the preprocessor emit a diagnostic and stop the build when its branch is active.",
+      "level": "easy",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-preprocessor",
+      "type": "mcq",
+      "q": "Which marked macro call does not compile?",
+      "code": "#include <stdio.h>\n\n#define ADD(a, b) ((a) + (b))\n\nint main(void) {\n    int x = ADD(1, 2);          // A\n    int y = ADD(x, 3);          // B\n    int z = ADD(1, 2, 3);       // C\n    printf(\"%d %d %d\\n\", x, y, z);   // D\n    return 0;\n}",
+      "options": [
+        "Line C",
+        "Line A",
+        "Line B",
+        "Line D"
+      ],
+      "answer": 0,
+      "why": "ADD is defined with two parameters, so invoking it with three arguments is a preprocessing error.",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-preprocessor",
+      "type": "mcq",
+      "q": "Why does this program fail to compile?",
+      "code": "#include <stdio.h>\n\n#define SIZE 10;\n\nint main(void) {\n    int arr[SIZE];\n    arr[0] = 1;\n    printf(\"%d\\n\", arr[0]);\n    return 0;\n}",
+      "options": [
+        "Macros cannot be used as array sizes",
+        "SIZE must be written in lower case",
+        "The ; in the #define is pasted in, so the declaration becomes int arr[10;];",
+        "#define needs an = between the name and value"
+      ],
+      "answer": 2,
+      "why": "A macro body is copied verbatim, including the semicolon; #define lines should not end with ;.",
+      "level": "medium",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "c-cpp:c-preprocessor",
+      "type": "mcq",
+      "q": "Why does SQUARE(3) fail to compile?",
+      "code": "#include <stdio.h>\n\n#define SQUARE (x) ((x) * (x))\n\nint main(void) {\n    int n = SQUARE(3);\n    printf(\"%d\\n\", n);\n    return 0;\n}",
+      "options": [
+        "Function-like macros cannot take numbers as arguments",
+        "SQUARE is a reserved word",
+        "The macro needs a trailing semicolon",
+        "The space after SQUARE makes it an object-like macro whose body starts with (x), so x is undeclared"
+      ],
+      "answer": 3,
+      "why": "A function-like macro needs ( immediately after its name. Here SQUARE(3) becomes (x) ((x) * (x))(3), and x is never declared.",
+      "level": "hard",
+      "style": "error",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 90
+    },
+    {
+      "topic": "c-cpp:c-preprocessor",
+      "type": "mcq",
+      "q": "When are #define macros expanded?",
+      "options": [
+        "By the linker, after compilation",
+        "By the preprocessor, before the code is compiled",
+        "At run time, each time the line executes",
+        "By the loader when the program starts"
+      ],
+      "answer": 1,
+      "why": "The preprocessor rewrites the source text first; the compiler never sees the macro names.",
+      "level": "easy",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-preprocessor",
+      "type": "mcq",
+      "q": "What is the purpose of  #ifndef CONFIG_H / #define CONFIG_H / #endif  in a header?",
+      "options": [
+        "It makes the header compile faster by skipping type checks",
+        "It defines CONFIG_H as a global variable",
+        "It is an include guard that stops the header contents being included twice in one file",
+        "It links the header to config.c"
+      ],
+      "answer": 2,
+      "why": "On a second #include, CONFIG_H is already defined, so the whole body is skipped and duplicate definitions are avoided.",
+      "level": "medium",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-foundation"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "c-cpp:c-preprocessor",
+      "type": "mcq",
+      "q": "What do the predefined macros __FILE__ and __LINE__ expand to?",
+      "options": [
+        "A string literal with the current source file name and an integer constant with the current line number",
+        "The executable name and the number of lines in the file",
+        "The function name and the column number",
+        "Pointers to the file and line stored at run time"
+      ],
+      "answer": 0,
+      "why": "They are replaced at preprocessing time, which makes them handy in logging and assert-style macros.",
+      "level": "hard",
+      "style": "concept",
+      "exams": [
+        "deloitte-nla",
+        "tcs-advanced"
+      ],
+      "seconds": 60
+    }
+  ]
+}

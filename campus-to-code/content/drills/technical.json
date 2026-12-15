@@ -1,0 +1,3638 @@
+{
+ "file": "technical",
+ "drills": [
+  {
+   "topic": "dsa:complexity",
+   "type": "mcq",
+   "q": "What is the time complexity of this fragment?",
+   "options": [
+    "O(n)",
+    "O(n log n)",
+    "O(2^n)",
+    "O(n^2)"
+   ],
+   "answer": 3,
+   "why": "The inner loop runs n times for each of the n outer iterations, so the body executes n × n times.",
+   "level": "easy",
+   "style": "complexity",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40,
+   "code": "for (i = 0; i < n; i++)\n    for (j = 0; j < n; j++)\n        sum += i * j;"
+  },
+  {
+   "topic": "dsa:complexity",
+   "type": "mcq",
+   "q": "What is the time complexity of this loop?",
+   "options": [
+    "O(sqrt n)",
+    "O(1)",
+    "O(n)",
+    "O(log n)"
+   ],
+   "answer": 3,
+   "why": "i doubles on every pass, so it reaches n after about log2(n) iterations.",
+   "level": "easy",
+   "style": "complexity",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40,
+   "code": "i = 1;\nwhile (i < n)\n    i = i * 2;"
+  },
+  {
+   "topic": "dsa:complexity",
+   "type": "mcq",
+   "q": "Two separate loops run one after the other. What is the overall time complexity?",
+   "options": [
+    "O(max(n, m)^2)",
+    "O(n log m)",
+    "O(n + m)",
+    "O(n * m)"
+   ],
+   "answer": 2,
+   "why": "Sequential blocks add their costs: n steps followed by m steps gives O(n + m).",
+   "level": "easy",
+   "style": "complexity",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40,
+   "code": "for (i = 0; i < n; i++) a[i] = 0;\nfor (j = 0; j < m; j++) b[j] = 1;"
+  },
+  {
+   "topic": "dsa:complexity",
+   "type": "mcq",
+   "q": "What is the auxiliary space used by this recursive function for input n?",
+   "options": [
+    "O(n)",
+    "O(log n)",
+    "O(n^2)",
+    "O(1)"
+   ],
+   "answer": 0,
+   "why": "Each call waits for fact(n-1), so n stack frames are alive at the deepest point.",
+   "level": "easy",
+   "style": "complexity",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40,
+   "code": "int fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n - 1);\n}"
+  },
+  {
+   "topic": "dsa:complexity",
+   "type": "mcq",
+   "q": "How many times is count++ executed when n = 10?",
+   "options": [
+    "100",
+    "45",
+    "55",
+    "50"
+   ],
+   "answer": 1,
+   "why": "For each i the inner loop runs i times, so the total is 0+1+…+9 = 45, which is n(n-1)/2.",
+   "level": "medium",
+   "style": "complexity",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60,
+   "code": "count = 0;\nfor (i = 0; i < n; i++)\n    for (j = 0; j < i; j++)\n        count++;"
+  },
+  {
+   "topic": "dsa:complexity",
+   "type": "mcq",
+   "q": "What is the time complexity of this fragment, whose outer loop doubles i?",
+   "options": [
+    "O(n^2)",
+    "O(log n)",
+    "O(n log n)",
+    "O(n)"
+   ],
+   "answer": 2,
+   "why": "The outer loop doubles i, so it runs about log n times, and each pass runs the full inner loop of n steps.",
+   "level": "medium",
+   "style": "complexity",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60,
+   "code": "for (i = 1; i <= n; i = i * 2)\n    for (j = 1; j <= n; j++)\n        work();"
+  },
+  {
+   "topic": "dsa:complexity",
+   "type": "mcq",
+   "q": "The function below splits the range in half, recurses on both halves and then does a linear merge. What is its running time?",
+   "options": [
+    "O(log n)",
+    "O(n log n)",
+    "O(n^2)",
+    "O(n)"
+   ],
+   "answer": 1,
+   "why": "The recurrence is T(n) = 2T(n/2) + n: log n levels, each doing O(n) total work.",
+   "level": "medium",
+   "style": "complexity",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60,
+   "code": "void solve(int lo, int hi) {\n    if (lo >= hi) return;\n    int mid = (lo + hi) / 2;\n    solve(lo, mid);\n    solve(mid + 1, hi);\n    combine(lo, mid, hi);   // O(hi - lo)\n}"
+  },
+  {
+   "topic": "dsa:complexity",
+   "type": "mcq",
+   "q": "Which bound best describes the running time of this naive recursion?",
+   "options": [
+    "Exponential, O(2^n)",
+    "Linear, O(n)",
+    "Quadratic, O(n^2)",
+    "O(n log n)"
+   ],
+   "answer": 0,
+   "why": "Each call spawns two more calls, so the call tree grows exponentially (about 1.618^n, bounded above by 2^n).",
+   "level": "medium",
+   "style": "complexity",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60,
+   "code": "int f(int n) {\n    if (n < 2) return n;\n    return f(n - 1) + f(n - 2);\n}"
+  },
+  {
+   "topic": "dsa:complexity",
+   "type": "mcq",
+   "q": "What is the tight time complexity of this fragment?",
+   "options": [
+    "O(n)",
+    "O(log n)",
+    "O(n^2)",
+    "O(n log n)"
+   ],
+   "answer": 0,
+   "why": "The inner loop runs n + n/2 + n/4 + … times, a geometric series that sums to less than 2n.",
+   "level": "hard",
+   "style": "complexity",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 90,
+   "code": "for (i = n; i > 0; i = i / 2)\n    for (j = 0; j < i; j++)\n        count++;"
+  },
+  {
+   "topic": "dsa:complexity",
+   "type": "mcq",
+   "q": "What is the final value of count when n = 16?",
+   "options": [
+    "80",
+    "31",
+    "16",
+    "32"
+   ],
+   "answer": 1,
+   "why": "i takes the values 1, 2, 4, 8, 16 and the inner loop runs i times each: 1+2+4+8+16 = 31.",
+   "level": "hard",
+   "style": "complexity",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 75,
+   "code": "count = 0;\nfor (i = 1; i <= n; i = i * 2)\n    for (j = 1; j <= i; j++)\n        count++;"
+  },
+  {
+   "topic": "dsa:arrays",
+   "type": "mcq",
+   "q": "What is the time taken to read the element at a given index of an array?",
+   "options": [
+    "O(n)",
+    "O(n^2)",
+    "O(log n)",
+    "O(1)"
+   ],
+   "answer": 3,
+   "why": "The address is base + index × element size, computed directly without scanning.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "dsa:arrays",
+   "type": "mcq",
+   "q": "An int array A starts at address 1000 and each int takes 4 bytes. What is the address of A[6] (indexing from 0)?",
+   "options": [
+    "1020",
+    "1028",
+    "1006",
+    "1024"
+   ],
+   "answer": 3,
+   "why": "Address = 1000 + 6 × 4 = 1024.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 45
+  },
+  {
+   "topic": "dsa:arrays",
+   "type": "mcq",
+   "q": "What is the worst-case cost of inserting a new element at the front of an array that holds n elements and has spare capacity?",
+   "options": [
+    "O(n log n)",
+    "O(log n)",
+    "O(n)",
+    "O(1)"
+   ],
+   "answer": 2,
+   "why": "All n existing elements must shift one place to the right to free index 0.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "dsa:arrays",
+   "type": "mcq",
+   "q": "Which is a real drawback of a static array compared with a linked list?",
+   "options": [
+    "It needs extra memory for pointers",
+    "It cannot be indexed directly",
+    "Its size is fixed when it is allocated",
+    "Its elements are not stored contiguously"
+   ],
+   "answer": 2,
+   "why": "A static array reserves a fixed block up front; linked lists grow node by node. Direct indexing and contiguity are strengths of arrays.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "dsa:arrays",
+   "type": "mcq",
+   "q": "int A[5][8] is stored in row-major order starting at address 2000, with 4-byte ints. What is the address of A[3][5]?",
+   "options": [
+    "2116",
+    "2136",
+    "2112",
+    "2092"
+   ],
+   "answer": 0,
+   "why": "Row-major offset = (3 × 8 + 5) × 4 = 116, so the address is 2116.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "dsa:arrays",
+   "type": "mcq",
+   "q": "int A[5][8] is stored in column-major order starting at address 2000, with 4-byte ints. What is the address of A[3][5]?",
+   "options": [
+    "2116",
+    "2092",
+    "2140",
+    "2112"
+   ],
+   "answer": 3,
+   "why": "Each column holds 5 elements, so the offset is (5 × 5 + 3) × 4 = 112 and the address is 2112.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "dsa:arrays",
+   "type": "mcq",
+   "q": "What does the array hold after this code runs?",
+   "options": [
+    "[5, 6, 1, 2, 3, 4]",
+    "[3, 4, 5, 6, 1, 2]",
+    "[2, 3, 4, 5, 6, 1]",
+    "[6, 5, 4, 3, 2, 1]"
+   ],
+   "answer": 1,
+   "why": "Each pass moves the first element to the end; two passes give a left rotation by 2.",
+   "level": "medium",
+   "style": "output",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60,
+   "code": "a = [1, 2, 3, 4, 5, 6]\nfor _ in range(2):\n    first = a[0]\n    for i in range(len(a) - 1):\n        a[i] = a[i + 1]\n    a[-1] = first\nprint(a)"
+  },
+  {
+   "topic": "dsa:arrays",
+   "type": "mcq",
+   "q": "What is the largest sum of a contiguous, non-empty subarray of [3, -4, 5, -1, 2, -6, 4]?",
+   "options": [
+    "5",
+    "9",
+    "6",
+    "7"
+   ],
+   "answer": 2,
+   "why": "The best run is 5, -1, 2 with sum 6; extending it either way only adds negative totals.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "dsa:arrays",
+   "type": "mcq",
+   "q": "An array holds n-1 distinct numbers from 1 to n with exactly one missing. What is the best achievable time and extra space to find the missing number?",
+   "options": [
+    "O(n) time, O(1) extra space",
+    "O(n) time, O(n) extra space",
+    "O(n log n) time, O(1) extra space",
+    "O(log n) time, O(1) extra space"
+   ],
+   "answer": 0,
+   "why": "Subtract the array sum from n(n+1)/2 (or XOR everything) in one pass with a single variable; every element must be read, so O(n) is the floor.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "dsa:arrays",
+   "type": "mcq",
+   "q": "A dynamic array starts with capacity 1 and doubles its capacity whenever an append finds it full, copying every existing element. How many element copies happen in total during 17 appends?",
+   "options": [
+    "32",
+    "31",
+    "17",
+    "16"
+   ],
+   "answer": 1,
+   "why": "Resizes happen at sizes 1, 2, 4, 8 and 16, copying 1+2+4+8+16 = 31 elements, which is why append is O(1) amortised.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "dsa:stacks",
+   "type": "mcq",
+   "q": "In which order does a stack remove elements?",
+   "options": [
+    "In random order",
+    "Last in, first out",
+    "Smallest value first",
+    "First in, first out"
+   ],
+   "answer": 1,
+   "why": "A stack only exposes its top, so the most recently pushed element leaves first.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "dsa:stacks",
+   "type": "mcq",
+   "q": "Starting from an empty stack, which element is left after these operations?",
+   "options": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "answer": 1,
+   "why": "After push 1,2,3 and pop the stack is [1,2]; push 4 gives [1,2,4]; two pops remove 4 and 2, leaving 1.",
+   "level": "easy",
+   "style": "output",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40,
+   "code": "push(1); push(2); push(3);\npop();\npush(4);\npop(); pop();"
+  },
+  {
+   "topic": "dsa:stacks",
+   "type": "mcq",
+   "q": "Which task is naturally handled with a stack?",
+   "options": [
+    "Tracking nested function calls and returns",
+    "Serving print jobs in arrival order",
+    "Breadth-first traversal of a graph",
+    "Round-robin CPU scheduling"
+   ],
+   "answer": 0,
+   "why": "Calls return in reverse order of entry, which is LIFO; the other tasks are FIFO and use queues.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "dsa:stacks",
+   "type": "mcq",
+   "q": "A stack is stored in an array of size N with top starting at -1. When does a push cause overflow?",
+   "options": [
+    "When top == -1",
+    "When top == N",
+    "When top == N - 1",
+    "When top == 0"
+   ],
+   "answer": 2,
+   "why": "Valid indices are 0 to N-1, so once top reaches N-1 the array is full.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "dsa:stacks",
+   "type": "mcq",
+   "q": "Evaluate the postfix expression 6 2 3 + * 4 -",
+   "options": [
+    "14",
+    "32",
+    "20",
+    "26"
+   ],
+   "answer": 3,
+   "why": "2 3 + gives 5, 6 5 * gives 30, and 30 4 - gives 26.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "dsa:stacks",
+   "type": "mcq",
+   "q": "What is the postfix form of A + B * C - D?",
+   "options": [
+    "A B C * + D -",
+    "A B C + * D -",
+    "A B + C * D -",
+    "A B C * D - +"
+   ],
+   "answer": 0,
+   "why": "* binds tighter, so B*C becomes B C *; then + and - are left-associative: (A + BC*) then - D.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "dsa:stacks",
+   "type": "mcq",
+   "q": "A stack is used to check whether the brackets in (([]){()}) are balanced. What is the largest number of items on the stack at any moment?",
+   "options": [
+    "5",
+    "4",
+    "3",
+    "2"
+   ],
+   "answer": 2,
+   "why": "Openers are pushed and popped on matching closers; the deepest nesting is \"(([\" and \"({(\", both three deep.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "dsa:stacks",
+   "type": "mcq",
+   "q": "How many stacks are needed to build a queue whose operations run in amortised O(1) time?",
+   "options": [
+    "1",
+    "4",
+    "3",
+    "2"
+   ],
+   "answer": 3,
+   "why": "One stack takes enqueues; when the other is empty it receives the reversed contents and serves dequeues.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "dsa:stacks",
+   "type": "mcq",
+   "q": "The numbers 1, 2, 3, 4 are pushed onto a stack in that order, and pops may happen at any time. Which output sequence is impossible?",
+   "options": [
+    "1, 3, 2, 4",
+    "4, 1, 3, 2",
+    "2, 1, 4, 3",
+    "3, 4, 2, 1"
+   ],
+   "answer": 1,
+   "why": "To output 4 first, 1, 2 and 3 must all be on the stack with 3 on top, so the next pop must be 3, not 1.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "dsa:stacks",
+   "type": "mcq",
+   "q": "Evaluate the prefix expression - * + 2 3 4 / 8 2",
+   "options": [
+    "16",
+    "24",
+    "4",
+    "18"
+   ],
+   "answer": 0,
+   "why": "It reads as ((2 + 3) * 4) - (8 / 2) = 20 - 4 = 16.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "dsa:queues",
+   "type": "mcq",
+   "q": "Which rule does a simple queue follow?",
+   "options": [
+    "Last in, first out",
+    "First in, first out",
+    "Highest priority first",
+    "Shortest item first"
+   ],
+   "answer": 1,
+   "why": "Elements leave a queue from the front in the order they joined at the rear.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "dsa:queues",
+   "type": "mcq",
+   "q": "Starting from an empty queue, which element is at the front after these operations?",
+   "options": [
+    "7",
+    "11",
+    "9",
+    "5"
+   ],
+   "answer": 0,
+   "why": "5 leaves on the dequeue, so 7 becomes the front; 11 joins at the rear.",
+   "level": "easy",
+   "style": "output",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40,
+   "code": "enqueue(5); enqueue(7); enqueue(9);\ndequeue();\nenqueue(11);"
+  },
+  {
+   "topic": "dsa:queues",
+   "type": "mcq",
+   "q": "What is the main advantage of a circular queue over a simple array queue?",
+   "options": [
+    "Elements can be removed from both ends",
+    "It never becomes full",
+    "It keeps elements sorted",
+    "Slots freed at the front can be reused"
+   ],
+   "answer": 3,
+   "why": "In a linear array queue the rear hits the end even when front slots are empty; wrapping around with modulo reuses them.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "dsa:queues",
+   "type": "mcq",
+   "q": "Which algorithm relies on a queue?",
+   "options": [
+    "Undo in a text editor",
+    "Breadth-first search",
+    "Evaluating a postfix expression",
+    "Depth-first search using recursion"
+   ],
+   "answer": 1,
+   "why": "BFS visits vertices level by level by processing them in the order they were discovered.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "dsa:queues",
+   "type": "mcq",
+   "q": "A circular queue uses an array of size 5 (indices 0–4) and enqueues with rear = (rear + 1) % 5. If rear is currently 4 and the queue is not full, at which index is the next element stored?",
+   "options": [
+    "1",
+    "4",
+    "0",
+    "5"
+   ],
+   "answer": 2,
+   "why": "(4 + 1) % 5 = 0, so the rear wraps to the start of the array.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "dsa:queues",
+   "type": "mcq",
+   "q": "A circular queue in an array of size N keeps one slot empty to tell full from empty. Which condition means it is full?",
+   "options": [
+    "rear == front",
+    "rear == N - 1",
+    "(rear + 1) % N == front",
+    "front == 0"
+   ],
+   "answer": 2,
+   "why": "rear == front is reserved for empty, so the queue is full when advancing rear would land on front.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "dsa:queues",
+   "type": "mcq",
+   "q": "What does an input-restricted deque allow?",
+   "options": [
+    "Insertion at both ends, deletion at one end only",
+    "Insertion and deletion at one end only",
+    "Insertion at one end only, deletion at both ends",
+    "Insertion and deletion only in the middle"
+   ],
+   "answer": 2,
+   "why": "The restriction applies to input (insertion); removal stays possible from either end.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "dsa:queues",
+   "type": "mcq",
+   "q": "A priority queue is implemented as a binary heap with n elements. What is the cost of inserting one element?",
+   "options": [
+    "O(1)",
+    "O(n)",
+    "O(n log n)",
+    "O(log n)"
+   ],
+   "answer": 3,
+   "why": "The new element is placed at the end and sifted up at most the height of the heap, which is log n.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "dsa:queues",
+   "type": "mcq",
+   "q": "A circular queue uses an array of size 6 with front = rear = 0 initially. Enqueue does rear = (rear + 1) % 6 then stores; dequeue does front = (front + 1) % 6. After 5 enqueues, 2 dequeues and 2 enqueues, what are front and rear?",
+   "options": [
+    "front = 2, rear = 0",
+    "front = 2, rear = 7",
+    "front = 3, rear = 1",
+    "front = 2, rear = 1"
+   ],
+   "answer": 3,
+   "why": "Five enqueues move rear to 5, two dequeues move front to 2, and two more enqueues move rear to 0 then 1. The queue holds (1 - 2 + 6) % 6 = 5 items.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "dsa:queues",
+   "type": "mcq",
+   "q": "A queue is built from two stacks: enqueue pushes onto IN; dequeue pops from OUT, first moving every element of IN onto OUT only when OUT is empty. How many push operations (on either stack) happen during: enqueue 1, 2, 3; dequeue; enqueue 4; dequeue?",
+   "options": [
+    "7",
+    "10",
+    "8",
+    "4"
+   ],
+   "answer": 0,
+   "why": "Four enqueues are four pushes. The first dequeue moves 3 elements (3 pushes); the second dequeue finds OUT non-empty and moves nothing. Total 7.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "dsa:trees",
+   "type": "mcq",
+   "q": "What is the maximum number of nodes in a binary tree of height 3, where a single root has height 0?",
+   "options": [
+    "15",
+    "8",
+    "16",
+    "7"
+   ],
+   "answer": 0,
+   "why": "A full tree has 1 + 2 + 4 + 8 = 2^(h+1) - 1 = 15 nodes.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "dsa:trees",
+   "type": "mcq",
+   "q": "Which traversal of a binary search tree lists the keys in ascending order?",
+   "options": [
+    "Inorder",
+    "Preorder",
+    "Postorder",
+    "Level order"
+   ],
+   "answer": 0,
+   "why": "Inorder visits left subtree, node, right subtree, and in a BST everything left is smaller and everything right is larger.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "dsa:trees",
+   "type": "mcq",
+   "q": "How many edges does a tree with n nodes have?",
+   "options": [
+    "n",
+    "n + 1",
+    "n - 1",
+    "2n - 1"
+   ],
+   "answer": 2,
+   "why": "Every node except the root has exactly one edge to its parent.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "dsa:trees",
+   "type": "mcq",
+   "q": "A full binary tree (every node has 0 or 2 children) has 10 internal nodes. How many leaves does it have?",
+   "options": [
+    "20",
+    "10",
+    "9",
+    "11"
+   ],
+   "answer": 3,
+   "why": "In a full binary tree, leaves = internal nodes + 1.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "dsa:trees",
+   "type": "mcq",
+   "q": "A binary tree has preorder A B D E C F and inorder D B E A F C. What is its postorder traversal?",
+   "options": [
+    "D E B C F A",
+    "D B E F C A",
+    "D E B F C A",
+    "E D B F C A"
+   ],
+   "answer": 2,
+   "why": "A is the root; D B E form the left subtree rooted at B, and F C the right subtree rooted at C with F as its left child. Postorder is D E B F C A.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "dsa:trees",
+   "type": "mcq",
+   "q": "Keys 50, 30, 70, 20, 40, 60, 80, 35 are inserted in that order into an empty BST. What is its height, counted in edges?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "7"
+   ],
+   "answer": 1,
+   "why": "The longest path is 50 → 30 → 40 → 35, which has 3 edges.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "dsa:trees",
+   "type": "mcq",
+   "q": "What is the minimum possible height (in edges) of a binary tree with 20 nodes?",
+   "options": [
+    "5",
+    "3",
+    "19",
+    "4"
+   ],
+   "answer": 3,
+   "why": "Heights 0 to 3 hold at most 15 nodes, so 20 nodes need height 4 = floor(log2 20).",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "dsa:trees",
+   "type": "mcq",
+   "q": "A complete binary tree is stored in an array starting at index 0, with children of i at 2i+1 and 2i+2. What is the index of the parent of the node at index 9?",
+   "options": [
+    "8",
+    "4",
+    "5",
+    "3"
+   ],
+   "answer": 1,
+   "why": "The parent of i is floor((i - 1) / 2) = floor(8 / 2) = 4; check: 2 × 4 + 1 = 9.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "dsa:trees",
+   "type": "mcq",
+   "q": "How many structurally different binary trees can be formed with 4 unlabelled nodes?",
+   "options": [
+    "14",
+    "12",
+    "16",
+    "24"
+   ],
+   "answer": 0,
+   "why": "The count is the Catalan number C4 = 14, from choosing how many nodes go to the left subtree: 5+2+2+5.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "dsa:trees",
+   "type": "mcq",
+   "q": "What is the minimum number of nodes in an AVL tree of height 4, where a single node has height 0?",
+   "options": [
+    "20",
+    "12",
+    "15",
+    "7"
+   ],
+   "answer": 1,
+   "why": "N(h) = N(h-1) + N(h-2) + 1 with N(0) = 1, N(1) = 2 gives 4, 7 and then N(4) = 12.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "dsa:sorting",
+   "type": "mcq",
+   "q": "Which of these sorting algorithms is stable in its standard form?",
+   "options": [
+    "Heap sort",
+    "Selection sort",
+    "Merge sort",
+    "Quicksort"
+   ],
+   "answer": 2,
+   "why": "Merge sort takes from the left half on ties, keeping equal keys in input order; the others can swap equal keys past each other.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "dsa:sorting",
+   "type": "mcq",
+   "q": "What is the running time of insertion sort on an array that is already sorted?",
+   "options": [
+    "O(n log n)",
+    "O(n^2)",
+    "O(log n)",
+    "O(n)"
+   ],
+   "answer": 3,
+   "why": "Each new element is compared once with its left neighbour and stays put.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "dsa:sorting",
+   "type": "mcq",
+   "q": "What is the worst-case running time of quicksort?",
+   "options": [
+    "O(log n)",
+    "O(n^2)",
+    "O(n log n)",
+    "O(n)"
+   ],
+   "answer": 1,
+   "why": "If every pivot is the smallest or largest element, each partition removes only one element.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "dsa:sorting",
+   "type": "mcq",
+   "q": "Which sort performs at most n - 1 swaps on any input of n elements?",
+   "options": [
+    "Quicksort",
+    "Selection sort",
+    "Insertion sort",
+    "Bubble sort"
+   ],
+   "answer": 1,
+   "why": "Selection sort places one element per pass with a single swap.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "dsa:sorting",
+   "type": "mcq",
+   "q": "What does [7, 3, 9, 2, 6] look like after the first pass of bubble sort (ascending)?",
+   "options": [
+    "[3, 2, 7, 6, 9]",
+    "[3, 7, 9, 2, 6]",
+    "[2, 3, 7, 6, 9]",
+    "[3, 7, 2, 6, 9]"
+   ],
+   "answer": 3,
+   "why": "Adjacent pairs are swapped when out of order: 7↔3, then 9↔2, then 9↔6, carrying 9 to the end.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "dsa:sorting",
+   "type": "mcq",
+   "q": "What does [8, 4, 6, 1, 5] look like after two passes of selection sort (ascending)?",
+   "options": [
+    "[1, 4, 6, 8, 5]",
+    "[4, 1, 6, 5, 8]",
+    "[1, 4, 8, 6, 5]",
+    "[1, 4, 5, 8, 6]"
+   ],
+   "answer": 0,
+   "why": "Pass 1 swaps 8 with the minimum 1; pass 2 finds 4 already in place.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "dsa:sorting",
+   "type": "mcq",
+   "q": "How much auxiliary space does a standard top-down merge sort on an array need?",
+   "options": [
+    "O(log n)",
+    "O(1)",
+    "O(n^2)",
+    "O(n)"
+   ],
+   "answer": 3,
+   "why": "Merging two halves needs a temporary buffer as large as the range being merged.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "dsa:sorting",
+   "type": "mcq",
+   "q": "Counting sort sorts n integers whose values lie in the range 0 to k. What is its running time?",
+   "options": [
+    "O(k log n)",
+    "O(n k)",
+    "O(n + k)",
+    "O(n log n)"
+   ],
+   "answer": 2,
+   "why": "It counts occurrences in an array of size k+1, takes prefix sums, then places each of the n items.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "dsa:sorting",
+   "type": "mcq",
+   "q": "How many element shifts does insertion sort perform to sort [4, 3, 2, 1, 5] in ascending order?",
+   "options": [
+    "10",
+    "3",
+    "6",
+    "4"
+   ],
+   "answer": 2,
+   "why": "Each shift fixes exactly one inversion, and the array has C(4,2) = 6 inversions among 4, 3, 2, 1; 5 adds none.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "dsa:sorting",
+   "type": "mcq",
+   "q": "Lomuto partition uses the last element as pivot. What is the array after one partition of [4, 7, 2, 9, 1, 5]?",
+   "options": [
+    "[4, 2, 1, 5, 7, 9]",
+    "[2, 4, 1, 5, 7, 9]",
+    "[1, 2, 4, 5, 7, 9]",
+    "[4, 2, 1, 5, 9, 7]"
+   ],
+   "answer": 0,
+   "why": "Elements ≤ 5 (4, 2, 1) are swapped forward in scan order, leaving [4, 2, 1, 9, 7, 5]; the pivot then swaps into index 3.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "os-dbms:processes",
+   "type": "mcq",
+   "q": "Which item is NOT kept in a process control block (PCB)?",
+   "options": [
+    "The program counter",
+    "The source code of the program",
+    "The process state",
+    "Saved CPU register values"
+   ],
+   "answer": 1,
+   "why": "The PCB stores the bookkeeping the OS needs to pause and resume a process; the program text lives in memory, not in the PCB.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "os-dbms:processes",
+   "type": "mcq",
+   "q": "A running process issues a disk read and must wait for it. Which state does it move to?",
+   "options": [
+    "Waiting (blocked)",
+    "Ready",
+    "New",
+    "Terminated"
+   ],
+   "answer": 0,
+   "why": "It cannot use the CPU until the I/O completes, so it is blocked; afterwards it returns to ready.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "os-dbms:processes",
+   "type": "mcq",
+   "q": "What does fork() return in the newly created child process on success?",
+   "options": [
+    "The child's PID",
+    "0",
+    "-1",
+    "The parent's PID"
+   ],
+   "answer": 1,
+   "why": "The child sees 0, the parent receives the child's PID, and -1 signals failure.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "os-dbms:processes",
+   "type": "mcq",
+   "q": "What do threads of the same process NOT share?",
+   "options": [
+    "Global variables",
+    "Their stacks",
+    "Open files",
+    "The code section"
+   ],
+   "answer": 1,
+   "why": "Each thread needs its own stack and registers for its own call chain; code, data and open files belong to the process.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "os-dbms:processes",
+   "type": "mcq",
+   "q": "How many times is \"hi\" printed by this C program?",
+   "options": [
+    "4",
+    "6",
+    "3",
+    "8"
+   ],
+   "answer": 3,
+   "why": "Each fork doubles the number of processes: 2 × 2 × 2 = 8 processes each print once.",
+   "level": "medium",
+   "style": "output",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60,
+   "code": "int main() {\n    fork();\n    fork();\n    fork();\n    printf(\"hi\\n\");\n    return 0;\n}"
+  },
+  {
+   "topic": "os-dbms:processes",
+   "type": "mcq",
+   "q": "What is a zombie process?",
+   "options": [
+    "A process that uses all of the CPU time",
+    "A child whose parent has exited first",
+    "A finished child whose exit status the parent has not yet collected",
+    "A process stuck waiting for I/O forever"
+   ],
+   "answer": 2,
+   "why": "Its entry stays in the process table until the parent calls wait(); a child whose parent exits first is an orphan instead.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "os-dbms:processes",
+   "type": "mcq",
+   "q": "Under preemptive scheduling, what usually moves a process from running to ready?",
+   "options": [
+    "A call to exit()",
+    "A request for I/O",
+    "Completion of an I/O operation",
+    "A timer interrupt ending its time slice"
+   ],
+   "answer": 3,
+   "why": "Preemption returns it to the ready queue; an I/O request moves it to waiting and exit() terminates it.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "os-dbms:processes",
+   "type": "mcq",
+   "q": "In Unix-like systems, what happens to a process whose parent terminates first?",
+   "options": [
+    "It is adopted by init (or a designated reaper process)",
+    "It becomes a zombie forever",
+    "It is killed immediately",
+    "It takes over its parent's PID"
+   ],
+   "answer": 0,
+   "why": "The orphan keeps running and is re-parented so its exit status can still be reaped.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "os-dbms:processes",
+   "type": "mcq",
+   "q": "How many child processes are created by this loop (not counting the original process)?",
+   "options": [
+    "6",
+    "8",
+    "7",
+    "3"
+   ],
+   "answer": 2,
+   "why": "Every iteration doubles the processes, giving 2^3 = 8 in total, of which 7 are new.",
+   "level": "hard",
+   "style": "output",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 90,
+   "code": "for (int i = 0; i < 3; i++)\n    fork();"
+  },
+  {
+   "topic": "os-dbms:processes",
+   "type": "mcq",
+   "q": "How many times is \"x\" printed?",
+   "options": [
+    "4",
+    "5",
+    "3",
+    "8"
+   ],
+   "answer": 0,
+   "why": "The first child gets 0 and short-circuits. The parent forks again; that second child gets 0 and stops, while the parent forks a third time. Parent plus three children print: 4.",
+   "level": "hard",
+   "style": "output",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 90,
+   "code": "if (fork() && fork())\n    fork();\nprintf(\"x\\n\");"
+  },
+  {
+   "topic": "os-dbms:cpu-scheduling",
+   "type": "mcq",
+   "q": "P1, P2 and P3 arrive at time 0 in that order with bursts 5, 3 and 8 ms. Under FCFS, what is the average waiting time?",
+   "options": [
+    "4.33 ms",
+    "3.67 ms",
+    "9.67 ms",
+    "5.33 ms"
+   ],
+   "answer": 0,
+   "why": "Waiting times are 0, 5 and 8 ms, so the average is 13/3 ≈ 4.33 ms.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "os-dbms:cpu-scheduling",
+   "type": "mcq",
+   "q": "Which scheduling algorithm can leave a long job waiting indefinitely?",
+   "options": [
+    "First Come First Served",
+    "Shortest Job First",
+    "Round Robin",
+    "FCFS with a single process"
+   ],
+   "answer": 1,
+   "why": "If short jobs keep arriving, SJF keeps picking them and the long job starves; FCFS and Round Robin always reach every job.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "os-dbms:cpu-scheduling",
+   "type": "mcq",
+   "q": "What does Round Robin become if the time quantum is larger than every burst?",
+   "options": [
+    "Shortest Remaining Time First",
+    "Priority scheduling",
+    "Shortest Job First",
+    "First Come First Served"
+   ],
+   "answer": 3,
+   "why": "Every process finishes within its first slice, so jobs simply run in arrival order.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "os-dbms:cpu-scheduling",
+   "type": "mcq",
+   "q": "How is turnaround time defined for a process?",
+   "options": [
+    "Time of first run minus arrival time",
+    "Completion time minus burst time",
+    "Completion time minus arrival time",
+    "Waiting time minus burst time"
+   ],
+   "answer": 2,
+   "why": "Turnaround is the whole time spent in the system; subtracting the burst from it gives waiting time, and first-run minus arrival is response time.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "os-dbms:cpu-scheduling",
+   "type": "mcq",
+   "q": "Four processes arrive at time 0 with bursts P1 = 4, P2 = 9, P3 = 2, P4 = 6 ms. Under non-preemptive SJF, what is the average waiting time?",
+   "options": [
+    "10.25 ms",
+    "6 ms",
+    "7.75 ms",
+    "5 ms"
+   ],
+   "answer": 3,
+   "why": "The order is P3, P1, P4, P2 with waits 0, 2, 6 and 12 ms, averaging 20/4 = 5 ms.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "os-dbms:cpu-scheduling",
+   "type": "mcq",
+   "q": "P1, P2, P3 arrive at time 0 in that order with bursts 5, 3 and 1 ms. Under Round Robin with quantum 2 ms, what is the average turnaround time?",
+   "options": [
+    "4.33 ms",
+    "9 ms",
+    "7.33 ms",
+    "6.67 ms"
+   ],
+   "answer": 2,
+   "why": "The timeline is P1 0–2, P2 2–4, P3 4–5, P1 5–7, P2 7–8, P1 8–9, so completions are 9, 8 and 5; average 22/3 ≈ 7.33 ms.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "os-dbms:cpu-scheduling",
+   "type": "mcq",
+   "q": "Under FCFS, processes arrive as P1 (t=0, burst 4), P2 (t=1, burst 3), P3 (t=2, burst 1), P4 (t=3, burst 2). What is the average waiting time?",
+   "options": [
+    "4.25 ms",
+    "2.5 ms",
+    "3.25 ms",
+    "5.75 ms"
+   ],
+   "answer": 2,
+   "why": "Completions are 4, 7, 8, 10, so waits are 0, 3, 5 and 5 ms: average 13/4 = 3.25 ms.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "os-dbms:cpu-scheduling",
+   "type": "mcq",
+   "q": "Three processes arrive at time 0: P1 (burst 3, priority 2), P2 (burst 5, priority 1), P3 (burst 2, priority 3). A lower number means higher priority. Under non-preemptive priority scheduling, what is the average waiting time?",
+   "options": [
+    "4.33 ms",
+    "2.67 ms",
+    "3.33 ms",
+    "7.67 ms"
+   ],
+   "answer": 0,
+   "why": "The order is P2, P1, P3 with waits 0, 5 and 8 ms: average 13/3 ≈ 4.33 ms.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "os-dbms:cpu-scheduling",
+   "type": "mcq",
+   "q": "Under preemptive SJF (Shortest Remaining Time First): P1 (arrives 0, burst 6), P2 (1, 3), P3 (2, 7), P4 (4, 2). What is the average waiting time?",
+   "options": [
+    "8 ms",
+    "3.5 ms",
+    "4.75 ms",
+    "3 ms"
+   ],
+   "answer": 1,
+   "why": "P1 runs 0–1, P2 1–4, P4 4–6, P1 6–11, P3 11–18. Waits are 5, 0, 9 and 0 ms, averaging 14/4 = 3.5 ms.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "os-dbms:cpu-scheduling",
+   "type": "mcq",
+   "q": "Round Robin with quantum 3 ms: P1 (arrives 0, burst 7), P2 (1, 4), P3 (3, 6), P4 (5, 2). A process arriving at the moment a slice ends joins the queue ahead of the preempted one. What is the average turnaround time?",
+   "options": [
+    "16.5 ms",
+    "9.5 ms",
+    "13.75 ms",
+    "14.25 ms"
+   ],
+   "answer": 3,
+   "why": "Slices: P1 0–3, P2 3–6, P3 6–9, P1 9–12, P4 12–14, P2 14–15, P3 15–18, P1 18–19. Turnarounds 19, 14, 15, 9 average 57/4 = 14.25 ms.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "os-dbms:deadlocks",
+   "type": "mcq",
+   "q": "Which of these is NOT one of the four necessary conditions for deadlock?",
+   "options": [
+    "Circular wait",
+    "Hold and wait",
+    "Resources can be preempted",
+    "Mutual exclusion"
+   ],
+   "answer": 2,
+   "why": "The condition is no preemption; if resources can be taken away, a deadlock can be broken.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "os-dbms:deadlocks",
+   "type": "mcq",
+   "q": "The Banker's algorithm is a technique for deadlock …",
+   "options": [
+    "recovery by killing processes",
+    "detection after it occurs",
+    "prevention by resource ordering",
+    "avoidance"
+   ],
+   "answer": 3,
+   "why": "It grants a request only if the system stays in a safe state, avoiding deadlock at run time.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "os-dbms:deadlocks",
+   "type": "mcq",
+   "q": "Every resource type has exactly one instance and the resource-allocation graph contains a cycle. What can you conclude?",
+   "options": [
+    "The system is in a safe state",
+    "A deadlock may or may not exist",
+    "There is no deadlock",
+    "A deadlock exists"
+   ],
+   "answer": 3,
+   "why": "With single-instance resources, a cycle is both necessary and sufficient; with multiple instances it is only necessary.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "os-dbms:deadlocks",
+   "type": "mcq",
+   "q": "Numbering all resource types and making processes request them only in increasing order prevents deadlock by removing which condition?",
+   "options": [
+    "Circular wait",
+    "No preemption",
+    "Hold and wait",
+    "Mutual exclusion"
+   ],
+   "answer": 0,
+   "why": "A cycle would need some process to request a lower-numbered resource while holding a higher one, which the rule forbids.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "os-dbms:deadlocks",
+   "type": "mcq",
+   "q": "In the Banker's algorithm, process P has Max = (6, 4, 3) and Allocation = (2, 1, 1) for resources A, B, C. What is its Need?",
+   "options": [
+    "(2, 1, 1)",
+    "(4, 3, 2)",
+    "(8, 5, 4)",
+    "(4, 3, 3)"
+   ],
+   "answer": 1,
+   "why": "Need = Max − Allocation = (6−2, 4−1, 3−1).",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "os-dbms:deadlocks",
+   "type": "mcq",
+   "q": "Three processes each need up to 4 units of one resource type to finish. What is the minimum number of units that guarantees no deadlock?",
+   "options": [
+    "9",
+    "10",
+    "7",
+    "12"
+   ],
+   "answer": 1,
+   "why": "With 9 units each could hold 3 and wait forever; one more unit, n(k−1)+1 = 10, lets someone finish.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "os-dbms:deadlocks",
+   "type": "mcq",
+   "q": "A system has 10 units of one resource. P1 holds 4 (max 8), P2 holds 2 (max 3), P3 holds 3 (max 7). Is the state safe?",
+   "options": [
+    "Unsafe: after P2 finishes, neither P1 nor P3 can be satisfied",
+    "Safe, with sequence P2, P3, P1",
+    "Unsafe: no process can finish at all",
+    "Safe, with sequence P2, P1, P3"
+   ],
+   "answer": 0,
+   "why": "Only 1 unit is free, enough for P2 (needs 1). It releases 2 to make 3 free, but P1 and P3 each still need 4.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "os-dbms:deadlocks",
+   "type": "mcq",
+   "q": "For resources with a single instance each, which structure does deadlock detection search for cycles?",
+   "options": [
+    "A Gantt chart",
+    "A wait-for graph",
+    "A precedence graph of transactions",
+    "A page table"
+   ],
+   "answer": 1,
+   "why": "Collapsing resource nodes out of the allocation graph gives a wait-for graph between processes; a cycle there means deadlock.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "os-dbms:deadlocks",
+   "type": "mcq",
+   "q": "Banker's algorithm with resources A, B, C. Available = (1, 1, 1). Which sequence is safe?",
+   "options": [
+    "P1, P2, P3, P4",
+    "P2, P3, P1, P4",
+    "P4, P2, P1, P3",
+    "P3, P4, P2, P1"
+   ],
+   "answer": 2,
+   "why": "Need is P1 (2,2,1), P2 (0,1,1), P3 (2,0,2), P4 (0,1,1). P4 runs first, freeing up (2,2,1); P2 then gives (4,3,1), P1 gives (5,3,2), and P3 fits. P1 cannot start first, and P3 needs 2 units of C, which are free only after P1 finishes.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 120,
+   "code": "      Allocation   Max\n      A B C        A B C\nP1    1 0 1        3 2 2\nP2    2 1 0        2 2 1\nP3    0 1 1        2 1 3\nP4    1 1 0        1 2 1"
+  },
+  {
+   "topic": "os-dbms:deadlocks",
+   "type": "mcq",
+   "q": "Using the Banker's algorithm, can P2's request for (1, 0, 2) be granted immediately?",
+   "options": [
+    "No: granting it leaves the system unsafe",
+    "No: there are not enough available resources",
+    "No: the request exceeds P2's declared need",
+    "Yes: the request is within its need and the resulting state is safe"
+   ],
+   "answer": 0,
+   "why": "The request fits Need(P2) = (1,2,3) and Available (3,3,2). But afterwards Available is (2,3,0): P2 and P4 still need one C, while P1 needs (5,2,3) and P3 (6,0,0), so nobody can finish.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 120,
+   "code": "      Allocation   Max      Available\n      A B C        A B C    A B C\nP1    0 1 0        5 3 3    3 3 2\nP2    2 0 0        3 2 3\nP3    3 0 2        9 0 2\nP4    2 1 1        2 2 2"
+  },
+  {
+   "topic": "os-dbms:memory-management",
+   "type": "mcq",
+   "q": "Which problem does paging eliminate?",
+   "options": [
+    "Internal fragmentation",
+    "Thrashing",
+    "Page faults",
+    "External fragmentation"
+   ],
+   "answer": 3,
+   "why": "Any free frame can hold any page, so free memory never needs to be contiguous; the last page of a process can still waste space internally.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "os-dbms:memory-management",
+   "type": "mcq",
+   "q": "A system uses 32-bit logical addresses and 4 KB pages. How many pages can a process address space contain?",
+   "options": [
+    "2^20",
+    "2^32",
+    "2^22",
+    "2^12"
+   ],
+   "answer": 0,
+   "why": "4 KB = 2^12 bytes uses 12 offset bits, leaving 32 − 12 = 20 bits for the page number.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "os-dbms:memory-management",
+   "type": "mcq",
+   "q": "What does a TLB hold?",
+   "options": [
+    "The instructions of the current process",
+    "Recently used page-table entries",
+    "Recently used disk blocks",
+    "The ready queue of processes"
+   ],
+   "answer": 1,
+   "why": "The TLB is a small fast cache of page-to-frame translations that saves a page-table lookup in memory.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "os-dbms:memory-management",
+   "type": "mcq",
+   "q": "Which page replacement policy can suffer from Belady's anomaly?",
+   "options": [
+    "Optimal",
+    "FIFO",
+    "Any stack-based policy",
+    "LRU"
+   ],
+   "answer": 1,
+   "why": "With FIFO, adding frames can increase faults; LRU and Optimal are stack algorithms and never do.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "os-dbms:memory-management",
+   "type": "mcq",
+   "q": "With 3 frames, initially empty, how many page faults does FIFO replacement cause for the reference string 2, 4, 1, 2, 5, 4, 1, 3, 2, 5?",
+   "options": [
+    "7",
+    "8",
+    "6",
+    "5"
+   ],
+   "answer": 2,
+   "why": "Faults occur at 2, 4, 1, 5 (evicts 2), 3 (evicts 4) and 2 (evicts 1); the hits are 2, 4, 1 and 5. Total 6.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "os-dbms:memory-management",
+   "type": "mcq",
+   "q": "With 3 frames, initially empty, how many page faults does LRU replacement cause for the reference string 2, 4, 1, 2, 5, 4, 1, 3, 2, 5?",
+   "options": [
+    "8",
+    "7",
+    "6",
+    "9"
+   ],
+   "answer": 3,
+   "why": "Only the second reference to 2 hits; 5, 4, 1, 3, 2 and 5 each evict a page that is about to be needed, so 9 of the 10 references fault.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "os-dbms:memory-management",
+   "type": "mcq",
+   "q": "With 3 frames, initially empty, how many page faults does the Optimal policy cause for the reference string 2, 4, 1, 2, 5, 4, 1, 3, 2, 5?",
+   "options": [
+    "5",
+    "7",
+    "9",
+    "6"
+   ],
+   "answer": 3,
+   "why": "Faults occur at 2, 4, 1, then 5 (evicting 2, needed latest), 3 (evicting 4, never used again) and 2 (evicting 1). Total 6.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "os-dbms:memory-management",
+   "type": "mcq",
+   "q": "With a page size of 1 KB, what are the page number and offset of logical address 5000?",
+   "options": [
+    "Page 4, offset 880",
+    "Page 5, offset 0",
+    "Page 4, offset 904",
+    "Page 3, offset 904"
+   ],
+   "answer": 2,
+   "why": "5000 ÷ 1024 = 4 remainder 904, so the address lies 904 bytes into page 4.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "os-dbms:memory-management",
+   "type": "mcq",
+   "q": "A TLB lookup takes 20 ns and a memory access 100 ns. The TLB hit ratio is 80% and the page table has one level. What is the effective memory access time?",
+   "options": [
+    "160 ns",
+    "100 ns",
+    "140 ns",
+    "120 ns"
+   ],
+   "answer": 2,
+   "why": "Hit: 20 + 100 = 120 ns. Miss: 20 + 100 (page table) + 100 = 220 ns. EAT = 0.8 × 120 + 0.2 × 220 = 140 ns.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "os-dbms:memory-management",
+   "type": "mcq",
+   "q": "Using FIFO for the reference string 2, 1, 4, 5, 2, 1, 3, 2, 6, 1, 4, 3, how many page faults occur with 3 frames and with 4 frames?",
+   "options": [
+    "9 with 3 frames, 10 with 4 frames",
+    "9 with 3 frames, 8 with 4 frames",
+    "9 with 3 frames, 9 with 4 frames",
+    "10 with 3 frames, 9 with 4 frames"
+   ],
+   "answer": 0,
+   "why": "Simulating both gives 9 and 10 faults: adding a frame makes FIFO worse here, which is Belady's anomaly.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "os-dbms:sql-basics",
+   "type": "mcq",
+   "q": "Which SQL statement is part of the Data Definition Language (DDL)?",
+   "options": [
+    "SELECT",
+    "INSERT",
+    "CREATE TABLE",
+    "COMMIT"
+   ],
+   "answer": 2,
+   "why": "DDL defines structure (CREATE, ALTER, DROP); INSERT is DML, SELECT is a query and COMMIT is transaction control.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "os-dbms:sql-basics",
+   "type": "mcq",
+   "q": "What does COUNT(bonus) return for the staff table?",
+   "options": [
+    "6",
+    "4",
+    "5",
+    "2"
+   ],
+   "answer": 1,
+   "why": "COUNT(column) skips NULLs; two of the six bonus values are NULL.",
+   "level": "easy",
+   "style": "sql",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60,
+   "code": "staff\nid  name   dept   salary  bonus\n1   Asha   IT     60000   500\n2   Ravi   HR     45000   NULL\n3   Meena  IT     52000   800\n4   Kiran  Sales  38000   500\n5   Joel   NULL   41000   NULL\n6   Tara   IT     60000   300\nSELECT COUNT(bonus) FROM staff;"
+  },
+  {
+   "topic": "os-dbms:sql-basics",
+   "type": "mcq",
+   "q": "Which statement removes a table's rows AND its definition from the database?",
+   "options": [
+    "ALTER TABLE",
+    "DELETE FROM",
+    "DROP TABLE",
+    "TRUNCATE TABLE"
+   ],
+   "answer": 2,
+   "why": "DELETE and TRUNCATE empty the table but keep its structure; DROP removes it entirely.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "os-dbms:sql-basics",
+   "type": "mcq",
+   "q": "How many staff earn more than 50000 according to this query?",
+   "options": [
+    "3",
+    "2",
+    "4",
+    "6"
+   ],
+   "answer": 0,
+   "why": "Asha (60000), Meena (52000) and Tara (60000) earn more than 50000.",
+   "level": "easy",
+   "style": "sql",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60,
+   "code": "staff\nid  name   dept   salary  bonus\n1   Asha   IT     60000   500\n2   Ravi   HR     45000   NULL\n3   Meena  IT     52000   800\n4   Kiran  Sales  38000   500\n5   Joel   NULL   41000   NULL\n6   Tara   IT     60000   300\nSELECT COUNT(*) FROM staff WHERE salary > 50000;"
+  },
+  {
+   "topic": "os-dbms:sql-basics",
+   "type": "mcq",
+   "q": "How many rows does this GROUP BY … HAVING query return?",
+   "options": [
+    "1",
+    "4",
+    "3",
+    "2"
+   ],
+   "answer": 0,
+   "why": "The groups are IT (3), HR (1), Sales (1) and NULL (1); only IT has more than one row.",
+   "level": "medium",
+   "style": "sql",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 75,
+   "code": "staff\nid  name   dept   salary  bonus\n1   Asha   IT     60000   500\n2   Ravi   HR     45000   NULL\n3   Meena  IT     52000   800\n4   Kiran  Sales  38000   500\n5   Joel   NULL   41000   NULL\n6   Tara   IT     60000   300\nSELECT dept, COUNT(*) FROM staff\nGROUP BY dept\nHAVING COUNT(*) > 1;"
+  },
+  {
+   "topic": "os-dbms:sql-basics",
+   "type": "mcq",
+   "q": "What value does AVG(bonus) return?",
+   "options": [
+    "525.0",
+    "420",
+    "350",
+    "NULL"
+   ],
+   "answer": 0,
+   "why": "AVG ignores NULLs: (500 + 800 + 500 + 300) / 4 = 525, not divided by 6.",
+   "level": "medium",
+   "style": "sql",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "seconds": 75,
+   "code": "staff\nid  name   dept   salary  bonus\n1   Asha   IT     60000   500\n2   Ravi   HR     45000   NULL\n3   Meena  IT     52000   800\n4   Kiran  Sales  38000   500\n5   Joel   NULL   41000   NULL\n6   Tara   IT     60000   300\nSELECT AVG(bonus) FROM staff;"
+  },
+  {
+   "topic": "os-dbms:sql-basics",
+   "type": "mcq",
+   "q": "How many rows satisfy bonus <> 500 in this query?",
+   "options": [
+    "4",
+    "3",
+    "6",
+    "2"
+   ],
+   "answer": 3,
+   "why": "Only 800 and 300 qualify. NULL <> 500 is unknown, not true, so the NULL-bonus rows are filtered out too.",
+   "level": "medium",
+   "style": "sql",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "seconds": 75,
+   "code": "staff\nid  name   dept   salary  bonus\n1   Asha   IT     60000   500\n2   Ravi   HR     45000   NULL\n3   Meena  IT     52000   800\n4   Kiran  Sales  38000   500\n5   Joel   NULL   41000   NULL\n6   Tara   IT     60000   300\nSELECT COUNT(*) FROM staff WHERE bonus <> 500;"
+  },
+  {
+   "topic": "os-dbms:sql-basics",
+   "type": "mcq",
+   "q": "What does COUNT(DISTINCT dept) return?",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "3"
+   ],
+   "answer": 3,
+   "why": "The distinct non-NULL departments are IT, HR and Sales; COUNT(DISTINCT …) ignores the NULL.",
+   "level": "medium",
+   "style": "sql",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60,
+   "code": "staff\nid  name   dept   salary  bonus\n1   Asha   IT     60000   500\n2   Ravi   HR     45000   NULL\n3   Meena  IT     52000   800\n4   Kiran  Sales  38000   500\n5   Joel   NULL   41000   NULL\n6   Tara   IT     60000   300\nSELECT COUNT(DISTINCT dept) FROM staff;"
+  },
+  {
+   "topic": "os-dbms:sql-basics",
+   "type": "mcq",
+   "q": "How many names does this NOT IN query return?",
+   "options": [
+    "5",
+    "0",
+    "3",
+    "4"
+   ],
+   "answer": 1,
+   "why": "The subquery contains a NULL, so dept NOT IN (…) is never true (at best unknown). The query returns no rows.",
+   "level": "hard",
+   "style": "sql",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 90,
+   "code": "staff\nid  name   dept   salary  bonus\n1   Asha   IT     60000   500\n2   Ravi   HR     45000   NULL\n3   Meena  IT     52000   800\n4   Kiran  Sales  38000   500\n5   Joel   NULL   41000   NULL\n6   Tara   IT     60000   300\n\nflagged\ndept\nSales\nNULL\nSELECT name FROM staff\nWHERE dept NOT IN (SELECT dept FROM flagged);"
+  },
+  {
+   "topic": "os-dbms:sql-basics",
+   "type": "mcq",
+   "q": "Someone uses this query to find the second-highest distinct salary. What does it actually return?",
+   "options": [
+    "No rows",
+    "60000",
+    "52000",
+    "45000"
+   ],
+   "answer": 1,
+   "why": "Two employees share the top salary of 60000, so skipping one row still lands on 60000. Use DISTINCT or a MAX(...) < MAX subquery to get 52000.",
+   "level": "hard",
+   "style": "sql",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 90,
+   "code": "staff\nid  name   dept   salary  bonus\n1   Asha   IT     60000   500\n2   Ravi   HR     45000   NULL\n3   Meena  IT     52000   800\n4   Kiran  Sales  38000   500\n5   Joel   NULL   41000   NULL\n6   Tara   IT     60000   300\nSELECT salary FROM staff\nORDER BY salary DESC\nLIMIT 1 OFFSET 1;"
+  },
+  {
+   "topic": "os-dbms:sql-joins",
+   "type": "mcq",
+   "q": "How many rows does this INNER JOIN return?",
+   "options": [
+    "4",
+    "5",
+    "3",
+    "2"
+   ],
+   "answer": 2,
+   "why": "Anil matches two orders and Chetan one; order 104 has no matching customer, and Bina and Divya have no orders.",
+   "level": "easy",
+   "style": "sql",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60,
+   "code": "customers\nid  name\n1   Anil\n2   Bina\n3   Chetan\n4   Divya\n\norders\noid  cust_id  amount\n101  1        250\n102  1        90\n103  3        400\n104  5        120\nSELECT c.name, o.amount\nFROM customers c\nINNER JOIN orders o ON c.id = o.cust_id;"
+  },
+  {
+   "topic": "os-dbms:sql-joins",
+   "type": "mcq",
+   "q": "How many rows does this LEFT JOIN return?",
+   "options": [
+    "6",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 3,
+   "why": "The 3 matched rows are kept, plus one row each for Bina and Divya with NULL amount.",
+   "level": "easy",
+   "style": "sql",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60,
+   "code": "customers\nid  name\n1   Anil\n2   Bina\n3   Chetan\n4   Divya\n\norders\noid  cust_id  amount\n101  1        250\n102  1        90\n103  3        400\n104  5        120\nSELECT c.name, o.amount\nFROM customers c\nLEFT JOIN orders o ON c.id = o.cust_id;"
+  },
+  {
+   "topic": "os-dbms:sql-joins",
+   "type": "mcq",
+   "q": "How many rows does this CROSS JOIN return?",
+   "options": [
+    "16",
+    "8",
+    "4",
+    "3"
+   ],
+   "answer": 0,
+   "why": "A cross join pairs every customer with every order: 4 × 4 = 16.",
+   "level": "easy",
+   "style": "sql",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 45,
+   "code": "customers\nid  name\n1   Anil\n2   Bina\n3   Chetan\n4   Divya\n\norders\noid  cust_id  amount\n101  1        250\n102  1        90\n103  3        400\n104  5        120\nSELECT * FROM customers CROSS JOIN orders;"
+  },
+  {
+   "topic": "os-dbms:sql-joins",
+   "type": "mcq",
+   "q": "Which join keeps unmatched rows from both tables, filling the missing side with NULLs?",
+   "options": [
+    "LEFT JOIN",
+    "FULL OUTER JOIN",
+    "INNER JOIN",
+    "CROSS JOIN"
+   ],
+   "answer": 1,
+   "why": "LEFT JOIN keeps only the left table's unmatched rows; FULL OUTER keeps both sides.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "os-dbms:sql-joins",
+   "type": "mcq",
+   "q": "Which names does this LEFT JOIN … IS NULL query return?",
+   "options": [
+    "Divya",
+    "Anil, Chetan",
+    "Bina, Divya, and a NULL row for order 104",
+    "Bina, Divya"
+   ],
+   "answer": 3,
+   "why": "The anti-join pattern keeps customers whose LEFT JOIN found no order: Bina and Divya. Order 104 never appears because it is on the right side.",
+   "level": "medium",
+   "style": "sql",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 75,
+   "code": "customers\nid  name\n1   Anil\n2   Bina\n3   Chetan\n4   Divya\n\norders\noid  cust_id  amount\n101  1        250\n102  1        90\n103  3        400\n104  5        120\nSELECT c.name\nFROM customers c\nLEFT JOIN orders o ON c.id = o.cust_id\nWHERE o.oid IS NULL;"
+  },
+  {
+   "topic": "os-dbms:sql-joins",
+   "type": "mcq",
+   "q": "Both tables contain repeated join keys. How many rows does this join return?",
+   "options": [
+    "3",
+    "2",
+    "6",
+    "5"
+   ],
+   "answer": 2,
+   "why": "Each of the two k = 1 rows in a pairs with each of the three in b: 2 × 3 = 6. The keys 2 and 3 do not match.",
+   "level": "medium",
+   "style": "sql",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "seconds": 60,
+   "code": "a\nk\n1\n1\n2\n\nb\nk\n1\n1\n1\n3\nSELECT * FROM a JOIN b ON a.k = b.k;"
+  },
+  {
+   "topic": "os-dbms:sql-joins",
+   "type": "mcq",
+   "q": "What is the total shown for Bina?",
+   "options": [
+    "NULL",
+    "Bina is not in the result",
+    "120",
+    "0"
+   ],
+   "answer": 0,
+   "why": "Bina appears because of the LEFT JOIN, but SUM over only NULL amounts is NULL, not 0. Use COALESCE to show 0.",
+   "level": "medium",
+   "style": "sql",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "seconds": 75,
+   "code": "customers\nid  name\n1   Anil\n2   Bina\n3   Chetan\n4   Divya\n\norders\noid  cust_id  amount\n101  1        250\n102  1        90\n103  3        400\n104  5        120\nSELECT c.name, SUM(o.amount) AS total\nFROM customers c\nLEFT JOIN orders o ON c.id = o.cust_id\nGROUP BY c.name;"
+  },
+  {
+   "topic": "os-dbms:sql-joins",
+   "type": "mcq",
+   "q": "How many rows does this self join return?",
+   "options": [
+    "5",
+    "2",
+    "4",
+    "3"
+   ],
+   "answer": 3,
+   "why": "Omar, Pooja and Raj have managers in the table; Neha has a NULL manager and Sana's manager 9 does not exist.",
+   "level": "medium",
+   "style": "sql",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 75,
+   "code": "emp\nid  name   mgr\n1   Neha   NULL\n2   Omar   1\n3   Pooja  1\n4   Raj    2\n5   Sana   9\nSELECT e.name, m.name\nFROM emp e\nJOIN emp m ON e.mgr = m.id;"
+  },
+  {
+   "topic": "os-dbms:sql-joins",
+   "type": "mcq",
+   "q": "This LEFT JOIN filters on the right table in WHERE. How many rows does it return?",
+   "options": [
+    "3",
+    "4",
+    "2",
+    "5"
+   ],
+   "answer": 2,
+   "why": "Only Anil 250 and Chetan 400 pass. The WHERE filter discards NULL amounts, so the LEFT JOIN behaves like an inner join; putting the condition in ON would keep all 4 customers.",
+   "level": "hard",
+   "style": "sql",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 90,
+   "code": "customers\nid  name\n1   Anil\n2   Bina\n3   Chetan\n4   Divya\n\norders\noid  cust_id  amount\n101  1        250\n102  1        90\n103  3        400\n104  5        120\nSELECT c.name, o.amount\nFROM customers c\nLEFT JOIN orders o ON c.id = o.cust_id\nWHERE o.amount > 100;"
+  },
+  {
+   "topic": "os-dbms:sql-joins",
+   "type": "mcq",
+   "q": "What value of n is shown for Divya, who has placed no orders?",
+   "options": [
+    "0",
+    "1",
+    "Divya is not in the result",
+    "NULL"
+   ],
+   "answer": 1,
+   "why": "The LEFT JOIN produces one row for Divya with NULL order columns, and COUNT(*) counts that row. COUNT(o.oid) would give 0.",
+   "level": "hard",
+   "style": "sql",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 90,
+   "code": "customers\nid  name\n1   Anil\n2   Bina\n3   Chetan\n4   Divya\n\norders\noid  cust_id  amount\n101  1        250\n102  1        90\n103  3        400\n104  5        120\nSELECT c.name, COUNT(*) AS n\nFROM customers c\nLEFT JOIN orders o ON c.id = o.cust_id\nGROUP BY c.name\nORDER BY c.name;"
+  },
+  {
+   "topic": "os-dbms:normalization",
+   "type": "mcq",
+   "q": "What does First Normal Form (1NF) require?",
+   "options": [
+    "Every attribute holds a single atomic value",
+    "Every determinant is a candidate key",
+    "No transitive dependency",
+    "No partial dependency on a key"
+   ],
+   "answer": 0,
+   "why": "No repeating groups or lists inside a cell; the other options describe 2NF, 3NF and BCNF.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "os-dbms:normalization",
+   "type": "mcq",
+   "q": "Which kind of dependency does Second Normal Form remove?",
+   "options": [
+    "A non-key attribute depending on part of a composite key",
+    "A key depending on a non-key attribute",
+    "A non-key attribute depending on another non-key attribute",
+    "Multi-valued attributes in one cell"
+   ],
+   "answer": 0,
+   "why": "2NF requires every non-prime attribute to depend on the whole of each candidate key.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "os-dbms:normalization",
+   "type": "mcq",
+   "q": "Which kind of dependency does Third Normal Form remove?",
+   "options": [
+    "Join dependency",
+    "Repeating groups",
+    "Transitive dependency of a non-key attribute on a key",
+    "Partial dependency on a composite key"
+   ],
+   "answer": 2,
+   "why": "3NF forbids key → X → Y where X is not a superkey and Y is non-prime.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "os-dbms:normalization",
+   "type": "mcq",
+   "q": "What is a candidate key?",
+   "options": [
+    "A minimal set of attributes that uniquely identifies each row",
+    "A column that allows NULL values",
+    "A column that references another table",
+    "Any set of attributes that contains the primary key"
+   ],
+   "answer": 0,
+   "why": "It is a superkey with no removable attribute; one candidate key is chosen as the primary key.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "os-dbms:normalization",
+   "type": "mcq",
+   "q": "R(A, B, C, D) has functional dependencies AB → C and B → D. What is the highest normal form R satisfies?",
+   "options": [
+    "BCNF",
+    "3NF",
+    "1NF",
+    "2NF"
+   ],
+   "answer": 2,
+   "why": "The only key is AB, and D depends on B alone, a partial dependency, so R is not in 2NF.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "os-dbms:normalization",
+   "type": "mcq",
+   "q": "R(A, B, C) has functional dependencies A → B and B → C. What is the highest normal form R satisfies?",
+   "options": [
+    "1NF",
+    "3NF",
+    "BCNF",
+    "2NF"
+   ],
+   "answer": 3,
+   "why": "The key A is a single attribute, so no partial dependency exists, but A → B → C is transitive with B non-key, breaking 3NF.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "os-dbms:normalization",
+   "type": "mcq",
+   "q": "R(A, B, C, D, E, F, G) has FDs A → B, BC → D, D → E, E → F. What is the closure {A, C}+?",
+   "options": [
+    "ABCD",
+    "ABCDEF",
+    "ABC",
+    "ABCDEFG"
+   ],
+   "answer": 1,
+   "why": "A gives B; with C, BC gives D; then D gives E and E gives F. Nothing determines G.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "os-dbms:normalization",
+   "type": "mcq",
+   "q": "R(A, B, C, D) has FDs A → B, B → C, C → A. How many candidate keys does R have?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "1"
+   ],
+   "answer": 1,
+   "why": "D appears on no right side, so it is in every key. AD, BD and CD each reach all attributes because A, B and C determine one another.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "os-dbms:normalization",
+   "type": "mcq",
+   "q": "R(A, B, C) has FDs AB → C and C → B. Which statement is correct?",
+   "options": [
+    "It is in 2NF but not 3NF",
+    "It is in BCNF",
+    "It is only in 1NF",
+    "It is in 3NF but not in BCNF"
+   ],
+   "answer": 3,
+   "why": "The keys are AB and AC, so every attribute is prime. C → B violates BCNF (C is not a superkey) but satisfies 3NF because B is prime.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "os-dbms:normalization",
+   "type": "mcq",
+   "q": "R(A, B, C, D) has FDs A → B and C → D. Which decomposition is lossless-join?",
+   "options": [
+    "R1(A, B, D), R2(B, C)",
+    "R1(A, B), R2(A, C, D)",
+    "R1(A, B), R2(C, D)",
+    "R1(A, D), R2(B, C)"
+   ],
+   "answer": 1,
+   "why": "A binary decomposition is lossless when the shared attributes functionally determine one side. The shared A determines all of R1(A, B); the others share nothing or share only B, which determines nothing.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "os-dbms:transactions",
+   "type": "mcq",
+   "q": "Which ACID property means a transaction runs completely or not at all?",
+   "options": [
+    "Durability",
+    "Consistency",
+    "Atomicity",
+    "Isolation"
+   ],
+   "answer": 2,
+   "why": "A failure partway through rolls back every change the transaction made.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "os-dbms:transactions",
+   "type": "mcq",
+   "q": "Which ACID property guarantees that committed changes survive a crash?",
+   "options": [
+    "Durability",
+    "Isolation",
+    "Atomicity",
+    "Consistency"
+   ],
+   "answer": 0,
+   "why": "Commits are recorded in a write-ahead log on stable storage so recovery can redo them.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "os-dbms:transactions",
+   "type": "mcq",
+   "q": "What does ROLLBACK do?",
+   "options": [
+    "Restores the database from the last backup",
+    "Saves the changes permanently",
+    "Deletes the table used by the transaction",
+    "Undoes the changes of the current transaction"
+   ],
+   "answer": 3,
+   "why": "ROLLBACK discards uncommitted work; COMMIT makes it permanent.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "os-dbms:transactions",
+   "type": "mcq",
+   "q": "What does the Isolation property promise?",
+   "options": [
+    "Each transaction is stored on a separate disk",
+    "A transaction cannot read data written by any other",
+    "Only one transaction may ever run at a time",
+    "Concurrent transactions do not see each other's intermediate state"
+   ],
+   "answer": 3,
+   "why": "The result should match some serial order, without actually forcing transactions to run one by one.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "os-dbms:transactions",
+   "type": "mcq",
+   "q": "Which isolation level prevents dirty reads but still allows non-repeatable reads?",
+   "options": [
+    "READ COMMITTED",
+    "REPEATABLE READ",
+    "READ UNCOMMITTED",
+    "SERIALIZABLE"
+   ],
+   "answer": 0,
+   "why": "It only shows committed data, but another transaction may commit a change between two of your reads.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "os-dbms:transactions",
+   "type": "mcq",
+   "q": "A transaction runs the same range query twice and the second run returns an extra row that another transaction inserted and committed. What is this called?",
+   "options": [
+    "A lost update",
+    "A phantom read",
+    "A deadlock",
+    "A dirty read"
+   ],
+   "answer": 1,
+   "why": "New rows matching a predicate appearing between reads are phantoms; a changed existing row would be a non-repeatable read.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "os-dbms:transactions",
+   "type": "mcq",
+   "q": "X = 100. T1 reads X, then T2 reads X. T1 writes X = X + 50 and commits; T2 then writes X = X − 30 using the value it read and commits. What is the final value of X?",
+   "options": [
+    "100",
+    "150",
+    "120",
+    "70"
+   ],
+   "answer": 3,
+   "why": "T2 overwrites T1's write using the stale value 100, so X = 70 and T1's +50 is lost: a lost update. A serial run would give 120.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "os-dbms:transactions",
+   "type": "mcq",
+   "q": "Is this schedule conflict-serializable?",
+   "options": [
+    "Yes: it is equivalent to T2 then T1",
+    "No: T1 and T2 access no common item",
+    "No: the precedence graph has the cycle T1 → T2 → T1",
+    "Yes: it is equivalent to T1 then T2"
+   ],
+   "answer": 2,
+   "why": "R1(A) before W2(A) gives T1 → T2; R2(B) before W1(B) gives T2 → T1. A cycle means no equivalent serial order.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "seconds": 90,
+   "code": "R1(A) W2(A) R2(B) W1(B)"
+  },
+  {
+   "topic": "os-dbms:transactions",
+   "type": "mcq",
+   "q": "This schedule is conflict-serializable. Which serial order is it equivalent to?",
+   "options": [
+    "T1, T2, T3",
+    "T2, T1, T3",
+    "T3, T1, T2",
+    "T3, T2, T1"
+   ],
+   "answer": 2,
+   "why": "W1(A) before R2(A) gives T1 → T2, and R3(B) before W2(B) gives T3 → T2. T2 must come last and T1 must precede it; T3, T1, T2 satisfies both.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 120,
+   "code": "R1(A) W1(A) R3(B) R2(A) W2(B) W3(C)"
+  },
+  {
+   "topic": "os-dbms:transactions",
+   "type": "mcq",
+   "q": "Which statement about strict two-phase locking is correct?",
+   "options": [
+    "It releases write locks as soon as each write finishes",
+    "It guarantees conflict-serializable schedules and avoids cascading rollbacks, but deadlocks can still occur",
+    "It guarantees serializability and makes deadlock impossible",
+    "It avoids deadlock but allows dirty reads"
+   ],
+   "answer": 1,
+   "why": "Holding exclusive locks until commit stops others reading uncommitted data, but two transactions can still wait on each other's locks.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "networks-coa:network-models",
+   "type": "mcq",
+   "q": "How many layers does the OSI reference model have?",
+   "options": [
+    "7",
+    "4",
+    "6",
+    "5"
+   ],
+   "answer": 0,
+   "why": "Physical, data link, network, transport, session, presentation and application.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 20
+  },
+  {
+   "topic": "networks-coa:network-models",
+   "type": "mcq",
+   "q": "At which OSI layer does a router mainly operate?",
+   "options": [
+    "Physical layer",
+    "Network layer",
+    "Transport layer",
+    "Data link layer"
+   ],
+   "answer": 1,
+   "why": "Routers forward packets between networks using IP addresses.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "networks-coa:network-models",
+   "type": "mcq",
+   "q": "Which OSI layer uses MAC addresses to deliver frames on a local link?",
+   "options": [
+    "Physical layer",
+    "Data link layer",
+    "Session layer",
+    "Network layer"
+   ],
+   "answer": 1,
+   "why": "MAC addressing and framing belong to layer 2; switches work at this layer.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "networks-coa:network-models",
+   "type": "mcq",
+   "q": "In the TCP/IP model, which layer does HTTP belong to?",
+   "options": [
+    "Transport layer",
+    "Link layer",
+    "Internet layer",
+    "Application layer"
+   ],
+   "answer": 3,
+   "why": "HTTP is an application protocol that runs on top of TCP.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "networks-coa:network-models",
+   "type": "mcq",
+   "q": "Which OSI layer is responsible for data translation, encryption and compression?",
+   "options": [
+    "Transport layer",
+    "Session layer",
+    "Presentation layer",
+    "Application layer"
+   ],
+   "answer": 2,
+   "why": "The presentation layer handles how data is represented between the two ends.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "networks-coa:network-models",
+   "type": "mcq",
+   "q": "What is the protocol data unit called at the network, data link and physical layers respectively?",
+   "options": [
+    "Packet, frame, bits",
+    "Segment, packet, frame",
+    "Packet, segment, frame",
+    "Frame, packet, bits"
+   ],
+   "answer": 0,
+   "why": "Transport produces segments, the network layer packets, the data link layer frames and the physical layer sends bits.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "networks-coa:network-models",
+   "type": "mcq",
+   "q": "Eight computers are each connected to their own port of one 8-port switch, with no VLANs. How many collision domains and broadcast domains are there?",
+   "options": [
+    "1 collision domain, 1 broadcast domain",
+    "8 collision domains, 8 broadcast domains",
+    "1 collision domain, 8 broadcast domains",
+    "8 collision domains, 1 broadcast domain"
+   ],
+   "answer": 3,
+   "why": "Each switch port is its own collision domain, but a switch forwards broadcasts to every port.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "networks-coa:network-models",
+   "type": "mcq",
+   "q": "A host knows the IPv4 address of a machine on its own LAN. Which protocol finds that machine's MAC address?",
+   "options": [
+    "DNS",
+    "ARP",
+    "DHCP",
+    "ICMP"
+   ],
+   "answer": 1,
+   "why": "ARP broadcasts a request for the IP and the owner replies with its MAC address.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "networks-coa:network-models",
+   "type": "mcq",
+   "q": "A router has two interfaces. One connects to switch S1, which has 4 hosts. The other connects to switch S2, which has 2 hosts plus a hub with 3 hosts. How many collision domains and broadcast domains are there?",
+   "options": [
+    "9 collision domains, 1 broadcast domain",
+    "11 collision domains, 3 broadcast domains",
+    "9 collision domains, 2 broadcast domains",
+    "10 collision domains, 2 broadcast domains"
+   ],
+   "answer": 2,
+   "why": "S1 has 5 (router link + 4 hosts). S2 has 4 (router link, 2 hosts, and the hub with its 3 hosts sharing one). Each router interface bounds a broadcast domain, so 2.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "networks-coa:network-models",
+   "type": "mcq",
+   "q": "An application sends 1000 bytes over TCP/IPv4 with no options. Ethernet adds 18 bytes of header and trailer. How large is the resulting Ethernet frame?",
+   "options": [
+    "1058",
+    "1078",
+    "1038",
+    "1040"
+   ],
+   "answer": 0,
+   "why": "1000 + 20 (TCP) + 20 (IP) + 18 (Ethernet) = 1058 bytes.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "networks-coa:tcp-udp",
+   "type": "mcq",
+   "q": "Which statement correctly describes TCP?",
+   "options": [
+    "A network-layer routing protocol",
+    "Connectionless with no delivery guarantee",
+    "Connection-oriented with reliable, in-order delivery",
+    "Connection-oriented but with no retransmission"
+   ],
+   "answer": 2,
+   "why": "TCP sets up a connection, numbers bytes, acknowledges them and retransmits losses.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "networks-coa:tcp-udp",
+   "type": "mcq",
+   "q": "Which of these normally runs over UDP?",
+   "options": [
+    "SSH remote login",
+    "DNS name lookups",
+    "HTTP/1.1 web pages",
+    "SMTP email transfer"
+   ],
+   "answer": 1,
+   "why": "A DNS query is one small request and reply, so UDP port 53 avoids handshake overhead; it falls back to TCP for large responses.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "networks-coa:tcp-udp",
+   "type": "mcq",
+   "q": "What is the order of segments in TCP's three-way handshake?",
+   "options": [
+    "SYN, SYN, ACK",
+    "SYN, SYN-ACK, ACK",
+    "SYN, ACK, FIN",
+    "ACK, SYN, SYN-ACK"
+   ],
+   "answer": 1,
+   "why": "The client sends SYN, the server replies SYN-ACK and the client confirms with ACK.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "networks-coa:tcp-udp",
+   "type": "mcq",
+   "q": "What is the size of a UDP header?",
+   "options": [
+    "20 bytes",
+    "16 bytes",
+    "8 bytes",
+    "4 bytes"
+   ],
+   "answer": 2,
+   "why": "Source port, destination port, length and checksum are 2 bytes each.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "networks-coa:tcp-udp",
+   "type": "mcq",
+   "q": "What are the minimum and maximum sizes of a TCP header?",
+   "options": [
+    "20 and 40 bytes",
+    "16 and 64 bytes",
+    "8 and 20 bytes",
+    "20 and 60 bytes"
+   ],
+   "answer": 3,
+   "why": "The 4-bit data offset counts 32-bit words, so 5 to 15 words: 20 to 60 bytes.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "networks-coa:tcp-udp",
+   "type": "mcq",
+   "q": "A TCP segment has sequence number 1000 and carries 500 bytes of data. If it arrives in order, what acknowledgement number does the receiver send?",
+   "options": [
+    "1499",
+    "500",
+    "1500",
+    "1501"
+   ],
+   "answer": 2,
+   "why": "The ACK names the next byte expected: 1000 + 500 = 1500.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 45
+  },
+  {
+   "topic": "networks-coa:tcp-udp",
+   "type": "mcq",
+   "q": "TCP and UDP port numbers are 16-bit fields. What is the highest port number?",
+   "options": [
+    "1023",
+    "32767",
+    "65536",
+    "65535"
+   ],
+   "answer": 3,
+   "why": "16 bits give values 0 to 2^16 − 1 = 65535.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "networks-coa:tcp-udp",
+   "type": "mcq",
+   "q": "Which service does UDP NOT provide?",
+   "options": [
+    "Congestion control",
+    "A checksum",
+    "Port-based delivery to processes",
+    "Connectionless sending"
+   ],
+   "answer": 0,
+   "why": "UDP adds only ports and a checksum to IP; congestion control is left to the application.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "networks-coa:tcp-udp",
+   "type": "mcq",
+   "q": "A TCP connection without window scaling has a 65,535-byte receive window and a 20 ms round-trip time. Ignoring other limits, what is its maximum throughput?",
+   "options": [
+    "About 26.2 Mbps",
+    "About 52.4 Mbps",
+    "About 3.3 Mbps",
+    "About 6.6 Mbps"
+   ],
+   "answer": 0,
+   "why": "At most one window is sent per round trip: 65,535 × 8 bits / 0.02 s ≈ 26.2 Mbps.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "networks-coa:tcp-udp",
+   "type": "mcq",
+   "q": "During normal TCP connection close, which side enters the TIME_WAIT state?",
+   "options": [
+    "The side that received the first FIN",
+    "Both sides, at the same time",
+    "Neither: TIME_WAIT is only used after a reset",
+    "The side that sent the first FIN"
+   ],
+   "answer": 3,
+   "why": "The active closer waits 2 × MSL after its final ACK so a lost ACK can be resent and old segments expire.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "networks-coa:ip-addressing",
+   "type": "mcq",
+   "q": "Which class does the classful address 172.20.5.1 belong to?",
+   "options": [
+    "Class A",
+    "Class B",
+    "Class C",
+    "Class D"
+   ],
+   "answer": 1,
+   "why": "Class B covers first octets 128 to 191.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "networks-coa:ip-addressing",
+   "type": "mcq",
+   "q": "Which of these is a private IPv4 address?",
+   "options": [
+    "11.0.0.1",
+    "192.168.10.5",
+    "172.32.1.1",
+    "192.169.1.1"
+   ],
+   "answer": 1,
+   "why": "The private blocks are 10.0.0.0/8, 172.16.0.0/12 (172.16–172.31) and 192.168.0.0/16.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "networks-coa:ip-addressing",
+   "type": "mcq",
+   "q": "How many bits are there in an IPv4 address?",
+   "options": [
+    "32",
+    "48",
+    "64",
+    "128"
+   ],
+   "answer": 0,
+   "why": "IPv4 uses 32 bits written as four octets; MAC addresses are 48 bits and IPv6 128.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 20
+  },
+  {
+   "topic": "networks-coa:ip-addressing",
+   "type": "mcq",
+   "q": "Which address block is reserved for loopback?",
+   "options": [
+    "224.0.0.0/4",
+    "127.0.0.0/8",
+    "10.0.0.0/8",
+    "169.254.0.0/16"
+   ],
+   "answer": 1,
+   "why": "Packets to 127.x.x.x never leave the host; 169.254/16 is link-local and 224/4 is multicast.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "networks-coa:ip-addressing",
+   "type": "mcq",
+   "q": "How many usable host addresses does a /26 subnet provide?",
+   "options": [
+    "64",
+    "126",
+    "30",
+    "62"
+   ],
+   "answer": 3,
+   "why": "A /26 leaves 6 host bits: 2^6 − 2 = 62 after removing the network and broadcast addresses.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "networks-coa:ip-addressing",
+   "type": "mcq",
+   "q": "What is the network address of host 192.168.5.130/27?",
+   "options": [
+    "192.168.5.160",
+    "192.168.5.130",
+    "192.168.5.96",
+    "192.168.5.128"
+   ],
+   "answer": 3,
+   "why": "A /27 uses blocks of 32 in the last octet; 130 falls in the block starting at 128.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "networks-coa:ip-addressing",
+   "type": "mcq",
+   "q": "What is the broadcast address of the subnet containing 10.1.1.70/28?",
+   "options": [
+    "10.1.1.64",
+    "10.1.1.127",
+    "10.1.1.79",
+    "10.1.1.71"
+   ],
+   "answer": 2,
+   "why": "Blocks of 16: 70 lies in 64–79, so the broadcast is the last address, 10.1.1.79.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "networks-coa:ip-addressing",
+   "type": "mcq",
+   "q": "Which subnet mask corresponds to the prefix /21?",
+   "options": [
+    "255.255.240.0",
+    "255.255.255.248",
+    "255.255.248.0",
+    "255.255.252.0"
+   ],
+   "answer": 2,
+   "why": "21 bits = 8 + 8 + 5 ones; 11111000 in the third octet is 248.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "networks-coa:ip-addressing",
+   "type": "mcq",
+   "q": "A /24 network must be split into at least 6 equal subnets, each with at least 25 usable hosts. Which prefix works?",
+   "options": [
+    "/27",
+    "/25",
+    "/26",
+    "/28"
+   ],
+   "answer": 0,
+   "why": "/27 gives 8 subnets of 30 usable hosts. /26 gives only 4 subnets and /28 only 14 hosts each.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "networks-coa:ip-addressing",
+   "type": "mcq",
+   "q": "What is the last usable host address in 172.16.32.0/19?",
+   "options": [
+    "172.16.63.254",
+    "172.16.63.255",
+    "172.16.47.254",
+    "172.16.32.254"
+   ],
+   "answer": 0,
+   "why": "A /19 spans 32 values in the third octet, 32 to 63, so the broadcast is 172.16.63.255 and the last host one below it.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "engineering:oop-pillars",
+   "type": "mcq",
+   "q": "Which OOP principle bundles data with the methods that use it and restricts direct outside access?",
+   "options": [
+    "Inheritance",
+    "Polymorphism",
+    "Encapsulation",
+    "Abstraction"
+   ],
+   "answer": 2,
+   "why": "Fields are kept private and changed only through the class's methods.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "engineering:oop-pillars",
+   "type": "mcq",
+   "q": "Which relationship does inheritance model?",
+   "options": [
+    "\"Uses-a\"",
+    "\"Part-of\"",
+    "\"Has-a\"",
+    "\"Is-a\""
+   ],
+   "answer": 3,
+   "why": "A subclass is a specialised kind of its superclass; \"has-a\" is composition.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "engineering:oop-pillars",
+   "type": "mcq",
+   "q": "Method overloading (same name, different parameter lists in one class) is an example of …",
+   "options": [
+    "compile-time polymorphism",
+    "multiple inheritance",
+    "encapsulation",
+    "run-time polymorphism"
+   ],
+   "answer": 0,
+   "why": "The compiler chooses the version from the argument types at the call site.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 30
+  },
+  {
+   "topic": "engineering:oop-pillars",
+   "type": "mcq",
+   "q": "What does abstraction mean in OOP?",
+   "options": [
+    "Giving several methods the same name",
+    "Storing objects in a database",
+    "Copying fields from a parent class",
+    "Exposing what an object does while hiding how it does it"
+   ],
+   "answer": 3,
+   "why": "Callers use an interface without depending on implementation details.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "engineering:oop-pillars",
+   "type": "mcq",
+   "q": "Which mechanism makes method overriding a form of run-time polymorphism?",
+   "options": [
+    "Copying the method into every subclass",
+    "Choosing the method from the reference's declared type",
+    "Dynamic dispatch on the object's actual type",
+    "Matching the number of arguments at compile time"
+   ],
+   "answer": 2,
+   "why": "The call is resolved when the program runs, using the class of the object the reference points to.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "engineering:oop-pillars",
+   "type": "mcq",
+   "q": "A Car object holds an Engine object it creates and controls. Which relationship is this?",
+   "options": [
+    "Inheritance (\"is-a\")",
+    "Composition (\"has-a\")",
+    "Multiple inheritance",
+    "Overloading"
+   ],
+   "answer": 1,
+   "why": "The Car owns an Engine as a part; a Car is not a kind of Engine.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "engineering:oop-pillars",
+   "type": "mcq",
+   "q": "Which statement about an abstract class is true?",
+   "options": [
+    "It cannot have constructors",
+    "All of its methods must be abstract",
+    "It cannot be used as a reference type",
+    "It cannot be instantiated directly"
+   ],
+   "answer": 3,
+   "why": "It may mix concrete and abstract methods and have constructors; only subclasses that implement the abstract parts can be instantiated.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "engineering:oop-pillars",
+   "type": "mcq",
+   "q": "In the common OOP sense, which access level lets a member be used by subclasses while hiding it from unrelated classes?",
+   "options": [
+    "Protected",
+    "Private",
+    "Public",
+    "Static"
+   ],
+   "answer": 0,
+   "why": "Private hides it from subclasses too, public exposes it to everyone, and static is not an access level.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "engineering:oop-pillars",
+   "type": "mcq",
+   "q": "Assuming methods are overridable (virtual) by default, what does this pseudocode print?",
+   "options": [
+    "A",
+    "B",
+    "Compile error",
+    "AB"
+   ],
+   "answer": 1,
+   "why": "ref has declared type A but points to a B object, so dynamic dispatch runs B's show().",
+   "level": "hard",
+   "style": "output",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 60,
+   "code": "class A        { show() { print(\"A\") } }\nclass B extends A { show() { print(\"B\") } }\n\nA ref = new B()\nref.show()"
+  },
+  {
+   "topic": "engineering:oop-pillars",
+   "type": "mcq",
+   "q": "Classes B and C both inherit from A and override its method m(). Class D inherits from both B and C. What is this ambiguity called?",
+   "options": [
+    "The fragile base class problem",
+    "Method hiding",
+    "The diamond problem",
+    "Object slicing"
+   ],
+   "answer": 2,
+   "why": "D has two paths to A, so it is unclear which m() it inherits; languages resolve it with rules such as virtual inheritance or forbidding multiple class inheritance.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "seconds": 60
+  }
+ ]
+}

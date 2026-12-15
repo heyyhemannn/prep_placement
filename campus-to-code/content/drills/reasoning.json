@@ -1,0 +1,4463 @@
+{
+ "file": "reasoning",
+ "drills": [
+  {
+   "topic": "reasoning-verbal:number-letter-series",
+   "type": "mcq",
+   "q": "Find the next term: 6, 11, 21, 36, 56, ?",
+   "options": [
+    "76",
+    "81",
+    "91",
+    "86"
+   ],
+   "answer": 1,
+   "why": "The differences are 5, 10, 15, 20, so the next difference is 25: 56 + 25 = 81.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:number-letter-series",
+   "type": "mcq",
+   "q": "Find the next term: 3, 8, 18, 38, 78, ?",
+   "options": [
+    "158",
+    "160",
+    "156",
+    "148"
+   ],
+   "answer": 0,
+   "why": "Each term is double the previous plus 2: 78 x 2 + 2 = 158.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:number-letter-series",
+   "type": "mcq",
+   "q": "Find the next term: 2, 3, 5, 7, 11, 13, ?",
+   "options": [
+    "17",
+    "15",
+    "16",
+    "19"
+   ],
+   "answer": 0,
+   "why": "These are consecutive prime numbers; the prime after 13 is 17 (15 = 3 x 5 is not prime).",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:number-letter-series",
+   "type": "mcq",
+   "q": "Find the next term: 1, 8, 27, 64, 125, ?",
+   "options": [
+    "256",
+    "216",
+    "225",
+    "196"
+   ],
+   "answer": 1,
+   "why": "The terms are cubes 1^3 to 5^3, so the next is 6^3 = 216.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:number-letter-series",
+   "type": "mcq",
+   "q": "Find the next letter: B, E, H, K, N, ?",
+   "options": [
+    "Q",
+    "P",
+    "R",
+    "O"
+   ],
+   "answer": 0,
+   "why": "Positions 2, 5, 8, 11, 14 rise by 3, so the next is 17 = Q.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:number-letter-series",
+   "type": "mcq",
+   "q": "Find the next letter: Z, W, T, Q, N, ?",
+   "options": [
+    "J",
+    "M",
+    "L",
+    "K"
+   ],
+   "answer": 3,
+   "why": "Positions 26, 23, 20, 17, 14 fall by 3, so the next is 11 = K.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:number-letter-series",
+   "type": "mcq",
+   "q": "Find the next term: 5, 10, 8, 16, 14, 28, ?",
+   "options": [
+    "30",
+    "26",
+    "24",
+    "56"
+   ],
+   "answer": 1,
+   "why": "The steps alternate x2 and -2: 28 - 2 = 26.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:number-letter-series",
+   "type": "mcq",
+   "q": "Find the next pair: AB, DE, GH, JK, ?",
+   "options": [
+    "NO",
+    "LM",
+    "MO",
+    "MN"
+   ],
+   "answer": 3,
+   "why": "Each pair is two consecutive letters and the pairs start 3 apart: A, D, G, J, then M, giving MN.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:number-letter-series",
+   "type": "mcq",
+   "q": "Find the next term: 4, 6, 12, 14, 28, 30, ?",
+   "options": [
+    "60",
+    "58",
+    "32",
+    "62"
+   ],
+   "answer": 0,
+   "why": "The steps alternate +2 and x2: 30 x 2 = 60.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:number-letter-series",
+   "type": "mcq",
+   "q": "Find the next term: 1, 2, 6, 24, 120, ?",
+   "options": [
+    "240",
+    "840",
+    "600",
+    "720"
+   ],
+   "answer": 3,
+   "why": "Each term is the previous one multiplied by 2, 3, 4, 5 and then 6: 120 x 6 = 720 (these are factorials).",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:number-letter-series",
+   "type": "mcq",
+   "q": "Find the next term: 0, 6, 24, 60, 120, ?",
+   "options": [
+    "216",
+    "180",
+    "210",
+    "200"
+   ],
+   "answer": 2,
+   "why": "Each term is n^3 - n: 1-1, 8-2, 27-3, 64-4, 125-5, so the next is 216 - 6 = 210.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:number-letter-series",
+   "type": "mcq",
+   "q": "Which term is wrong in the series? 3, 5, 9, 17, 33, 66, 129",
+   "options": [
+    "17",
+    "33",
+    "66",
+    "129"
+   ],
+   "answer": 2,
+   "why": "Each term is double the previous minus 1: 3, 5, 9, 17, 33, 65, 129. The sixth term should be 65, not 66.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:number-letter-series",
+   "type": "mcq",
+   "q": "Find the next group: DKR, FMT, HOV, ?",
+   "options": [
+    "KRY",
+    "JPX",
+    "JQX",
+    "IQW"
+   ],
+   "answer": 2,
+   "why": "Every letter moves forward by 2 from one group to the next: D-F-H-J, K-M-O-Q, R-T-V-X.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:number-letter-series",
+   "type": "mcq",
+   "q": "Find the next term: 2, 12, 36, 80, 150, ?",
+   "options": [
+    "256",
+    "252",
+    "222",
+    "242"
+   ],
+   "answer": 1,
+   "why": "Each term is n^3 + n^2: 1+1, 8+4, 27+9, 64+16, 125+25, so the next is 216 + 36 = 252.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:number-letter-series",
+   "type": "mcq",
+   "q": "Find the next letter: A, B, D, G, K, ?",
+   "options": [
+    "N",
+    "Q",
+    "O",
+    "P"
+   ],
+   "answer": 3,
+   "why": "Positions 1, 2, 4, 7, 11 have differences 1, 2, 3, 4, so the next difference is 5: 11 + 5 = 16 = P.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:number-letter-series",
+   "type": "mcq",
+   "q": "Find the next term: Z1, X4, V9, T16, ?",
+   "options": [
+    "R25",
+    "S25",
+    "R24",
+    "Q25"
+   ],
+   "answer": 0,
+   "why": "Letters move back by 2 (Z, X, V, T, R) and the numbers are squares 1, 4, 9, 16, 25.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:number-letter-series",
+   "type": "mcq",
+   "q": "Find the next term: 6, 7, 16, 41, 90, ?",
+   "options": [
+    "155",
+    "163",
+    "171",
+    "181"
+   ],
+   "answer": 2,
+   "why": "The differences 1, 9, 25, 49 are squares of the odd numbers 1, 3, 5, 7. The next difference is 9^2 = 81: 90 + 81 = 171.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 100
+  },
+  {
+   "topic": "reasoning-verbal:number-letter-series",
+   "type": "mcq",
+   "q": "Find the next term: 3, 4, 10, 33, 136, ?",
+   "options": [
+    "680",
+    "681",
+    "816",
+    "685"
+   ],
+   "answer": 3,
+   "why": "The rule is x1 + 1, x2 + 2, x3 + 3, x4 + 4, so the next step is x5 + 5: 136 x 5 + 5 = 685.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 110
+  },
+  {
+   "topic": "reasoning-verbal:number-letter-series",
+   "type": "mcq",
+   "q": "Find the next term: 2, 3, 11, 38, 102, ?",
+   "options": [
+    "202",
+    "227",
+    "214",
+    "229"
+   ],
+   "answer": 1,
+   "why": "The differences 1, 8, 27, 64 are cubes, so the next difference is 5^3 = 125: 102 + 125 = 227.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 100
+  },
+  {
+   "topic": "reasoning-verbal:number-letter-series",
+   "type": "mcq",
+   "q": "Find the next group: BZC, DXF, GUJ, KQO, ?",
+   "options": [
+    "PMU",
+    "OLU",
+    "PLU",
+    "PLT"
+   ],
+   "answer": 2,
+   "why": "First letters rise by 2, 3, 4 (next +5: K to P), middle letters fall by 2, 3, 4 (next -5: Q to L) and last letters rise by 3, 4, 5 (next +6: O to U).",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "tcs-advanced"
+   ],
+   "seconds": 130
+  },
+  {
+   "topic": "reasoning-verbal:coding-decoding",
+   "type": "mcq",
+   "q": "If LAMP is coded as NCOR, how is DUSK coded?",
+   "options": [
+    "FVUM",
+    "EWUM",
+    "FWUM",
+    "FWTM"
+   ],
+   "answer": 2,
+   "why": "Each letter moves forward by 2: D-F, U-W, S-U, K-M, giving FWUM.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:coding-decoding",
+   "type": "mcq",
+   "q": "If HOUSE is coded as GNTRD, how is CLOUD coded?",
+   "options": [
+    "BKNTD",
+    "BKOTC",
+    "DMPVE",
+    "BKNTC"
+   ],
+   "answer": 3,
+   "why": "Each letter moves back by 1: C-B, L-K, O-N, U-T, D-C, giving BKNTC.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:coding-decoding",
+   "type": "mcq",
+   "q": "If CAB = 6 and BED = 11, what is DEAF?",
+   "options": [
+    "15",
+    "17",
+    "14",
+    "16"
+   ],
+   "answer": 3,
+   "why": "The code is the sum of letter positions (C3 + A1 + B2 = 6). D4 + E5 + A1 + F6 = 16.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:coding-decoding",
+   "type": "mcq",
+   "q": "If BAG is coded as 3-2-8, how is CAGE coded?",
+   "options": [
+    "4-3-8-6",
+    "4-2-8-6",
+    "4-2-8-5",
+    "3-1-7-5"
+   ],
+   "answer": 1,
+   "why": "Each letter becomes its alphabet position plus 1: C4, A2, G8, E6, giving 4-2-8-6.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:coding-decoding",
+   "type": "mcq",
+   "q": "In a code language, \"red apple sweet\" is \"ko pi la\", \"sweet mango ripe\" is \"la mu tes\" and \"ripe red cherry\" is \"tes ko zan\". What is the code for \"apple\"?",
+   "options": [
+    "la",
+    "zan",
+    "ko",
+    "pi"
+   ],
+   "answer": 3,
+   "why": "red = ko (sentences 1 and 3) and sweet = la (sentences 1 and 2), so the remaining code in sentence 1, pi, means apple.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:coding-decoding",
+   "type": "mcq",
+   "q": "If table is called chair, chair is called bed, bed is called window and window is called door, on what do you sleep?",
+   "options": [
+    "window",
+    "door",
+    "chair",
+    "bed"
+   ],
+   "answer": 0,
+   "why": "You sleep on a bed, and in this language a bed is called window.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "reasoning-verbal:coding-decoding",
+   "type": "mcq",
+   "q": "If CAT is coded as FDW, how is DOG coded?",
+   "options": [
+    "FQJ",
+    "GRH",
+    "GRJ",
+    "GQJ"
+   ],
+   "answer": 2,
+   "why": "Each letter moves forward by 3: D-G, O-R, G-J, giving GRJ.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:coding-decoding",
+   "type": "mcq",
+   "q": "If A = 26, B = 25, C = 24 and so on until Z = 1, how is JOB written?",
+   "options": [
+    "17-12-25",
+    "17-11-25",
+    "10-15-2",
+    "16-12-24"
+   ],
+   "answer": 0,
+   "why": "Reverse positions are 27 minus the normal position: J = 27 - 10 = 17, O = 27 - 15 = 12, B = 27 - 2 = 25.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:coding-decoding",
+   "type": "mcq",
+   "q": "If TIGER is coded as VGICT, how is HORSE coded?",
+   "options": [
+    "JMTQF",
+    "GMTQG",
+    "JMTQG",
+    "JQTUG"
+   ],
+   "answer": 2,
+   "why": "The letters move +2, -2, +2, -2, +2 in turn: H-J, O-M, R-T, S-Q, E-G.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:coding-decoding",
+   "type": "mcq",
+   "q": "If BREAD is coded as EBFSC, how is CREAM coded?",
+   "options": [
+    "NBFSC",
+    "NBFSD",
+    "DSFBN",
+    "NBFDS"
+   ],
+   "answer": 1,
+   "why": "The word is reversed (DAERB) and each letter moves forward by 1 (EBFSC). CREAM reversed is MAERC, which becomes NBFSD.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:coding-decoding",
+   "type": "mcq",
+   "q": "If ORANGE is coded as AROEGN, how is PLAYER coded?",
+   "options": [
+    "REYALP",
+    "ALPYER",
+    "LAPERY",
+    "ALPREY"
+   ],
+   "answer": 3,
+   "why": "Each half of the word is written backwards: ORA-NGE becomes ARO-EGN, so PLA-YER becomes ALP-REY.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:coding-decoding",
+   "type": "mcq",
+   "q": "If BAT = 69 and DOG = 78, what is CUP?",
+   "options": [
+    "40",
+    "120",
+    "123",
+    "117"
+   ],
+   "answer": 1,
+   "why": "The code is the sum of letter positions times the number of letters: BAT = (2+1+20) x 3 = 69. CUP = (3+21+16) x 3 = 120.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:coding-decoding",
+   "type": "mcq",
+   "q": "In a code language, \"bright stars shine\" is \"ta mo ri\", \"stars guide sailors\" is \"ri ne pu\" and \"sailors love bright skies\" is \"pu ta zo ke\". What is the code for \"shine\"?",
+   "options": [
+    "mo",
+    "ri",
+    "ne",
+    "ta"
+   ],
+   "answer": 0,
+   "why": "stars = ri (sentences 1 and 2) and bright = ta (sentences 1 and 3), so shine = mo.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:coding-decoding",
+   "type": "mcq",
+   "q": "If FIRE is coded as VIRU, how is WIND coded?",
+   "options": [
+    "WMRD",
+    "DRMW",
+    "XMRD",
+    "WNRD"
+   ],
+   "answer": 0,
+   "why": "Each letter is replaced by its opposite (positions add to 27) and the result is reversed. WIND gives DRMW, reversed WMRD.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:coding-decoding",
+   "type": "mcq",
+   "q": "If ACE is coded as 1-9-25, how is BED coded?",
+   "options": [
+    "4-25-8",
+    "4-25-16",
+    "2-5-4",
+    "4-10-16"
+   ],
+   "answer": 1,
+   "why": "Each letter is replaced by the square of its position: B2 = 4, E5 = 25, D4 = 16.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:coding-decoding",
+   "type": "mcq",
+   "q": "If GOLD is coded as HQOH, how is MILK coded?",
+   "options": [
+    "NKOO",
+    "NKNO",
+    "NJMO",
+    "NKOP"
+   ],
+   "answer": 0,
+   "why": "The shifts grow +1, +2, +3, +4 from left to right: M-N, I-K, L-O, K-O, giving NKOO.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:coding-decoding",
+   "type": "mcq",
+   "q": "If CODE is coded as IGQD, how is BYTE coded?",
+   "options": [
+    "IVAC",
+    "CAWI",
+    "IWAC",
+    "IWZC"
+   ],
+   "answer": 2,
+   "why": "Each letter moves forward by its position (+1, +2, +3, +4, wrapping Z to A) and the result is reversed. BYTE gives CAWI, reversed IWAC.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 110
+  },
+  {
+   "topic": "reasoning-verbal:coding-decoding",
+   "type": "mcq",
+   "q": "Letters are coded as: P-3, K-8, E-@, M-5, A-%, R-1, T-9, I-$, D-6, U-#. Conditions, applied in order (use only the first that fits): (i) if the first letter is a vowel and the last a consonant, their codes are interchanged; (ii) if the first and last letters are both consonants, both are coded as *; (iii) if the last letter is a vowel, it takes the code of the first letter. What is the code for EKPRD?",
+   "options": [
+    "@8316",
+    "*831*",
+    "6831@",
+    "683@1"
+   ],
+   "answer": 2,
+   "why": "E is a vowel and D a consonant, so condition (i) applies: the plain code @8316 becomes 6831@ after swapping the first and last codes.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "reasoning-verbal:coding-decoding",
+   "type": "mcq",
+   "q": "In a code language, \"fast trains run late\" is \"zi mo pa ku\", \"late night trains\" is \"ku re zi\" and \"night owls run fast\" is \"re ve pa mo\". What is the code for \"run\"?",
+   "options": [
+    "pa",
+    "mo",
+    "ve",
+    "Cannot be determined"
+   ],
+   "answer": 3,
+   "why": "run and fast both appear only in sentences 1 and 3, which share the codes mo and pa, so either code could mean run. The code cannot be determined.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 100
+  },
+  {
+   "topic": "reasoning-verbal:coding-decoding",
+   "type": "mcq",
+   "q": "In a code, every vowel is replaced by the next vowel (A-E, E-I, I-O, O-U, U-A) and every consonant by the letter just before it. If PLANET is coded as OKEMIS, how is STUDIO coded?",
+   "options": [
+    "TUACOU",
+    "RSACOU",
+    "RSECOU",
+    "RSACOA"
+   ],
+   "answer": 1,
+   "why": "S-R, T-S, U-A (vowel), D-C, I-O (vowel), O-U (vowel), giving RSACOU.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 100
+  },
+  {
+   "topic": "reasoning-verbal:blood-relations",
+   "type": "mcq",
+   "q": "Pointing to a man, Leela says, \"His mother's husband is my father's only son.\" How is the man related to Leela?",
+   "options": [
+    "Cousin",
+    "Nephew",
+    "Son",
+    "Brother"
+   ],
+   "answer": 1,
+   "why": "Leela's father's only son is her brother. The man's mother's husband is the man's father, so the man is her brother's son: her nephew.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:blood-relations",
+   "type": "mcq",
+   "q": "Tarun's mother is the sister of Kiran's father. How is Kiran related to Tarun?",
+   "options": [
+    "Nephew",
+    "Brother",
+    "Uncle",
+    "Cousin"
+   ],
+   "answer": 3,
+   "why": "Tarun's mother and Kiran's father are siblings, so their children Tarun and Kiran are cousins.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "reasoning-verbal:blood-relations",
+   "type": "mcq",
+   "q": "P is the brother of Q. R is the mother of P. S is the father of R. How is Q related to S?",
+   "options": [
+    "Grandson",
+    "Granddaughter",
+    "Grandchild",
+    "Son"
+   ],
+   "answer": 2,
+   "why": "Q is a child of R (P's sibling), and R is S's daughter, so Q is S's grandchild. Q's gender is not given, so grandson or granddaughter cannot be chosen.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:blood-relations",
+   "type": "mcq",
+   "q": "Deepa's mother-in-law is the only daughter of Raghu. How is Raghu related to Deepa's husband?",
+   "options": [
+    "Maternal grandfather",
+    "Paternal grandfather",
+    "Uncle",
+    "Father"
+   ],
+   "answer": 0,
+   "why": "Deepa's mother-in-law is her husband's mother. Raghu is that mother's father, so he is the husband's maternal grandfather.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:blood-relations",
+   "type": "mcq",
+   "q": "X is Y's brother. Y is Z's daughter. W is Z's husband. How is X related to W?",
+   "options": [
+    "Son",
+    "Brother",
+    "Nephew",
+    "Son-in-law"
+   ],
+   "answer": 0,
+   "why": "Y is the daughter of Z and her husband W. X is Y's brother, so X is also their son.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:blood-relations",
+   "type": "mcq",
+   "q": "Introducing a boy, Sunita says, \"He is the son of the only brother of my husband.\" How is the boy related to Sunita?",
+   "options": [
+    "Brother-in-law",
+    "Cousin",
+    "Son",
+    "Nephew"
+   ],
+   "answer": 3,
+   "why": "The boy's father is Sunita's husband's brother, her brother-in-law, so the boy is her nephew.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:blood-relations",
+   "type": "mcq",
+   "q": "Hari's son is married to Lata. Mini is the daughter of Lata and her husband. How is Hari related to Mini?",
+   "options": [
+    "Father-in-law",
+    "Father",
+    "Grandfather",
+    "Uncle"
+   ],
+   "answer": 2,
+   "why": "Mini's father is Hari's son, so Hari is Mini's paternal grandfather.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "reasoning-verbal:blood-relations",
+   "type": "mcq",
+   "q": "Q is the wife of P. S is the only daughter of Q and P. T is the husband of S. How is T related to P?",
+   "options": [
+    "Nephew",
+    "Son-in-law",
+    "Son",
+    "Brother-in-law"
+   ],
+   "answer": 1,
+   "why": "T is married to P's daughter S, so T is P's son-in-law.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "reasoning-verbal:blood-relations",
+   "type": "mcq",
+   "q": "A # B means A is the mother of B; A $ B means A is the brother of B; A @ B means A is the husband of B; A * B means A is the daughter of B. In \"P $ Q # R @ S\", how is P related to R?",
+   "options": [
+    "Maternal uncle",
+    "Brother",
+    "Grandfather",
+    "Father"
+   ],
+   "answer": 0,
+   "why": "P is the brother of Q and Q is the mother of R, so P is R's mother's brother: maternal uncle. S is R's wife and does not affect this.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:blood-relations",
+   "type": "mcq",
+   "q": "A # B means A is the mother of B; A $ B means A is the brother of B; A @ B means A is the husband of B; A * B means A is the daughter of B. In \"J * K @ L # M\", how is J related to M?",
+   "options": [
+    "Niece",
+    "Sister",
+    "Daughter",
+    "Mother"
+   ],
+   "answer": 1,
+   "why": "J is the daughter of K, K is the husband of L, and L is the mother of M. J and M are children of the same couple, and J is female, so J is M's sister.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:blood-relations",
+   "type": "mcq",
+   "q": "Pointing to a lady, Mohan says, \"Her son is the only son of my father-in-law's only daughter.\" How is the lady related to Mohan?",
+   "options": [
+    "Wife",
+    "Mother-in-law",
+    "Sister",
+    "Sister-in-law"
+   ],
+   "answer": 0,
+   "why": "Mohan's father-in-law's only daughter is Mohan's wife. The lady's son is that woman's only son, so the lady is Mohan's wife.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 70
+  },
+  {
+   "topic": "reasoning-verbal:blood-relations",
+   "type": "mcq",
+   "q": "In a family, C is the only son of A and B. D is C's sister. E is C's wife and F is the son of C and E. How is D related to F?",
+   "options": [
+    "Mother",
+    "Aunt",
+    "Grandmother",
+    "Sister"
+   ],
+   "answer": 1,
+   "why": "D is the sister of F's father C, so D is F's paternal aunt.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 70
+  },
+  {
+   "topic": "reasoning-verbal:blood-relations",
+   "type": "mcq",
+   "q": "Anil's mother is the only daughter of Kumar's father. Kumar is a man. How is Kumar related to Anil?",
+   "options": [
+    "Father",
+    "Maternal uncle",
+    "Grandfather",
+    "Paternal uncle"
+   ],
+   "answer": 1,
+   "why": "Kumar's father's only daughter is Kumar's sister. She is Anil's mother, so Kumar is Anil's maternal uncle.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:blood-relations",
+   "type": "mcq",
+   "q": "A + B means A is the son of B; A - B means A is the wife of B; A x B means A is the brother of B; A / B means A is the mother of B. In \"M x N + O - P\", how is M related to P?",
+   "options": [
+    "Grandson",
+    "Nephew",
+    "Brother",
+    "Son"
+   ],
+   "answer": 3,
+   "why": "N is the son of O, and O is the wife of P, so N is P's son. M is N's brother, so M is also P's son.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:blood-relations",
+   "type": "mcq",
+   "q": "K is L's brother. M is L's mother. N is M's father. O is N's wife. How is K related to O?",
+   "options": [
+    "Son-in-law",
+    "Son",
+    "Nephew",
+    "Grandson"
+   ],
+   "answer": 3,
+   "why": "K is a son of M (L's sibling), and M is the daughter of N and his wife O, so K is O's grandson.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:blood-relations",
+   "type": "mcq",
+   "q": "Looking at a portrait, a woman says, \"He is the father of my brother's only sister's son.\" How is the man in the portrait related to the woman?",
+   "options": [
+    "Father-in-law",
+    "Brother",
+    "Husband",
+    "Father"
+   ],
+   "answer": 2,
+   "why": "Her brother's only sister is the woman herself. The father of her son is her husband.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 70
+  },
+  {
+   "topic": "reasoning-verbal:blood-relations",
+   "type": "mcq",
+   "q": "In a family of seven, P and Q are a married couple with exactly one son and one daughter. T is the daughter-in-law of Q and U is the son-in-law of P. V is the grandson of Q and the nephew of S, who is P's daughter. How is U related to V?",
+   "options": [
+    "Uncle",
+    "Father",
+    "Cousin",
+    "Grandfather"
+   ],
+   "answer": 0,
+   "why": "U is married to S, the only daughter. V is the nephew of S and a grandchild, so V is the son of P's son and T. U is the husband of V's paternal aunt, so U is V's uncle.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "reasoning-verbal:blood-relations",
+   "type": "mcq",
+   "q": "A @ B means A is the father of B; A # B means A is the sister of B; A $ B means A is the wife of B; A % B means A is the son of B. Which expression shows that K is the niece of N?",
+   "options": [
+    "K # X % Y $ N",
+    "N @ Y # K",
+    "K # X % Y # N",
+    "K % Y # N"
+   ],
+   "answer": 2,
+   "why": "K # X % Y # N: K is the sister of X, X is the son of Y, so K is Y's daughter; Y is the sister of N, so K is N's niece. The others make K a daughter, a nephew and a child of N.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "reasoning-verbal:blood-relations",
+   "type": "mcq",
+   "q": "Pointing to a boy, Divya says, \"He is the only grandson of my mother's only daughter-in-law's father-in-law.\" How is the boy related to Divya?",
+   "options": [
+    "Son",
+    "Nephew",
+    "Brother",
+    "Cannot be determined"
+   ],
+   "answer": 3,
+   "why": "The daughter-in-law is the wife of Divya's brother, and her father-in-law is Divya's father. The boy is his only grandson, but he could be Divya's son or her brother's son, so the relation cannot be determined.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "reasoning-verbal:blood-relations",
+   "type": "mcq",
+   "q": "A & B means A is the brother of B; A % B means A is the father of B; A $ B means A is the wife of B; A # B means A is the daughter of B. In \"W # X $ Y & Z % V\", how is W related to V?",
+   "options": [
+    "Sister",
+    "Aunt",
+    "Cousin",
+    "Niece"
+   ],
+   "answer": 2,
+   "why": "W is the daughter of X, who is Y's wife, so W is Y's daughter. Y is the brother of Z and Z is V's father, so W and V are cousins.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "reasoning-verbal:directions",
+   "type": "mcq",
+   "q": "Sita walks 6 km east, turns left and walks 8 km. How far is she from her starting point?",
+   "options": [
+    "8 km",
+    "14 km",
+    "12 km",
+    "10 km"
+   ],
+   "answer": 3,
+   "why": "She ends 6 km east and 8 km north of the start, so the distance is sqrt(6^2 + 8^2) = 10 km.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:directions",
+   "type": "mcq",
+   "q": "Rahul is facing west. He turns right, then right again, then left. Which direction is he facing now?",
+   "options": [
+    "East",
+    "West",
+    "North",
+    "South"
+   ],
+   "answer": 2,
+   "why": "West, right gives north, right again gives east, then left gives north.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "reasoning-verbal:directions",
+   "type": "mcq",
+   "q": "From his home, Amit drives 15 km north, turns left and drives 9 km, then turns left and drives 15 km. Where is he now with respect to his home?",
+   "options": [
+    "24 km north-west",
+    "9 km west",
+    "9 km east",
+    "15 km west"
+   ],
+   "answer": 1,
+   "why": "The north and south legs cancel, leaving only the 9 km drive to the west.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:directions",
+   "type": "mcq",
+   "q": "A man facing north-east turns 135 degrees clockwise. Which direction is he facing now?",
+   "options": [
+    "East",
+    "South",
+    "South-east",
+    "South-west"
+   ],
+   "answer": 1,
+   "why": "North-east is 45 degrees; 45 + 135 = 180 degrees, which is south.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 45
+  },
+  {
+   "topic": "reasoning-verbal:directions",
+   "type": "mcq",
+   "q": "Just before sunset, Priya stands so that her shadow falls exactly to her right. Which direction is she facing?",
+   "options": [
+    "South",
+    "East",
+    "North",
+    "West"
+   ],
+   "answer": 2,
+   "why": "In the evening the sun is in the west, so shadows point east. If east is on her right, she is facing north.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 45
+  },
+  {
+   "topic": "reasoning-verbal:directions",
+   "type": "mcq",
+   "q": "Village P is 4 km south of village Q, and village R is 4 km east of Q. In which direction is R from P?",
+   "options": [
+    "East",
+    "North-east",
+    "North-west",
+    "South-east"
+   ],
+   "answer": 1,
+   "why": "With Q at (0,0), P is (0,-4) and R is (4,0). From P, R is 4 km east and 4 km north, so it is north-east.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:directions",
+   "type": "mcq",
+   "q": "Ken walks 7 m west, turns left and walks 5 m, then turns left again and walks 7 m. Where is he from his starting point?",
+   "options": [
+    "5 m north",
+    "12 m west",
+    "7 m south",
+    "5 m south"
+   ],
+   "answer": 3,
+   "why": "West, then left is south, then left is east. The east and west legs cancel, leaving him 5 m south.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:directions",
+   "type": "mcq",
+   "q": "A clock lies on a table so that at 3 o'clock its minute hand points north. In which direction does the hour hand point at that moment?",
+   "options": [
+    "North-east",
+    "South",
+    "East",
+    "West"
+   ],
+   "answer": 2,
+   "why": "The minute hand points to 12, which faces north, so 3 on the dial faces east, and the hour hand points to 3.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:directions",
+   "type": "mcq",
+   "q": "Ramesh walks 10 m south, turns right and walks 12 m, turns right and walks 22 m, then turns left and walks 4 m. How far and in which direction is he from his starting point?",
+   "options": [
+    "28 m north-west",
+    "20 m south-west",
+    "16 m north-west",
+    "20 m north-west"
+   ],
+   "answer": 3,
+   "why": "He ends at 16 m west and 12 m north of the start. The distance is sqrt(16^2 + 12^2) = 20 m, to the north-west.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:directions",
+   "type": "mcq",
+   "q": "Ana and Ben start from the same point. Ana walks 9 km north and then 12 km east. Ben walks 3 km south and then 4 km west. How far apart are they now?",
+   "options": [
+    "20 km",
+    "25 km",
+    "15 km",
+    "28 km"
+   ],
+   "answer": 0,
+   "why": "Ana is at (12, 9) and Ben at (-4, -3). The gaps are 16 km and 12 km, so the distance is sqrt(16^2 + 12^2) = 20 km.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:directions",
+   "type": "mcq",
+   "q": "A person facing south turns 45 degrees anticlockwise, then 180 degrees clockwise, then 90 degrees anticlockwise. Which direction is the person facing now?",
+   "options": [
+    "North-west",
+    "South-west",
+    "North-east",
+    "South-east"
+   ],
+   "answer": 1,
+   "why": "South is 180 degrees: 180 - 45 + 180 - 90 = 225 degrees, which is south-west.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:directions",
+   "type": "mcq",
+   "q": "Neha walks 3 km east, turns left and walks 4 km, turns left and walks 6 km, then turns left and walks 4 km. Where is she now with respect to her starting point?",
+   "options": [
+    "6 km west",
+    "3 km west",
+    "5 km north-west",
+    "3 km east"
+   ],
+   "answer": 1,
+   "why": "Coordinates: (3,0), (3,4), (-3,4), (-3,0). She is 3 km west of the start.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:directions",
+   "type": "mcq",
+   "q": "Point A is 8 m north of point B. Point C is 6 m east of B. How far and in which direction is C from A?",
+   "options": [
+    "10 m south-east",
+    "14 m south-east",
+    "10 m south-west",
+    "10 m north-east"
+   ],
+   "answer": 0,
+   "why": "From A, C is 6 m east and 8 m south, so it is sqrt(36 + 64) = 10 m to the south-east.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:directions",
+   "type": "mcq",
+   "q": "Raju walks 20 m north, turns left and walks 10 m, turns left and walks 20 m, then turns right and walks 25 m. How far and in which direction is he from his starting point?",
+   "options": [
+    "25 m south-west",
+    "35 m east",
+    "35 m west",
+    "15 m west"
+   ],
+   "answer": 2,
+   "why": "North 20, west 10, south 20 brings him 10 m west of the start; facing south, a right turn points west, so 25 more metres make 35 m west.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 70
+  },
+  {
+   "topic": "reasoning-verbal:directions",
+   "type": "mcq",
+   "q": "One morning Vijay and Ravi stand face to face talking. Vijay's shadow falls exactly to his right. Which direction is Ravi facing?",
+   "options": [
+    "North",
+    "East",
+    "West",
+    "South"
+   ],
+   "answer": 0,
+   "why": "Morning shadows point west. West on Vijay's right means Vijay faces south, so Ravi, facing him, faces north.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 70
+  },
+  {
+   "topic": "reasoning-verbal:directions",
+   "type": "mcq",
+   "q": "Mohan walks 30 m north, turns right and walks 40 m, turns right and walks 30 m, then turns left and walks 20 m. How far and in which direction is he from his starting point?",
+   "options": [
+    "60 m east",
+    "40 m east",
+    "60 m west",
+    "50 m north-east"
+   ],
+   "answer": 0,
+   "why": "North 30, east 40, south 30 brings him 40 m east; facing south, a left turn points east, so 20 more metres make 60 m east.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 70
+  },
+  {
+   "topic": "reasoning-verbal:directions",
+   "type": "mcq",
+   "q": "A robot starts at point O facing north. It moves 1 m, turns right and moves 2 m, turns right and moves 3 m, and keeps turning right each time while increasing the distance by 1 m, until it has moved 6 m in its sixth leg. How far is it from O?",
+   "options": [
+    "6 m",
+    "4 m",
+    "5 m",
+    "7 m"
+   ],
+   "answer": 2,
+   "why": "The legs go N1, E2, S3, W4, N5, E6, ending at (4, 3) from O. The distance is sqrt(16 + 9) = 5 m.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "reasoning-verbal:directions",
+   "type": "mcq",
+   "q": "Q is 12 m east of P. R is 9 m north of Q. S is 7 m south of P. T is east of S and directly south of R. How far and in which direction is R from S?",
+   "options": [
+    "20 m north-west",
+    "16 m north-east",
+    "15 m north",
+    "20 m north-east"
+   ],
+   "answer": 3,
+   "why": "With P at (0,0): R is (12, 9) and S is (0, -7). From S, R is 12 m east and 16 m north, so sqrt(144 + 256) = 20 m to the north-east. T is a distractor.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "reasoning-verbal:directions",
+   "type": "mcq",
+   "q": "A soldier facing north-west turns 90 degrees clockwise, then 135 degrees anticlockwise, then 270 degrees clockwise. Which direction is he facing now?",
+   "options": [
+    "South",
+    "North",
+    "South-east",
+    "West"
+   ],
+   "answer": 0,
+   "why": "North-west is 315 degrees: 315 + 90 - 135 + 270 = 540, and 540 - 360 = 180 degrees, which is south.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:directions",
+   "type": "mcq",
+   "q": "Two cars leave the same point. Car A goes 10 km west, turns left and goes 6 km, then turns left and goes 2 km. Car B goes 4 km east, then turns right and goes 15 km. How far and in which direction is car B from car A?",
+   "options": [
+    "12 km south-east",
+    "15 km south-west",
+    "13 km east",
+    "15 km south-east"
+   ],
+   "answer": 3,
+   "why": "Car A ends at (-8, -6) and car B at (4, -15). From A, B is 12 km east and 9 km south: sqrt(144 + 81) = 15 km to the south-east.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 130
+  },
+  {
+   "topic": "reasoning-verbal:seating-arrangements",
+   "type": "mcq",
+   "q": "Who sits at the right end of the row?",
+   "passage": "Six friends, A, B, C, D, E and F, sit in a row of six seats, all facing north. D sits at one of the extreme ends, and F sits second to the right of D. A sits between D and F. E sits immediately to the right of C. B is not an immediate neighbour of C.",
+   "options": [
+    "B",
+    "F",
+    "C",
+    "E"
+   ],
+   "answer": 0,
+   "why": "D (seat 1) and F (seat 3) put A in seat 2. C and E must be adjacent in seats 4 to 6 with B away from C, so C, E, B fill seats 4, 5, 6.",
+   "level": "easy",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:seating-arrangements",
+   "type": "mcq",
+   "q": "How many people sit between A and E?",
+   "passage": "Six friends, A, B, C, D, E and F, sit in a row of six seats, all facing north. D sits at one of the extreme ends, and F sits second to the right of D. A sits between D and F. E sits immediately to the right of C. B is not an immediate neighbour of C.",
+   "options": [
+    "3",
+    "2",
+    "1",
+    "0"
+   ],
+   "answer": 1,
+   "why": "The row is D, A, F, C, E, B. A is in seat 2 and E in seat 5, so F and C sit between them.",
+   "level": "easy",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:seating-arrangements",
+   "type": "mcq",
+   "q": "Who sits second to the left of E?",
+   "passage": "Six friends, A, B, C, D, E and F, sit in a row of six seats, all facing north. D sits at one of the extreme ends, and F sits second to the right of D. A sits between D and F. E sits immediately to the right of C. B is not an immediate neighbour of C.",
+   "options": [
+    "C",
+    "B",
+    "F",
+    "A"
+   ],
+   "answer": 2,
+   "why": "Facing north, left means lower seat numbers. E is in seat 5, so second to the left is seat 3: F.",
+   "level": "easy",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:seating-arrangements",
+   "type": "mcq",
+   "q": "Which of the following pairs sit next to each other?",
+   "passage": "Six friends, A, B, C, D, E and F, sit in a row of six seats, all facing north. D sits at one of the extreme ends, and F sits second to the right of D. A sits between D and F. E sits immediately to the right of C. B is not an immediate neighbour of C.",
+   "options": [
+    "A and F",
+    "D and C",
+    "F and E",
+    "B and C"
+   ],
+   "answer": 0,
+   "why": "The final order is D, A, F, C, E, B, so A (seat 2) and F (seat 3) are neighbours.",
+   "level": "easy",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:seating-arrangements",
+   "type": "mcq",
+   "q": "Who sits opposite R?",
+   "passage": "Six colleagues, P, Q, R, S, T and U, sit around a circular table facing the centre, equally spaced. P sits opposite Q. R sits immediately to the left of P. S is not an immediate neighbour of R. T sits second to the right of U.",
+   "options": [
+    "Q",
+    "S",
+    "U",
+    "T"
+   ],
+   "answer": 2,
+   "why": "Clockwise from P the order is P, R, T, Q, U, S. R is opposite the third seat from it, which is U.",
+   "level": "easy",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:seating-arrangements",
+   "type": "mcq",
+   "q": "Who sits immediately to the right of P?",
+   "passage": "Six colleagues, P, Q, R, S, T and U, sit around a circular table facing the centre, equally spaced. P sits opposite Q. R sits immediately to the left of P. S is not an immediate neighbour of R. T sits second to the right of U.",
+   "options": [
+    "S",
+    "U",
+    "R",
+    "T"
+   ],
+   "answer": 0,
+   "why": "Facing the centre, right is anticlockwise. Anticlockwise from P the next seat is S.",
+   "level": "easy",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:seating-arrangements",
+   "type": "mcq",
+   "q": "Who sits between T and U?",
+   "passage": "Six colleagues, P, Q, R, S, T and U, sit around a circular table facing the centre, equally spaced. P sits opposite Q. R sits immediately to the left of P. S is not an immediate neighbour of R. T sits second to the right of U.",
+   "options": [
+    "R",
+    "P",
+    "S",
+    "Q"
+   ],
+   "answer": 3,
+   "why": "T and U are in the third and fifth seats clockwise from P, and Q sits in the fourth seat between them.",
+   "level": "easy",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:seating-arrangements",
+   "type": "mcq",
+   "q": "Counting clockwise from P, how many people sit between P and T?",
+   "passage": "Six colleagues, P, Q, R, S, T and U, sit around a circular table facing the centre, equally spaced. P sits opposite Q. R sits immediately to the left of P. S is not an immediate neighbour of R. T sits second to the right of U.",
+   "options": [
+    "2",
+    "1",
+    "0",
+    "3"
+   ],
+   "answer": 1,
+   "why": "Clockwise from P the order is P, R, T, so only R sits between them in that direction.",
+   "level": "easy",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:seating-arrangements",
+   "type": "mcq",
+   "q": "Who sits opposite C?",
+   "passage": "Eight friends, A, B, C, D, E, F, G and H, sit around a circular table, equally spaced and facing the centre. A sits opposite B. C sits second to the left of A, and F sits between A and C. D sits immediately to the right of A. H sits immediately to the left of C. E is an immediate neighbour of B.",
+   "options": [
+    "H",
+    "E",
+    "G",
+    "D"
+   ],
+   "answer": 2,
+   "why": "Clockwise from A the order is A, F, C, H, B, E, G, D. C is in seat 2, so the opposite seat 6 holds G.",
+   "level": "medium",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:seating-arrangements",
+   "type": "mcq",
+   "q": "Who sits second to the right of B?",
+   "passage": "Eight friends, A, B, C, D, E, F, G and H, sit around a circular table, equally spaced and facing the centre. A sits opposite B. C sits second to the left of A, and F sits between A and C. D sits immediately to the right of A. H sits immediately to the left of C. E is an immediate neighbour of B.",
+   "options": [
+    "F",
+    "E",
+    "G",
+    "C"
+   ],
+   "answer": 3,
+   "why": "Facing the centre, right is anticlockwise. Two seats anticlockwise from B (seat 4) is seat 2, which is C.",
+   "level": "medium",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:seating-arrangements",
+   "type": "mcq",
+   "q": "Counting clockwise from E, how many people sit between E and D?",
+   "passage": "Eight friends, A, B, C, D, E, F, G and H, sit around a circular table, equally spaced and facing the centre. A sits opposite B. C sits second to the left of A, and F sits between A and C. D sits immediately to the right of A. H sits immediately to the left of C. E is an immediate neighbour of B.",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "0"
+   ],
+   "answer": 0,
+   "why": "E is in seat 5 and D in seat 7 clockwise from A, so only G sits between them in that direction.",
+   "level": "medium",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:seating-arrangements",
+   "type": "mcq",
+   "q": "Which of the following pairs sit opposite each other?",
+   "passage": "Eight friends, A, B, C, D, E, F, G and H, sit around a circular table, equally spaced and facing the centre. A sits opposite B. C sits second to the left of A, and F sits between A and C. D sits immediately to the right of A. H sits immediately to the left of C. E is an immediate neighbour of B.",
+   "options": [
+    "A and E",
+    "F and E",
+    "D and C",
+    "H and G"
+   ],
+   "answer": 1,
+   "why": "F is in seat 1 and E in seat 5, which are four seats apart in a circle of eight, so they face each other.",
+   "level": "medium",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:seating-arrangements",
+   "type": "mcq",
+   "q": "Who sits at the left end of the row?",
+   "passage": "Seven people, K, L, M, N, O, P and Q, sit in a row facing north. O sits exactly in the middle of the row, and K sits immediately to the left of O. Only one person sits between N and K, and N sits to the left of O. Q sits immediately to the right of N. L sits at one of the extreme ends, and P is an immediate neighbour of L.",
+   "options": [
+    "L",
+    "N",
+    "Q",
+    "K"
+   ],
+   "answer": 1,
+   "why": "O is in seat 4 and K in seat 3. N must be two seats from K and left of O, so N is in seat 1 with Q in seat 2. L then takes seat 7 with P in 6, leaving M in 5.",
+   "level": "medium",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:seating-arrangements",
+   "type": "mcq",
+   "q": "Who sits third to the right of N?",
+   "passage": "Seven people, K, L, M, N, O, P and Q, sit in a row facing north. O sits exactly in the middle of the row, and K sits immediately to the left of O. Only one person sits between N and K, and N sits to the left of O. Q sits immediately to the right of N. L sits at one of the extreme ends, and P is an immediate neighbour of L.",
+   "options": [
+    "K",
+    "O",
+    "Q",
+    "M"
+   ],
+   "answer": 1,
+   "why": "The row is N, Q, K, O, M, P, L. Third to the right of N (seat 1) is seat 4: O.",
+   "level": "medium",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:seating-arrangements",
+   "type": "mcq",
+   "q": "How many people sit between Q and P?",
+   "passage": "Seven people, K, L, M, N, O, P and Q, sit in a row facing north. O sits exactly in the middle of the row, and K sits immediately to the left of O. Only one person sits between N and K, and N sits to the left of O. Q sits immediately to the right of N. L sits at one of the extreme ends, and P is an immediate neighbour of L.",
+   "options": [
+    "3",
+    "1",
+    "2",
+    "4"
+   ],
+   "answer": 0,
+   "why": "Q is in seat 2 and P in seat 6, so K, O and M sit between them.",
+   "level": "medium",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:seating-arrangements",
+   "type": "mcq",
+   "q": "Who sits immediately to the left of P?",
+   "passage": "Seven people, K, L, M, N, O, P and Q, sit in a row facing north. O sits exactly in the middle of the row, and K sits immediately to the left of O. Only one person sits between N and K, and N sits to the left of O. Q sits immediately to the right of N. L sits at one of the extreme ends, and P is an immediate neighbour of L.",
+   "options": [
+    "O",
+    "L",
+    "K",
+    "M"
+   ],
+   "answer": 3,
+   "why": "P is in seat 6; facing north, the seat to its left is seat 5, where M sits.",
+   "level": "medium",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:seating-arrangements",
+   "type": "mcq",
+   "q": "Who sits immediately to the right of S?",
+   "passage": "Six people, P, Q, R, S, T and U, sit around a circular table, equally spaced. Some face the centre and some face away from it, and every person faces the opposite direction from both neighbours. P faces the centre. T sits immediately to the left of P. Q sits opposite T. R sits second to the right of Q. U is not an immediate neighbour of R.",
+   "options": [
+    "R",
+    "U",
+    "Q",
+    "P"
+   ],
+   "answer": 2,
+   "why": "Clockwise from P the seats are P, T, R, S, Q, U, and the facing alternates: P, R and Q face the centre. S faces outward, so its right is clockwise: Q.",
+   "level": "hard",
+   "style": "arrangement",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "reasoning-verbal:seating-arrangements",
+   "type": "mcq",
+   "q": "Who sits second to the left of U?",
+   "passage": "Six people, P, Q, R, S, T and U, sit around a circular table, equally spaced. Some face the centre and some face away from it, and every person faces the opposite direction from both neighbours. P faces the centre. T sits immediately to the left of P. Q sits opposite T. R sits second to the right of Q. U is not an immediate neighbour of R.",
+   "options": [
+    "P",
+    "T",
+    "S",
+    "Q"
+   ],
+   "answer": 2,
+   "why": "U faces away from the centre, so its left is anticlockwise. Two seats anticlockwise from U (seat 5) is seat 3: S.",
+   "level": "hard",
+   "style": "arrangement",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "reasoning-verbal:seating-arrangements",
+   "type": "mcq",
+   "q": "Which of the following people faces the centre?",
+   "passage": "Six people, P, Q, R, S, T and U, sit around a circular table, equally spaced. Some face the centre and some face away from it, and every person faces the opposite direction from both neighbours. P faces the centre. T sits immediately to the left of P. Q sits opposite T. R sits second to the right of Q. U is not an immediate neighbour of R.",
+   "options": [
+    "T",
+    "U",
+    "S",
+    "R"
+   ],
+   "answer": 3,
+   "why": "Facing alternates around the table starting with P facing the centre, so P, R and Q face the centre while T, S and U face away.",
+   "level": "hard",
+   "style": "arrangement",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "reasoning-verbal:seating-arrangements",
+   "type": "mcq",
+   "q": "Who sits opposite R?",
+   "passage": "Six people, P, Q, R, S, T and U, sit around a circular table, equally spaced. Some face the centre and some face away from it, and every person faces the opposite direction from both neighbours. P faces the centre. T sits immediately to the left of P. Q sits opposite T. R sits second to the right of Q. U is not an immediate neighbour of R.",
+   "options": [
+    "P",
+    "S",
+    "T",
+    "U"
+   ],
+   "answer": 3,
+   "why": "R is in seat 2 clockwise from P, so the opposite seat 5 holds U.",
+   "level": "hard",
+   "style": "arrangement",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "reasoning-verbal:syllogisms",
+   "type": "mcq",
+   "q": "Statements: Some pens are pencils. All pencils are erasers. Conclusions: I. Some pens are erasers. II. Some erasers are pencils.",
+   "options": [
+    "Only I follows",
+    "Only II follows",
+    "Both I and II follow",
+    "Neither I nor II follows"
+   ],
+   "answer": 2,
+   "why": "The pens that are pencils are inside erasers, so some pens are erasers. All pencils are erasers, so some erasers are pencils. Both follow.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:syllogisms",
+   "type": "mcq",
+   "q": "Statements: All tigers are cats. No cat is a bird. Conclusions: I. No bird is a tiger. II. All cats are tigers.",
+   "options": [
+    "Only I follows",
+    "Only II follows",
+    "Both I and II follow",
+    "Neither I nor II follows"
+   ],
+   "answer": 0,
+   "why": "Tigers lie inside cats, which are separate from birds, so no bird is a tiger. \"All tigers are cats\" cannot be reversed, so II does not follow.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:syllogisms",
+   "type": "mcq",
+   "q": "Statements: Some books are novels. Some novels are stories. Conclusions: I. Some books are stories. II. Some stories are novels.",
+   "options": [
+    "Only I follows",
+    "Only II follows",
+    "Both I and II follow",
+    "Neither I nor II follows"
+   ],
+   "answer": 1,
+   "why": "Two \"some\" statements give no link between books and stories. II is just the reverse of the second statement, so only II follows.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:syllogisms",
+   "type": "mcq",
+   "q": "Statements: No chair is a sofa. Some sofas are beds. Conclusions: I. Some beds are not chairs. II. Some chairs are beds.",
+   "options": [
+    "Only I follows",
+    "Only II follows",
+    "Both I and II follow",
+    "Neither I nor II follows"
+   ],
+   "answer": 0,
+   "why": "The beds that are sofas cannot be chairs, so some beds are not chairs. Chairs and beds may or may not overlap, so II is not certain.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:syllogisms",
+   "type": "mcq",
+   "q": "Statements: All mangoes are fruits. All fruits are healthy. Conclusions: I. All healthy things are mangoes. II. Some healthy things are fruits.",
+   "options": [
+    "Only I follows",
+    "Only II follows",
+    "Both I and II follow",
+    "Neither I nor II follows"
+   ],
+   "answer": 1,
+   "why": "Fruits lie inside healthy things, so some healthy things are fruits. The reverse \"all healthy things are mangoes\" is not certain. Only II follows.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:syllogisms",
+   "type": "mcq",
+   "q": "Statements: Some cars are red. Some red things are big. Conclusions: I. Some cars are big. II. No car is big.",
+   "options": [
+    "Only I follows",
+    "Only II follows",
+    "Either I or II follows",
+    "Neither I nor II follows"
+   ],
+   "answer": 2,
+   "why": "Neither conclusion is certain on its own, but \"some cars are big\" and \"no car is big\" form a complementary pair: one of them must be true. Either I or II follows.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:syllogisms",
+   "type": "mcq",
+   "q": "Statements: All keys are locks. Some locks are doors. Conclusions: I. Some doors are keys. II. All locks are keys.",
+   "options": [
+    "Only I follows",
+    "Only II follows",
+    "Both I and II follow",
+    "Neither I nor II follows"
+   ],
+   "answer": 3,
+   "why": "The doors may overlap only the part of locks that are not keys, so I is not certain. \"All keys are locks\" cannot be reversed, so II fails too.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:syllogisms",
+   "type": "mcq",
+   "q": "Statements: No metal is wood. All iron is metal. Conclusions: I. Some wood is iron. II. All metal is iron.",
+   "options": [
+    "Only I follows",
+    "Only II follows",
+    "Both I and II follow",
+    "Neither I nor II follows"
+   ],
+   "answer": 3,
+   "why": "Iron lies inside metal, which is separate from wood, so no wood is iron and I is false. \"All iron is metal\" cannot be reversed, so II fails as well.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:syllogisms",
+   "type": "mcq",
+   "q": "Statements: All engineers are coders. Some coders are artists. No artist is a lawyer. Conclusions: I. Some lawyers are engineers. II. Some engineers are artists.",
+   "options": [
+    "Only I follows",
+    "Only II follows",
+    "Both I and II follow",
+    "Neither I nor II follows"
+   ],
+   "answer": 3,
+   "why": "Engineers and artists are both linked only to coders, and lawyers only to artists (negatively), so no definite link to engineers exists. Neither follows.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 70
+  },
+  {
+   "topic": "reasoning-verbal:syllogisms",
+   "type": "mcq",
+   "q": "Statements: Some phones are tablets. All tablets are laptops. No laptop is a watch. Conclusions: I. Some phones are not watches. II. No tablet is a watch.",
+   "options": [
+    "Only I follows",
+    "Only II follows",
+    "Both I and II follow",
+    "Neither I nor II follows"
+   ],
+   "answer": 2,
+   "why": "Tablets lie inside laptops, which never overlap watches, so no tablet is a watch. The phones that are tablets are therefore not watches. Both follow.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 70
+  },
+  {
+   "topic": "reasoning-verbal:syllogisms",
+   "type": "mcq",
+   "q": "Statements: All roses are red. Some red things are cars. All cars are fast. Conclusions: I. Some red things are fast. II. Some roses are fast.",
+   "options": [
+    "Only I follows",
+    "Only II follows",
+    "Both I and II follow",
+    "Neither I nor II follows"
+   ],
+   "answer": 0,
+   "why": "The red things that are cars are fast, so I follows. Roses connect to cars only through red things, which may be a different part, so II is not certain.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 70
+  },
+  {
+   "topic": "reasoning-verbal:syllogisms",
+   "type": "mcq",
+   "q": "Statements: No river is a lake. All lakes are ponds. Some ponds are seas. Conclusions: I. All ponds are lakes. II. Some ponds are not rivers.",
+   "options": [
+    "Only I follows",
+    "Only II follows",
+    "Both I and II follow",
+    "Neither I nor II follows"
+   ],
+   "answer": 1,
+   "why": "The ponds that are lakes cannot be rivers, so some ponds are not rivers. \"All lakes are ponds\" cannot be reversed, so I fails.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 70
+  },
+  {
+   "topic": "reasoning-verbal:syllogisms",
+   "type": "mcq",
+   "q": "Statements: Some kings are queens. All queens are rooks. Conclusions: I. All kings being rooks is a possibility. II. Some rooks are not queens.",
+   "options": [
+    "Only I follows",
+    "Only II follows",
+    "Both I and II follow",
+    "Neither I nor II follows"
+   ],
+   "answer": 0,
+   "why": "Nothing stops the whole king circle from lying inside rooks, so I is possible. Rooks may be exactly the queens, so II is not certain.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 70
+  },
+  {
+   "topic": "reasoning-verbal:syllogisms",
+   "type": "mcq",
+   "q": "Statements: All circles are shapes. No shape is a line. Conclusions: I. No line is a circle. II. All shapes being circles is a possibility.",
+   "options": [
+    "Only I follows",
+    "Only II follows",
+    "Both I and II follow",
+    "Neither I nor II follows"
+   ],
+   "answer": 2,
+   "why": "Circles sit inside shapes, which never meet lines, so no line is a circle. Circles may fill the whole shape circle, so II is a valid possibility. Both follow.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 70
+  },
+  {
+   "topic": "reasoning-verbal:syllogisms",
+   "type": "mcq",
+   "q": "Statements: Some boys are players. No player is a singer. All singers are dancers. Conclusions: I. Some boys are singers. II. All dancers are singers.",
+   "options": [
+    "Only I follows",
+    "Only II follows",
+    "Both I and II follow",
+    "Neither I nor II follows"
+   ],
+   "answer": 3,
+   "why": "Boys meet singers only through a possible overlap outside players, which is not certain. \"All singers are dancers\" cannot be reversed. Neither follows.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:syllogisms",
+   "type": "mcq",
+   "q": "Statements: All bottles are cups. Some cups are plates. Some plates are bowls. Conclusions: I. Some bowls are cups. II. Some bowls are bottles.",
+   "options": [
+    "Only I follows",
+    "Only II follows",
+    "Both I and II follow",
+    "Neither I nor II follows"
+   ],
+   "answer": 3,
+   "why": "Bowls are linked only to plates through \"some\", so they may or may not touch cups or bottles. Neither conclusion is certain.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:syllogisms",
+   "type": "mcq",
+   "q": "Statements: Some cats are dogs. No dog is a rat. All rats are mice. Conclusions: I. Some mice are not dogs. II. Some cats being rats is a possibility.",
+   "options": [
+    "Only I follows",
+    "Only II follows",
+    "Both I and II follow",
+    "Neither I nor II follows"
+   ],
+   "answer": 2,
+   "why": "Rats are mice and never dogs, so the mice that are rats are not dogs: I follows. The part of cats outside dogs may overlap rats, so II is possible. Both follow.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 100
+  },
+  {
+   "topic": "reasoning-verbal:syllogisms",
+   "type": "mcq",
+   "q": "Statements: All gold is metal. Some metal is silver. No silver is copper. Conclusions: I. Some gold is not copper. II. All metal being gold is a possibility.",
+   "options": [
+    "Only I follows",
+    "Only II follows",
+    "Both I and II follow",
+    "Neither I nor II follows"
+   ],
+   "answer": 1,
+   "why": "Gold need not touch silver, so all of it could be copper and I is not certain. Gold may fill all of metal without breaking any statement, so II is possible. Only II follows.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 110
+  },
+  {
+   "topic": "reasoning-verbal:syllogisms",
+   "type": "mcq",
+   "q": "Statements: No apple is a banana. Some bananas are cherries. All cherries are dates. Conclusions: I. All dates are bananas. II. Some dates are not apples.",
+   "options": [
+    "Only I follows",
+    "Only II follows",
+    "Both I and II follow",
+    "Neither I nor II follows"
+   ],
+   "answer": 1,
+   "why": "The bananas that are cherries are dates, and they cannot be apples, so some dates are not apples. Dates may extend beyond bananas, so I fails. Only II follows.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 100
+  },
+  {
+   "topic": "reasoning-verbal:syllogisms",
+   "type": "mcq",
+   "q": "Statements: Some pens are inks. Some inks are papers. No paper is a desk. Conclusions: I. Some inks are not desks. II. Some pens are desks.",
+   "options": [
+    "Only I follows",
+    "Only II follows",
+    "Both I and II follow",
+    "Neither I nor II follows"
+   ],
+   "answer": 0,
+   "why": "The inks that are papers can never be desks, so I follows. Pens connect to desks through no definite statement, so II is not certain.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 100
+  },
+  {
+   "topic": "reasoning-verbal:puzzles",
+   "type": "mcq",
+   "q": "Who likes mango?",
+   "passage": "Five friends, A, B, C, D and E, live on the five floors of a building, one on each floor; the ground floor is numbered 1 and the top floor 5. Each likes a different fruit: apple, banana, cherry, grape or mango. A lives on floor 3, and D lives immediately above A. B lives on the top floor. The person who likes cherry lives immediately below B. C lives on a floor below E. The person on floor 1 likes grapes. A likes neither apple nor banana, and B does not like apple.",
+   "options": [
+    "A",
+    "E",
+    "D",
+    "B"
+   ],
+   "answer": 0,
+   "why": "Floors from the bottom: C, E, A, D, B. Floor 4 (D) likes cherry and floor 1 (C) grapes. A cannot take apple or banana, so A likes mango.",
+   "level": "easy",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:puzzles",
+   "type": "mcq",
+   "q": "Which fruit does the person on floor 2 like?",
+   "passage": "Five friends, A, B, C, D and E, live on the five floors of a building, one on each floor; the ground floor is numbered 1 and the top floor 5. Each likes a different fruit: apple, banana, cherry, grape or mango. A lives on floor 3, and D lives immediately above A. B lives on the top floor. The person who likes cherry lives immediately below B. C lives on a floor below E. The person on floor 1 likes grapes. A likes neither apple nor banana, and B does not like apple.",
+   "options": [
+    "Banana",
+    "Mango",
+    "Cherry",
+    "Apple"
+   ],
+   "answer": 3,
+   "why": "E lives on floor 2. B cannot like apple, so B likes banana, leaving apple for E.",
+   "level": "easy",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:puzzles",
+   "type": "mcq",
+   "q": "Who lives immediately above the person who likes grapes?",
+   "passage": "Five friends, A, B, C, D and E, live on the five floors of a building, one on each floor; the ground floor is numbered 1 and the top floor 5. Each likes a different fruit: apple, banana, cherry, grape or mango. A lives on floor 3, and D lives immediately above A. B lives on the top floor. The person who likes cherry lives immediately below B. C lives on a floor below E. The person on floor 1 likes grapes. A likes neither apple nor banana, and B does not like apple.",
+   "options": [
+    "D",
+    "A",
+    "C",
+    "E"
+   ],
+   "answer": 3,
+   "why": "C on floor 1 likes grapes, and E lives on floor 2, just above C.",
+   "level": "easy",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:puzzles",
+   "type": "mcq",
+   "q": "How many people live between C and D?",
+   "passage": "Five friends, A, B, C, D and E, live on the five floors of a building, one on each floor; the ground floor is numbered 1 and the top floor 5. Each likes a different fruit: apple, banana, cherry, grape or mango. A lives on floor 3, and D lives immediately above A. B lives on the top floor. The person who likes cherry lives immediately below B. C lives on a floor below E. The person on floor 1 likes grapes. A likes neither apple nor banana, and B does not like apple.",
+   "options": [
+    "1",
+    "2",
+    "0",
+    "3"
+   ],
+   "answer": 1,
+   "why": "C is on floor 1 and D on floor 4, so E and A live between them.",
+   "level": "easy",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:puzzles",
+   "type": "mcq",
+   "q": "Who scored the third highest marks?",
+   "passage": "Six students, P, Q, R, S, T and U, took a test and no two scored the same. P scored more than Q but less than R. U scored less than P but more than Q. T scored less than Q. S scored the lowest marks of all.",
+   "options": [
+    "Q",
+    "P",
+    "R",
+    "U"
+   ],
+   "answer": 3,
+   "why": "The chains give R > P > U > Q > T, and S is last, so the order is R, P, U, Q, T, S.",
+   "level": "easy",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:puzzles",
+   "type": "mcq",
+   "q": "How many students scored less than Q?",
+   "passage": "Six students, P, Q, R, S, T and U, took a test and no two scored the same. P scored more than Q but less than R. U scored less than P but more than Q. T scored less than Q. S scored the lowest marks of all.",
+   "options": [
+    "3",
+    "1",
+    "2",
+    "4"
+   ],
+   "answer": 2,
+   "why": "In the order R, P, U, Q, T, S only T and S are below Q.",
+   "level": "easy",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:puzzles",
+   "type": "mcq",
+   "q": "Who scored the second lowest marks?",
+   "passage": "Six students, P, Q, R, S, T and U, took a test and no two scored the same. P scored more than Q but less than R. U scored less than P but more than Q. T scored less than Q. S scored the lowest marks of all.",
+   "options": [
+    "T",
+    "Q",
+    "U",
+    "S"
+   ],
+   "answer": 0,
+   "why": "S is last and T is just above S in the order R, P, U, Q, T, S.",
+   "level": "easy",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:puzzles",
+   "type": "mcq",
+   "q": "The top three scorers win a prize. Which of these students does NOT win one?",
+   "passage": "Six students, P, Q, R, S, T and U, took a test and no two scored the same. P scored more than Q but less than R. U scored less than P but more than Q. T scored less than Q. S scored the lowest marks of all.",
+   "options": [
+    "R",
+    "P",
+    "Q",
+    "U"
+   ],
+   "answer": 2,
+   "why": "The top three are R, P and U; Q is fourth.",
+   "level": "easy",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:puzzles",
+   "type": "mcq",
+   "q": "Who gives the Cloud talk?",
+   "passage": "Six speakers, Arun, Bala, Charu, Dev, Esha and Faiz, give one talk each on six consecutive days from Monday to Saturday, and each talk is on a different subject: Java, Python, SQL, Cloud, AI or Networks. Arun speaks on Java, exactly two days after Dev. Charu speaks on Saturday, and Bala speaks the day before Charu. Esha speaks on some day before Faiz, but not on Monday. The Python talk is on the day immediately after the Networks talk. The AI talk is exactly two days before the Cloud talk. Dev speaks on neither AI nor Networks.",
+   "options": [
+    "Faiz",
+    "Esha",
+    "Dev",
+    "Bala"
+   ],
+   "answer": 0,
+   "why": "Dev is on Monday, Arun (Java) on Wednesday, Bala Friday, Charu Saturday, so Esha is Tuesday and Faiz Thursday. Networks-Python must be Friday-Saturday (Monday is barred for Dev), so AI is Tuesday and Cloud Thursday: Faiz.",
+   "level": "medium",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:puzzles",
+   "type": "mcq",
+   "q": "On which day is the SQL talk?",
+   "passage": "Six speakers, Arun, Bala, Charu, Dev, Esha and Faiz, give one talk each on six consecutive days from Monday to Saturday, and each talk is on a different subject: Java, Python, SQL, Cloud, AI or Networks. Arun speaks on Java, exactly two days after Dev. Charu speaks on Saturday, and Bala speaks the day before Charu. Esha speaks on some day before Faiz, but not on Monday. The Python talk is on the day immediately after the Networks talk. The AI talk is exactly two days before the Cloud talk. Dev speaks on neither AI nor Networks.",
+   "options": [
+    "Friday",
+    "Tuesday",
+    "Monday",
+    "Thursday"
+   ],
+   "answer": 2,
+   "why": "With Networks on Friday, Python on Saturday, AI on Tuesday and Cloud on Thursday, the only subject left for Monday is SQL.",
+   "level": "medium",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:puzzles",
+   "type": "mcq",
+   "q": "Which subject does Esha speak on?",
+   "passage": "Six speakers, Arun, Bala, Charu, Dev, Esha and Faiz, give one talk each on six consecutive days from Monday to Saturday, and each talk is on a different subject: Java, Python, SQL, Cloud, AI or Networks. Arun speaks on Java, exactly two days after Dev. Charu speaks on Saturday, and Bala speaks the day before Charu. Esha speaks on some day before Faiz, but not on Monday. The Python talk is on the day immediately after the Networks talk. The AI talk is exactly two days before the Cloud talk. Dev speaks on neither AI nor Networks.",
+   "options": [
+    "AI",
+    "SQL",
+    "Cloud",
+    "Python"
+   ],
+   "answer": 0,
+   "why": "Esha speaks on Tuesday, the day of the AI talk.",
+   "level": "medium",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:puzzles",
+   "type": "mcq",
+   "q": "How many talks take place between Arun's talk and Bala's talk?",
+   "passage": "Six speakers, Arun, Bala, Charu, Dev, Esha and Faiz, give one talk each on six consecutive days from Monday to Saturday, and each talk is on a different subject: Java, Python, SQL, Cloud, AI or Networks. Arun speaks on Java, exactly two days after Dev. Charu speaks on Saturday, and Bala speaks the day before Charu. Esha speaks on some day before Faiz, but not on Monday. The Python talk is on the day immediately after the Networks talk. The AI talk is exactly two days before the Cloud talk. Dev speaks on neither AI nor Networks.",
+   "options": [
+    "3",
+    "1",
+    "2",
+    "0"
+   ],
+   "answer": 1,
+   "why": "Arun speaks on Wednesday and Bala on Friday, so only Thursday's talk lies between them.",
+   "level": "medium",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:puzzles",
+   "type": "mcq",
+   "q": "Which box is directly below G?",
+   "passage": "Seven boxes, A, B, C, D, E, F and G, are stacked one above another in a single pile. Box A is exactly in the middle of the pile. Two boxes are placed between A and C, and C is above A. F is immediately below C. G is immediately below A, and B is somewhere below G. B is immediately above E.",
+   "options": [
+    "E",
+    "B",
+    "D",
+    "A"
+   ],
+   "answer": 1,
+   "why": "From the bottom: A is 4th, G 3rd, C 7th and F 6th. B must be below G and directly above E, so E is 1st and B 2nd, leaving D 5th. Below G is B.",
+   "level": "medium",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:puzzles",
+   "type": "mcq",
+   "q": "How many boxes are between B and F?",
+   "passage": "Seven boxes, A, B, C, D, E, F and G, are stacked one above another in a single pile. Box A is exactly in the middle of the pile. Two boxes are placed between A and C, and C is above A. F is immediately below C. G is immediately below A, and B is somewhere below G. B is immediately above E.",
+   "options": [
+    "1",
+    "3",
+    "2",
+    "4"
+   ],
+   "answer": 1,
+   "why": "B is 2nd and F is 6th from the bottom, so G, A and D lie between them.",
+   "level": "medium",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:puzzles",
+   "type": "mcq",
+   "q": "Which box is at the bottom of the pile?",
+   "passage": "Seven boxes, A, B, C, D, E, F and G, are stacked one above another in a single pile. Box A is exactly in the middle of the pile. Two boxes are placed between A and C, and C is above A. F is immediately below C. G is immediately below A, and B is somewhere below G. B is immediately above E.",
+   "options": [
+    "D",
+    "B",
+    "G",
+    "E"
+   ],
+   "answer": 3,
+   "why": "B is directly above E and B must be below G (3rd), so B is 2nd and E is 1st, at the bottom.",
+   "level": "medium",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:puzzles",
+   "type": "mcq",
+   "q": "Which box is third from the top?",
+   "passage": "Seven boxes, A, B, C, D, E, F and G, are stacked one above another in a single pile. Box A is exactly in the middle of the pile. Two boxes are placed between A and C, and C is above A. F is immediately below C. G is immediately below A, and B is somewhere below G. B is immediately above E.",
+   "options": [
+    "D",
+    "A",
+    "F",
+    "G"
+   ],
+   "answer": 0,
+   "why": "From the top the pile reads C, F, D, A, G, B, E, so third from the top is D.",
+   "level": "medium",
+   "style": "arrangement",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:puzzles",
+   "type": "mcq",
+   "q": "Who lives on floor 5?",
+   "passage": "Seven people, A, B, C, D, E, F and G, live on the seven floors of a building, one per floor, numbered 1 (bottom) to 7 (top). Each likes a different colour: blue, red, white, green, black, yellow or pink. A lives on an even-numbered floor below the person who likes black. Only two people live between A and D. The person who likes pink lives on the top floor. B lives immediately above the person who likes black. C likes red and lives immediately above F. G lives on an odd-numbered floor, but not on floor 1, and likes white. The person who likes green lives immediately below E. Yellow is liked by someone who lives above floor 4, and F does not like yellow.",
+   "options": [
+    "B",
+    "E",
+    "G",
+    "A"
+   ],
+   "answer": 1,
+   "why": "Working the clues gives, from floor 1 up: F, C, G, A, E, B, D. Green (A, floor 4) is just below E, and black is E's colour because B is directly above black.",
+   "level": "hard",
+   "style": "arrangement",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "reasoning-verbal:puzzles",
+   "type": "mcq",
+   "q": "Which colour does F like?",
+   "passage": "Seven people, A, B, C, D, E, F and G, live on the seven floors of a building, one per floor, numbered 1 (bottom) to 7 (top). Each likes a different colour: blue, red, white, green, black, yellow or pink. A lives on an even-numbered floor below the person who likes black. Only two people live between A and D. The person who likes pink lives on the top floor. B lives immediately above the person who likes black. C likes red and lives immediately above F. G lives on an odd-numbered floor, but not on floor 1, and likes white. The person who likes green lives immediately below E. Yellow is liked by someone who lives above floor 4, and F does not like yellow.",
+   "options": [
+    "Yellow",
+    "Pink",
+    "Blue",
+    "Green"
+   ],
+   "answer": 2,
+   "why": "The order is F, C, G, A, E, B, D with colours fixed for C (red), G (white), A (green), E (black), D (pink) and B (yellow, above floor 4). Blue is left for F on floor 1.",
+   "level": "hard",
+   "style": "arrangement",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "reasoning-verbal:puzzles",
+   "type": "mcq",
+   "q": "How many people live between C and B?",
+   "passage": "Seven people, A, B, C, D, E, F and G, live on the seven floors of a building, one per floor, numbered 1 (bottom) to 7 (top). Each likes a different colour: blue, red, white, green, black, yellow or pink. A lives on an even-numbered floor below the person who likes black. Only two people live between A and D. The person who likes pink lives on the top floor. B lives immediately above the person who likes black. C likes red and lives immediately above F. G lives on an odd-numbered floor, but not on floor 1, and likes white. The person who likes green lives immediately below E. Yellow is liked by someone who lives above floor 4, and F does not like yellow.",
+   "options": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ],
+   "answer": 3,
+   "why": "C lives on floor 2 and B on floor 6, so G, A and E live between them.",
+   "level": "hard",
+   "style": "arrangement",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "reasoning-verbal:puzzles",
+   "type": "mcq",
+   "q": "Who likes yellow?",
+   "passage": "Seven people, A, B, C, D, E, F and G, live on the seven floors of a building, one per floor, numbered 1 (bottom) to 7 (top). Each likes a different colour: blue, red, white, green, black, yellow or pink. A lives on an even-numbered floor below the person who likes black. Only two people live between A and D. The person who likes pink lives on the top floor. B lives immediately above the person who likes black. C likes red and lives immediately above F. G lives on an odd-numbered floor, but not on floor 1, and likes white. The person who likes green lives immediately below E. Yellow is liked by someone who lives above floor 4, and F does not like yellow.",
+   "options": [
+    "D",
+    "F",
+    "B",
+    "E"
+   ],
+   "answer": 2,
+   "why": "Yellow must be above floor 4, and floors 5 and 7 are black (E) and pink (D), so it is B on floor 6.",
+   "level": "hard",
+   "style": "arrangement",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "reasoning-verbal:data-sufficiency",
+   "type": "mcq",
+   "q": "Each question has two statements. Decide whether the data in the statements is sufficient to answer it. What is the value of x? I. 3x + 2 = 17. II. x^2 = 25.",
+   "options": [
+    "Statement I alone is sufficient",
+    "Statement II alone is sufficient",
+    "Either statement alone is sufficient",
+    "Both statements together are needed"
+   ],
+   "answer": 0,
+   "why": "I gives x = 5. II gives x = 5 or x = -5, which is not a single value.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:data-sufficiency",
+   "type": "mcq",
+   "q": "Each question has two statements. Decide whether the data in the statements is sufficient to answer it. How many sisters does Ravi, a boy, have? I. Ravi's mother has three children. II. Ravi's only brother has exactly two sisters.",
+   "options": [
+    "Statement I alone is sufficient",
+    "Statement II alone is sufficient",
+    "Either statement alone is sufficient",
+    "Both statements together are needed"
+   ],
+   "answer": 1,
+   "why": "II: the brother's sisters are also Ravi's sisters, so Ravi has 2. I gives the number of children but not their genders.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:data-sufficiency",
+   "type": "mcq",
+   "q": "Each question has two statements. Decide whether the data in the statements is sufficient to answer it. Is Asha taller than Bina? I. Asha is taller than Chitra. II. Chitra is taller than Bina.",
+   "options": [
+    "Statement I alone is sufficient",
+    "Statement II alone is sufficient",
+    "Either statement alone is sufficient",
+    "Both statements together are needed"
+   ],
+   "answer": 3,
+   "why": "Neither statement alone compares Asha and Bina. Together: Asha > Chitra > Bina, so yes.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:data-sufficiency",
+   "type": "mcq",
+   "q": "Each question has two statements. Decide whether the data in the statements is sufficient to answer it. What day of the week is 12 March of a certain year? I. 10 March of that year is a Friday. II. 15 March of that year is a Wednesday.",
+   "options": [
+    "Statement I alone is sufficient",
+    "Statement II alone is sufficient",
+    "Either statement alone is sufficient",
+    "Both statements together are needed"
+   ],
+   "answer": 2,
+   "why": "I: two days after Friday is Sunday. II: three days before Wednesday is Sunday. Each statement alone fixes 12 March as a Sunday.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:data-sufficiency",
+   "type": "mcq",
+   "q": "Each question has two statements. Decide whether the data in the statements is sufficient to answer it. What is the speed of a train? I. It covers 180 km in 3 hours at a uniform speed. II. It crosses a 200 m platform in 20 seconds.",
+   "options": [
+    "Statement I alone is sufficient",
+    "Statement II alone is sufficient",
+    "Either statement alone is sufficient",
+    "Both statements together are needed"
+   ],
+   "answer": 0,
+   "why": "I gives 180 / 3 = 60 km/h. II needs the train's own length, which is not given.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:data-sufficiency",
+   "type": "mcq",
+   "q": "Each question has two statements. Decide whether the data in the statements is sufficient to answer it. In which direction is Q from P? I. P is 5 km west of R. II. Q is 5 km south of R.",
+   "options": [
+    "Statement I alone is sufficient",
+    "Statement II alone is sufficient",
+    "Either statement alone is sufficient",
+    "Both statements together are needed"
+   ],
+   "answer": 3,
+   "why": "Each statement places only one of P and Q relative to R. Together, from P, Q is 5 km east and 5 km south: south-east.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:data-sufficiency",
+   "type": "mcq",
+   "q": "Each question has two statements. Decide whether the data in the statements is sufficient to answer it. What is Mohit's rank from the top in a class of 40 students? I. Mohit is 15th from the bottom. II. Mohit is 5 ranks above Rahul.",
+   "options": [
+    "Statement I alone is sufficient",
+    "Statement II alone is sufficient",
+    "Either statement alone is sufficient",
+    "Both statements together are needed"
+   ],
+   "answer": 0,
+   "why": "I gives 40 - 15 + 1 = 26th from the top. II relates Mohit to Rahul without giving either rank.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:data-sufficiency",
+   "type": "mcq",
+   "q": "Each question has two statements. Decide whether the data in the statements is sufficient to answer it. Is the integer n even? I. 4n is even. II. n + 5 is odd.",
+   "options": [
+    "Statement I alone is sufficient",
+    "Statement II alone is sufficient",
+    "Either statement alone is sufficient",
+    "Both statements together are needed"
+   ],
+   "answer": 1,
+   "why": "II: if n + 5 is odd then n is even. I is true for every integer, so it tells nothing.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:data-sufficiency",
+   "type": "mcq",
+   "q": "Each question has two statements. Decide whether the data in the statements is sufficient to answer it. What is the code for \"blue\" in a code language? I. \"blue sky\" is \"ra ti\" and \"sky high\" is \"ti po\". II. \"blue sea\" is \"mu ra\".",
+   "options": [
+    "Statement I alone is sufficient",
+    "Statement II alone is sufficient",
+    "Either statement alone is sufficient",
+    "Both statements together are needed"
+   ],
+   "answer": 0,
+   "why": "I: sky = ti (common), so blue = ra. II alone leaves blue as mu or ra.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:data-sufficiency",
+   "type": "mcq",
+   "q": "Each question has two statements. Decide whether the data in the statements is sufficient to answer it. How is B related to A? I. A's father is B's only brother. II. B is a woman.",
+   "options": [
+    "Statement I alone is sufficient",
+    "Statement II alone is sufficient",
+    "Either statement alone is sufficient",
+    "Both statements together are needed"
+   ],
+   "answer": 3,
+   "why": "I makes B a sibling of A's father, an aunt or uncle. II fixes the gender, so together B is A's paternal aunt.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 70
+  },
+  {
+   "topic": "reasoning-verbal:data-sufficiency",
+   "type": "mcq",
+   "q": "Each question has two statements. Decide whether the data in the statements is sufficient to answer it. Among P, Q, R, S and T, who is the heaviest? I. P is heavier than Q and R but lighter than S. II. T is lighter than Q.",
+   "options": [
+    "Statement I alone is sufficient",
+    "Statement II alone is sufficient",
+    "Either statement alone is sufficient",
+    "Both statements together are needed"
+   ],
+   "answer": 3,
+   "why": "I leaves T unplaced, so S or T could be heaviest. With II, T < Q < P < S and R < P, so S is the heaviest.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 80
+  },
+  {
+   "topic": "reasoning-verbal:data-sufficiency",
+   "type": "mcq",
+   "q": "Each question has two statements. Decide whether the data in the statements is sufficient to answer it. What is the two-digit number? I. The sum of its digits is 9. II. It is a perfect square between 70 and 85.",
+   "options": [
+    "Statement I alone is sufficient",
+    "Statement II alone is sufficient",
+    "Either statement alone is sufficient",
+    "Both statements together are needed"
+   ],
+   "answer": 1,
+   "why": "II: the only square between 70 and 85 is 81. I allows 18, 27, 36 and others.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 70
+  },
+  {
+   "topic": "reasoning-verbal:data-sufficiency",
+   "type": "mcq",
+   "q": "Each question has two statements. Decide whether the data in the statements is sufficient to answer it. On which floor of a five-floor building (floors 1 to 5) does Kavi live? I. Kavi lives on an odd-numbered floor above floor 3. II. Kavi lives two floors above Leena, who lives on floor 3.",
+   "options": [
+    "Statement I alone is sufficient",
+    "Statement II alone is sufficient",
+    "Either statement alone is sufficient",
+    "Both statements together are needed"
+   ],
+   "answer": 2,
+   "why": "I: the only odd floor above 3 is 5. II: 3 + 2 = 5. Each alone is enough.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 70
+  },
+  {
+   "topic": "reasoning-verbal:data-sufficiency",
+   "type": "mcq",
+   "q": "Each question has two statements. Decide whether the data in the statements is sufficient to answer it. What is the value of y? I. y is a prime number greater than 2. II. y^2 - 6y + 9 = 0.",
+   "options": [
+    "Statement I alone is sufficient",
+    "Statement II alone is sufficient",
+    "Either statement alone is sufficient",
+    "Both statements together are needed"
+   ],
+   "answer": 1,
+   "why": "II is (y - 3)^2 = 0, so y = 3. I allows any odd prime.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 70
+  },
+  {
+   "topic": "reasoning-verbal:data-sufficiency",
+   "type": "mcq",
+   "q": "Each question has two statements. Decide whether the data in the statements is sufficient to answer it. How many of the 50 students in a class passed a test? I. 60% of the students passed. II. 20 students failed.",
+   "options": [
+    "Statement I alone is sufficient",
+    "Statement II alone is sufficient",
+    "Either statement alone is sufficient",
+    "Both statements together are needed"
+   ],
+   "answer": 2,
+   "why": "I: 60% of 50 = 30. II: 50 - 20 = 30. Either alone is enough.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:data-sufficiency",
+   "type": "mcq",
+   "q": "Each question has two statements. Decide whether the data in the statements is sufficient to answer it. Is x greater than y (x and y are real numbers)? I. x^2 > y^2. II. x = y + 2.",
+   "options": [
+    "Statement I alone is sufficient",
+    "Statement II alone is sufficient",
+    "Either statement alone is sufficient",
+    "Both statements together are needed"
+   ],
+   "answer": 1,
+   "why": "II gives x - y = 2 > 0, so yes. I fails for x = -3, y = 1, where x^2 > y^2 but x < y.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 75
+  },
+  {
+   "topic": "reasoning-verbal:data-sufficiency",
+   "type": "mcq",
+   "q": "Each question has two statements. Decide whether the data in the statements is sufficient to answer it. What is the value of the integer n? I. n is a prime between 20 and 30, and n + 2 is not prime. II. n is a two-digit prime whose digits add up to 5.",
+   "options": [
+    "Statement I alone is sufficient",
+    "Statement II alone is sufficient",
+    "Either statement alone is sufficient",
+    "Both statements together are needed"
+   ],
+   "answer": 0,
+   "why": "I: primes 23 and 29; 29 + 2 = 31 is prime, so n = 23. II allows 23 and 41.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 110
+  },
+  {
+   "topic": "reasoning-verbal:data-sufficiency",
+   "type": "mcq",
+   "q": "Each question has two statements. Decide whether the data in the statements is sufficient to answer it. How many children does Sunil have? I. Sunil's son Ajay has two sisters and one brother. II. Sunil's daughter Neha has two brothers and one sister.",
+   "options": [
+    "Statement I alone is sufficient",
+    "Statement II alone is sufficient",
+    "Either statement alone is sufficient",
+    "Both statements together are needed"
+   ],
+   "answer": 2,
+   "why": "I: Ajay + 2 sisters + 1 brother = 4 children. II: Neha + 2 brothers + 1 sister = 4. Either alone gives 4.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 100
+  },
+  {
+   "topic": "reasoning-verbal:data-sufficiency",
+   "type": "mcq",
+   "q": "Each question has two statements. Decide whether the data in the statements is sufficient to answer it. A, B, C, D and E sit in a row facing north. Who sits in the middle? I. A sits second to the right of C. II. C sits at one of the ends.",
+   "options": [
+    "Statement I alone is sufficient",
+    "Statement II alone is sufficient",
+    "Either statement alone is sufficient",
+    "Both statements together are needed"
+   ],
+   "answer": 3,
+   "why": "I alone allows C in seat 1, 2 or 3. II alone places only C. Together C must be at the left end (A cannot be right of the right end), so A is in seat 3, the middle.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "reasoning-verbal:data-sufficiency",
+   "type": "mcq",
+   "q": "Each question has two statements. Decide whether the data in the statements is sufficient to answer it. What day of the week is 1 January 2027? I. 1 January 2026 was a Thursday. II. 31 December 2027 is a Friday.",
+   "options": [
+    "Statement I alone is sufficient",
+    "Statement II alone is sufficient",
+    "Either statement alone is sufficient",
+    "Both statements together are needed"
+   ],
+   "answer": 2,
+   "why": "I: 2026 has 365 days (52 weeks + 1 day), so 1 January 2027 is Friday. II: 2027 is not a leap year, so 31 December falls on the same weekday as 1 January: Friday. Either alone works.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 110
+  },
+  {
+   "topic": "reasoning-verbal:analogy-classification",
+   "type": "mcq",
+   "q": "Doctor : Hospital :: Teacher : ?",
+   "options": [
+    "Chalk",
+    "School",
+    "Library",
+    "Student"
+   ],
+   "answer": 1,
+   "why": "A doctor works in a hospital, and a teacher works in a school.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "reasoning-verbal:analogy-classification",
+   "type": "mcq",
+   "q": "Find the odd one out: Mercury, Venus, Moon, Mars",
+   "options": [
+    "Mercury",
+    "Mars",
+    "Moon",
+    "Venus"
+   ],
+   "answer": 2,
+   "why": "Mercury, Venus and Mars are planets; the Moon is a natural satellite.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "reasoning-verbal:analogy-classification",
+   "type": "mcq",
+   "q": "3 : 27 :: 5 : ?",
+   "options": [
+    "75",
+    "125",
+    "25",
+    "135"
+   ],
+   "answer": 1,
+   "why": "27 is 3 cubed, so the answer is 5 cubed = 125.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "reasoning-verbal:analogy-classification",
+   "type": "mcq",
+   "q": "Find the odd one out: 17, 23, 29, 33",
+   "options": [
+    "29",
+    "33",
+    "23",
+    "17"
+   ],
+   "answer": 1,
+   "why": "17, 23 and 29 are prime; 33 = 3 x 11 is not.",
+   "level": "easy",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 45
+  },
+  {
+   "topic": "reasoning-verbal:analogy-classification",
+   "type": "mcq",
+   "q": "ACE : BDF :: GIK : ?",
+   "options": [
+    "HJL",
+    "HIJ",
+    "GHL",
+    "IKM"
+   ],
+   "answer": 0,
+   "why": "Each letter moves forward by 1: G-H, I-J, K-L.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 45
+  },
+  {
+   "topic": "reasoning-verbal:analogy-classification",
+   "type": "mcq",
+   "q": "Pen : Write :: Knife : ?",
+   "options": [
+    "Cut",
+    "Sharp",
+    "Steel",
+    "Kitchen"
+   ],
+   "answer": 0,
+   "why": "The pair links a tool to its function: a pen is used to write and a knife to cut.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "reasoning-verbal:analogy-classification",
+   "type": "mcq",
+   "q": "Find the odd one out: Square, Rectangle, Triangle, Rhombus",
+   "options": [
+    "Square",
+    "Rhombus",
+    "Rectangle",
+    "Triangle"
+   ],
+   "answer": 3,
+   "why": "Square, rectangle and rhombus have four sides; a triangle has three.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "reasoning-verbal:analogy-classification",
+   "type": "mcq",
+   "q": "Puppy : Dog :: Calf : ?",
+   "options": [
+    "Cow",
+    "Goat",
+    "Lamb",
+    "Horse"
+   ],
+   "answer": 0,
+   "why": "A puppy is a young dog and a calf is a young cow.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 40
+  },
+  {
+   "topic": "reasoning-verbal:analogy-classification",
+   "type": "mcq",
+   "q": "7 : 50 :: 9 : ?",
+   "options": [
+    "90",
+    "81",
+    "82",
+    "80"
+   ],
+   "answer": 2,
+   "why": "50 = 7^2 + 1, so the answer is 9^2 + 1 = 82.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:analogy-classification",
+   "type": "mcq",
+   "q": "Find the odd pair: (3, 9), (4, 16), (5, 25), (6, 30)",
+   "options": [
+    "(3, 9)",
+    "(4, 16)",
+    "(5, 25)",
+    "(6, 30)"
+   ],
+   "answer": 3,
+   "why": "In the other pairs the second number is the square of the first; 6^2 is 36, not 30.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:analogy-classification",
+   "type": "mcq",
+   "q": "DFH : WUS :: JLN : ?",
+   "options": [
+    "QOL",
+    "KMO",
+    "QOM",
+    "POM"
+   ],
+   "answer": 2,
+   "why": "Each letter is replaced by its opposite (positions add to 27): J-Q, L-O, N-M, giving QOM.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 70
+  },
+  {
+   "topic": "reasoning-verbal:analogy-classification",
+   "type": "mcq",
+   "q": "Thermometer : Temperature :: Odometer : ?",
+   "options": [
+    "Speed",
+    "Pressure",
+    "Distance",
+    "Fuel"
+   ],
+   "answer": 2,
+   "why": "A thermometer measures temperature; an odometer measures the distance a vehicle has travelled. Speed is measured by a speedometer.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:analogy-classification",
+   "type": "mcq",
+   "q": "Find the odd one out: Tiger, Wolf, Fox, Deer",
+   "options": [
+    "Wolf",
+    "Fox",
+    "Tiger",
+    "Deer"
+   ],
+   "answer": 3,
+   "why": "Tiger, wolf and fox are carnivores; the deer is a herbivore.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:analogy-classification",
+   "type": "mcq",
+   "q": "Find the odd one out: Flute, Violin, Sitar, Guitar",
+   "options": [
+    "Guitar",
+    "Violin",
+    "Sitar",
+    "Flute"
+   ],
+   "answer": 3,
+   "why": "Violin, sitar and guitar are string instruments; the flute is a wind instrument.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:analogy-classification",
+   "type": "mcq",
+   "q": "Find the odd one out: 144, 196, 256, 290",
+   "options": [
+    "144",
+    "290",
+    "256",
+    "196"
+   ],
+   "answer": 1,
+   "why": "144, 196 and 256 are perfect squares (12^2, 14^2, 16^2); 290 is not.",
+   "level": "medium",
+   "style": "calc",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:analogy-classification",
+   "type": "mcq",
+   "q": "Bird : Flock :: Fish : ?",
+   "options": [
+    "Swarm",
+    "Herd",
+    "Pack",
+    "School"
+   ],
+   "answer": 3,
+   "why": "A group of birds is a flock and a group of fish is a school (or shoal).",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:analogy-classification",
+   "type": "mcq",
+   "q": "2 : 9 :: 4 : 65 :: 3 : ?",
+   "options": [
+    "27",
+    "30",
+    "28",
+    "10"
+   ],
+   "answer": 2,
+   "why": "Each pair is n : n^3 + 1 (8 + 1 = 9, 64 + 1 = 65), so 3 gives 27 + 1 = 28.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:analogy-classification",
+   "type": "mcq",
+   "q": "Find the odd one out: BDG, FHK, LNQ, RTV",
+   "options": [
+    "RTV",
+    "BDG",
+    "LNQ",
+    "FHK"
+   ],
+   "answer": 0,
+   "why": "In BDG, FHK and LNQ the gaps are +2 then +3. In RTV both gaps are +2.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:analogy-classification",
+   "type": "mcq",
+   "q": "Find the odd one out: 24, 35, 48, 62",
+   "options": [
+    "48",
+    "62",
+    "35",
+    "24"
+   ],
+   "answer": 1,
+   "why": "24, 35 and 48 are each one less than a perfect square (25, 36, 49). 62 + 1 = 63 is not a square.",
+   "level": "hard",
+   "style": "calc",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:analogy-classification",
+   "type": "mcq",
+   "q": "Cartographer : Maps :: Lexicographer : ?",
+   "options": [
+    "Dictionaries",
+    "Letters",
+    "Fossils",
+    "Laws"
+   ],
+   "answer": 0,
+   "why": "A cartographer compiles maps and a lexicographer compiles dictionaries.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:inequalities",
+   "type": "mcq",
+   "q": "Statements: P > Q ≥ R = S. Conclusions: I. P > S  II. Q > S",
+   "options": [
+    "Only conclusion I is true",
+    "Only conclusion II is true",
+    "Both I and II are true",
+    "Neither I nor II is true"
+   ],
+   "answer": 0,
+   "why": "P > Q ≥ R = S gives P > S. Q ≥ S only, so Q > S is not certain.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:inequalities",
+   "type": "mcq",
+   "q": "Statements: A ≤ B < C ≥ D. Conclusions: I. D < B  II. C > A",
+   "options": [
+    "Only conclusion I is true",
+    "Only conclusion II is true",
+    "Both I and II are true",
+    "Neither I nor II is true"
+   ],
+   "answer": 1,
+   "why": "A ≤ B < C gives C > A. D and B are linked only through C ≥ D and B < C, so their order is unknown.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:inequalities",
+   "type": "mcq",
+   "q": "Statements: M = N > O ≥ P. Conclusions: I. O > P  II. P = N",
+   "options": [
+    "Only conclusion I is true",
+    "Only conclusion II is true",
+    "Both I and II are true",
+    "Neither I nor II is true"
+   ],
+   "answer": 3,
+   "why": "O ≥ P allows O = P, so O > P is not certain. N > O ≥ P gives N > P, so P = N is false.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:inequalities",
+   "type": "mcq",
+   "q": "Statements: K ≥ L = M < N. Conclusions: I. K > M  II. K = M",
+   "options": [
+    "Only conclusion I is true",
+    "Only conclusion II is true",
+    "Either I or II is true",
+    "Neither I nor II is true"
+   ],
+   "answer": 2,
+   "why": "K ≥ L = M gives K ≥ M, so either K > M or K = M must hold. These two cover all cases, so either I or II is true.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:inequalities",
+   "type": "mcq",
+   "q": "Statements: X < Y ≤ Z > W. Conclusions: I. W > X  II. Z > X",
+   "options": [
+    "Only conclusion I is true",
+    "Only conclusion II is true",
+    "Both I and II are true",
+    "Neither I nor II is true"
+   ],
+   "answer": 1,
+   "why": "X < Y ≤ Z gives Z > X. W is only known to be less than Z, so W > X is uncertain.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:inequalities",
+   "type": "mcq",
+   "q": "Statements: R ≥ S > T = U. Conclusions: I. R > S  II. T > S",
+   "options": [
+    "Only conclusion I is true",
+    "Only conclusion II is true",
+    "Both I and II are true",
+    "Neither I nor II is true"
+   ],
+   "answer": 3,
+   "why": "R ≥ S allows R = S, so R > S is not certain, and S > T makes T > S false.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:inequalities",
+   "type": "mcq",
+   "q": "Statements: E > F < G ≥ H. Conclusions: I. E > G  II. F < H",
+   "options": [
+    "Only conclusion I is true",
+    "Only conclusion II is true",
+    "Both I and II are true",
+    "Neither I nor II is true"
+   ],
+   "answer": 3,
+   "why": "F is smaller than both E and G, but the chain changes direction at F and at G, so neither E > G nor F < H is certain.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:inequalities",
+   "type": "mcq",
+   "q": "Statements: B = C ≥ D ≤ E. Conclusions: I. B ≥ D  II. E > C",
+   "options": [
+    "Only conclusion I is true",
+    "Only conclusion II is true",
+    "Both I and II are true",
+    "Neither I nor II is true"
+   ],
+   "answer": 0,
+   "why": "B = C ≥ D gives B ≥ D. E is linked to C only through D, where the direction changes, so E > C is uncertain.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 50
+  },
+  {
+   "topic": "reasoning-verbal:inequalities",
+   "type": "mcq",
+   "q": "Statements: A > B ≥ C; C = D < E; E ≤ F. Conclusions: I. A > E  II. F < B",
+   "options": [
+    "Only conclusion I is true",
+    "Only conclusion II is true",
+    "Both I and II are true",
+    "Neither I nor II is true"
+   ],
+   "answer": 3,
+   "why": "A and E are both above D, and F and B are both above C, but neither pair is linked directly, so neither conclusion is certain.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 70
+  },
+  {
+   "topic": "reasoning-verbal:inequalities",
+   "type": "mcq",
+   "q": "Statements: P ≥ Q > R; R < S ≤ T; U = T. Conclusions: I. P > S  II. U > R",
+   "options": [
+    "Only conclusion I is true",
+    "Only conclusion II is true",
+    "Both I and II are true",
+    "Neither I nor II is true"
+   ],
+   "answer": 1,
+   "why": "R < S ≤ T = U gives U > R. P and S are both above R, but their mutual order is unknown.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 70
+  },
+  {
+   "topic": "reasoning-verbal:inequalities",
+   "type": "mcq",
+   "q": "Statements: J < K ≤ L; L = M > N; N ≥ O. Conclusions: I. K > O  II. J < M",
+   "options": [
+    "Only conclusion I is true",
+    "Only conclusion II is true",
+    "Both I and II are true",
+    "Neither I nor II is true"
+   ],
+   "answer": 1,
+   "why": "J < K ≤ L = M gives J < M. K and O are joined through M > N, where the direction changes, so K > O is uncertain.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 70
+  },
+  {
+   "topic": "reasoning-verbal:inequalities",
+   "type": "mcq",
+   "q": "Statements: V ≥ W = X; X > Y ≥ Z. Conclusions: I. V > Y  II. X ≤ Z",
+   "options": [
+    "Only conclusion I is true",
+    "Only conclusion II is true",
+    "Both I and II are true",
+    "Neither I nor II is true"
+   ],
+   "answer": 0,
+   "why": "V ≥ W = X > Y gives V > Y. X > Y ≥ Z gives X > Z, so X ≤ Z is false.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 70
+  },
+  {
+   "topic": "reasoning-verbal:inequalities",
+   "type": "mcq",
+   "q": "In a code, P # Q means P > Q, P @ Q means P < Q, P $ Q means P = Q, P & Q means P ≥ Q and P % Q means P ≤ Q. Statements: A & B, B # C, C $ D. Conclusions: I. A # D  II. B $ D",
+   "options": [
+    "Only conclusion I is true",
+    "Only conclusion II is true",
+    "Both I and II are true",
+    "Neither I nor II is true"
+   ],
+   "answer": 0,
+   "why": "Decoded: A ≥ B > C = D, so A > D is true. B > D, so B = D is false.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 80
+  },
+  {
+   "topic": "reasoning-verbal:inequalities",
+   "type": "mcq",
+   "q": "In a code, P # Q means P > Q, P @ Q means P < Q, P $ Q means P = Q, P & Q means P ≥ Q and P % Q means P ≤ Q. Statements: M % N, N @ O, O & P. Conclusions: I. M # P  II. O # M",
+   "options": [
+    "Only conclusion I is true",
+    "Only conclusion II is true",
+    "Both I and II are true",
+    "Neither I nor II is true"
+   ],
+   "answer": 1,
+   "why": "Decoded: M ≤ N < O ≥ P. O > M is certain; M and P are both below O, so their order is unknown.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 80
+  },
+  {
+   "topic": "reasoning-verbal:inequalities",
+   "type": "mcq",
+   "q": "In a code, P # Q means P > Q, P @ Q means P < Q, P $ Q means P = Q, P & Q means P ≥ Q and P % Q means P ≤ Q. Statements: R $ S, S & T, T # U. Conclusions: I. R # U  II. S # U",
+   "options": [
+    "Only conclusion I is true",
+    "Only conclusion II is true",
+    "Both I and II are true",
+    "Neither I nor II is true"
+   ],
+   "answer": 2,
+   "why": "Decoded: R = S ≥ T > U, so both R > U and S > U are true.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 80
+  },
+  {
+   "topic": "reasoning-verbal:inequalities",
+   "type": "mcq",
+   "q": "Statements: G ≤ H ≤ I = J. Conclusions: I. G < J  II. G = J",
+   "options": [
+    "Only conclusion I is true",
+    "Only conclusion II is true",
+    "Either I or II is true",
+    "Neither I nor II is true"
+   ],
+   "answer": 2,
+   "why": "G ≤ H ≤ I = J gives G ≤ J, so exactly one of G < J and G = J holds: either I or II is true.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:inequalities",
+   "type": "mcq",
+   "q": "Statements: L > M ≥ N; O ≤ N; O > P; Q ≥ L. Conclusions: I. Q > P  II. M > O",
+   "options": [
+    "Only conclusion I is true",
+    "Only conclusion II is true",
+    "Both I and II are true",
+    "Neither I nor II is true"
+   ],
+   "answer": 0,
+   "why": "Q ≥ L > M ≥ N ≥ O > P gives Q > P. M ≥ N ≥ O allows M = O, so M > O is not certain.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 100
+  },
+  {
+   "topic": "reasoning-verbal:inequalities",
+   "type": "mcq",
+   "q": "Statements: T ≥ U > V; W < V; W ≥ X; Y = X; Z > Y. Conclusions: I. Z > V  II. T > Z",
+   "options": [
+    "Only conclusion I is true",
+    "Only conclusion II is true",
+    "Both I and II are true",
+    "Neither I nor II is true"
+   ],
+   "answer": 3,
+   "why": "Z is only known to exceed Y, which sits at the bottom of the chain T ≥ U > V > W ≥ X = Y. Z could be above or below V and T, so neither conclusion is certain.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 110
+  },
+  {
+   "topic": "reasoning-verbal:inequalities",
+   "type": "mcq",
+   "q": "Statements: A ≥ B = C; C ≥ D; D > E; F ≤ E. Conclusions: I. A > D  II. A = D",
+   "options": [
+    "Only conclusion I is true",
+    "Only conclusion II is true",
+    "Either I or II is true",
+    "Neither I nor II is true"
+   ],
+   "answer": 2,
+   "why": "A ≥ B = C ≥ D gives A ≥ D, which splits into A > D or A = D. Exactly one must hold, so either I or II is true.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 100
+  },
+  {
+   "topic": "reasoning-verbal:inequalities",
+   "type": "mcq",
+   "q": "In a code, P # Q means P > Q, P @ Q means P < Q, P $ Q means P = Q, P & Q means P ≥ Q and P % Q means P ≤ Q. Statements: P @ Q, Q % R, R $ S, S # T. Conclusions: I. P @ S  II. R # P",
+   "options": [
+    "Only conclusion I is true",
+    "Only conclusion II is true",
+    "Both I and II are true",
+    "Neither I nor II is true"
+   ],
+   "answer": 2,
+   "why": "Decoded: P < Q ≤ R = S > T. P < S and R > P both follow from P < Q ≤ R = S.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "tcs-advanced"
+   ],
+   "seconds": 110
+  },
+  {
+   "topic": "reasoning-verbal:selection-decision-making",
+   "type": "mcq",
+   "q": "Ritika is 24 years old on 1 July 2026, graduated with 68% marks, scored 72 in the online test and is willing to relocate. What should be done?",
+   "passage": "Northfield Analytics is hiring graduate trainees. A candidate must: (i) hold a graduate degree with at least 60% marks; (ii) be between 21 and 25 years old (both inclusive) on 1 July 2026; (iii) score at least 50 out of 100 in the online test; (iv) be willing to relocate to any branch. However, if a candidate meets every condition except (iii) but has scored between 45 and 49 in the online test, the case is referred to the HR Manager. Decide each case only on the information given; if a needed fact is missing, the data is inadequate.",
+   "options": [
+    "Shortlist the candidate",
+    "Reject the candidate",
+    "Refer the case to the HR Manager",
+    "Data inadequate"
+   ],
+   "answer": 0,
+   "why": "Ritika meets all four conditions, so she is shortlisted.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:selection-decision-making",
+   "type": "mcq",
+   "q": "Manav is 23 years old on 1 July 2026, graduated with 71% marks, scored 47 in the online test and is willing to relocate. What should be done?",
+   "passage": "Northfield Analytics is hiring graduate trainees. A candidate must: (i) hold a graduate degree with at least 60% marks; (ii) be between 21 and 25 years old (both inclusive) on 1 July 2026; (iii) score at least 50 out of 100 in the online test; (iv) be willing to relocate to any branch. However, if a candidate meets every condition except (iii) but has scored between 45 and 49 in the online test, the case is referred to the HR Manager. Decide each case only on the information given; if a needed fact is missing, the data is inadequate.",
+   "options": [
+    "Shortlist the candidate",
+    "Reject the candidate",
+    "Refer the case to the HR Manager",
+    "Data inadequate"
+   ],
+   "answer": 2,
+   "why": "Manav fails only condition (iii), and his score of 47 is in the 45 to 49 band, so the case goes to the HR Manager.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:selection-decision-making",
+   "type": "mcq",
+   "q": "Sanjana is 27 years old on 1 July 2026, graduated with 75% marks, scored 80 in the online test and is willing to relocate. What should be done?",
+   "passage": "Northfield Analytics is hiring graduate trainees. A candidate must: (i) hold a graduate degree with at least 60% marks; (ii) be between 21 and 25 years old (both inclusive) on 1 July 2026; (iii) score at least 50 out of 100 in the online test; (iv) be willing to relocate to any branch. However, if a candidate meets every condition except (iii) but has scored between 45 and 49 in the online test, the case is referred to the HR Manager. Decide each case only on the information given; if a needed fact is missing, the data is inadequate.",
+   "options": [
+    "Shortlist the candidate",
+    "Reject the candidate",
+    "Refer the case to the HR Manager",
+    "Data inadequate"
+   ],
+   "answer": 1,
+   "why": "Sanjana is older than 25, so she fails condition (ii), and no exception covers age. She is rejected.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:selection-decision-making",
+   "type": "mcq",
+   "q": "Imran is 22 years old on 1 July 2026, graduated with 64% marks and scored 58 in the online test. Nothing is said about relocation. What should be done?",
+   "passage": "Northfield Analytics is hiring graduate trainees. A candidate must: (i) hold a graduate degree with at least 60% marks; (ii) be between 21 and 25 years old (both inclusive) on 1 July 2026; (iii) score at least 50 out of 100 in the online test; (iv) be willing to relocate to any branch. However, if a candidate meets every condition except (iii) but has scored between 45 and 49 in the online test, the case is referred to the HR Manager. Decide each case only on the information given; if a needed fact is missing, the data is inadequate.",
+   "options": [
+    "Shortlist the candidate",
+    "Reject the candidate",
+    "Refer the case to the HR Manager",
+    "Data inadequate"
+   ],
+   "answer": 3,
+   "why": "Imran meets conditions (i) to (iii), but his willingness to relocate is not stated, so the data is inadequate.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:selection-decision-making",
+   "type": "mcq",
+   "q": "Kavya's family earns Rs 4.5 lakh a year. She scored 85% in Class 12, has joined a full-time B.Sc. course and holds no other scholarship. What should be done?",
+   "passage": "A trust awards merit scholarships to first-year students. A student must: (i) have an annual family income below Rs 6 lakh; (ii) have scored at least 80% in Class 12; (iii) be admitted to a full-time degree course; (iv) not hold any other scholarship. However, if a student meets every condition except (ii) but has represented the state in a sport and scored at least 70% in Class 12, the case is referred to the Dean. If a needed fact is not given, the data is inadequate.",
+   "options": [
+    "Award the scholarship",
+    "Do not award the scholarship",
+    "Refer the case to the Dean",
+    "Data inadequate"
+   ],
+   "answer": 0,
+   "why": "Kavya meets all four conditions, so the scholarship is awarded.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:selection-decision-making",
+   "type": "mcq",
+   "q": "Arjun's family earns Rs 7 lakh a year. He scored 90% in Class 12, has joined a full-time B.Tech. course and holds no other scholarship. What should be done?",
+   "passage": "A trust awards merit scholarships to first-year students. A student must: (i) have an annual family income below Rs 6 lakh; (ii) have scored at least 80% in Class 12; (iii) be admitted to a full-time degree course; (iv) not hold any other scholarship. However, if a student meets every condition except (ii) but has represented the state in a sport and scored at least 70% in Class 12, the case is referred to the Dean. If a needed fact is not given, the data is inadequate.",
+   "options": [
+    "Award the scholarship",
+    "Do not award the scholarship",
+    "Refer the case to the Dean",
+    "Data inadequate"
+   ],
+   "answer": 1,
+   "why": "Arjun's family income is not below Rs 6 lakh, so he fails condition (i) and no exception applies.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:selection-decision-making",
+   "type": "mcq",
+   "q": "Pooja's family earns Rs 3 lakh a year. She scored 74% in Class 12, played kabaddi for her state team, has joined a full-time B.Com. course and holds no other scholarship. What should be done?",
+   "passage": "A trust awards merit scholarships to first-year students. A student must: (i) have an annual family income below Rs 6 lakh; (ii) have scored at least 80% in Class 12; (iii) be admitted to a full-time degree course; (iv) not hold any other scholarship. However, if a student meets every condition except (ii) but has represented the state in a sport and scored at least 70% in Class 12, the case is referred to the Dean. If a needed fact is not given, the data is inadequate.",
+   "options": [
+    "Award the scholarship",
+    "Do not award the scholarship",
+    "Refer the case to the Dean",
+    "Data inadequate"
+   ],
+   "answer": 2,
+   "why": "Pooja fails only condition (ii), but she is a state player with at least 70%, so the case goes to the Dean.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:selection-decision-making",
+   "type": "mcq",
+   "q": "Nikhil's family earns Rs 5 lakh a year. He scored 88% in Class 12 and has joined a full-time B.A. course. Nothing is said about other scholarships. What should be done?",
+   "passage": "A trust awards merit scholarships to first-year students. A student must: (i) have an annual family income below Rs 6 lakh; (ii) have scored at least 80% in Class 12; (iii) be admitted to a full-time degree course; (iv) not hold any other scholarship. However, if a student meets every condition except (ii) but has represented the state in a sport and scored at least 70% in Class 12, the case is referred to the Dean. If a needed fact is not given, the data is inadequate.",
+   "options": [
+    "Award the scholarship",
+    "Do not award the scholarship",
+    "Refer the case to the Dean",
+    "Data inadequate"
+   ],
+   "answer": 3,
+   "why": "Nikhil meets conditions (i) to (iii), but whether he holds another scholarship is not stated, so the data is inadequate.",
+   "level": "easy",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 60
+  },
+  {
+   "topic": "reasoning-verbal:selection-decision-making",
+   "type": "mcq",
+   "q": "Farah has a B.Tech. in IT with 72%, 1.5 years of development experience, scored 88% in the coding round and can join in 15 days. What should be done?",
+   "passage": "A software company is hiring developers. A candidate must: (i) hold a B.E. or B.Tech. in Computer Science or IT with at least 65% aggregate; (ii) have at least 2 years of software development experience; (iii) score at least 60% in the coding round; (iv) be able to join within 30 days. However: (a) if a candidate meets every condition except (i) but holds an MCA with at least 65%, refer the case to the Engineering Head; (b) if a candidate meets every condition except (ii) but has at least 1 year of experience and scored at least 85% in the coding round, shortlist the candidate. If a needed fact is missing, the data is inadequate.",
+   "options": [
+    "Shortlist the candidate",
+    "Reject the candidate",
+    "Refer the case to the Engineering Head",
+    "Data inadequate"
+   ],
+   "answer": 0,
+   "why": "Farah fails only condition (ii), but she has more than 1 year of experience and 88% in coding, so exception (b) shortlists her.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:selection-decision-making",
+   "type": "mcq",
+   "q": "Gautam has an MCA with 70%, 3 years of development experience, scored 75% in the coding round and can join in 20 days. What should be done?",
+   "passage": "A software company is hiring developers. A candidate must: (i) hold a B.E. or B.Tech. in Computer Science or IT with at least 65% aggregate; (ii) have at least 2 years of software development experience; (iii) score at least 60% in the coding round; (iv) be able to join within 30 days. However: (a) if a candidate meets every condition except (i) but holds an MCA with at least 65%, refer the case to the Engineering Head; (b) if a candidate meets every condition except (ii) but has at least 1 year of experience and scored at least 85% in the coding round, shortlist the candidate. If a needed fact is missing, the data is inadequate.",
+   "options": [
+    "Shortlist the candidate",
+    "Reject the candidate",
+    "Refer the case to the Engineering Head",
+    "Data inadequate"
+   ],
+   "answer": 2,
+   "why": "Gautam fails only condition (i), and his MCA has at least 65%, so exception (a) sends the case to the Engineering Head.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:selection-decision-making",
+   "type": "mcq",
+   "q": "Hitesh has a B.E. in Computer Science with 66%, 4 years of development experience, scored 55% in the coding round and can join in 10 days. What should be done?",
+   "passage": "A software company is hiring developers. A candidate must: (i) hold a B.E. or B.Tech. in Computer Science or IT with at least 65% aggregate; (ii) have at least 2 years of software development experience; (iii) score at least 60% in the coding round; (iv) be able to join within 30 days. However: (a) if a candidate meets every condition except (i) but holds an MCA with at least 65%, refer the case to the Engineering Head; (b) if a candidate meets every condition except (ii) but has at least 1 year of experience and scored at least 85% in the coding round, shortlist the candidate. If a needed fact is missing, the data is inadequate.",
+   "options": [
+    "Shortlist the candidate",
+    "Reject the candidate",
+    "Refer the case to the Engineering Head",
+    "Data inadequate"
+   ],
+   "answer": 1,
+   "why": "Hitesh scored below 60% in the coding round, failing condition (iii), and no exception covers it.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:selection-decision-making",
+   "type": "mcq",
+   "q": "Jaya has a B.Tech. in Computer Science with 80%, 2.5 years of development experience and scored 70% in the coding round. Her joining time is not mentioned. What should be done?",
+   "passage": "A software company is hiring developers. A candidate must: (i) hold a B.E. or B.Tech. in Computer Science or IT with at least 65% aggregate; (ii) have at least 2 years of software development experience; (iii) score at least 60% in the coding round; (iv) be able to join within 30 days. However: (a) if a candidate meets every condition except (i) but holds an MCA with at least 65%, refer the case to the Engineering Head; (b) if a candidate meets every condition except (ii) but has at least 1 year of experience and scored at least 85% in the coding round, shortlist the candidate. If a needed fact is missing, the data is inadequate.",
+   "options": [
+    "Shortlist the candidate",
+    "Reject the candidate",
+    "Refer the case to the Engineering Head",
+    "Data inadequate"
+   ],
+   "answer": 3,
+   "why": "Jaya meets conditions (i) to (iii), but her joining time is unknown, so the data is inadequate.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:selection-decision-making",
+   "type": "mcq",
+   "q": "Lokesh, 38, owns a 650 sq ft shop on a main road, can invest Rs 18 lakh with his brother as guarantor and has 6 years of retail experience. What should be done?",
+   "passage": "A retail chain allots franchise stores. An applicant must: (i) be between 25 and 50 years old; (ii) own or lease a shop of at least 500 sq ft on a main road; (iii) be able to invest at least Rs 20 lakh; (iv) have at least 3 years of retail experience. However: (a) if an applicant meets every condition except (iii) but can invest at least Rs 15 lakh and has a guarantor, refer the case to the Regional Manager; (b) if an applicant meets every condition except (iv) but holds an MBA, allot the store. If a needed fact is missing, the data is inadequate.",
+   "options": [
+    "Allot the franchise",
+    "Reject the application",
+    "Refer the case to the Regional Manager",
+    "Data inadequate"
+   ],
+   "answer": 2,
+   "why": "Lokesh fails only condition (iii); he can invest at least Rs 15 lakh and has a guarantor, so exception (a) applies.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:selection-decision-making",
+   "type": "mcq",
+   "q": "Meghna, 29, leases a 520 sq ft shop on a main road, can invest Rs 22 lakh, has 1 year of retail experience and holds an MBA in marketing. What should be done?",
+   "passage": "A retail chain allots franchise stores. An applicant must: (i) be between 25 and 50 years old; (ii) own or lease a shop of at least 500 sq ft on a main road; (iii) be able to invest at least Rs 20 lakh; (iv) have at least 3 years of retail experience. However: (a) if an applicant meets every condition except (iii) but can invest at least Rs 15 lakh and has a guarantor, refer the case to the Regional Manager; (b) if an applicant meets every condition except (iv) but holds an MBA, allot the store. If a needed fact is missing, the data is inadequate.",
+   "options": [
+    "Allot the franchise",
+    "Reject the application",
+    "Refer the case to the Regional Manager",
+    "Data inadequate"
+   ],
+   "answer": 0,
+   "why": "Meghna fails only condition (iv), and she holds an MBA, so exception (b) allots her the store.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:selection-decision-making",
+   "type": "mcq",
+   "q": "Naveen, 52, owns an 800 sq ft shop on a main road, can invest Rs 25 lakh and has 10 years of retail experience. What should be done?",
+   "passage": "A retail chain allots franchise stores. An applicant must: (i) be between 25 and 50 years old; (ii) own or lease a shop of at least 500 sq ft on a main road; (iii) be able to invest at least Rs 20 lakh; (iv) have at least 3 years of retail experience. However: (a) if an applicant meets every condition except (iii) but can invest at least Rs 15 lakh and has a guarantor, refer the case to the Regional Manager; (b) if an applicant meets every condition except (iv) but holds an MBA, allot the store. If a needed fact is missing, the data is inadequate.",
+   "options": [
+    "Allot the franchise",
+    "Reject the application",
+    "Refer the case to the Regional Manager",
+    "Data inadequate"
+   ],
+   "answer": 1,
+   "why": "Naveen is older than 50, so he fails condition (i), and no exception covers age.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:selection-decision-making",
+   "type": "mcq",
+   "q": "Oviya, 33, rents a 600 sq ft shop on a main road and can invest Rs 30 lakh. Her retail experience is not mentioned. What should be done?",
+   "passage": "A retail chain allots franchise stores. An applicant must: (i) be between 25 and 50 years old; (ii) own or lease a shop of at least 500 sq ft on a main road; (iii) be able to invest at least Rs 20 lakh; (iv) have at least 3 years of retail experience. However: (a) if an applicant meets every condition except (iii) but can invest at least Rs 15 lakh and has a guarantor, refer the case to the Regional Manager; (b) if an applicant meets every condition except (iv) but holds an MBA, allot the store. If a needed fact is missing, the data is inadequate.",
+   "options": [
+    "Allot the franchise",
+    "Reject the application",
+    "Refer the case to the Regional Manager",
+    "Data inadequate"
+   ],
+   "answer": 3,
+   "why": "Oviya meets conditions (i) to (iii), but her retail experience is not given, so the data is inadequate.",
+   "level": "medium",
+   "style": "concept",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "seconds": 90
+  },
+  {
+   "topic": "reasoning-verbal:selection-decision-making",
+   "type": "mcq",
+   "q": "Shreya was born on 12 August 2001. She graduated with 58% marks, has an MBA with 74%, and scored 52% in the written test and 61% in the interview. What should be done?",
+   "passage": "A bank recruits management trainees. As on 1 June 2026 a candidate must: (i) be not more than 26 years old; (ii) be a graduate with at least 60% marks; (iii) hold an MBA or PGDM with at least 55% marks; (iv) score at least 40% in the written test; (v) score at least 50% in the interview. However: (a) if a candidate meets every condition except (ii) but has at least 70% in the MBA or PGDM, refer the case to the GM-HR; (b) if a candidate meets every condition except (v) but scored at least 60% in the written test, refer the case to the Director.",
+   "options": [
+    "Select the candidate",
+    "Reject the candidate",
+    "Refer the case to the GM-HR",
+    "Refer the case to the Director"
+   ],
+   "answer": 2,
+   "why": "Shreya is 24 and fails only condition (ii). Her MBA score of 74% is at least 70%, so exception (a) sends the case to the GM-HR.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "reasoning-verbal:selection-decision-making",
+   "type": "mcq",
+   "q": "Tarun was born on 3 March 2000. He graduated with 66% marks, has a PGDM with 59%, and scored 64% in the written test and 45% in the interview. What should be done?",
+   "passage": "A bank recruits management trainees. As on 1 June 2026 a candidate must: (i) be not more than 26 years old; (ii) be a graduate with at least 60% marks; (iii) hold an MBA or PGDM with at least 55% marks; (iv) score at least 40% in the written test; (v) score at least 50% in the interview. However: (a) if a candidate meets every condition except (ii) but has at least 70% in the MBA or PGDM, refer the case to the GM-HR; (b) if a candidate meets every condition except (v) but scored at least 60% in the written test, refer the case to the Director.",
+   "options": [
+    "Select the candidate",
+    "Reject the candidate",
+    "Refer the case to the GM-HR",
+    "Refer the case to the Director"
+   ],
+   "answer": 3,
+   "why": "Tarun is exactly 26, so he meets (i). He fails only (v), and his written test score of 64% triggers exception (b): refer to the Director.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "reasoning-verbal:selection-decision-making",
+   "type": "mcq",
+   "q": "Uma was born on 20 January 2002. She graduated with 62% marks, has an MBA with 57%, and scored 48% in the written test and 70% in the interview. What should be done?",
+   "passage": "A bank recruits management trainees. As on 1 June 2026 a candidate must: (i) be not more than 26 years old; (ii) be a graduate with at least 60% marks; (iii) hold an MBA or PGDM with at least 55% marks; (iv) score at least 40% in the written test; (v) score at least 50% in the interview. However: (a) if a candidate meets every condition except (ii) but has at least 70% in the MBA or PGDM, refer the case to the GM-HR; (b) if a candidate meets every condition except (v) but scored at least 60% in the written test, refer the case to the Director.",
+   "options": [
+    "Select the candidate",
+    "Reject the candidate",
+    "Refer the case to the GM-HR",
+    "Refer the case to the Director"
+   ],
+   "answer": 0,
+   "why": "Uma is 24 and meets all five conditions, so she is selected.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 120
+  },
+  {
+   "topic": "reasoning-verbal:selection-decision-making",
+   "type": "mcq",
+   "q": "Vivek was born on 15 February 1999. He graduated with 72% marks, has an MBA with 75%, and scored 70% in the written test and 65% in the interview. What should be done?",
+   "passage": "A bank recruits management trainees. As on 1 June 2026 a candidate must: (i) be not more than 26 years old; (ii) be a graduate with at least 60% marks; (iii) hold an MBA or PGDM with at least 55% marks; (iv) score at least 40% in the written test; (v) score at least 50% in the interview. However: (a) if a candidate meets every condition except (ii) but has at least 70% in the MBA or PGDM, refer the case to the GM-HR; (b) if a candidate meets every condition except (v) but scored at least 60% in the written test, refer the case to the Director.",
+   "options": [
+    "Select the candidate",
+    "Reject the candidate",
+    "Refer the case to the GM-HR",
+    "Refer the case to the Director"
+   ],
+   "answer": 1,
+   "why": "Vivek turned 27 before 1 June 2026, so he fails condition (i). His strong scores do not matter because no exception covers age.",
+   "level": "hard",
+   "style": "concept",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "seconds": 120
+  }
+ ]
+}

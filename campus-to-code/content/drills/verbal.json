@@ -1,0 +1,3112 @@
+{
+  "file": "verbal",
+  "drills": [
+    {
+      "topic": "reasoning-verbal:sentence-correction",
+      "type": "mcq",
+      "q": "Choose the grammatically correct sentence (subject-verb agreement).",
+      "options": [
+        "Each of the interns have submitted a weekly report.",
+        "Each of the intern has submitted a weekly report.",
+        "Each of the interns were submitting a weekly report.",
+        "Each of the interns has submitted a weekly report."
+      ],
+      "answer": 3,
+      "why": "\"Each of\" + plural noun takes a singular verb because the subject is \"each\": \"Each of the interns has\".",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:sentence-correction",
+      "type": "mcq",
+      "q": "Improve the underlined part: \"The manager asked us to [discuss about the budget] before Friday.\"",
+      "options": [
+        "discuss on the budget",
+        "discussing about the budget",
+        "discuss regarding about the budget",
+        "discuss the budget"
+      ],
+      "answer": 3,
+      "why": "\"Discuss\" is a transitive verb and takes a direct object with no preposition: discuss the budget.",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:sentence-correction",
+      "type": "mcq",
+      "q": "Find the part with the error: \"She is one of the best coder / in our team / and always meets / her deadlines.\"",
+      "options": [
+        "She is one of the best coder",
+        "in our team",
+        "and always meets",
+        "her deadlines"
+      ],
+      "answer": 0,
+      "why": "\"One of the\" + superlative is followed by a plural noun: one of the best coders.",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:sentence-correction",
+      "type": "mcq",
+      "q": "Improve the underlined part: \"[If I was the team lead], I would move the demo to Monday.\"",
+      "options": [
+        "If I am the team lead",
+        "If I will be the team lead",
+        "If I were the team lead",
+        "No improvement"
+      ],
+      "answer": 2,
+      "why": "An imaginary present condition uses the subjunctive \"were\" for every person: If I were the team lead, I would move the demo.",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:sentence-correction",
+      "type": "mcq",
+      "q": "Choose the grammatically correct sentence (neither...nor).",
+      "options": [
+        "Neither the laptop nor the chargers were returned to the lab.",
+        "Neither the laptop nor the chargers was returned to the lab.",
+        "Neither the laptop or the chargers were returned to the lab.",
+        "Neither the laptop nor the chargers is returned to the lab."
+      ],
+      "answer": 0,
+      "why": "With neither...nor the verb agrees with the nearer subject (chargers → were), and \"neither\" pairs with \"nor\", not \"or\".",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:sentence-correction",
+      "type": "mcq",
+      "q": "You need a senior colleague to review your code today. Which message is the most appropriate?",
+      "options": [
+        "Review my pull request now, it is urgent.",
+        "Could you please review my pull request when you have a moment today?",
+        "You need to check my code before lunch.",
+        "Look at my PR asap or I am stuck."
+      ],
+      "answer": 1,
+      "why": "A workplace request should be polite (could you please), specific (the pull request) and respectful of the other person's time; the others are commands or pressure.",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:sentence-correction",
+      "type": "mcq",
+      "q": "Find the part with the error: \"Please find attached / the documents / which you have asked for / yesterday.\"",
+      "options": [
+        "Please find attached",
+        "the documents",
+        "which you have asked for",
+        "yesterday"
+      ],
+      "answer": 2,
+      "why": "The present perfect is not used with a finished past time such as \"yesterday\"; use the simple past: which you asked for yesterday.",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:sentence-correction",
+      "type": "mcq",
+      "q": "Choose the correct sentence to end a formal email.",
+      "options": [
+        "I look forward to hear from you.",
+        "I am looking forward to hear from you.",
+        "I look forward for hearing from you.",
+        "I look forward to hearing from you."
+      ],
+      "answer": 3,
+      "why": "In \"look forward to\", \"to\" is a preposition, so it is followed by a gerund (-ing form): look forward to hearing.",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:sentence-correction",
+      "type": "mcq",
+      "q": "Improve the underlined part: \"Rahul is [more smarter than] his elder brother.\"",
+      "options": [
+        "most smarter than",
+        "more smart then",
+        "smarter than",
+        "the smarter than"
+      ],
+      "answer": 2,
+      "why": "Do not combine \"more\" with an -er comparative (double comparative); \"smart\" takes the -er form: smarter than.",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:sentence-correction",
+      "type": "mcq",
+      "q": "Find the part with the error: \"Hardly had the meeting started / than the projector / stopped working, / so we used the whiteboard.\"",
+      "options": [
+        "Hardly had the meeting started",
+        "than the projector",
+        "stopped working,",
+        "so we used the whiteboard."
+      ],
+      "answer": 1,
+      "why": "\"Hardly\" and \"scarcely\" pair with \"when\", not \"than\": Hardly had the meeting started when the projector stopped working.",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:sentence-correction",
+      "type": "mcq",
+      "q": "Choose the grammatically correct sentence (No sooner).",
+      "options": [
+        "No sooner did the results arrive when the students rushed to the notice board.",
+        "No sooner did the results arrive than the students rushed to the notice board.",
+        "No sooner the results arrived than the students rushed to the notice board.",
+        "No sooner had the results arrive than the students rushed to the notice board."
+      ],
+      "answer": 1,
+      "why": "\"No sooner\" takes an inverted auxiliary (did/had + subject) and pairs with \"than\"; \"had\" needs the past participle \"arrived\".",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:sentence-correction",
+      "type": "mcq",
+      "q": "Improve the underlined part: \"[Being a holiday], the office was closed.\"",
+      "options": [
+        "As it was a holiday",
+        "Being a holiday,",
+        "Having been a holiday",
+        "Since being a holiday"
+      ],
+      "answer": 0,
+      "why": "A participle phrase must refer to the subject; the office is not a holiday (dangling modifier). Use a clause with its own subject: As it was a holiday.",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:sentence-correction",
+      "type": "mcq",
+      "q": "A release will be two days late. Which sentence is the most appropriate to send to the client?",
+      "options": [
+        "The release is late because your team sent the files late.",
+        "We might deliver sometime later, not sure when exactly.",
+        "Delays happen in every project, so please be patient with us.",
+        "Unfortunately, the release will move to Thursday; we apologise for the delay and will send an update by Tuesday."
+      ],
+      "answer": 3,
+      "why": "A good delay notice owns the problem, gives a firm new date and a next step, without blaming the client or being vague.",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:sentence-correction",
+      "type": "mcq",
+      "q": "Find the part with the error: \"The reason he resigned / was because / he wanted / to pursue higher studies.\"",
+      "options": [
+        "The reason he resigned",
+        "was because",
+        "he wanted",
+        "to pursue higher studies."
+      ],
+      "answer": 1,
+      "why": "\"The reason ... was because\" is redundant; \"reason\" is followed by \"that\": The reason he resigned was that he wanted to study further.",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:sentence-correction",
+      "type": "mcq",
+      "q": "Choose the grammatically correct sentence (Not only...but also).",
+      "options": [
+        "Not only she finished the module, but she also helped her teammates.",
+        "Not only did she finished the module, but also she helped her teammates.",
+        "Not only did she finish the module, but she also helped her teammates.",
+        "She not only finished the module, but also she helped her teammates."
+      ],
+      "answer": 2,
+      "why": "A fronted \"Not only\" needs inversion with the base verb (did she finish); when it is not fronted, \"not only X but also Y\" must be parallel (finished... helped).",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:sentence-correction",
+      "type": "mcq",
+      "q": "Improve the underlined part: \"The new hire, along with his two mentors, [are attending] the orientation.\"",
+      "options": [
+        "were attending",
+        "have been attending",
+        "No improvement",
+        "is attending"
+      ],
+      "answer": 3,
+      "why": "Phrases like \"along with\", \"as well as\" and \"together with\" do not change the number of the subject; \"The new hire\" is singular → is attending.",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:sentence-correction",
+      "type": "mcq",
+      "q": "Find the part with the error: \"Unless you do not submit / the form by Friday, / your seat / will be cancelled.\"",
+      "options": [
+        "Unless you do not submit",
+        "the form by Friday,",
+        "your seat",
+        "will be cancelled."
+      ],
+      "answer": 0,
+      "why": "\"Unless\" already means \"if not\", so adding \"do not\" creates a double negative: Unless you submit the form by Friday, your seat will be cancelled.",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:sentence-correction",
+      "type": "mcq",
+      "q": "Choose the grammatically correct sentence (negatives).",
+      "options": [
+        "Hardly anyone attended the late-night webinar.",
+        "Hardly no one attended the late-night webinar.",
+        "Hardly anyone attend the late-night webinar.",
+        "Hardly nobody attended the late-night webinar."
+      ],
+      "answer": 0,
+      "why": "\"Hardly\" is already negative, so it takes \"anyone\", not \"no one/nobody\"; the past event needs \"attended\".",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:sentence-correction",
+      "type": "mcq",
+      "q": "Choose the grammatically correct sentence (who/whom).",
+      "options": [
+        "Whom should I say is calling?",
+        "Who should I say is calling?",
+        "Who should I say are calling?",
+        "Whom should I say calling?"
+      ],
+      "answer": 1,
+      "why": "The pronoun is the subject of \"is calling\" (\"I should say he is calling\"), so the subject form \"who\" is needed; \"I should say\" is only an inserted clause.",
+      "level": "hard",
+      "style": "grammar",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "reasoning-verbal:sentence-correction",
+      "type": "mcq",
+      "q": "Choose the sentence with correct parallel structure.",
+      "options": [
+        "The role requires analysing logs, to write scripts and documentation of fixes.",
+        "The role requires to analyse logs, writing scripts and documenting fixes.",
+        "The role requires analysing logs, writing scripts and documenting fixes.",
+        "The role requires analysing logs, writing scripts and to document fixes."
+      ],
+      "answer": 2,
+      "why": "Items in a list must share one grammatical form (parallelism); \"requires\" takes gerunds here: analysing, writing, documenting.",
+      "level": "hard",
+      "style": "grammar",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "reasoning-verbal:sentence-correction",
+      "type": "mcq",
+      "q": "Find the part with the error: \"Each of the candidates / who have cleared the test / are requested / to carry a photo ID.\"",
+      "options": [
+        "Each of the candidates",
+        "who have cleared the test",
+        "are requested",
+        "to carry a photo ID."
+      ],
+      "answer": 2,
+      "why": "The main subject is \"each\", which is singular → is requested. \"who have cleared\" is correct because \"who\" refers to the plural \"candidates\".",
+      "level": "hard",
+      "style": "grammar",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "reasoning-verbal:sentence-correction",
+      "type": "mcq",
+      "q": "A colleague points out a mistake in your report. Which reply is the most professional?",
+      "options": [
+        "Thanks for catching that; I have corrected the figures in section 3 and re-shared the file.",
+        "I was going to fix it anyway, so there was no need to point it out.",
+        "That mistake came from the data team, not from me.",
+        "Noted. Will see later if time permits."
+      ],
+      "answer": 0,
+      "why": "A professional reply thanks the reviewer, confirms the specific fix and closes the loop; defensiveness, blame-shifting and vague replies damage trust.",
+      "level": "hard",
+      "style": "grammar",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "reasoning-verbal:tenses-voice-speech",
+      "type": "mcq",
+      "q": "By the time the college bus arrived, we ___ for forty minutes.",
+      "options": [
+        "had been waiting",
+        "have been waiting",
+        "were waited",
+        "are waiting"
+      ],
+      "answer": 0,
+      "why": "An action that continued up to a point in the past takes the past perfect continuous: had been waiting.",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:tenses-voice-speech",
+      "type": "mcq",
+      "q": "Choose the passive form of: \"The intern fixed the bug.\"",
+      "options": [
+        "The bug is fixed by the intern.",
+        "The bug had fixed by the intern.",
+        "The bug was fixed by the intern.",
+        "The bug was fix by the intern."
+      ],
+      "answer": 2,
+      "why": "Simple past active → was/were + past participle in the passive: was fixed.",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:tenses-voice-speech",
+      "type": "mcq",
+      "q": "Choose the indirect form of: She said, \"I am tired.\"",
+      "options": [
+        "She said that I was tired.",
+        "She said that she was tired.",
+        "She told that she was tired.",
+        "She said me that she was tired."
+      ],
+      "answer": 1,
+      "why": "After a past reporting verb, \"am\" shifts to \"was\" and \"I\" becomes \"she\"; \"told\" needs an object and \"said\" does not take one directly.",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:tenses-voice-speech",
+      "type": "mcq",
+      "q": "My cousin ___ in Pune since 2022.",
+      "options": [
+        "lives",
+        "is living",
+        "lived",
+        "has lived"
+      ],
+      "answer": 3,
+      "why": "\"Since\" + a starting point describes an action continuing to now, which needs the present perfect: has lived.",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:tenses-voice-speech",
+      "type": "mcq",
+      "q": "Listen! Someone ___ at the door.",
+      "options": [
+        "is knocking",
+        "knocks",
+        "knocked",
+        "has knock"
+      ],
+      "answer": 0,
+      "why": "An action happening at the moment of speaking (\"Listen!\") takes the present continuous: is knocking.",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:tenses-voice-speech",
+      "type": "mcq",
+      "q": "Choose the passive form of: \"Who wrote this report?\"",
+      "options": [
+        "Who was written this report?",
+        "By whom this report was written?",
+        "By whom was this report wrote?",
+        "By whom was this report written?"
+      ],
+      "answer": 3,
+      "why": "In the passive, \"who\" becomes \"by whom\", the question keeps inversion (was this report) and the verb is the past participle \"written\".",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:tenses-voice-speech",
+      "type": "mcq",
+      "q": "If it rains tomorrow, the farewell party ___ indoors.",
+      "options": [
+        "would be held",
+        "will be held",
+        "had been held",
+        "will held"
+      ],
+      "answer": 1,
+      "why": "First conditional: if + simple present, will + base verb; in the passive, will be + past participle.",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:tenses-voice-speech",
+      "type": "mcq",
+      "q": "Choose the indirect form of: He said, \"I will call you tomorrow.\"",
+      "options": [
+        "He said that he would call me yesterday.",
+        "He said that I would call him the next day.",
+        "He said that he would call me the next day.",
+        "He told that he would call me the next day."
+      ],
+      "answer": 2,
+      "why": "In reported speech will → would and tomorrow → the next day; pronouns change to fit the speaker and listener.",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:tenses-voice-speech",
+      "type": "mcq",
+      "q": "I ___ the assignment yesterday evening.",
+      "options": [
+        "submitted",
+        "have submitted",
+        "had submit",
+        "have been submitting"
+      ],
+      "answer": 0,
+      "why": "A finished action at a stated past time (\"yesterday evening\") takes the simple past, not the present perfect.",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:tenses-voice-speech",
+      "type": "mcq",
+      "q": "Choose the passive form of: \"They are painting the lab.\"",
+      "options": [
+        "The lab is painted by them.",
+        "The lab is being painted by them.",
+        "The lab was being painted by them.",
+        "The lab has been painting by them."
+      ],
+      "answer": 1,
+      "why": "Present continuous active → is/are + being + past participle in the passive: is being painted.",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:tenses-voice-speech",
+      "type": "mcq",
+      "q": "Choose the indirect form of: He asked me, \"Where do you work?\"",
+      "options": [
+        "He asked me where did I work.",
+        "He asked me where do I work.",
+        "He asked me where I worked.",
+        "He asked me that where I worked."
+      ],
+      "answer": 2,
+      "why": "A reported question uses statement word order (subject before verb), drops \"do\", backshifts the tense and takes no \"that\".",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:tenses-voice-speech",
+      "type": "mcq",
+      "q": "Choose the indirect form of: The trainer said to us, \"Don't use your phones during the test.\"",
+      "options": [
+        "The trainer told us to not to use our phones during the test.",
+        "The trainer said us not to use our phones during the test.",
+        "The trainer told us that don't use our phones during the test.",
+        "The trainer told us not to use our phones during the test."
+      ],
+      "answer": 3,
+      "why": "A negative command is reported with told/asked + object + not to + base verb.",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:tenses-voice-speech",
+      "type": "mcq",
+      "q": "When I reached the station, the train ___.",
+      "options": [
+        "had already left",
+        "has already left",
+        "already leaves",
+        "had already leave"
+      ],
+      "answer": 0,
+      "why": "Of two past actions, the earlier one takes the past perfect (had + past participle): had already left.",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:tenses-voice-speech",
+      "type": "mcq",
+      "q": "Choose the passive form of: \"You must complete the form in ink.\"",
+      "options": [
+        "The form must completed in ink.",
+        "The form must have completed in ink.",
+        "The form must be completed in ink.",
+        "The form must being completed in ink."
+      ],
+      "answer": 2,
+      "why": "Modal passive = modal + be + past participle: must be completed.",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:tenses-voice-speech",
+      "type": "mcq",
+      "q": "By next June, Kavya ___ her engineering degree.",
+      "options": [
+        "has completed",
+        "will have completed",
+        "had completed",
+        "will be complete her"
+      ],
+      "answer": 1,
+      "why": "\"By\" + a future time for an action finished before then takes the future perfect: will have completed.",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:tenses-voice-speech",
+      "type": "mcq",
+      "q": "Choose the indirect form of: She said, \"What a brilliant presentation!\"",
+      "options": [
+        "She exclaimed that what a brilliant presentation it is.",
+        "She said that what a brilliant presentation!",
+        "She exclaimed what a brilliant presentation was it.",
+        "She exclaimed that it was a brilliant presentation."
+      ],
+      "answer": 3,
+      "why": "An exclamation is reported as a statement with a verb like \"exclaimed\" and normal word order; \"what a\" and the exclamation mark are dropped.",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:tenses-voice-speech",
+      "type": "mcq",
+      "q": "Choose the passive form of: \"Someone has stolen my bag.\"",
+      "options": [
+        "My bag has been stolen.",
+        "My bag has stolen.",
+        "My bag was been stolen.",
+        "My bag had been stealing."
+      ],
+      "answer": 0,
+      "why": "Present perfect active → has/have + been + past participle; \"by someone\" is dropped when the agent is unknown.",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:tenses-voice-speech",
+      "type": "mcq",
+      "q": "Choose the sentence with the correct sequence of tenses.",
+      "options": [
+        "While she was presenting, the power go out.",
+        "While she is presenting, the power went out.",
+        "While she has been presenting, the power went out.",
+        "While she was presenting, the power went out."
+      ],
+      "answer": 3,
+      "why": "A longer action in progress in the past (past continuous) is interrupted by a short past action (simple past).",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:tenses-voice-speech",
+      "type": "mcq",
+      "q": "Choose the indirect form of: He said, \"I have been working on this since morning.\"",
+      "options": [
+        "He said that he was working on that since morning.",
+        "He said that he had been working on that since morning.",
+        "He said that he had been worked on that since morning.",
+        "He told that he had been working on that since morning."
+      ],
+      "answer": 1,
+      "why": "Present perfect continuous backshifts to past perfect continuous (had been working), \"this\" becomes \"that\", and \"since\" still needs a perfect tense.",
+      "level": "hard",
+      "style": "grammar",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "reasoning-verbal:tenses-voice-speech",
+      "type": "mcq",
+      "q": "Choose the passive form of: \"Let him finish the demo.\"",
+      "options": [
+        "Let the demo is finished by him.",
+        "Let the demo finished by him.",
+        "Let the demo be finished by him.",
+        "The demo let be finished by him."
+      ],
+      "answer": 2,
+      "why": "Let + object + base verb becomes let + new object + be + past participle in the passive.",
+      "level": "hard",
+      "style": "grammar",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "reasoning-verbal:tenses-voice-speech",
+      "type": "mcq",
+      "q": "Choose the grammatically correct sentence.",
+      "options": [
+        "I wish I had attended the workshop last week.",
+        "I wish I attended the workshop last week.",
+        "I wish I have attended the workshop last week.",
+        "I wish I would attend the workshop last week."
+      ],
+      "answer": 0,
+      "why": "A wish about the past uses the past perfect: I wish I had attended.",
+      "level": "hard",
+      "style": "grammar",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "reasoning-verbal:tenses-voice-speech",
+      "type": "mcq",
+      "q": "Choose the indirect form of: She asked me, \"Have you deployed the patch?\"",
+      "options": [
+        "She asked me that had I deployed the patch.",
+        "She asked me whether I had deployed the patch.",
+        "She asked me whether had I deployed the patch.",
+        "She asked me if I have deployed the patch?"
+      ],
+      "answer": 1,
+      "why": "A yes/no question is reported with if/whether + statement order, the tense shifts back (had deployed) and the question mark is dropped.",
+      "level": "hard",
+      "style": "grammar",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "reasoning-verbal:articles-prepositions-agreement",
+      "type": "mcq",
+      "q": "Meera is ___ honest engineer.",
+      "options": [
+        "an",
+        "a",
+        "any",
+        "much"
+      ],
+      "answer": 0,
+      "why": "\"Honest\" begins with a vowel sound (silent h), so it takes \"an\".",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:articles-prepositions-agreement",
+      "type": "mcq",
+      "q": "He joined the company ___ 2023.",
+      "options": [
+        "on",
+        "at",
+        "in",
+        "since"
+      ],
+      "answer": 2,
+      "why": "Years, months and seasons take \"in\"; \"since\" needs a perfect tense, not the simple past \"joined\".",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:articles-prepositions-agreement",
+      "type": "mcq",
+      "q": "The review meeting is ___ Monday ___ 10 a.m.",
+      "options": [
+        "in ... on",
+        "on ... at",
+        "at ... in",
+        "on ... in"
+      ],
+      "answer": 1,
+      "why": "Days take \"on\" and clock times take \"at\".",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:articles-prepositions-agreement",
+      "type": "mcq",
+      "q": "The list of selected candidates ___ on the notice board.",
+      "options": [
+        "are",
+        "were",
+        "have been",
+        "is"
+      ],
+      "answer": 3,
+      "why": "The verb agrees with the head noun \"list\" (singular), not with \"candidates\" inside the of-phrase.",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:articles-prepositions-agreement",
+      "type": "mcq",
+      "q": "___ sun rises in the east.",
+      "options": [
+        "The",
+        "A",
+        "An",
+        "No article"
+      ],
+      "answer": 0,
+      "why": "Unique objects such as the sun, the moon and the earth take the definite article \"the\".",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:articles-prepositions-agreement",
+      "type": "mcq",
+      "q": "Priya is very good ___ public speaking.",
+      "options": [
+        "in",
+        "on",
+        "by",
+        "at"
+      ],
+      "answer": 3,
+      "why": "The fixed phrase is \"good at\" + a skill or activity.",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:articles-prepositions-agreement",
+      "type": "mcq",
+      "q": "Everyone in the lab ___ an ID card.",
+      "options": [
+        "have",
+        "has",
+        "are having",
+        "were having"
+      ],
+      "answer": 1,
+      "why": "Indefinite pronouns like everyone, someone and nobody are singular: everyone has.",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:articles-prepositions-agreement",
+      "type": "mcq",
+      "q": "He has ___ MBA from a reputed institute.",
+      "options": [
+        "a",
+        "any",
+        "an",
+        "much"
+      ],
+      "answer": 2,
+      "why": "Articles follow sound, not spelling; \"MBA\" is read \"em-bee-ay\", which starts with a vowel sound → an MBA.",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:articles-prepositions-agreement",
+      "type": "mcq",
+      "q": "I prefer tea ___ coffee.",
+      "options": [
+        "to",
+        "than",
+        "from",
+        "with"
+      ],
+      "answer": 0,
+      "why": "\"Prefer\" is followed by \"to\" when comparing two nouns: prefer X to Y.",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:articles-prepositions-agreement",
+      "type": "mcq",
+      "q": "The quality of the answers ___ improved this year.",
+      "options": [
+        "have",
+        "has",
+        "are",
+        "were"
+      ],
+      "answer": 1,
+      "why": "The subject is \"quality\" (singular); \"of the answers\" does not change the number of the verb.",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:articles-prepositions-agreement",
+      "type": "mcq",
+      "q": "Rohit is ___ university student from Nagpur.",
+      "options": [
+        "an",
+        "many",
+        "a",
+        "few"
+      ],
+      "answer": 2,
+      "why": "\"University\" begins with a \"yoo\" (consonant) sound, so it takes \"a\".",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:articles-prepositions-agreement",
+      "type": "mcq",
+      "q": "She has been absent ___ Monday.",
+      "options": [
+        "for",
+        "by",
+        "at",
+        "since"
+      ],
+      "answer": 3,
+      "why": "With a perfect tense, \"since\" marks a point of time and \"for\" a period; Monday is a point → since.",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:articles-prepositions-agreement",
+      "type": "mcq",
+      "q": "Bread and butter ___ my usual breakfast.",
+      "options": [
+        "is",
+        "are",
+        "were",
+        "have"
+      ],
+      "answer": 0,
+      "why": "Two nouns joined by \"and\" that form one idea or dish take a singular verb.",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:articles-prepositions-agreement",
+      "type": "mcq",
+      "q": "The committee ___ divided in their opinions about the new dress code.",
+      "options": [
+        "is",
+        "has",
+        "are",
+        "was"
+      ],
+      "answer": 2,
+      "why": "A collective noun whose members act separately (divided, their opinions) takes a plural verb.",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:articles-prepositions-agreement",
+      "type": "mcq",
+      "q": "He insisted ___ paying the bill after the team lunch.",
+      "options": [
+        "for",
+        "on",
+        "to",
+        "at"
+      ],
+      "answer": 1,
+      "why": "The fixed verb-preposition pair is \"insist on\" + gerund.",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:articles-prepositions-agreement",
+      "type": "mcq",
+      "q": "Neither of the two proposals ___ acceptable to the client.",
+      "options": [
+        "are",
+        "were",
+        "have been",
+        "is"
+      ],
+      "answer": 3,
+      "why": "\"Neither of\" + plural noun takes a singular verb in standard usage: neither of them is.",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:articles-prepositions-agreement",
+      "type": "mcq",
+      "q": "This is ___ unique opportunity and ___ hour-long session you should not miss.",
+      "options": [
+        "a ... an",
+        "an ... a",
+        "a ... a",
+        "an ... an"
+      ],
+      "answer": 0,
+      "why": "\"Unique\" starts with a \"yoo\" consonant sound (a unique); \"hour\" has a silent h and a vowel sound (an hour).",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:articles-prepositions-agreement",
+      "type": "mcq",
+      "q": "Many a student ___ failed to read the instructions carefully.",
+      "options": [
+        "have",
+        "are",
+        "were",
+        "has"
+      ],
+      "answer": 3,
+      "why": "\"Many a\" is followed by a singular noun and a singular verb: many a student has.",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:articles-prepositions-agreement",
+      "type": "mcq",
+      "q": "He was accused ___ leaking the test paper but was later acquitted ___ all charges.",
+      "options": [
+        "for ... from",
+        "of ... of",
+        "of ... from",
+        "with ... of"
+      ],
+      "answer": 1,
+      "why": "Both verbs take \"of\": accused of an act, acquitted of a charge.",
+      "level": "hard",
+      "style": "grammar",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "reasoning-verbal:articles-prepositions-agreement",
+      "type": "mcq",
+      "q": "The number of applicants ___ risen, and a number of them ___ from smaller towns.",
+      "options": [
+        "have ... is",
+        "has ... is",
+        "has ... are",
+        "have ... are"
+      ],
+      "answer": 2,
+      "why": "\"The number of\" is singular (has risen); \"a number of\" means \"many\" and is plural (are).",
+      "level": "hard",
+      "style": "grammar",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "reasoning-verbal:articles-prepositions-agreement",
+      "type": "mcq",
+      "q": "Ten kilometres ___ a long distance to walk every day.",
+      "options": [
+        "is",
+        "are",
+        "were",
+        "have been"
+      ],
+      "answer": 0,
+      "why": "A plural amount of distance, money or time treated as a single quantity takes a singular verb.",
+      "level": "hard",
+      "style": "grammar",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "reasoning-verbal:articles-prepositions-agreement",
+      "type": "mcq",
+      "q": "She plays ___ violin in the band and ___ chess on weekends.",
+      "options": [
+        "no article ... the",
+        "the ... no article",
+        "a ... the",
+        "the ... the"
+      ],
+      "answer": 1,
+      "why": "Musical instruments take \"the\" after \"play\"; games and sports take no article.",
+      "level": "hard",
+      "style": "grammar",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "reasoning-verbal:vocabulary",
+      "type": "mcq",
+      "q": "Choose the word closest in meaning to DILIGENT.",
+      "options": [
+        "Hardworking",
+        "Careless",
+        "Talkative",
+        "Hesitant"
+      ],
+      "answer": 0,
+      "why": "Diligent means showing steady, careful effort, i.e. hardworking.",
+      "level": "easy",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:vocabulary",
+      "type": "mcq",
+      "q": "Choose the word opposite in meaning to SCARCE.",
+      "options": [
+        "Rare",
+        "Limited",
+        "Abundant",
+        "Meagre"
+      ],
+      "answer": 2,
+      "why": "Scarce means in short supply; abundant means plentiful. The other three are near-synonyms.",
+      "level": "easy",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:vocabulary",
+      "type": "mcq",
+      "q": "One word for \"a person who is new to a job or activity\":",
+      "options": [
+        "Veteran",
+        "Novice",
+        "Mentor",
+        "Critic"
+      ],
+      "answer": 1,
+      "why": "A novice is a beginner; a veteran is the opposite, a person with long experience.",
+      "level": "easy",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:vocabulary",
+      "type": "mcq",
+      "q": "Choose the word closest in meaning to CONCISE.",
+      "options": [
+        "Detailed",
+        "Confusing",
+        "Lengthy",
+        "Brief"
+      ],
+      "answer": 3,
+      "why": "Concise means expressing much in few words, i.e. brief.",
+      "level": "easy",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:vocabulary",
+      "type": "mcq",
+      "q": "Choose the word opposite in meaning to OPTIMISTIC.",
+      "options": [
+        "Pessimistic",
+        "Hopeful",
+        "Cheerful",
+        "Confident"
+      ],
+      "answer": 0,
+      "why": "Optimistic means expecting good outcomes; pessimistic means expecting bad ones.",
+      "level": "easy",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:vocabulary",
+      "type": "mcq",
+      "q": "\"The HR head will convene a meeting of all team leads.\" What does \"convene\" mean here?",
+      "options": [
+        "Cancel",
+        "Postpone",
+        "Record",
+        "Call together"
+      ],
+      "answer": 3,
+      "why": "To convene a meeting is to call people together for it.",
+      "level": "easy",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:vocabulary",
+      "type": "mcq",
+      "q": "One word for \"a list of items to be discussed at a meeting\":",
+      "options": [
+        "Minutes",
+        "Agenda",
+        "Memo",
+        "Manifesto"
+      ],
+      "answer": 1,
+      "why": "The agenda lists topics before the meeting; minutes record what was said after it.",
+      "level": "easy",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:vocabulary",
+      "type": "mcq",
+      "q": "Choose the word closest in meaning to ENORMOUS.",
+      "options": [
+        "Tiny",
+        "Ordinary",
+        "Huge",
+        "Fragile"
+      ],
+      "answer": 2,
+      "why": "Enormous means very large, i.e. huge.",
+      "level": "easy",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:vocabulary",
+      "type": "mcq",
+      "q": "Choose the word opposite in meaning to ACCEPT.",
+      "options": [
+        "Reject",
+        "Receive",
+        "Admit",
+        "Welcome"
+      ],
+      "answer": 0,
+      "why": "To accept is to agree to take something; to reject is to refuse it.",
+      "level": "easy",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:vocabulary",
+      "type": "mcq",
+      "q": "Choose the word closest in meaning to PRAGMATIC.",
+      "options": [
+        "Idealistic",
+        "Practical",
+        "Stubborn",
+        "Generous"
+      ],
+      "answer": 1,
+      "why": "Pragmatic means dealing with things sensibly and realistically, i.e. practical; idealistic is closer to its opposite.",
+      "level": "medium",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:vocabulary",
+      "type": "mcq",
+      "q": "Choose the word opposite in meaning to LUCID.",
+      "options": [
+        "Clear",
+        "Coherent",
+        "Obscure",
+        "Rational"
+      ],
+      "answer": 2,
+      "why": "Lucid means clear and easy to understand; obscure means unclear or hard to understand.",
+      "level": "medium",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:vocabulary",
+      "type": "mcq",
+      "q": "\"The two teams reached a tacit agreement not to schedule meetings on Friday evenings.\" What does \"tacit\" mean here?",
+      "options": [
+        "Written and formally signed",
+        "Valid only for a short time",
+        "Accepted with great reluctance",
+        "Understood without being stated"
+      ],
+      "answer": 3,
+      "why": "Tacit means implied or understood without being openly expressed.",
+      "level": "medium",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:vocabulary",
+      "type": "mcq",
+      "q": "One word for \"government by the wealthy\":",
+      "options": [
+        "Plutocracy",
+        "Autocracy",
+        "Bureaucracy",
+        "Democracy"
+      ],
+      "answer": 0,
+      "why": "Pluto- (wealth) + -cracy (rule) = plutocracy; autocracy is rule by one person.",
+      "level": "medium",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:vocabulary",
+      "type": "mcq",
+      "q": "Choose the word closest in meaning to MITIGATE.",
+      "options": [
+        "Worsen",
+        "Ignore",
+        "Lessen",
+        "Postpone"
+      ],
+      "answer": 2,
+      "why": "To mitigate is to make something less severe, i.e. lessen it.",
+      "level": "medium",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:vocabulary",
+      "type": "mcq",
+      "q": "Choose the word opposite in meaning to VERBOSE.",
+      "options": [
+        "Wordy",
+        "Succinct",
+        "Talkative",
+        "Loud"
+      ],
+      "answer": 1,
+      "why": "Verbose means using more words than needed; succinct means briefly and clearly expressed.",
+      "level": "medium",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:vocabulary",
+      "type": "mcq",
+      "q": "One word for \"handwriting that cannot be read\":",
+      "options": [
+        "Inaudible",
+        "Invisible",
+        "Ineligible",
+        "Illegible"
+      ],
+      "answer": 3,
+      "why": "Illegible means not readable; ineligible means not qualified, a common confusion.",
+      "level": "medium",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:vocabulary",
+      "type": "mcq",
+      "q": "\"Her feedback on my code was constructive.\" What does \"constructive\" mean here?",
+      "options": [
+        "Helpful and aimed at improvement",
+        "Harsh and discouraging",
+        "Given only in writing",
+        "Related to building work"
+      ],
+      "answer": 0,
+      "why": "Constructive feedback is intended to help someone improve; context rules out the literal building sense.",
+      "level": "medium",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:vocabulary",
+      "type": "mcq",
+      "q": "Choose the word closest in meaning to BENEVOLENT.",
+      "options": [
+        "Hostile",
+        "Wealthy",
+        "Strict",
+        "Kind"
+      ],
+      "answer": 3,
+      "why": "Benevolent (bene = well) means well-meaning and kind.",
+      "level": "medium",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:vocabulary",
+      "type": "mcq",
+      "q": "Choose the word closest in meaning to EPHEMERAL.",
+      "options": [
+        "Perennial",
+        "Transient",
+        "Ethereal",
+        "Imperceptible"
+      ],
+      "answer": 1,
+      "why": "Ephemeral means lasting a very short time, i.e. transient; ethereal (delicate, heavenly) only sounds similar.",
+      "level": "hard",
+      "style": "vocab",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "reasoning-verbal:vocabulary",
+      "type": "mcq",
+      "q": "Choose the word opposite in meaning to OBSEQUIOUS.",
+      "options": [
+        "Servile",
+        "Fawning",
+        "Domineering",
+        "Deferential"
+      ],
+      "answer": 2,
+      "why": "Obsequious means excessively eager to please or obey; domineering (bossy, controlling) is its opposite. The other three are synonyms.",
+      "level": "hard",
+      "style": "vocab",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "reasoning-verbal:vocabulary",
+      "type": "mcq",
+      "q": "One word for \"a remedy for all problems or diseases\":",
+      "options": [
+        "Panacea",
+        "Placebo",
+        "Antidote",
+        "Prognosis"
+      ],
+      "answer": 0,
+      "why": "A panacea is a cure-all; an antidote counters one particular poison.",
+      "level": "hard",
+      "style": "vocab",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "reasoning-verbal:vocabulary",
+      "type": "mcq",
+      "q": "\"The audit showed that the company's claims of being carbon neutral were specious.\" What does \"specious\" mean here?",
+      "options": [
+        "Carefully checked and verified",
+        "Plausible on the surface but actually false",
+        "Large and roomy",
+        "Deliberately kept secret"
+      ],
+      "answer": 1,
+      "why": "Specious describes something that seems true or reasonable but is misleading; do not confuse it with \"spacious\".",
+      "level": "hard",
+      "style": "vocab",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "reasoning-verbal:fill-in-blanks-cloze",
+      "type": "mcq",
+      "q": "The interview has been ___ to next Monday because the panel is unavailable this week.",
+      "options": [
+        "postponed",
+        "cancelled",
+        "abandoned",
+        "finished"
+      ],
+      "answer": 0,
+      "why": "\"Postponed to\" a later date fits; something cancelled or abandoned is not moved to a new date.",
+      "level": "easy",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:fill-in-blanks-cloze",
+      "type": "mcq",
+      "q": "Please ___ the attached file and share your feedback by Friday.",
+      "options": [
+        "refuse",
+        "resign",
+        "review",
+        "remind"
+      ],
+      "answer": 2,
+      "why": "You review (examine) a file before giving feedback; the other verbs do not fit the object or the purpose.",
+      "level": "easy",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:fill-in-blanks-cloze",
+      "type": "mcq",
+      "q": "She was ___ tired that she fell asleep during the lecture.",
+      "options": [
+        "such",
+        "so",
+        "too",
+        "very"
+      ],
+      "answer": 1,
+      "why": "\"So + adjective + that\" expresses a result; \"such\" needs a noun phrase (such a tiring day) and \"too\" pairs with \"to\".",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:fill-in-blanks-cloze",
+      "type": "mcq",
+      "q": "Despite the heavy rain yesterday, the students ___ for the campus drive on time.",
+      "options": [
+        "arrive",
+        "arriving",
+        "have arrived",
+        "arrived"
+      ],
+      "answer": 3,
+      "why": "\"Yesterday\" marks finished past time, which needs the simple past: arrived.",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:fill-in-blanks-cloze",
+      "type": "mcq",
+      "q": "The library remains open ___ 9 p.m. on weekdays.",
+      "options": [
+        "till",
+        "since",
+        "by",
+        "for"
+      ],
+      "answer": 0,
+      "why": "\"Till/until\" marks the end point of a continuing state; \"since\" marks a start, \"by\" a deadline and \"for\" needs a duration.",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:fill-in-blanks-cloze",
+      "type": "mcq",
+      "q": "Arjun is ___ of heights, so he skipped the rooftop event.",
+      "options": [
+        "proud",
+        "capable",
+        "aware",
+        "afraid"
+      ],
+      "answer": 3,
+      "why": "The result \"so he skipped\" shows fear; \"afraid of\" fits both meaning and the preposition.",
+      "level": "easy",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:fill-in-blanks-cloze",
+      "type": "mcq",
+      "q": "Cloze: choose the best word for blank (1).",
+      "passage": "Last semester, our department started a peer-mentoring programme. Every Saturday, final-year students (1) ___ juniors through mock aptitude tests and short coding exercises. At first only a handful of juniors turned up, (2) ___ attendance doubled once the mentors began sharing their own interview stories. By the end of the term, the juniors said the sessions had made them far more (3) ___ about the coming placement season.",
+      "options": [
+        "guiding",
+        "guided",
+        "guides",
+        "had been guide"
+      ],
+      "answer": 1,
+      "why": "The passage narrates a finished past period (\"Last semester... turned up\"), so the main verb needs the simple past: guided.",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "reasoning-verbal:fill-in-blanks-cloze",
+      "type": "mcq",
+      "q": "Cloze: choose the best word for blank (3).",
+      "passage": "Last semester, our department started a peer-mentoring programme. Every Saturday, final-year students (1) ___ juniors through mock aptitude tests and short coding exercises. At first only a handful of juniors turned up, (2) ___ attendance doubled once the mentors began sharing their own interview stories. By the end of the term, the juniors said the sessions had made them far more (3) ___ about the coming placement season.",
+      "options": [
+        "confidence",
+        "confidently",
+        "confident",
+        "confide"
+      ],
+      "answer": 2,
+      "why": "\"Made them far more ___\" needs an adjective describing them: confident.",
+      "level": "easy",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "reasoning-verbal:fill-in-blanks-cloze",
+      "type": "mcq",
+      "q": "Kindly ___ me know if Thursday at 3 p.m. works for you.",
+      "options": [
+        "let",
+        "make",
+        "tell",
+        "allow"
+      ],
+      "answer": 0,
+      "why": "The fixed phrase is \"let me know\"; \"tell\" and \"allow\" would need different structures (tell me, allow me to know).",
+      "level": "easy",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 30
+    },
+    {
+      "topic": "reasoning-verbal:fill-in-blanks-cloze",
+      "type": "mcq",
+      "q": "Cloze: choose the best word for blank (2).",
+      "passage": "Last semester, our department started a peer-mentoring programme. Every Saturday, final-year students (1) ___ juniors through mock aptitude tests and short coding exercises. At first only a handful of juniors turned up, (2) ___ attendance doubled once the mentors began sharing their own interview stories. By the end of the term, the juniors said the sessions had made them far more (3) ___ about the coming placement season.",
+      "options": [
+        "so",
+        "but",
+        "because",
+        "unless"
+      ],
+      "answer": 1,
+      "why": "The two clauses contrast (few came at first; attendance later doubled), which calls for \"but\".",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "reasoning-verbal:fill-in-blanks-cloze",
+      "type": "mcq",
+      "q": "The project was ___ due to a lack of funds, not a lack of talent.",
+      "options": [
+        "launched",
+        "funded",
+        "shelved",
+        "praised"
+      ],
+      "answer": 2,
+      "why": "A lack of funds leads to a project being put aside, i.e. shelved; the other options contradict the cause.",
+      "level": "medium",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:fill-in-blanks-cloze",
+      "type": "mcq",
+      "q": "The speaker was so ___ that even the most ___ students stayed till the end.",
+      "options": [
+        "dull ... restless",
+        "engaging ... attentive",
+        "monotonous ... eager",
+        "engaging ... restless"
+      ],
+      "answer": 3,
+      "why": "\"Even the most\" points to the least likely people to stay, so restless students; the speaker must be engaging for them to stay.",
+      "level": "medium",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:fill-in-blanks-cloze",
+      "type": "mcq",
+      "q": "Choose the most appropriate closing line for an email to a recruiter.",
+      "options": [
+        "Thank you for your time and consideration; I look forward to hearing from you.",
+        "Waiting for your reply, bye.",
+        "Please reply fast as I have other offers.",
+        "Hope you will surely select me."
+      ],
+      "answer": 0,
+      "why": "A professional close thanks the reader and states the expected next step politely, without pressure or pleading.",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:fill-in-blanks-cloze",
+      "type": "mcq",
+      "q": "Her argument was ___; no one on the panel could find a flaw in it.",
+      "options": [
+        "flimsy",
+        "tentative",
+        "watertight",
+        "verbose"
+      ],
+      "answer": 2,
+      "why": "The semicolon clause explains the blank: no flaw could be found, so the argument was watertight (without weak points).",
+      "level": "medium",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:fill-in-blanks-cloze",
+      "type": "mcq",
+      "q": "Rather than ___ the problem, the team chose to tackle it head-on.",
+      "options": [
+        "solve",
+        "sidestep",
+        "address",
+        "confront"
+      ],
+      "answer": 1,
+      "why": "\"Rather than\" sets up a contrast with \"tackle it head-on\", so the blank needs the opposite: sidestep (avoid).",
+      "level": "medium",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:fill-in-blanks-cloze",
+      "type": "mcq",
+      "q": "Cloze: choose the best word for blank (1).",
+      "passage": "Remote work has (1) ___ the way teams communicate. Without hallway conversations, small misunderstandings can (2) ___ into larger conflicts before anyone notices. Many teams now hold short daily check-ins, which are less about reporting status than about staying connected with one another.",
+      "options": [
+        "transferred",
+        "translated",
+        "transmitted",
+        "transformed"
+      ],
+      "answer": 3,
+      "why": "Remote work has changed the way teams communicate; \"transformed the way\" means changed it greatly. The others do not collocate with \"the way\".",
+      "level": "medium",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "reasoning-verbal:fill-in-blanks-cloze",
+      "type": "mcq",
+      "q": "Cloze: choose the best word for blank (2).",
+      "passage": "Remote work has (1) ___ the way teams communicate. Without hallway conversations, small misunderstandings can (2) ___ into larger conflicts before anyone notices. Many teams now hold short daily check-ins, which are less about reporting status than about staying connected with one another.",
+      "options": [
+        "escalate",
+        "escape",
+        "elevate",
+        "evaluate"
+      ],
+      "answer": 0,
+      "why": "Small misunderstandings \"escalate into\" larger conflicts, meaning they grow more serious.",
+      "level": "medium",
+      "style": "vocab",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "reasoning-verbal:fill-in-blanks-cloze",
+      "type": "mcq",
+      "q": "I'm afraid I ___ join the 4 p.m. call, but I can share my inputs over email beforehand.",
+      "options": [
+        "don't want to",
+        "refuse to",
+        "am not bothered to",
+        "won't be able to"
+      ],
+      "answer": 3,
+      "why": "\"I'm afraid I won't be able to\" declines politely and pairs with an offer of help; the others sound unwilling or rude.",
+      "level": "medium",
+      "style": "grammar",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 40
+    },
+    {
+      "topic": "reasoning-verbal:fill-in-blanks-cloze",
+      "type": "mcq",
+      "q": "The CEO's speech was deliberately ___, allowing each faction to read its own preference into it.",
+      "options": [
+        "emphatic",
+        "equivocal",
+        "explicit",
+        "eloquent"
+      ],
+      "answer": 1,
+      "why": "Only an equivocal (open to more than one interpretation) speech lets each group hear what it wants; explicit and emphatic mean the opposite.",
+      "level": "hard",
+      "style": "vocab",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "reasoning-verbal:fill-in-blanks-cloze",
+      "type": "mcq",
+      "q": "Far from being ___, the new leave policy has drawn praise even from its earlier critics.",
+      "options": [
+        "popular",
+        "welcomed",
+        "contentious",
+        "effective"
+      ],
+      "answer": 2,
+      "why": "\"Far from being X\" introduces the opposite of what follows; praise even from critics contrasts with contentious (causing disagreement).",
+      "level": "hard",
+      "style": "vocab",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "reasoning-verbal:fill-in-blanks-cloze",
+      "type": "mcq",
+      "q": "Although the first results were ___, the researchers remained ___ and refined their method.",
+      "options": [
+        "discouraging ... undeterred",
+        "encouraging ... undeterred",
+        "discouraging ... disheartened",
+        "promising ... sceptical"
+      ],
+      "answer": 0,
+      "why": "\"Although\" needs a contrast: poor results, yet the team kept going and refined its method, so undeterred.",
+      "level": "hard",
+      "style": "vocab",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "reasoning-verbal:fill-in-blanks-cloze",
+      "type": "mcq",
+      "q": "The new manager's ___ style, praising in public and correcting in private, soon won the team's trust.",
+      "options": [
+        "brusque",
+        "tactful",
+        "aloof",
+        "erratic"
+      ],
+      "answer": 1,
+      "why": "Praising publicly and correcting privately shows sensitivity to people's feelings, which is tactful; brusque and aloof would not win trust.",
+      "level": "hard",
+      "style": "vocab",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 45
+    },
+    {
+      "topic": "reasoning-verbal:reading-comprehension",
+      "type": "mcq",
+      "q": "Which option best states the main idea of the passage?",
+      "passage": "When a small product team at a logistics firm moved most of its discussion to a chat tool, the manager expected faster decisions. For a few weeks, that is exactly what happened. Questions that once waited for a weekly meeting were answered within minutes, and nobody had to book a conference room. By the second month, however, a quieter problem appeared. Important decisions were being made in threads that half the team never opened. A developer would ask whether a feature could slip by a week, a designer would reply \"fine by me\", and the change would be treated as approved even though the client-facing staff had not seen it.\n\nThe team did not abandon the tool. Instead, it agreed on two simple habits. First, any message that changed a deadline, a price or a promise to a customer had to begin with the word DECISION and tag the people affected. Second, every Friday one member summarised the week's decisions in a single short post. Neither rule required new software. Within a month, complaints about surprises dropped sharply, and the manager noticed that people were reading fewer messages but understanding more of them.",
+      "options": [
+        "A chat tool works well only when the team agrees on how important decisions are flagged and shared.",
+        "Chat tools are slower than weekly meetings for making decisions.",
+        "The team should have bought better software to track decisions.",
+        "Designers should not be allowed to approve changes to the schedule."
+      ],
+      "answer": 0,
+      "why": "The passage shows speed creating a hidden-decision problem that was solved by two team habits, not new software.",
+      "level": "easy",
+      "style": "rc",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "reasoning-verbal:reading-comprehension",
+      "type": "mcq",
+      "q": "What problem appeared by the second month?",
+      "passage": "When a small product team at a logistics firm moved most of its discussion to a chat tool, the manager expected faster decisions. For a few weeks, that is exactly what happened. Questions that once waited for a weekly meeting were answered within minutes, and nobody had to book a conference room. By the second month, however, a quieter problem appeared. Important decisions were being made in threads that half the team never opened. A developer would ask whether a feature could slip by a week, a designer would reply \"fine by me\", and the change would be treated as approved even though the client-facing staff had not seen it.\n\nThe team did not abandon the tool. Instead, it agreed on two simple habits. First, any message that changed a deadline, a price or a promise to a customer had to begin with the word DECISION and tag the people affected. Second, every Friday one member summarised the week's decisions in a single short post. Neither rule required new software. Within a month, complaints about surprises dropped sharply, and the manager noticed that people were reading fewer messages but understanding more of them.",
+      "options": [
+        "Messages took longer to be answered than before.",
+        "The team ran short of conference rooms.",
+        "Decisions were made in threads that many affected people never read.",
+        "Clients refused to use the chat tool."
+      ],
+      "answer": 2,
+      "why": "The passage states that important decisions were being made in threads that half the team never opened.",
+      "level": "easy",
+      "style": "rc",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "reasoning-verbal:reading-comprehension",
+      "type": "mcq",
+      "q": "The final sentence suggests that the new habits",
+      "passage": "When a small product team at a logistics firm moved most of its discussion to a chat tool, the manager expected faster decisions. For a few weeks, that is exactly what happened. Questions that once waited for a weekly meeting were answered within minutes, and nobody had to book a conference room. By the second month, however, a quieter problem appeared. Important decisions were being made in threads that half the team never opened. A developer would ask whether a feature could slip by a week, a designer would reply \"fine by me\", and the change would be treated as approved even though the client-facing staff had not seen it.\n\nThe team did not abandon the tool. Instead, it agreed on two simple habits. First, any message that changed a deadline, a price or a promise to a customer had to begin with the word DECISION and tag the people affected. Second, every Friday one member summarised the week's decisions in a single short post. Neither rule required new software. Within a month, complaints about surprises dropped sharply, and the manager noticed that people were reading fewer messages but understanding more of them.",
+      "options": [
+        "reduced the total amount of work the team had to do.",
+        "made communication more focused rather than simply more frequent.",
+        "led the team to stop using the chat tool on Fridays.",
+        "caused people to ignore messages from the manager."
+      ],
+      "answer": 1,
+      "why": "\"Reading fewer messages but understanding more of them\" implies better-targeted communication; nothing suggests less work or abandoning the tool.",
+      "level": "hard",
+      "style": "rc",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "reasoning-verbal:reading-comprehension",
+      "type": "mcq",
+      "q": "As used in the passage, \"slip by a week\" most nearly means",
+      "passage": "When a small product team at a logistics firm moved most of its discussion to a chat tool, the manager expected faster decisions. For a few weeks, that is exactly what happened. Questions that once waited for a weekly meeting were answered within minutes, and nobody had to book a conference room. By the second month, however, a quieter problem appeared. Important decisions were being made in threads that half the team never opened. A developer would ask whether a feature could slip by a week, a designer would reply \"fine by me\", and the change would be treated as approved even though the client-facing staff had not seen it.\n\nThe team did not abandon the tool. Instead, it agreed on two simple habits. First, any message that changed a deadline, a price or a promise to a customer had to begin with the word DECISION and tag the people affected. Second, every Friday one member summarised the week's decisions in a single short post. Neither rule required new software. Within a month, complaints about surprises dropped sharply, and the manager noticed that people were reading fewer messages but understanding more of them.",
+      "options": [
+        "be removed for a week",
+        "be hidden for a week",
+        "be tested for a week",
+        "be delayed by a week"
+      ],
+      "answer": 3,
+      "why": "In project language a feature that slips is pushed back; the context is about changing a deadline.",
+      "level": "medium",
+      "style": "rc",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "reasoning-verbal:reading-comprehension",
+      "type": "mcq",
+      "q": "Which best describes the author's attitude towards code-completion assistants?",
+      "passage": "Code-completion assistants can now suggest entire functions from a one-line comment. For an experienced developer, this often feels like having a quick typist who knows the standard library by heart. The developer still decides what the function should do, reads the suggestion and rejects it when it looks wrong. The tool removes typing, not thinking.\n\nFor a beginner the picture is less clear. A student who accepts suggestions without reading them may finish an assignment faster, yet learn little about why the code works. Worse, the suggestions are produced from patterns in existing code, so they can repeat old mistakes with complete confidence: an outdated security practice looks just as polished as a correct one. A beginner has no reliable way to tell the two apart.\n\nSome instructors have responded by banning the tools, but that only postpones the problem, since graduates will meet them on their first day at work. A more useful approach is to make students explain, line by line, any suggestion they keep. The explanation, not the code, becomes the thing that is graded. Used this way, the assistant turns from a shortcut into a sparring partner that keeps offering answers students must learn to question.",
+      "options": [
+        "Measured: it sees risks for beginners but prefers guided use to outright bans.",
+        "Enthusiastic: it believes the tools should replace programming courses.",
+        "Hostile: it argues that colleges should ban the tools.",
+        "Indifferent: it considers the tools irrelevant to learning."
+      ],
+      "answer": 0,
+      "why": "The author notes real risks yet calls bans a postponement and recommends explaining each suggestion, a balanced view.",
+      "level": "medium",
+      "style": "rc",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "reasoning-verbal:reading-comprehension",
+      "type": "mcq",
+      "q": "According to the passage, why can suggestions be risky for beginners?",
+      "passage": "Code-completion assistants can now suggest entire functions from a one-line comment. For an experienced developer, this often feels like having a quick typist who knows the standard library by heart. The developer still decides what the function should do, reads the suggestion and rejects it when it looks wrong. The tool removes typing, not thinking.\n\nFor a beginner the picture is less clear. A student who accepts suggestions without reading them may finish an assignment faster, yet learn little about why the code works. Worse, the suggestions are produced from patterns in existing code, so they can repeat old mistakes with complete confidence: an outdated security practice looks just as polished as a correct one. A beginner has no reliable way to tell the two apart.\n\nSome instructors have responded by banning the tools, but that only postpones the problem, since graduates will meet them on their first day at work. A more useful approach is to make students explain, line by line, any suggestion they keep. The explanation, not the code, becomes the thing that is graded. Used this way, the assistant turns from a shortcut into a sparring partner that keeps offering answers students must learn to question.",
+      "options": [
+        "They are always slower than typing the code by hand.",
+        "They work only for experienced developers.",
+        "They cannot suggest more than one line at a time.",
+        "They may repeat outdated or insecure patterns that still look correct."
+      ],
+      "answer": 3,
+      "why": "The second paragraph says suggestions come from existing code and can repeat old mistakes, such as outdated security practices, with confidence.",
+      "level": "easy",
+      "style": "rc",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "reasoning-verbal:reading-comprehension",
+      "type": "mcq",
+      "q": "Which statement would the author most likely agree with?",
+      "passage": "Code-completion assistants can now suggest entire functions from a one-line comment. For an experienced developer, this often feels like having a quick typist who knows the standard library by heart. The developer still decides what the function should do, reads the suggestion and rejects it when it looks wrong. The tool removes typing, not thinking.\n\nFor a beginner the picture is less clear. A student who accepts suggestions without reading them may finish an assignment faster, yet learn little about why the code works. Worse, the suggestions are produced from patterns in existing code, so they can repeat old mistakes with complete confidence: an outdated security practice looks just as polished as a correct one. A beginner has no reliable way to tell the two apart.\n\nSome instructors have responded by banning the tools, but that only postpones the problem, since graduates will meet them on their first day at work. A more useful approach is to make students explain, line by line, any suggestion they keep. The explanation, not the code, becomes the thing that is graded. Used this way, the assistant turns from a shortcut into a sparring partner that keeps offering answers students must learn to question.",
+      "options": [
+        "A student who never uses an assistant will always learn faster than one who does.",
+        "A student who can justify every suggestion they keep has used the assistant well.",
+        "Banning assistants in college solves the problem permanently.",
+        "Experienced developers can safely accept suggestions without reading them."
+      ],
+      "answer": 1,
+      "why": "The author proposes grading the line-by-line explanation; bans only postpone the problem, and even experts read and reject suggestions.",
+      "level": "hard",
+      "style": "rc",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "reasoning-verbal:reading-comprehension",
+      "type": "mcq",
+      "q": "In the last sentence, \"sparring partner\" most nearly means",
+      "passage": "Code-completion assistants can now suggest entire functions from a one-line comment. For an experienced developer, this often feels like having a quick typist who knows the standard library by heart. The developer still decides what the function should do, reads the suggestion and rejects it when it looks wrong. The tool removes typing, not thinking.\n\nFor a beginner the picture is less clear. A student who accepts suggestions without reading them may finish an assignment faster, yet learn little about why the code works. Worse, the suggestions are produced from patterns in existing code, so they can repeat old mistakes with complete confidence: an outdated security practice looks just as polished as a correct one. A beginner has no reliable way to tell the two apart.\n\nSome instructors have responded by banning the tools, but that only postpones the problem, since graduates will meet them on their first day at work. A more useful approach is to make students explain, line by line, any suggestion they keep. The explanation, not the code, becomes the thing that is graded. Used this way, the assistant turns from a shortcut into a sparring partner that keeps offering answers students must learn to question.",
+      "options": [
+        "a rival who must be defeated",
+        "a helper who does your work for you",
+        "someone to practise against who keeps challenging you",
+        "a referee who decides who is right"
+      ],
+      "answer": 2,
+      "why": "A sparring partner is a practice opponent; the passage says the tool offers answers that students must learn to question.",
+      "level": "medium",
+      "style": "rc",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "reasoning-verbal:reading-comprehension",
+      "type": "mcq",
+      "q": "What is the central point of the passage?",
+      "passage": "In her second year, Ananya joined four clubs: robotics, debate, the photography society and the student newsletter. Each one had seemed exciting at the orientation fair, and saying yes felt like the right way to make the most of college. By October she was attending meetings almost every evening, editing articles at midnight and arriving at morning lectures with half-finished lab records.\n\nWhat finally changed her mind was not a bad grade but a conversation with a senior who had been placed at a product company. He told her that his interviewers had asked about one project in depth for forty minutes, and that he could answer only because he had spent a whole year on it. Listing several clubs, he said, had not earned him a single question.\n\nAnanya kept robotics and the newsletter, and handed over her other roles at the end of the semester. She now spends fewer hours on extracurricular work but finishes what she starts. Her robotics team reached a national competition the following spring, an achievement she doubts she could have shared in had she kept all four commitments.",
+      "options": [
+        "Deep involvement in a few activities can be worth more than shallow involvement in many.",
+        "Students should avoid all clubs in their second year.",
+        "Robotics is the most useful club for placements.",
+        "Orientation fairs mislead students about clubs."
+      ],
+      "answer": 0,
+      "why": "Ananya drops two of four clubs, finishes what she starts, and the senior's story stresses depth on one project.",
+      "level": "easy",
+      "style": "rc",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "reasoning-verbal:reading-comprehension",
+      "type": "mcq",
+      "q": "What prompted Ananya to reduce her commitments?",
+      "passage": "In her second year, Ananya joined four clubs: robotics, debate, the photography society and the student newsletter. Each one had seemed exciting at the orientation fair, and saying yes felt like the right way to make the most of college. By October she was attending meetings almost every evening, editing articles at midnight and arriving at morning lectures with half-finished lab records.\n\nWhat finally changed her mind was not a bad grade but a conversation with a senior who had been placed at a product company. He told her that his interviewers had asked about one project in depth for forty minutes, and that he could answer only because he had spent a whole year on it. Listing several clubs, he said, had not earned him a single question.\n\nAnanya kept robotics and the newsletter, and handed over her other roles at the end of the semester. She now spends fewer hours on extracurricular work but finishes what she starts. Her robotics team reached a national competition the following spring, an achievement she doubts she could have shared in had she kept all four commitments.",
+      "options": [
+        "A poor grade in one of her lab courses",
+        "A senior's account of being questioned in depth about one project",
+        "A warning from the robotics club coordinator",
+        "A college rule limiting students to two clubs"
+      ],
+      "answer": 1,
+      "why": "The passage says it was \"not a bad grade but a conversation with a senior\" that changed her mind.",
+      "level": "easy",
+      "style": "rc",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "reasoning-verbal:reading-comprehension",
+      "type": "mcq",
+      "q": "It can be inferred that Ananya believes her robotics team's success",
+      "passage": "In her second year, Ananya joined four clubs: robotics, debate, the photography society and the student newsletter. Each one had seemed exciting at the orientation fair, and saying yes felt like the right way to make the most of college. By October she was attending meetings almost every evening, editing articles at midnight and arriving at morning lectures with half-finished lab records.\n\nWhat finally changed her mind was not a bad grade but a conversation with a senior who had been placed at a product company. He told her that his interviewers had asked about one project in depth for forty minutes, and that he could answer only because he had spent a whole year on it. Listing several clubs, he said, had not earned him a single question.\n\nAnanya kept robotics and the newsletter, and handed over her other roles at the end of the semester. She now spends fewer hours on extracurricular work but finishes what she starts. Her robotics team reached a national competition the following spring, an achievement she doubts she could have shared in had she kept all four commitments.",
+      "options": [
+        "would have come sooner had she stayed in the debate club.",
+        "was mainly due to coaching from the senior.",
+        "was possible partly because she had freed up time for it.",
+        "made her regret leaving the photography society."
+      ],
+      "answer": 2,
+      "why": "She doubts she could have shared in it \"had she kept all four commitments\", implying the freed time mattered.",
+      "level": "medium",
+      "style": "rc",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "reasoning-verbal:reading-comprehension",
+      "type": "mcq",
+      "q": "Which option best expresses the main idea of the passage?",
+      "passage": "Most of us own at least one phone we no longer use. It sits in a drawer, its battery slowly losing charge, because throwing it away feels wasteful and selling it feels like too much trouble. Multiplied across millions of households, these forgotten devices hold a surprising amount of copper, cobalt and small quantities of gold, materials that otherwise have to be mined, often at a heavy environmental cost.\n\nRecycling sounds like the obvious answer, but formal recycling rates for small electronics remain low in many countries. Much of the e-waste that is collected ends up with informal workers who extract metals by burning cables or soaking circuit boards in acid, exposing themselves to toxic fumes. The problem, then, is not simply that people fail to recycle; it is that safe recycling is often less convenient than doing nothing.\n\nSome cities have experimented with collection bins at metro stations and small discounts on new devices in exchange for old ones. Early results suggest that convenience matters more than awareness campaigns: people who already knew about e-waste rarely acted until a drop-off point appeared on their daily route. If that finding holds, the most effective environmental policy may look less like a lecture and more like a well-placed box.",
+      "options": [
+        "Old phones contain more gold than most mines do.",
+        "Informal recyclers should be banned from handling electronics.",
+        "People keep old phones mainly for sentimental reasons.",
+        "Making safe recycling convenient is likely to work better than only raising awareness."
+      ],
+      "answer": 3,
+      "why": "The passage argues the barrier is inconvenience and closes by favouring a \"well-placed box\" over a lecture.",
+      "level": "medium",
+      "style": "rc",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "reasoning-verbal:reading-comprehension",
+      "type": "mcq",
+      "q": "According to the passage, why do old phones often stay in drawers?",
+      "passage": "Most of us own at least one phone we no longer use. It sits in a drawer, its battery slowly losing charge, because throwing it away feels wasteful and selling it feels like too much trouble. Multiplied across millions of households, these forgotten devices hold a surprising amount of copper, cobalt and small quantities of gold, materials that otherwise have to be mined, often at a heavy environmental cost.\n\nRecycling sounds like the obvious answer, but formal recycling rates for small electronics remain low in many countries. Much of the e-waste that is collected ends up with informal workers who extract metals by burning cables or soaking circuit boards in acid, exposing themselves to toxic fumes. The problem, then, is not simply that people fail to recycle; it is that safe recycling is often less convenient than doing nothing.\n\nSome cities have experimented with collection bins at metro stations and small discounts on new devices in exchange for old ones. Early results suggest that convenience matters more than awareness campaigns: people who already knew about e-waste rarely acted until a drop-off point appeared on their daily route. If that finding holds, the most effective environmental policy may look less like a lecture and more like a well-placed box.",
+      "options": [
+        "Throwing them away feels wasteful and selling them feels like too much trouble.",
+        "Their batteries are too dangerous to remove.",
+        "Most people plan to repair them later.",
+        "Recycling them is illegal in many countries."
+      ],
+      "answer": 0,
+      "why": "The first paragraph gives exactly these two reasons.",
+      "level": "easy",
+      "style": "rc",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "reasoning-verbal:reading-comprehension",
+      "type": "mcq",
+      "q": "The tone of the final sentence is best described as",
+      "passage": "Most of us own at least one phone we no longer use. It sits in a drawer, its battery slowly losing charge, because throwing it away feels wasteful and selling it feels like too much trouble. Multiplied across millions of households, these forgotten devices hold a surprising amount of copper, cobalt and small quantities of gold, materials that otherwise have to be mined, often at a heavy environmental cost.\n\nRecycling sounds like the obvious answer, but formal recycling rates for small electronics remain low in many countries. Much of the e-waste that is collected ends up with informal workers who extract metals by burning cables or soaking circuit boards in acid, exposing themselves to toxic fumes. The problem, then, is not simply that people fail to recycle; it is that safe recycling is often less convenient than doing nothing.\n\nSome cities have experimented with collection bins at metro stations and small discounts on new devices in exchange for old ones. Early results suggest that convenience matters more than awareness campaigns: people who already knew about e-waste rarely acted until a drop-off point appeared on their daily route. If that finding holds, the most effective environmental policy may look less like a lecture and more like a well-placed box.",
+      "options": [
+        "angry and accusatory",
+        "nostalgic",
+        "wry but practical",
+        "fearful"
+      ],
+      "answer": 2,
+      "why": "Contrasting \"a lecture\" with \"a well-placed box\" is lightly humorous (wry) while making a practical policy point.",
+      "level": "medium",
+      "style": "rc",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "reasoning-verbal:reading-comprehension",
+      "type": "mcq",
+      "q": "Which finding, if true, would most weaken the author's conclusion?",
+      "passage": "Most of us own at least one phone we no longer use. It sits in a drawer, its battery slowly losing charge, because throwing it away feels wasteful and selling it feels like too much trouble. Multiplied across millions of households, these forgotten devices hold a surprising amount of copper, cobalt and small quantities of gold, materials that otherwise have to be mined, often at a heavy environmental cost.\n\nRecycling sounds like the obvious answer, but formal recycling rates for small electronics remain low in many countries. Much of the e-waste that is collected ends up with informal workers who extract metals by burning cables or soaking circuit boards in acid, exposing themselves to toxic fumes. The problem, then, is not simply that people fail to recycle; it is that safe recycling is often less convenient than doing nothing.\n\nSome cities have experimented with collection bins at metro stations and small discounts on new devices in exchange for old ones. Early results suggest that convenience matters more than awareness campaigns: people who already knew about e-waste rarely acted until a drop-off point appeared on their daily route. If that finding holds, the most effective environmental policy may look less like a lecture and more like a well-placed box.",
+      "options": [
+        "Many people do not know which metals their phones contain.",
+        "Cities that placed drop-off bins on busy routes saw no rise in collected devices.",
+        "Informal recycling is common in several countries.",
+        "Some people sell their old phones online."
+      ],
+      "answer": 1,
+      "why": "The conclusion rests on convenient drop-off points raising collection; evidence that they made no difference attacks it directly.",
+      "level": "hard",
+      "style": "rc",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "reasoning-verbal:reading-comprehension",
+      "type": "mcq",
+      "q": "What is the primary purpose of the passage?",
+      "passage": "When a flashlight app asks for permission to read your contacts, most people tap \"Allow\" without a second thought. The request appears at the moment they want the app to work, and refusing feels like a small obstacle between them and the light they need. Designers know this, which is why permission prompts are often timed for exactly that moment.\n\nPrivacy researchers call this a problem of consent rather than of technology. A person who agrees under time pressure, without knowing what will happen to the data, has not meaningfully chosen anything. The data, once collected, may be combined with information from other apps to build a detailed profile, and that profile can outlive the app itself.\n\nRecent operating-system updates have tried to shift the balance. Some now let users grant location access only while an app is in use, show a small indicator when the microphone is active, or remind users which apps have quietly been tracking them. These changes do not stop data collection, but they make it visible, and visibility gives people a reason to pause. The lesson for developers is straightforward: request only what a feature needs, at the moment it is needed, and explain why in one plain sentence.",
+      "options": [
+        "To argue that all flashlight apps should be removed from app stores",
+        "To describe how operating systems store contact data",
+        "To show that privacy problems are mainly caused by careless users",
+        "To explain why rushed permission approvals are not real consent and how design can improve this"
+      ],
+      "answer": 3,
+      "why": "The passage frames quick \"Allow\" taps as a consent problem, then describes design changes and advice for developers; it does not blame users.",
+      "level": "medium",
+      "style": "rc",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "reasoning-verbal:reading-comprehension",
+      "type": "mcq",
+      "q": "As used in the passage, \"outlive the app itself\" means the profile can",
+      "passage": "When a flashlight app asks for permission to read your contacts, most people tap \"Allow\" without a second thought. The request appears at the moment they want the app to work, and refusing feels like a small obstacle between them and the light they need. Designers know this, which is why permission prompts are often timed for exactly that moment.\n\nPrivacy researchers call this a problem of consent rather than of technology. A person who agrees under time pressure, without knowing what will happen to the data, has not meaningfully chosen anything. The data, once collected, may be combined with information from other apps to build a detailed profile, and that profile can outlive the app itself.\n\nRecent operating-system updates have tried to shift the balance. Some now let users grant location access only while an app is in use, show a small indicator when the microphone is active, or remind users which apps have quietly been tracking them. These changes do not stop data collection, but they make it visible, and visibility gives people a reason to pause. The lesson for developers is straightforward: request only what a feature needs, at the moment it is needed, and explain why in one plain sentence.",
+      "options": [
+        "continue to exist after the app is gone",
+        "become more valuable than the app",
+        "be deleted before the app is removed",
+        "be hidden inside the app"
+      ],
+      "answer": 0,
+      "why": "To outlive something is to last longer than it; the profile survives even after the app is no longer used.",
+      "level": "easy",
+      "style": "rc",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "reasoning-verbal:reading-comprehension",
+      "type": "mcq",
+      "q": "Which change does the passage say some operating systems have introduced?",
+      "passage": "When a flashlight app asks for permission to read your contacts, most people tap \"Allow\" without a second thought. The request appears at the moment they want the app to work, and refusing feels like a small obstacle between them and the light they need. Designers know this, which is why permission prompts are often timed for exactly that moment.\n\nPrivacy researchers call this a problem of consent rather than of technology. A person who agrees under time pressure, without knowing what will happen to the data, has not meaningfully chosen anything. The data, once collected, may be combined with information from other apps to build a detailed profile, and that profile can outlive the app itself.\n\nRecent operating-system updates have tried to shift the balance. Some now let users grant location access only while an app is in use, show a small indicator when the microphone is active, or remind users which apps have quietly been tracking them. These changes do not stop data collection, but they make it visible, and visibility gives people a reason to pause. The lesson for developers is straightforward: request only what a feature needs, at the moment it is needed, and explain why in one plain sentence.",
+      "options": [
+        "A ban on flashlight apps",
+        "Automatic deletion of all contact data",
+        "A fee for apps that request location",
+        "An indicator that shows when the microphone is active"
+      ],
+      "answer": 3,
+      "why": "The third paragraph lists location access while in use, a microphone indicator and tracking reminders.",
+      "level": "easy",
+      "style": "rc",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "reasoning-verbal:reading-comprehension",
+      "type": "mcq",
+      "q": "The author would most likely advise a developer to",
+      "passage": "When a flashlight app asks for permission to read your contacts, most people tap \"Allow\" without a second thought. The request appears at the moment they want the app to work, and refusing feels like a small obstacle between them and the light they need. Designers know this, which is why permission prompts are often timed for exactly that moment.\n\nPrivacy researchers call this a problem of consent rather than of technology. A person who agrees under time pressure, without knowing what will happen to the data, has not meaningfully chosen anything. The data, once collected, may be combined with information from other apps to build a detailed profile, and that profile can outlive the app itself.\n\nRecent operating-system updates have tried to shift the balance. Some now let users grant location access only while an app is in use, show a small indicator when the microphone is active, or remind users which apps have quietly been tracking them. These changes do not stop data collection, but they make it visible, and visibility gives people a reason to pause. The lesson for developers is straightforward: request only what a feature needs, at the moment it is needed, and explain why in one plain sentence.",
+      "options": [
+        "request every permission at installation to save time",
+        "ask for camera access only when the user opens the scanning feature",
+        "hide permission requests inside the settings menu",
+        "skip explanations so that the screen looks simpler"
+      ],
+      "answer": 1,
+      "why": "The closing advice is to request only what a feature needs, when it is needed, with a plain explanation.",
+      "level": "medium",
+      "style": "rc",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "reasoning-verbal:reading-comprehension",
+      "type": "mcq",
+      "q": "Which subject line would the author most likely approve of?",
+      "passage": "A good subject line is the most underrated part of a professional email. Recipients often decide from the subject alone whether to open a message now, later or never. \"Query\" or \"Urgent!!\" tells them almost nothing; \"Approval needed: revised travel budget by Thursday\" tells them what is required and by when.\n\nThe body should follow the same principle. Put the request or the key information in the first two lines, then add context for those who need it. Readers who skim, and most do, should still come away knowing what you want. If an email contains three unrelated requests, consider sending three emails; a single message with several asks often gets an answer to the first and silence on the rest.\n\nTone deserves as much care as content. Words that sound neutral in speech can read as curt on a screen, partly because the reader cannot hear your voice. \"Please send the file\" is acceptable; \"Send the file\" may feel like an order. Equally, excessive apologies or exclamation marks can make a writer sound unsure. The goal is a message that a busy reader can act on in under a minute, without wondering what you meant or how you felt when you wrote it.",
+      "options": [
+        "Hi",
+        "URGENT!!! PLEASE READ",
+        "Review needed: Q3 vendor contract by Friday",
+        "Query"
+      ],
+      "answer": 2,
+      "why": "The author praises subjects that state what is required and by when; \"Query\" and \"Urgent!!\" are given as poor examples.",
+      "level": "easy",
+      "style": "rc",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 50
+    },
+    {
+      "topic": "reasoning-verbal:reading-comprehension",
+      "type": "mcq",
+      "q": "Which email follows ALL of the author's advice?",
+      "passage": "A good subject line is the most underrated part of a professional email. Recipients often decide from the subject alone whether to open a message now, later or never. \"Query\" or \"Urgent!!\" tells them almost nothing; \"Approval needed: revised travel budget by Thursday\" tells them what is required and by when.\n\nThe body should follow the same principle. Put the request or the key information in the first two lines, then add context for those who need it. Readers who skim, and most do, should still come away knowing what you want. If an email contains three unrelated requests, consider sending three emails; a single message with several asks often gets an answer to the first and silence on the rest.\n\nTone deserves as much care as content. Words that sound neutral in speech can read as curt on a screen, partly because the reader cannot hear your voice. \"Please send the file\" is acceptable; \"Send the file\" may feel like an order. Equally, excessive apologies or exclamation marks can make a writer sound unsure. The goal is a message that a busy reader can act on in under a minute, without wondering what you meant or how you felt when you wrote it.",
+      "options": [
+        "Subject \"Sign-off needed: onboarding checklist by Wednesday\"; the request is in the first line; it says \"please\"; no exclamation marks.",
+        "Subject \"Urgent\"; the request is in the last paragraph; the tone is polite.",
+        "A clear subject; the request is in the first line; three unrelated requests in one message.",
+        "A clear subject; the request is in the first line; it opens with four apologies and several exclamation marks."
+      ],
+      "answer": 0,
+      "why": "Each distractor breaks one rule: a vague subject with a buried request, bundled unrelated asks, or excessive apologies and exclamation marks.",
+      "level": "hard",
+      "style": "rc",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "reasoning-verbal:reading-comprehension",
+      "type": "mcq",
+      "q": "The passage is best described as",
+      "passage": "A good subject line is the most underrated part of a professional email. Recipients often decide from the subject alone whether to open a message now, later or never. \"Query\" or \"Urgent!!\" tells them almost nothing; \"Approval needed: revised travel budget by Thursday\" tells them what is required and by when.\n\nThe body should follow the same principle. Put the request or the key information in the first two lines, then add context for those who need it. Readers who skim, and most do, should still come away knowing what you want. If an email contains three unrelated requests, consider sending three emails; a single message with several asks often gets an answer to the first and silence on the rest.\n\nTone deserves as much care as content. Words that sound neutral in speech can read as curt on a screen, partly because the reader cannot hear your voice. \"Please send the file\" is acceptable; \"Send the file\" may feel like an order. Equally, excessive apologies or exclamation marks can make a writer sound unsure. The goal is a message that a busy reader can act on in under a minute, without wondering what you meant or how you felt when you wrote it.",
+      "options": [
+        "a criticism of email as a workplace tool",
+        "practical advice on writing emails that busy readers can act on quickly",
+        "a history of business letter writing",
+        "a comparison of email with chat apps"
+      ],
+      "answer": 1,
+      "why": "Every paragraph gives guidance (subject, body, tone) toward the stated goal of a message a reader can act on in under a minute.",
+      "level": "medium",
+      "style": "rc",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "reasoning-verbal:para-jumbles",
+      "type": "mcq",
+      "q": "Arrange the sentences into a coherent paragraph.\nP: She opened her laptop and found that the presentation file had been corrupted.\nQ: Meera had spent the whole week preparing slides for the client meeting.\nR: Fortunately, she had saved a backup copy to the cloud the night before.\nS: On the morning of the meeting, however, disaster struck.",
+      "options": [
+        "QSPR",
+        "QPSR",
+        "SQPR",
+        "QSRP"
+      ],
+      "answer": 0,
+      "why": "Q introduces the situation, S (\"however, disaster struck\") turns it, P describes the disaster and R (\"Fortunately\") resolves it.",
+      "level": "easy",
+      "style": "arrangement",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "reasoning-verbal:para-jumbles",
+      "type": "mcq",
+      "q": "Arrange the sentences into a coherent paragraph.\nP: Next, he broke the problem into three smaller functions.\nQ: Finally, he submitted the code and it passed every hidden test case.\nR: Arjun first read the problem statement twice.\nS: Then he wrote a small test for each function.",
+      "options": [
+        "RSPQ",
+        "PRSQ",
+        "RPSQ",
+        "RPQS"
+      ],
+      "answer": 2,
+      "why": "The sequence markers fix the order: first (R), next (P), then (S), finally (Q); S's \"each function\" needs P's functions.",
+      "level": "easy",
+      "style": "arrangement",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "reasoning-verbal:para-jumbles",
+      "type": "mcq",
+      "q": "Arrange the sentences into a coherent paragraph.\nP: They also set up a rota so that someone watered the saplings every day.\nQ: The old campus had very few trees, and summers were unbearably hot.\nR: The students decided to plant saplings along the campus boundary.\nS: Within two years, the boundary had become the shadiest walk on campus.",
+      "options": [
+        "RQPS",
+        "QRPS",
+        "QPRS",
+        "QRSP"
+      ],
+      "answer": 1,
+      "why": "Q gives the problem, R the response, P (\"also\", \"the saplings\") adds to R, and S gives the result two years later.",
+      "level": "easy",
+      "style": "arrangement",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "reasoning-verbal:para-jumbles",
+      "type": "mcq",
+      "q": "Arrange the sentences into a coherent paragraph.\nP: Rahul received an offer letter that mentioned two different joining dates.\nQ: He was unsure which date to believe.\nR: He therefore wrote a short email to the HR team asking for clarification.\nS: Within an hour, HR replied with a corrected letter and an apology.",
+      "options": [
+        "PRQS",
+        "QPRS",
+        "PQSR",
+        "PQRS"
+      ],
+      "answer": 3,
+      "why": "P introduces Rahul and the letter, Q is his doubt, R (\"therefore\") is his action and S is the reply.",
+      "level": "easy",
+      "style": "arrangement",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "reasoning-verbal:para-jumbles",
+      "type": "mcq",
+      "q": "Arrange the sentences into a coherent paragraph.\nP: This simple trick cut her screen time by almost two hours a day.\nQ: Last month, Divya noticed that she was checking her phone every few minutes.\nR: To break the habit, she started keeping the phone in another room while studying.\nS: She realised that most of these checks were for notifications that did not matter.",
+      "options": [
+        "QSRP",
+        "QRSP",
+        "SQRP",
+        "QSPR"
+      ],
+      "answer": 0,
+      "why": "Q states the habit, S (\"these checks\") explains it, R is the fix and P (\"This simple trick\") refers back to R.",
+      "level": "easy",
+      "style": "arrangement",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "reasoning-verbal:para-jumbles",
+      "type": "mcq",
+      "q": "Arrange the sentences into a coherent paragraph.\nP: Now the room is full by eight every morning.\nQ: Two years ago, the college reading room was nearly empty during exams.\nR: The reason was simple: it had no power sockets and poor lighting.\nS: After students petitioned the principal, new lights and charging points were installed.",
+      "options": [
+        "QSRP",
+        "RQSP",
+        "QRPS",
+        "QRSP"
+      ],
+      "answer": 3,
+      "why": "Q sets the past, R explains it, S fixes it and P (\"Now\") contrasts with \"Two years ago\".",
+      "level": "easy",
+      "style": "arrangement",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "reasoning-verbal:para-jumbles",
+      "type": "mcq",
+      "q": "Arrange the sentences into a coherent paragraph.\nP: She began by dividing the work among five small teams.\nQ: Thanks to this system, the fest ran without a single delay.\nR: Ritika volunteered to organise the department's annual tech fest.\nS: Each team reported its progress to her every evening.",
+      "options": [
+        "RSPQ",
+        "RPSQ",
+        "PRSQ",
+        "RPQS"
+      ],
+      "answer": 1,
+      "why": "R introduces Ritika, P (\"began by\") is her first step, S (\"Each team\") needs P's teams, and Q (\"this system\") sums up P and S.",
+      "level": "easy",
+      "style": "arrangement",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "reasoning-verbal:para-jumbles",
+      "type": "mcq",
+      "q": "Arrange the sentences into a coherent paragraph.\nP: The inter-college cricket final was scheduled for noon.\nQ: However, it began to rain heavily just as the players walked out.\nR: The match was finally called off at four o'clock.\nS: The umpires waited for two hours, hoping the weather would clear.",
+      "options": [
+        "PSQR",
+        "QPSR",
+        "PQSR",
+        "PQRS"
+      ],
+      "answer": 2,
+      "why": "P sets the plan, Q (\"However\") disrupts it, S is the wait and R (\"finally\") ends it; noon plus rain plus two hours leads to four o'clock.",
+      "level": "easy",
+      "style": "arrangement",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "reasoning-verbal:para-jumbles",
+      "type": "mcq",
+      "q": "Arrange the sentences into a coherent paragraph.\nP: After that, list your projects with one line on what each achieved.\nQ: Finally, proofread the whole document and save it as a PDF.\nR: Begin your resume with your name and contact details.\nS: Below them, add your education, with the most recent degree first.",
+      "options": [
+        "RSPQ",
+        "RPSQ",
+        "SRPQ",
+        "RSQP"
+      ],
+      "answer": 0,
+      "why": "R says \"Begin\", S's \"Below them\" refers to R's details, P says \"After that\" and Q says \"Finally\".",
+      "level": "easy",
+      "style": "arrangement",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 60
+    },
+    {
+      "topic": "reasoning-verbal:para-jumbles",
+      "type": "mcq",
+      "q": "Arrange the sentences into a coherent paragraph.\nP: As a result, the café now sells refillable steel bottles at cost price.\nQ: The campus café used to sell water only in plastic bottles.\nR: Students calculated that the café threw away nearly three hundred bottles a day.\nS: They presented these figures to the management.",
+      "options": [
+        "QSRP",
+        "QRSP",
+        "RQSP",
+        "QRPS"
+      ],
+      "answer": 1,
+      "why": "Q gives the old practice, R the students' calculation, S (\"these figures\") presents it, and P (\"As a result\") is the outcome.",
+      "level": "medium",
+      "style": "arrangement",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "reasoning-verbal:para-jumbles",
+      "type": "mcq",
+      "q": "Arrange the sentences into a coherent paragraph.\nP: But the hardest lesson was learning to estimate time.\nQ: My first internship taught me several things.\nR: I would promise a feature in two days and deliver it in five.\nS: I learnt to use version control properly and to write clearer commit messages.\nT: Eventually I began doubling every estimate, and my manager stopped being surprised.",
+      "options": [
+        "QPRST",
+        "SQPRT",
+        "QSPRT",
+        "QSRPT"
+      ],
+      "answer": 2,
+      "why": "Q opens, S lists easier lessons, P (\"But the hardest\") contrasts, R illustrates the estimation problem and T (\"Eventually\") resolves it.",
+      "level": "medium",
+      "style": "arrangement",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "reasoning-verbal:para-jumbles",
+      "type": "mcq",
+      "q": "Arrange the sentences into a coherent paragraph.\nP: This makes it harder for attackers to break into accounts even if they steal a password.\nQ: Many companies now require two-factor authentication.\nR: Under this system, users must enter a code sent to their phone in addition to their password.\nS: Users, however, sometimes find the extra step annoying.",
+      "options": [
+        "RQPS",
+        "QSRP",
+        "PQRS",
+        "QRPS"
+      ],
+      "answer": 3,
+      "why": "Q names the practice, R (\"this system\") explains it, P (\"This makes it harder\") gives the benefit and S (\"however\", \"extra step\") gives the drawback.",
+      "level": "medium",
+      "style": "arrangement",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "reasoning-verbal:para-jumbles",
+      "type": "mcq",
+      "q": "Arrange the sentences into a coherent paragraph.\nP: Instead, they spend the first ten minutes planning the structure on paper.\nQ: Good essay writers rarely start writing immediately.\nR: This plan keeps them from drifting off the topic.\nS: Because of it, they often finish earlier than those who began at once.",
+      "options": [
+        "QPRS",
+        "QRPS",
+        "PQRS",
+        "QSPR"
+      ],
+      "answer": 0,
+      "why": "\"Instead\" in P contrasts with Q's \"rarely start immediately\", R's \"This plan\" refers to P, and S (\"Because of it\") follows R.",
+      "level": "medium",
+      "style": "arrangement",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "reasoning-verbal:para-jumbles",
+      "type": "mcq",
+      "q": "Arrange the sentences into a coherent paragraph.\nP: Within a year, its revenue had tripled.\nQ: So the company switched to a model in which colleges, not students, paid.\nR: Surveys showed instead that students valued free quizzes far more.\nS: The founders had assumed that students would pay for premium notes.",
+      "options": [
+        "RSQP",
+        "SQRP",
+        "SRQP",
+        "SRPQ"
+      ],
+      "answer": 2,
+      "why": "S states the assumption, R (\"instead\") contradicts it, Q (\"So\") is the response and P is the result.",
+      "level": "medium",
+      "style": "arrangement",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "reasoning-verbal:para-jumbles",
+      "type": "mcq",
+      "q": "Arrange the sentences into a coherent paragraph.\nP: In practice, the same people sat in the same places every day.\nQ: Some even left a water bottle overnight to reserve a spot.\nR: Employees were expected to pick a seat each morning.\nS: Six months later, the company quietly brought back named desks.\nT: The new office was designed without any fixed desks.",
+      "options": [
+        "TPRQS",
+        "TRPQS",
+        "RTPQS",
+        "TRQPS"
+      ],
+      "answer": 1,
+      "why": "T introduces the design, R the expectation, P (\"In practice\") contrasts, Q (\"Some even\") intensifies P and S concludes.",
+      "level": "medium",
+      "style": "arrangement",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "reasoning-verbal:para-jumbles",
+      "type": "mcq",
+      "q": "Arrange the sentences into a coherent paragraph.\nP: Engineers discovered small cracks in its supports during a routine check.\nQ: The old bridge had carried traffic across the river for sixty years.\nR: The city closed it immediately and diverted vehicles to a ferry.\nS: Repairs took eight months, and the bridge reopened with a new weight limit.",
+      "options": [
+        "PQRS",
+        "QRPS",
+        "QPSR",
+        "QPRS"
+      ],
+      "answer": 3,
+      "why": "Q introduces the bridge that \"its\" in P refers to; the closure (R) follows the discovery and the repairs (S) follow the closure.",
+      "level": "medium",
+      "style": "arrangement",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "reasoning-verbal:para-jumbles",
+      "type": "mcq",
+      "q": "Arrange the sentences into a coherent paragraph.\nP: Yet within eighteen months, the company had shut down.\nQ: The startup raised a large amount of money in its first year.\nR: Its app was praised by reviewers and downloaded widely.\nS: The founders later admitted that they had never worked out how to earn money from users.",
+      "options": [
+        "QRPS",
+        "QPRS",
+        "RQPS",
+        "QRSP"
+      ],
+      "answer": 0,
+      "why": "Q and R list successes, P (\"Yet\") reverses them and S explains the failure.",
+      "level": "medium",
+      "style": "arrangement",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "reasoning-verbal:para-jumbles",
+      "type": "mcq",
+      "q": "Arrange the sentences into a coherent paragraph.\nP: She then practised telling these stories aloud in under two minutes each.\nQ: For each one, she wrote down the situation, her action and the result.\nR: When the panel asked about teamwork, she had an answer ready.\nS: Before her interviews, Sneha listed five challenges she had faced in college.",
+      "options": [
+        "SPQR",
+        "QSPR",
+        "SQRP",
+        "SQPR"
+      ],
+      "answer": 3,
+      "why": "S introduces the challenges, Q (\"each one\") needs them, P (\"then\", \"these stories\") follows Q and R is the payoff.",
+      "level": "medium",
+      "style": "arrangement",
+      "exams": [
+        "tcs-foundation",
+        "deloitte-nla"
+      ],
+      "seconds": 75
+    },
+    {
+      "topic": "reasoning-verbal:para-jumbles",
+      "type": "mcq",
+      "q": "Arrange the sentences into a coherent paragraph.\nP: The answer, it turned out, lay in how the question was worded.\nQ: A college survey found that students reported sleeping eight hours a night.\nR: Yet the same students looked exhausted in morning classes.\nS: Asked how many hours they usually slept, they had reported their weekend average.\nT: When the survey asked about the previous night only, the figure dropped below six hours.",
+      "options": [
+        "QPRST",
+        "QRPST",
+        "RQPST",
+        "QRSPT"
+      ],
+      "answer": 1,
+      "why": "Q gives the finding, R (\"Yet\") raises the puzzle, P (\"The answer\") announces the explanation, S gives it and T confirms it.",
+      "level": "hard",
+      "style": "arrangement",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 90
+    },
+    {
+      "topic": "reasoning-verbal:para-jumbles",
+      "type": "mcq",
+      "q": "Arrange the sentences into a coherent paragraph.\nP: Such errors, repeated across thousands of rows, can quietly distort a company's decisions.\nQ: A spreadsheet seems a harmless tool.\nR: Yet a single misplaced formula can turn a profit into a loss on paper.\nS: This is why many firms now review important spreadsheets as carefully as they review code.",
+      "options": [
+        "QPRS",
+        "RPQS",
+        "QRPS",
+        "QRSP"
+      ],
+      "answer": 2,
+      "why": "Q states the assumption, R (\"Yet\") challenges it, P (\"Such errors\") generalises R's example and S (\"This is why\") draws the conclusion.",
+      "level": "hard",
+      "style": "arrangement",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 90
+    },
+    {
+      "topic": "reasoning-verbal:para-jumbles",
+      "type": "mcq",
+      "q": "Arrange the sentences into a coherent paragraph.\nP: The reason, researchers suggest, is that recalling a word strengthens memory more than rereading it does.\nQ: Two groups of students were given the same list of technical terms to learn.\nR: One group reread the list several times; the other tested itself with flashcards.\nS: A week later, the flashcard group remembered nearly twice as many terms.\nT: Self-testing, in other words, feels harder but works better.",
+      "options": [
+        "QRSPT",
+        "QRPST",
+        "RQSPT",
+        "QSRPT"
+      ],
+      "answer": 0,
+      "why": "Q sets up the experiment, R splits the groups, S gives the result, P (\"The reason\") explains it and T (\"in other words\") sums up.",
+      "level": "hard",
+      "style": "arrangement",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 90
+    },
+    {
+      "topic": "reasoning-verbal:para-jumbles",
+      "type": "mcq",
+      "q": "Arrange the sentences into a coherent paragraph.\nP: Few of them, however, can explain how the numbers on it are calculated.\nQ: Most teams in the company begin their day by looking at a sales dashboard.\nR: To close this gap, the analytics team now runs a weekly fifteen-minute session on the figures.\nS: As a result, decisions are often based on numbers that nobody has questioned.\nT: The dashboard updates every hour and highlights the products selling fastest.",
+      "options": [
+        "QPTSR",
+        "QTPSR",
+        "TQPSR",
+        "QTSPR"
+      ],
+      "answer": 1,
+      "why": "Q introduces the dashboard, T describes it, P (\"however\") points out the gap, S (\"As a result\") states the consequence and R (\"this gap\") offers the fix.",
+      "level": "hard",
+      "style": "arrangement",
+      "exams": [
+        "tcs-advanced",
+        "deloitte-nla"
+      ],
+      "seconds": 90
+    }
+  ]
+}
