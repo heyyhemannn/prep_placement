@@ -15,7 +15,7 @@ export function actRemove(saved,kind,ref){
   if(saved.activity?.[key])saved.activity[key]=null;
 }
 
-const actLabels={skill:'Skill path',card:'Flashcards',study:'Studied',lab:'Code lab',quiz:'Quiz',focus:'Focus timer',session:'Session',daily:'Daily challenge'};
+const actLabels={skill:'Skill path',card:'Flashcards',study:'Studied',lab:'Code lab',quiz:'Quiz',focus:'Focus timer',session:'Session',daily:'Daily challenge',topic:'Topic completed',review:'Topic reviewed',problem:'Problem solved',mock:'Mock test'};
 // Builds date → {items, minutes} from the activity log and the older progress records.
 export function actDays(saved){
   const days={};

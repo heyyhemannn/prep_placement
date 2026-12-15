@@ -2,10 +2,11 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { createSync } from './cloud';
 import { plan, labs, questXP, skillXP, actDays, actIndia, actStreaks } from './shared';
 import { todayIndex } from './dates';
+import { backup, restore } from './idb';
 
 // Same storage key and shape as the classic edition, so both editions read one record of progress.
 const STATE_KEY = 'campus-to-code-v1';
-export const defaults = () => ({ activity: {}, skills: {}, live: {}, questWins: {}, questReviews: {}, buildTasks: {}, credentials: {}, careerPrefs: {}, drills: {}, checkins: {}, studyNotes: {}, bookmarks: {}, completed: {}, tasks: {}, goals: {}, passed: {}, drafts: {}, studied: {}, history: {}, briefs: {}, focus: 0, review: {}, notes: {}, scores: {}, mistakes: {}, focusSessions: {}, xp: 0, log: [] });
+export const defaults = () => ({ activity: {}, skills: {}, live: {}, questWins: {}, questReviews: {}, buildTasks: {}, credentials: {}, careerPrefs: {}, drills: {}, checkins: {}, studyNotes: {}, bookmarks: {}, completed: {}, tasks: {}, goals: {}, passed: {}, drafts: {}, studied: {}, history: {}, briefs: {}, focus: 0, review: {}, notes: {}, scores: {}, mistakes: {}, focusSessions: {}, xp: 0, log: [], topicReviews: {}, topicQuiz: {}, solved: {}, code: {}, mockRuns: {} });
 
 function read() {
   try { return { ...defaults(), ...JSON.parse(localStorage.getItem(STATE_KEY) || '{}') }; } catch { return defaults(); }
@@ -25,12 +26,16 @@ export function ProgressProvider({ children }) {
 
   const persist = useCallback(() => {
     try { localStorage.setItem(STATE_KEY, JSON.stringify(ref.current)); setStorageFull(false); } catch { setStorageFull(true); }
+    backup(ref.current);
   }, []);
 
   useEffect(() => {
     // One state object and one sync engine per page load, even under React strict mode.
+    const fresh = !shared && !localStorage.getItem(STATE_KEY);
     shared ??= read();
     ref.current = shared;
+    // localStorage was empty: bring back the IndexedDB copy, if this browser has one.
+    if (fresh) restore().then((saved) => { if (saved && !localStorage.getItem(STATE_KEY)) { Object.assign(shared, saved); persist(); engine?.changed(); bump(); } });
     engine ??= createSync(shared, persist, bump, setCloud);
     setReady(true);
     const onStorage = (e) => { if (e.key === STATE_KEY && e.newValue) { Object.assign(shared, JSON.parse(e.newValue)); bump(); } };
@@ -42,6 +47,8 @@ export function ProgressProvider({ children }) {
   const update = useCallback((mutate) => {
     if (!ref.current) return;
     mutate(ref.current);
+    // XP is always the sum of best scores, exactly as the sync engine derives it, so it can never drift.
+    ref.current.xp = Object.values(ref.current.scores || {}).reduce((sum, n) => sum + 10 * n, 0);
     persist();
     engine?.changed();
     bump();

@@ -1,5 +1,5 @@
 // A clock per study item lets unrelated offline edits converge independently.
-const fields = ['activity','skills','live','questWins','questReviews','buildTasks','credentials','careerPrefs','drills','checkins','completed','tasks','goals','passed','drafts','studied','history','briefs','review','notes','scores','focusSessions','mistakes','bookmarks','studyNotes'];
+const fields = ['activity','skills','live','questWins','questReviews','buildTasks','credentials','careerPrefs','drills','checkins','completed','tasks','goals','passed','drafts','studied','history','briefs','review','notes','scores','focusSessions','mistakes','bookmarks','studyNotes','topicReviews','topicQuiz','solved','code','mockRuns'];
 export function capture(state, previous, now) {
   const result={...previous};
   for(const field of fields) {

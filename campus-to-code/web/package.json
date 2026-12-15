@@ -3,12 +3,18 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "dev": "node scripts/copy-classic.mjs && vite",
-    "build": "node scripts/copy-classic.mjs && vite build && node scripts/sw-manifest.mjs",
+    "dev": "node scripts/copy-classic.mjs && node scripts/content-index.mjs && vite",
+    "build": "node scripts/copy-classic.mjs && node scripts/content-index.mjs && vite build && node scripts/sw-manifest.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@codemirror/lang-cpp": "^6.0.3",
+    "@codemirror/lang-java": "^6.0.3",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/theme-one-dark": "^6.1.3",
     "@supabase/supabase-js": "^2.120.0",
+    "codemirror": "^6.0.2",
     "framer-motion": "^12.43.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

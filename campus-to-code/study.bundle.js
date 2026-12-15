@@ -1993,7 +1993,7 @@ const roles = [
 ];
 
 // A clock per study item lets unrelated offline edits converge independently.
-const fields = ['activity','skills','live','questWins','questReviews','buildTasks','credentials','careerPrefs','drills','checkins','completed','tasks','goals','passed','drafts','studied','history','briefs','review','notes','scores','focusSessions','mistakes','bookmarks','studyNotes'];
+const fields = ['activity','skills','live','questWins','questReviews','buildTasks','credentials','careerPrefs','drills','checkins','completed','tasks','goals','passed','drafts','studied','history','briefs','review','notes','scores','focusSessions','mistakes','bookmarks','studyNotes','topicReviews','topicQuiz','solved','code','mockRuns'];
 function capture(state, previous, now) {
   const result={...previous};
   for(const field of fields) {
@@ -2876,7 +2876,7 @@ function actRemove(saved,kind,ref){
   if(saved.activity?.[key])saved.activity[key]=null;
 }
 
-const actLabels={skill:'Skill path',card:'Flashcards',study:'Studied',lab:'Code lab',quiz:'Quiz',focus:'Focus timer',session:'Session',daily:'Daily challenge'};
+const actLabels={skill:'Skill path',card:'Flashcards',study:'Studied',lab:'Code lab',quiz:'Quiz',focus:'Focus timer',session:'Session',daily:'Daily challenge',topic:'Topic completed',review:'Topic reviewed',problem:'Problem solved',mock:'Mock test'};
 // Builds date → {items, minutes} from the activity log and the older progress records.
 function actDays(saved){
   const days={};
