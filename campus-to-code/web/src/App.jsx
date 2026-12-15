@@ -30,6 +30,9 @@ const Problem = lazy(() => import('@/pages/Problem'));
 const Mock = lazy(() => import('@/pages/Mock'));
 const Leaderboard = lazy(() => import('@/pages/Leaderboard'));
 const Live = lazy(() => import('@/pages/Live'));
+const Exams = lazy(() => import('@/pages/Exams'));
+const ExamMock = lazy(() => import('@/pages/ExamMock'));
+const DailyMix = lazy(() => import('@/pages/DailyMix'));
 
 // Hash routes keep deep links working on any static host, including GitHub Pages.
 export default function App() {
@@ -71,6 +74,11 @@ export default function App() {
                 <Route path="/mock" element={<Mock />} />
                 <Route path="/leaderboard" element={<Leaderboard />} />
                 <Route path="/live" element={<Live />} />
+                <Route path="/exams" element={<Exams />} />
+                <Route path="/exams/:id" element={<Exams />} />
+                <Route path="/exams/:id/mock/:part" element={<ExamMock />} />
+                <Route path="/daily" element={<DailyMix />} />
+                <Route path="/drill/:key" element={<DailyMix />} />
                 <Route path="*" element={<Today />} />
               </Routes>
               </Suspense>

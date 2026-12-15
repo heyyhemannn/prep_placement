@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import TierPill, { TIER_NAMES } from '@/components/TierPill';
 import { useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Link from '@/components/Link';
@@ -20,6 +22,7 @@ export default function Module() {
   const { id } = useParams();
   const meta = moduleById[id];
   const { state, ready } = useProgress();
+  const [tier, setTier] = useState('all');
   const { data: mod, error } = useLoad(() => loadModule(id), id);
   if (!meta) return <div className="page"><p className="card">That module does not exist. <Link href="/learn">Back to Learn</Link></p></div>;
   if (!ready) return <div className="page" aria-busy="true" />;
@@ -27,6 +30,7 @@ export default function Module() {
   const done = keys.filter((k) => state.topicReviews?.[k]?.stage).length;
   const due = keys.filter((k) => reviewState(state, k).status === 'due').length;
   const mastery = moduleMastery(state, meta);
+  const tiers = ['A', 'B', 'C'].filter((x) => meta.topics.some((t) => t.meta?.tier === x));
   const firstOpen = meta.topics.find((t) => !state.topicReviews?.[id + ':' + t.id]?.stage);
   return (
     <div className="page">
@@ -63,8 +67,14 @@ export default function Module() {
         </section>
       )}
 
+      {tiers.length > 1 && (
+        <div className="filters" role="group" aria-label="Filter by depth tier" style={{ marginTop: 18 }}>
+          <button type="button" className="filter" aria-pressed={tier === 'all'} onClick={() => setTier('all')}>All topics</button>
+          {tiers.map((x) => <button key={x} type="button" className="filter" aria-pressed={tier === x} onClick={() => setTier(x)}>Tier {x} · {TIER_NAMES[x]}</button>)}
+        </div>
+      )}
       {meta.sections.map((sec) => {
-        const list = meta.topics.filter((t) => t.section === sec);
+        const list = meta.topics.filter((t) => t.section === sec && (tier === 'all' || t.meta?.tier === tier));
         if (!list.length) return null;
         return (
           <section key={sec}>
@@ -74,10 +84,10 @@ export default function Module() {
                 const k = id + ':' + t.id, st = reviewState(state, k), m = topicMastery(state, k);
                 return (
                   <Item key={t.id} as={Link} href={'/m/' + id + '/' + t.id} className={'card dir-card lab-tile' + (st.status === 'mastered' ? ' done' : '')}>
-                    <div className="row"><span className={'pill ' + levelTone[t.level]}>{t.level}</span><span style={{ display: 'flex', gap: 6 }}>{state.bookmarks?.[k] && <Icon name="star" size={16} />}<StatusPill st={st} /></span></div>
+                    <div className="row"><span className="chips"><span className={'pill ' + levelTone[t.level]}>{t.level}</span><TierPill meta={t.meta} /></span><span style={{ display: 'flex', gap: 6 }}>{state.bookmarks?.[k] && <Icon name="star" size={16} />}<StatusPill st={st} /></span></div>
                     <h3>{t.title}</h3>
                     <div className="row"><div className="bar" style={{ flex: 1 }}><span style={{ width: m + '%' }} /></div><span className="count">{m}%</span></div>
-                    <span className="count">{t.questions} practice questions</span>
+                    <span className="count">{t.questions} practice questions{t.drills ? ' · ' + t.drills + ' timed drills' : ''}{t.meta ? ' · ~' + t.meta.hours + ' h' : ''}</span>
                   </Item>
                 );
               })}

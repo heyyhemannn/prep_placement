@@ -1,3 +1,4 @@
+import TierPill, { examNames } from '@/components/TierPill';
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -27,6 +28,7 @@ export default function StudyTopic() {
   const prev = mod.topics[i - 1], next = mod.topics[i + 1];
   const problems = problemIndex.filter((p) => p.topic === key);
   const mastery = topicMastery(state, key);
+  const tmeta = meta.topics.find((x) => x.id === t.id);
 
   return (
     <div className="page" key={key}>
@@ -36,6 +38,9 @@ export default function StudyTopic() {
         <div className="row" style={{ maxWidth: 420 }}><div className="bar" style={{ flex: 1 }}><span style={{ width: mastery + '%' }} /></div><span className="count">{mastery}% mastery</span></div>
         <div className="chips" style={{ marginTop: 10 }}>
           <StatusPill st={st} />
+          <TierPill meta={tmeta?.meta} long />
+          {tmeta?.meta?.exams?.length > 0 && <span className="pill">{examNames(tmeta.meta).join(' · ')}</span>}
+          {tmeta?.drills > 0 && <Link href={'/drill/' + key} className="btn small primary"><Icon name="zap" size={16} />Timed drill · {tmeta.drills}</Link>}
           <Link href="/" className="btn small" onClick={() => update((s) => { s.live.clock = { id: Date.now(), mode: 'down', minutes: 25, startedAt: Date.now(), elapsed: 0, topic: key, by: 'this topic page', at: Date.now() }; })}><Icon name="clock" size={16} />Focus 25 min</Link>
           <button type="button" className="btn small" aria-pressed={!!state.bookmarks?.[key]} onClick={() => update((s) => { s.bookmarks[key] = !s.bookmarks[key]; })}><Icon name="star" size={16} />{state.bookmarks?.[key] ? 'Bookmarked' : 'Bookmark'}</button>
         </div>

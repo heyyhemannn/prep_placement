@@ -4,6 +4,8 @@ export const sectionGroups = [
     { label: 'Today', desc: 'Next lesson, quests, coach and timer', icon: 'home', href: '/' },
     { label: 'Progress', desc: 'Heatmap, streaks and badges', icon: 'bars', href: '/progress' },
     { label: 'Study plan', desc: 'The 90-day route, day by day', icon: 'map', href: '/plan' },
+    { label: 'Exam tracks', desc: 'TCS NQT and Deloitte NLA readiness, plan and mocks', icon: 'target', href: '/exams' },
+    { label: 'Daily mix', desc: '30 exam-style questions and 1 coding problem a day', icon: 'zap', href: '/daily' },
   ]},
   { key: 'learn', title: 'Learn', items: [
     { label: 'All subjects', desc: 'The complete placement directory', icon: 'library', href: '/learn' },
@@ -37,12 +39,12 @@ export const primaryNav = [
   { label: 'Today', icon: 'home', href: '/' },
   { label: 'Learn', icon: 'library', href: '/learn' },
   { label: 'Problems', icon: 'code', href: '/problems' },
-  { label: 'Mocks', icon: 'clock', href: '/mock' },
+  { label: 'Exams', icon: 'target', href: '/exams' },
   { label: 'Tech news', icon: 'news', href: '/news' },
 ];
 export const tabNav = [
   { label: 'Today', icon: 'home', href: '/' },
   { label: 'Learn', icon: 'library', href: '/learn' },
   { label: 'Code', icon: 'code', href: '/problems' },
-  { label: 'Mocks', icon: 'clock', href: '/mock' },
+  { label: 'Exams', icon: 'target', href: '/exams' },
 ];
