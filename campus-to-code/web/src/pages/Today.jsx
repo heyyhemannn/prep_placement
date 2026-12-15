@@ -5,6 +5,7 @@ import Timer from '@/components/Timer';
 import News from '@/components/News';
 import { HeroArt } from '@/components/Art';
 import Coach from '@/components/Coach';
+import DailyBoard from '@/components/DailyBoard';
 import { Chest, CourseArt, Flame, Scene } from '@/components/Illustrations';
 import { CountUp, Item, Reveal, Stagger } from '@/components/Motion';
 import { goalProgress, greeting, profileOf } from '@/lib/coach';
@@ -119,6 +120,7 @@ export default function Today() {
             </motion.section>
           )}
           <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.5, delay: 0.2, ease: [0.2, 0.8, 0.2, 1] }}><Coach state={state} /></motion.div>
+          <DailyBoard state={state} />
           <motion.section className="card" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.5, delay: 0.2, ease: [0.2, 0.8, 0.2, 1] }} style={{ display: 'grid', gap: 12 }}>
             <div className="row"><h2 style={{ fontSize: '1.2rem' }}>Daily quests</h2><span className="pill gold">{questsDone} / 3 done</span></div>
             {quests.map((q) => {

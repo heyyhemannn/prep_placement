@@ -4,6 +4,8 @@ import { CourseArt, Mascot, PageHero, Scene } from '@/components/Illustrations';
 import { Item, Stagger } from '@/components/Motion';
 import { useProgress } from '@/lib/store';
 import { groups, roadItems, subjectItems, subjects, tracks } from '@/lib/directory';
+import { modules } from '@/lib/content';
+import { moduleMastery } from '@/lib/review';
 
 export const SubjectArt = ({ art, size = 150 }) => (['quant', 'logic', 'english', 'technical'].includes(art) ? <CourseArt course={art} size={size} /> : <Scene name={art} size={size} />);
 
@@ -19,6 +21,25 @@ export default function Learn() {
         <p>Every subject in one place: explanations, worked examples, formulas, common mistakes, code, practice questions and videos. {all.length} lessons, {total} studied so far.</p>
         <div className="bar good" style={{ maxWidth: 420 }}><span style={{ width: (total / all.length) * 100 + '%' }} /></div>
       </PageHero>
+
+      <section className="dir-section" aria-labelledby="g-syllabus">
+        <h2 id="g-syllabus"><span className="stat-tile tone-gold" style={{ width: 36, height: 36 }}><Icon name="layers" size={18} /></span>Placement syllabus</h2>
+        <p className="muted" style={{ marginBottom: 12 }}>Each topic: simple explanation, deep dive, diagram, worked examples, interview questions, pitfalls, practice and flashcards, then reviews after 1, 3, 7 and 21 days.</p>
+        <Stagger className="dir-grid">
+          {modules.map((m) => {
+            const done = m.topics.filter((t) => state.topicReviews?.[m.id + ':' + t.id]?.stage).length;
+            const mastery = moduleMastery(state, m);
+            return (
+              <Item key={m.id} as={Link} href={'/m/' + m.id} className="card dir-card">
+                <div className="row"><span className="stat-tile tone-accent" style={{ width: 40, height: 40 }}><Icon name={m.icon} size={20} /></span><span className="count">{done}/{m.topics.length} topics</span></div>
+                <h3>{m.title}</h3>
+                <p className="muted">{m.summary}</p>
+                <div className="row"><div className="bar" style={{ flex: 1 }}><span style={{ width: mastery + '%' }} /></div><span className="count">{mastery}%</span></div>
+              </Item>
+            );
+          })}
+        </Stagger>
+      </section>
 
       {groups.map(([g, title, tone]) => (
         <section key={g} className="dir-section" aria-labelledby={'g-' + g}>
