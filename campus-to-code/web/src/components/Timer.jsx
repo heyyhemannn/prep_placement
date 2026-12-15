@@ -1,8 +1,10 @@
+import Link from '@/components/Link';
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Icon from './Icon';
 import { useProgress } from '@/lib/store';
-import { clockElapsed, clockLeft, clockShown, clockFinish, actDays, actIndia } from '@/lib/shared';
+import { topicTitle } from '@/lib/content';
+import { actAdd, clockElapsed, clockLeft, clockShown, clockFinish, actDays, actIndia } from '@/lib/shared';
 
 const device = () => (matchMedia('(pointer:coarse)').matches ? (innerWidth >= 700 ? 'tablet' : 'phone') : 'computer');
 
@@ -19,7 +21,7 @@ export default function Timer() {
       const clock = state?.live?.clock;
       if (clock?.mode === 'down' && clock.startedAt && clockLeft(clock) <= 0) {
         let saved = 0;
-        update((s) => { saved = clockFinish(s, clock.minutes); });
+        update((s) => { saved = clockFinish(s, clock.minutes); if (clock.topic && saved) actAdd(s, 'focus', clock.id, saved + ' min on ' + topicTitle(clock.topic)); });
         setNote('Focus session saved · ' + saved + ' min');
       }
     }, 250);
@@ -35,6 +37,7 @@ export default function Timer() {
   return (
     <section className="card timer-card" aria-labelledby="timer-title" style={{ display: 'grid', gap: 14 }}>
       <div className="row"><h2 id="timer-title" style={{ fontSize: '1.15rem' }}>Focus timer</h2><span className="muted" style={{ fontSize: '.8rem' }}>{c ? (running ? 'Running' : 'Paused') + ' · started on ' + c.by : today + ' min saved today'}</span></div>
+      {c?.topic && <p className="count" style={{ marginTop: -8 }}>Focusing on <Link href={'/m/' + c.topic.replace(':', '/')}>{topicTitle(c.topic)}</Link></p>}
       <div className="timer-ring">
         <svg width="190" height="190" viewBox="0 0 190 190" aria-hidden="true" style={{ position: 'absolute' }}>
           <circle cx="95" cy="95" r="84" fill="none" stroke="var(--nav-line)" strokeWidth="8" />

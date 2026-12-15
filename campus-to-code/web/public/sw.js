@@ -9,14 +9,20 @@ self.addEventListener('install', (e) => {
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
-    for (const key of await caches.keys()) if (key !== VERSION) await caches.delete(key);
+    for (const key of await caches.keys()) if (key !== VERSION && key !== 'pyodide') await caches.delete(key);
     await self.clients.claim();
   })());
 });
 // App files: cache first. Everything else (Supabase, news, videos) always goes to the network.
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  if (e.request.method !== 'GET') return;
+  // Pyodide (Python in the browser) is versioned and immutable: keep it after first use so Python runs offline.
+  if (url.host === 'cdn.jsdelivr.net' && url.pathname.startsWith('/pyodide/')) {
+    e.respondWith(caches.open('pyodide').then(async (c) => (await c.match(e.request)) || fetch(e.request).then((r) => { if (r.ok) c.put(e.request, r.clone()); return r; })));
+    return;
+  }
+  if (url.origin !== location.origin) return;
   e.respondWith((async () => {
     const cache = await caches.open(VERSION);
     const hit = await cache.match(e.request, { ignoreSearch: true });

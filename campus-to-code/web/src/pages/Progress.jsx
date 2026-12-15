@@ -6,6 +6,7 @@ import { Item, Reveal, Stagger } from '@/components/Motion';
 import { useProgress, rankStats, studyStreak } from '@/lib/store';
 import { actDays, actIndia, actLevel, actStreaks, actDateLabel, plan, skillLessons, skillMaxLevel } from '@/lib/shared';
 import { goalProgress } from '@/lib/coach';
+import WeeklyReport from '@/components/WeeklyReport';
 
 const labels = { skill: 'Skill path', card: 'Flashcards', study: 'Studied', lab: 'Code lab', quiz: 'Quiz', focus: 'Focus timer', session: 'Session', daily: 'Daily challenge' };
 
@@ -71,6 +72,7 @@ export default function Progress() {
           </Item>
         ))}
       </Stagger>
+      <WeeklyReport state={state} />
 
       <Reveal as="section" className="card" style={{ display: 'grid', gap: 14 }}>
         <div className="row"><h2 style={{ fontSize: '1.2rem' }}>Study activity</h2><span className="muted">{streaks.active} active days</span></div>

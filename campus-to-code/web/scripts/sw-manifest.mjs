@@ -9,6 +9,8 @@ const files = [];
     const rel = path.relative(dist, full).split(path.sep).join('/');
     if (statSync(full).isDirectory()) { if (rel !== 'classic/audio') walk(full); continue; }
     if (rel === 'sw.js' || rel === 'sw-files.json') continue;
+    // Problem sets carry ~9 MB of hidden tests: each is cached the first time it is opened instead of on install.
+    if (/^assets\/p\d-[a-z-]+-[\w-]+\.js$/.test(rel)) continue;
     files.push('./' + rel);
   }
 })(dist);
