@@ -2042,7 +2042,7 @@
       "examples": [
         {
           "title": "From ER sketch to DDL",
-          "body": "Department 1:N Student, Student M:N Course with attribute grade, Student has multivalued phones, and Dependent is weak, owned by Student. The rules give five tables. Note the composite primary keys on the junction, multivalued and weak tables.",
+          "body": "Department 1:N Student, Student M:N Course with attribute grade, Student has multivalued phones, and Dependent is weak, owned by Student. The rules give six tables. Note the composite primary keys on the junction, multivalued and weak tables.",
           "code": "CREATE TABLE department (\n  dept_id INTEGER PRIMARY KEY,\n  name    TEXT NOT NULL UNIQUE\n);\nCREATE TABLE student (\n  roll    INTEGER PRIMARY KEY,\n  name    TEXT NOT NULL,\n  dob     DATE,\n  dept_id INTEGER NOT NULL REFERENCES department(dept_id)  -- 1:N, FK on N side\n);\nCREATE TABLE course (\n  code    TEXT PRIMARY KEY,\n  title   TEXT NOT NULL,\n  credits INTEGER CHECK (credits > 0)\n);\nCREATE TABLE enrolment (                                  -- M:N junction\n  roll    INTEGER REFERENCES student(roll),\n  code    TEXT    REFERENCES course(code),\n  grade   TEXT,\n  PRIMARY KEY (roll, code)\n);\nCREATE TABLE student_phone (                              -- multivalued attribute\n  roll    INTEGER REFERENCES student(roll),\n  phone   TEXT,\n  PRIMARY KEY (roll, phone)\n);\nCREATE TABLE dependent (                                  -- weak entity\n  roll    INTEGER REFERENCES student(roll) ON DELETE CASCADE,\n  name    TEXT,\n  relation TEXT,\n  PRIMARY KEY (roll, name)\n);",
           "lang": "sql"
         }

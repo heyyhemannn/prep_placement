@@ -27,7 +27,7 @@ export default function Problems() {
   return (
     <div className="page">
       <PageHero eyebrow={<><Icon name="code" size={16} />Coding practice</>} title="Problems" art={<Mascot mood="think" size={160} />}>
-        <p>{problemIndex.length} original problems with hidden tests. Write Python or JavaScript and run it in your browser, or C, C++ and Java on the free Judge0 service.</p>
+        <p>{problemIndex.length} original problems with hidden tests. Write Python or JavaScript and run it in your browser, or C and Java on the free Judge0 service.</p>
         <div className="chips">{diffs.map((d) => <span key={d} className={'pill ' + diffTone[d]}>{d} {solvedBy(d)} / {problemIndex.filter((p) => p.difficulty === d).length}</span>)}</div>
       </PageHero>
 

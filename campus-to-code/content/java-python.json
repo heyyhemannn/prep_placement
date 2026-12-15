@@ -65,11 +65,10 @@
   ],
   "tables": [
     {
-      "title": "C vs C++ vs Java vs Python",
+      "title": "C vs Java vs Python",
       "columns": [
         "Aspect",
         "C",
-        "C++",
         "Java",
         "Python"
       ],
@@ -77,20 +76,17 @@
         [
           "Typing",
           "Static, weak; implicit conversions and pointer casts",
-          "Static, stronger than C; templates, auto inference",
           "Static, strong; var inference for locals",
           "Dynamic, strong; optional type hints not enforced"
         ],
         [
           "Memory management",
           "Manual malloc/free; no bounds checks",
-          "RAII, destructors, unique_ptr/shared_ptr; new/delete possible",
           "Tracing garbage collector (G1 default); no manual free",
           "Reference counting plus cyclic garbage collector"
         ],
         [
           "Compilation / execution",
-          "Compiled ahead of time to native code",
           "Compiled ahead of time to native code",
           "javac to bytecode; JVM interprets then JIT-compiles",
           "CPython compiles to bytecode and interprets it"
@@ -98,49 +94,42 @@
         [
           "OOP support",
           "None; structs and function pointers",
-          "Classes, multiple inheritance, virtual on request, operator overloading",
           "Single class inheritance, multiple interfaces, methods virtual by default",
           "Classes, multiple inheritance with C3 MRO, dunder operator overloading"
         ],
         [
           "Generics",
           "None (void pointers, macros)",
-          "Templates instantiated per type at compile time",
           "Generics with type erasure; no primitives as type arguments",
           "Duck typing; typing generics are hints only"
         ],
         [
           "Concurrency",
           "pthreads or OS APIs; no language memory model before C11",
-          "std::thread, mutex, atomic, futures; formal memory model",
           "Threads, synchronized, volatile, java.util.concurrent, virtual threads",
           "GIL limits CPU threads; multiprocessing, threading for I/O, asyncio"
         ],
         [
           "Standard library",
           "Small: stdio, stdlib, string, math",
-          "STL: vector, map, unordered_map, priority_queue, algorithms",
           "Large: collections, streams, concurrency, I/O, networking",
           "Very large: collections, itertools, json, pathlib, asyncio"
         ],
         [
           "Speed",
           "Fastest, minimal runtime",
-          "Fastest, zero-cost abstractions",
           "Fast after JIT warm-up; GC pauses",
           "Slowest for pure loops; fast via C-backed libraries"
         ],
         [
           "Typical use",
           "Operating systems, embedded, drivers",
-          "Games, competitive programming, systems, trading",
           "Enterprise backends, Android, big data tooling",
           "Data science, ML, scripting, web backends, automation"
         ],
         [
           "Common interview traps",
           "Undefined behaviour, pointer arithmetic, sizeof, array decay",
-          "Virtual destructors, object slicing, copy vs move, iterator invalidation",
           "== vs equals, Integer cache, string pool, pass by value",
           "Mutable defaults, is vs ==, late-binding closures, // and % with negatives"
         ]
@@ -6596,28 +6585,28 @@
     },
     {
       "id": "language-comparison",
-      "title": "C vs C++ vs Java vs Python for interviews",
+      "title": "C vs Java vs Python for interviews",
       "section": "Comparison",
       "level": "intermediate",
-      "simple": "C, C++, Java and Python solve the same problems with different trade-offs. C and C++ compile to machine code and let you manage memory yourself, Java compiles to bytecode for the JVM and uses garbage collection, and Python is interpreted with dynamic types. Interviewers ask about these differences and love output questions where the same expression behaves differently in each language.",
+      "simple": "C, Java and Python solve the same problems with different trade-offs. C compiles to machine code and lets you manage memory yourself, Java compiles to bytecode for the JVM and uses garbage collection, and Python is interpreted with dynamic types. Interviewers ask about these differences and love output questions where the same expression behaves differently in each language.",
       "deep": [
-        "Execution model: C and C++ are compiled ahead of time to native code for one platform, giving predictable speed and direct hardware access. Java compiles to platform-neutral bytecode that the JVM interprets and JIT-compiles at runtime. CPython compiles source to its own bytecode (cached in .pyc files) and interprets it; there is no JIT in the default build beyond an experimental one added in 3.13. Typical speed for tight loops is C and C++ fastest, Java close behind after warm-up, and pure Python often 10 to 100 times slower, which is why Python leans on C-backed libraries such as NumPy.",
-        "Typing and memory: C is statically and weakly typed (implicit conversions, pointer casts, no bounds checks). C++ adds stronger static typing, templates and RAII, where destructors release resources deterministically at scope exit, with smart pointers (unique_ptr, shared_ptr) replacing most manual delete. Java is statically and strongly typed with garbage collection and no pointer arithmetic. Python is dynamically and strongly typed, uses reference counting plus a cycle-detecting collector, and every value is a heap object.",
-        "OOP and generics: C has no classes; you simulate them with structs and function pointers. C++ supports multiple inheritance, operator overloading, virtual functions (only methods marked virtual are dynamically dispatched) and templates, which generate separate code per type at compile time. Java has single class inheritance plus interfaces, every non-static, non-private, non-final method is virtual by default, and generics use type erasure. Python supports multiple inheritance with C3 MRO, all methods are effectively virtual, operator overloading is via dunder methods, and generics exist only as type hints.",
-        "Concurrency: C uses POSIX threads or platform APIs; C++11 added std::thread, mutexes, atomics and a formal memory model. Java has built-in threads, synchronized, volatile, java.util.concurrent and, since 21, virtual threads. CPython's GIL limits thread parallelism for CPU-bound code, so it uses multiprocessing or asyncio instead. Integer semantics differ too: signed overflow is undefined behaviour in C and C++, wraps in Java, and never happens in Python because integers are arbitrary precision.",
-        "Interview choices: for coding rounds Python is the fastest to write (built-in dict, set, heapq, slicing, big integers) but watch time limits on heavy loops and the recursion limit. C++ is popular in competitive programming for its STL and speed. Java is common for backend roles and is verbose but predictable. Whatever you choose, know its standard containers and their complexity, its integer division and overflow rules, how it passes arguments, and its string mutability."
+        "Execution model: C is compiled ahead of time to native code for one platform, giving predictable speed and direct hardware access. Java compiles to platform-neutral bytecode that the JVM interprets and JIT-compiles at runtime. CPython compiles source to its own bytecode (cached in .pyc files) and interprets it; there is no JIT in the default build beyond an experimental one added in 3.13. Typical speed for tight loops is C fastest, Java close behind after warm-up, and pure Python often 10 to 100 times slower, which is why Python leans on C-backed libraries such as NumPy.",
+        "Typing and memory: C is statically and weakly typed (implicit conversions, pointer casts, no bounds checks), and memory is managed by hand with malloc and free, so leaks, double frees and dangling pointers are the programmer's problem. Java is statically and strongly typed, checks every array index at runtime, has no pointer arithmetic, and reclaims unreachable objects with a tracing garbage collector. Python is dynamically and strongly typed, uses reference counting plus a cycle-detecting collector, and every value is a heap object.",
+        "OOP and generics: C has no classes; you simulate them with structs and function pointers, and generic code uses void * (as qsort does) or macros. Java has single class inheritance plus interfaces, and every non-static, non-private instance method is dispatched on the object's runtime class unless it is final. Java generics use type erasure: List<String> and List<Integer> share one class at runtime, so you cannot write new T() or use a primitive such as int as a type argument. Python supports multiple inheritance with C3 MRO, looks up every method at runtime, overloads operators via dunder methods, and relies on duck typing: any object with the right methods works, and type hints are not enforced.",
+        "Concurrency: C uses POSIX threads or platform APIs, and C11 added atomics, a formal memory model and an optional <threads.h>. Java has built-in threads, synchronized, volatile, java.util.concurrent and, since 21, virtual threads. CPython's GIL limits thread parallelism for CPU-bound code, so it uses multiprocessing or asyncio instead. Integer semantics differ too: signed overflow is undefined behaviour in C, wraps in Java, and never happens in Python because integers are arbitrary precision.",
+        "Interview choices: for coding rounds Python is the fastest to write (built-in dict, set, heapq, slicing, big integers) but watch time limits on heavy loops and the default recursion limit of 1000. Java's Collections Framework gives ArrayList, HashMap, TreeMap, ArrayDeque and PriorityQueue with well-known complexity, at the cost of verbose code and boxing overhead. C gives raw speed but only arrays, qsort and bsearch, so a hash table or heap must be written by hand. Whatever you choose, know its standard containers and their complexity, its integer division and overflow rules, how it passes arguments, and its string mutability."
       ],
-      "diagram": "  C / C++ :  source --compiler--> native machine code --> CPU\n  Java    :  source --javac--> bytecode --JVM (interp + JIT)--> CPU\n  Python  :  source --CPython--> bytecode --interpreter loop--> CPU\n\n  Memory:  C manual | C++ RAII + smart ptrs | Java GC | Py refcount+GC",
+      "diagram": "  C       :  source --compiler--> native machine code --> CPU\n  Java    :  source --javac--> bytecode --JVM (interp + JIT)--> CPU\n  Python  :  source --CPython--> bytecode --interpreter loop--> CPU\n\n  Memory:  C malloc/free | Java tracing GC | Python refcount + GC",
       "examples": [
         {
           "title": "Same expression, different answers",
-          "body": "Integer division and modulo of negatives: C, C++ and Java truncate toward zero; Python floors.",
-          "code": "# C, C++, Java:  -7 / 2 == -3   and  -7 % 2 == -1\n# Python:\nprint(-7 // 2, -7 % 2)\nprint(int(-7 / 2), __import__('math').fmod(-7, 2))",
+          "body": "Integer division and modulo of negatives: C and Java truncate toward zero; Python floors.",
+          "code": "# C, Java:  -7 / 2 == -3   and  -7 % 2 == -1\n# Python:\nprint(-7 // 2, -7 % 2)\nprint(int(-7 / 2), __import__('math').fmod(-7, 2))",
           "lang": "python"
         },
         {
           "title": "Overflow behaviour",
-          "body": "Java wraps around; Python grows the integer; in C and C++ signed overflow is undefined behaviour.",
+          "body": "Java wraps around; Python grows the integer; in C signed overflow is undefined behaviour.",
           "code": "int x = Integer.MAX_VALUE;\nSystem.out.println(x + 1);\nSystem.out.println(Math.addExact(1, 2));\ntry { Math.addExact(x, 1); } catch (ArithmeticException e) { System.out.println(\"addExact detects overflow\"); }",
           "lang": "java"
         },
@@ -6631,44 +6620,44 @@
       "interview": [
         {
           "q": "Which language would you choose for a coding round and why?",
-          "a": "Pick the language you are fastest and most accurate in. Python gives concise code with powerful built-ins and no overflow worries but is slower for heavy loops; C++ gives speed and the STL; Java gives a rich collections library and predictable performance. Mention the trade-off you are accepting."
+          "a": "Pick the language you are fastest and most accurate in. Python gives concise code with powerful built-ins and no overflow worries but is slower for heavy loops; Java gives a rich collections library and predictable performance; C gives speed but makes you write your own hash tables and heaps. Mention the trade-off you are accepting."
         },
         {
-          "q": "How does memory management differ across C, C++, Java and Python?",
-          "a": "C uses manual malloc and free. C++ uses RAII, where destructors release resources at scope exit, plus smart pointers. Java relies on a tracing garbage collector. CPython frees most objects immediately via reference counting and runs a cyclic garbage collector for reference cycles."
+          "q": "How does memory management differ across C, Java and Python?",
+          "a": "C uses manual malloc and free; forgetting free leaks memory and freeing twice is undefined behaviour. Java relies on a tracing garbage collector. CPython frees most objects immediately via reference counting and runs a cyclic garbage collector for reference cycles."
         },
         {
           "q": "Is Java or Python compiled or interpreted?",
           "a": "Both compile to bytecode first. Java's bytecode runs on the JVM, which interprets and JIT-compiles hot code to native instructions. CPython compiles to its own bytecode and interprets it in a loop, so pure Python code is generally much slower than Java after warm-up."
         },
         {
-          "q": "How do virtual functions differ between C++ and Java?",
-          "a": "In C++ a method is dynamically dispatched only if declared virtual; otherwise the static type decides. In Java all non-static, non-private, non-final instance methods are virtual by default. Python resolves every method call at runtime by attribute lookup."
+          "q": "How does method dispatch differ between Java and Python?",
+          "a": "In Java the compiler chooses the method signature from the declared types (overloading), and at runtime the JVM picks the override from the object's actual class; static and private methods are bound at compile time and final methods cannot be overridden. Python looks every method up at call time through the object and its class's MRO, so any object with a matching method works. C has no methods; a struct of function pointers gives the same effect by hand."
         },
         {
           "q": "What happens on integer overflow in each language?",
-          "a": "In C and C++ signed overflow is undefined behaviour and unsigned arithmetic wraps modulo 2^n. Java wraps silently in two's complement, with Math.addExact available to detect it. Python integers have arbitrary precision and simply grow."
+          "a": "In C signed overflow is undefined behaviour and unsigned arithmetic wraps modulo 2^n. Java wraps silently in two's complement, with Math.addExact available to detect it. Python integers have arbitrary precision and simply grow."
         }
       ],
       "pitfalls": [
         "Assuming -7 / 2 gives the same result in Python and Java; Python's // floors to -4 while Java truncates to -3.",
         "Saying Java has pointers like C; Java has references without arithmetic or manual freeing.",
         "Claiming Python threads run CPU-bound code in parallel under standard CPython.",
-        "Saying C++ methods are virtual by default; only methods declared virtual are.",
-        "Relying on signed integer overflow wrapping in C or C++; it is undefined behaviour and compilers optimise assuming it cannot happen."
+        "Expecting Java generics to exist at runtime; after type erasure List<String> and List<Integer> share one class, so new T() does not compile.",
+        "Relying on signed integer overflow wrapping in C; it is undefined behaviour and compilers optimise assuming it cannot happen."
       ],
       "practice": [
         {
           "type": "mcq",
-          "q": "Which language passes all arguments strictly by value, with object references copied?",
+          "q": "When a Java method receives an object argument, what is passed?",
           "options": [
-            "Java",
-            "C++",
-            "Python",
-            "None of these"
+            "A copy of the reference to the object",
+            "The caller's variable itself (pass by reference)",
+            "A full copy of the object",
+            "A raw pointer that supports arithmetic"
           ],
           "answer": 0,
-          "why": "Java is always pass by value. C++ also supports references (&), and Python uses call by sharing, usually described differently."
+          "why": "Java is always pass by value; for objects the value copied is the reference, so the method can change the object but reassigning the parameter does not affect the caller."
         },
         {
           "type": "mcq",
@@ -6687,24 +6676,24 @@
           "q": "Which language has no built-in support for classes?",
           "options": [
             "C",
-            "C++",
             "Java",
-            "Python"
+            "Python",
+            "All three have classes"
           ],
           "answer": 0,
           "why": "C has structs but no classes, methods or inheritance."
         },
         {
           "type": "mcq",
-          "q": "In which language is a method dynamically dispatched only if it is explicitly declared virtual?",
+          "q": "In Java, which method is chosen by the object's runtime class rather than the variable's declared type?",
           "options": [
-            "C++",
-            "Java",
-            "Python",
-            "All of them"
+            "An overridden instance method",
+            "A static method",
+            "A private method",
+            "Only a method marked virtual"
           ],
           "answer": 0,
-          "why": "C++ uses static binding unless the method is virtual."
+          "why": "Java dispatches overridable instance methods dynamically by default; static and private methods are bound at compile time, and Java has no virtual keyword."
         },
         {
           "type": "mcq",
@@ -6720,15 +6709,15 @@
         },
         {
           "type": "mcq",
-          "q": "Which language implements generics by generating separate code for each type at compile time?",
+          "q": "Which language checks generic types at compile time and then erases them, so List<String> is just List at runtime?",
           "options": [
-            "C++ templates",
-            "Java generics",
-            "Python type hints",
-            "C macros only"
+            "Java",
+            "Python",
+            "C",
+            "None of these"
           ],
           "answer": 0,
-          "why": "C++ instantiates templates per type; Java erases types; Python hints are not used at runtime."
+          "why": "Java generics use type erasure. Python type hints are not enforced by the interpreter, and C has no generics, only void * and macros."
         },
         {
           "type": "mcq",
@@ -6744,27 +6733,27 @@
         },
         {
           "type": "short",
-          "q": "Name the C++ idiom where resource cleanup is tied to object lifetime.",
-          "answer": "RAII (Resource Acquisition Is Initialization)",
-          "why": "Destructors run deterministically when objects go out of scope."
+          "q": "Name the Python idea that an object works wherever it has the needed methods, whatever its class.",
+          "answer": "Duck typing",
+          "why": "Python looks up the method when the call runs instead of checking the object's declared type."
         }
       ],
       "flashcards": [
         {
           "front": "Integer division of negatives",
-          "back": "C/C++/Java truncate toward zero (-7/2 = -3); Python floors (-7//2 = -4)."
+          "back": "C and Java truncate toward zero (-7/2 = -3); Python floors (-7//2 = -4)."
         },
         {
           "front": "Overflow behaviour",
-          "back": "C/C++ signed: undefined; Java: wraps; Python: arbitrary precision."
+          "back": "C signed: undefined; Java: wraps; Python: arbitrary precision."
         },
         {
           "front": "Default dynamic dispatch",
-          "back": "C++: only virtual methods; Java: all non-final instance methods; Python: all."
+          "back": "C: none (function pointers by hand); Java: all overridable instance methods; Python: all."
         },
         {
           "front": "Memory management",
-          "back": "C manual, C++ RAII + smart pointers, Java tracing GC, CPython refcount + cycle GC."
+          "back": "C malloc/free, Java tracing GC, CPython refcount + cycle GC."
         }
       ],
       "links": [
@@ -6773,12 +6762,12 @@
           "url": "https://en.wikipedia.org/wiki/Comparison_of_programming_languages"
         },
         {
-          "label": "Wikipedia: comparison of Java and C++",
-          "url": "https://en.wikipedia.org/wiki/Comparison_of_Java_and_C%2B%2B"
+          "label": "Java tutorial: type erasure",
+          "url": "https://docs.oracle.com/javase/tutorial/java/generics/erasure.html"
         },
         {
-          "label": "Wikipedia: Resource acquisition is initialization",
-          "url": "https://en.wikipedia.org/wiki/Resource_acquisition_is_initialization"
+          "label": "Python glossary: duck typing",
+          "url": "https://docs.python.org/3/glossary.html#term-duck-typing"
         }
       ]
     }

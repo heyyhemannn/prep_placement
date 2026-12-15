@@ -526,69 +526,6 @@
    "hours": 1.5,
    "prereqs": []
   },
-  "c-cpp:cpp-classes": {
-   "tier": "C",
-   "exams": [],
-   "weight": "low",
-   "hours": 2.5,
-   "prereqs": []
-  },
-  "c-cpp:cpp-exceptions": {
-   "tier": "C",
-   "exams": [],
-   "weight": "low",
-   "hours": 2.5,
-   "prereqs": []
-  },
-  "c-cpp:cpp-inheritance": {
-   "tier": "C",
-   "exams": [],
-   "weight": "low",
-   "hours": 2.5,
-   "prereqs": []
-  },
-  "c-cpp:cpp-move-semantics": {
-   "tier": "C",
-   "exams": [],
-   "weight": "low",
-   "hours": 2.5,
-   "prereqs": []
-  },
-  "c-cpp:cpp-rule-of-five": {
-   "tier": "C",
-   "exams": [],
-   "weight": "low",
-   "hours": 2.5,
-   "prereqs": []
-  },
-  "c-cpp:cpp-smart-pointers": {
-   "tier": "C",
-   "exams": [],
-   "weight": "low",
-   "hours": 2.5,
-   "prereqs": []
-  },
-  "c-cpp:cpp-stl-algorithms": {
-   "tier": "C",
-   "exams": [],
-   "weight": "low",
-   "hours": 2.5,
-   "prereqs": []
-  },
-  "c-cpp:cpp-stl-containers": {
-   "tier": "C",
-   "exams": [],
-   "weight": "low",
-   "hours": 2.5,
-   "prereqs": []
-  },
-  "c-cpp:cpp-templates": {
-   "tier": "C",
-   "exams": [],
-   "weight": "low",
-   "hours": 2.5,
-   "prereqs": []
-  },
   "dsa:arrays": {
    "tier": "A",
    "exams": [

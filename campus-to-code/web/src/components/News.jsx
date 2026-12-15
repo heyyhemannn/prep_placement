@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import Icon from './Icon';
 import { fetchNews, readCache, requestRefresh, watchNews } from '@/lib/news';
 
-export const ago = (t) => { const m = Math.round((Date.now() - t) / 60000); return m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
+export const ago = (t) => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
 
 export function useNews() {
   const [feed, setFeed] = useState(null);

@@ -1,10 +1,9 @@
 // Runs a program against test cases and returns a verdict per test.
-// Python: Pyodide in a worker. JavaScript: a sandboxed worker. C, C++, Java: the free public Judge0 CE.
+// Python: Pyodide in a worker. JavaScript: a sandboxed worker. C and Java: the free public Judge0 CE.
 const JUDGE0 = 'https://ce.judge0.com';
 export const LANGS = {
   python: { label: 'Python 3', where: 'In your browser (Pyodide)', limit: 6000 },
   javascript: { label: 'JavaScript', where: 'In your browser', limit: 3000 },
-  cpp: { label: 'C++ 17', where: 'Judge0 CE (online)', id: 105 },
   c: { label: 'C', where: 'Judge0 CE (online)', id: 103 },
   java: { label: 'Java 17', where: 'Judge0 CE (online)', id: 91 },
 };
@@ -12,7 +11,6 @@ export const LANGS = {
 export const STARTERS = {
   python: 'import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    # Read the input as described, solve, and print the answer.\n\nmain()\n',
   javascript: '// input holds all of stdin; readline() returns the next line.\nconst data = input.trim().split(/\\s+/);\n// Solve and print with console.log(answer).\n',
-  cpp: '#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Read the input as described, solve, and print the answer.\n    return 0;\n}\n',
   c: '#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    /* Read the input as described, solve, and print the answer. */\n    return 0;\n}\n',
   java: 'import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        BufferedReader in = new BufferedReader(new InputStreamReader(System.in));\n        // Read the input as described, solve, and print the answer.\n    }\n}\n',
 };

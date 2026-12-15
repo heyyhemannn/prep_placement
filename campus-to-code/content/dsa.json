@@ -477,7 +477,7 @@
       "pitfalls": [
         "Computing a large power and taking mod only at the end, which overflows in fixed-width languages and is slow in Python.",
         "Dividing under a modulus with ordinary division instead of multiplying by the modular inverse.",
-        "Writing lcm as a * b // gcd and overflowing in C++ or Java; divide by the gcd first.",
+        "Writing lcm as a * b // gcd and overflowing in C or Java; divide by the gcd first.",
         "Trial-dividing up to n instead of sqrt(n)."
       ],
       "practice": [
@@ -1426,7 +1426,7 @@
         "Off-by-one between inclusive ranges and the shifted prefix index.",
         "Forgetting to seed the count map with {0: 1}.",
         "Using a sliding window for subarray sum equals k when numbers can be negative.",
-        "Not normalising negative remainders in languages where % can be negative (not needed in Python, but needed in C++ and Java)."
+        "Not normalising negative remainders in languages where % can be negative (not needed in Python, but needed in C and Java)."
       ],
       "practice": [
         {
@@ -2111,7 +2111,7 @@
         "Mixing inclusive and half-open conventions in the same loop, causing off-by-one errors or infinite loops.",
         "Using a predicate that is not monotone, so the boundary is not well defined.",
         "Wrong search bounds on the answer, such as starting capacity at 0 instead of max(w).",
-        "Computing (lo + hi) / 2 in Java or C++ with values near the int limit, which overflows."
+        "Computing (lo + hi) / 2 in Java or C with values near the int limit, which overflows."
       ],
       "practice": [
         {
@@ -2344,7 +2344,7 @@
         "Search, insert and delete follow one root-to-leaf path, so they cost O(h). A balanced BST (AVL, red-black) keeps h = O(log n) through rotations; a plain BST built from sorted input becomes a linked list with h = n. In-order traversal yields keys in sorted order, which is the basis of many BST questions.",
         "Deletion has three cases: a leaf is removed directly; a node with one child is replaced by that child; a node with two children takes the value of its in-order successor (the minimum of its right subtree), and that successor is then deleted from the right subtree, where it has at most one child.",
         "Pattern recognition cues: 'validate a BST' means pass down (low, high) bounds, not just compare with children; 'k-th smallest' means in-order traversal stopping at k; 'LCA in a BST' means walk down from the root until p and q split; 'convert sorted array to balanced BST' means take the middle as root recursively; 'floor, ceiling, predecessor' means walk down remembering the best candidate; 'ordered set with rank queries' in Python means sortedcontainers or bisect on a list.",
-        "Comparison with hash maps: a BST supports ordered operations (min, max, range queries, successor) in O(log n) while a hash map supports only exact lookups in O(1) average. Java's TreeMap and C++'s std::map are red-black trees. Python has no built-in balanced BST, so in contests people use bisect on a sorted list (O(n) inserts) or a third-party SortedList.",
+        "Comparison with hash maps: a BST supports ordered operations (min, max, range queries, successor) in O(log n) while a hash map supports only exact lookups in O(1) average. Java's TreeMap is a red-black tree. Python has no built-in balanced BST, so in contests people use bisect on a sorted list (O(n) inserts) or a third-party SortedList.",
         "Standard template for search and bounded validation: def valid(node, lo, hi): if not node: return True; if not lo < node.val < hi: return False; return valid(node.left, lo, node.val) and valid(node.right, node.val, hi). Start with lo = -inf, hi = +inf."
       ],
       "diagram": "insert 8, 3, 10, 1, 6, 14, 4, 7, 13\n\n             8\n           /   \\\n          3     10\n         / \\      \\\n        1   6      14\n           / \\     /\n          4   7  13\n\nsearch 7: 8 -> 3 -> 6 -> 7   (3 comparisons below root)\nin-order: 1 3 4 6 7 8 10 13 14",

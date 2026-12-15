@@ -96,7 +96,7 @@ export default function ExamMock() {
           <li>Each section has its own timer. When you submit a section, or its time ends, it locks and the next one starts.</li>
           <li>{exam.negativeMarking ? 'Wrong answers cost marks.' : 'No negative marking: answer every question.'}</li>
           <li>Use <b>Mark for review</b> to flag a question; the palette shows answered, marked and skipped questions.</li>
-          <li>Coding sections use the same judge as Problems. Python and JavaScript run in your browser; C, C++ and Java use Judge0.</li>
+          <li>Coding sections use the same judge as Problems. Python and JavaScript run in your browser; C and Java use Judge0.</li>
         </ul>
         <label className="check-row"><input type="checkbox" checked={adaptive} onChange={(e) => setAdaptive(e.target.checked)} /><span>Adaptive difficulty: a right answer brings a harder question, a wrong one an easier question. Questions are then answered in order. {exam.adaptive ? '' : '(Not confirmed for this exam.)'}</span></label>
         {error && <p className="notice" role="status">{error}</p>}

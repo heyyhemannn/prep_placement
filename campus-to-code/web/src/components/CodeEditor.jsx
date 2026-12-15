@@ -9,7 +9,7 @@ import { cpp } from '@codemirror/lang-cpp';
 import { java } from '@codemirror/lang-java';
 import { oneDark } from '@codemirror/theme-one-dark';
 
-const langs = { python, javascript, c: cpp, cpp, java };
+const langs = { python, javascript, c: cpp, java };
 
 // CodeMirror 6 editor. Tab indents; Escape then Tab moves focus out, so the page stays keyboard-navigable.
 export default function CodeEditor({ value, onChange, lang, dark, onRun, label = 'Code editor' }) {
