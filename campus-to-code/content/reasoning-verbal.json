@@ -20,7 +20,10 @@
         "directions",
         "blood-relations",
         "grammar-essentials",
-        "fill-in-blanks-cloze"
+        "fill-in-blanks-cloze",
+        "analogy-classification",
+        "tenses-voice-speech",
+        "articles-prepositions-agreement"
       ]
     },
     {
@@ -33,7 +36,8 @@
         "visual-patterns",
         "sentence-correction",
         "vocabulary",
-        "para-jumbles"
+        "para-jumbles",
+        "inequalities"
       ]
     },
     {
@@ -44,7 +48,8 @@
         "puzzles",
         "data-sufficiency",
         "statements-assumptions-conclusions",
-        "reading-comprehension"
+        "reading-comprehension",
+        "selection-decision-making"
       ]
     },
     {
@@ -1355,6 +1360,418 @@
       ]
     },
     {
+      "id": "analogy-classification",
+      "title": "Analogy and classification",
+      "section": "Logical reasoning",
+      "level": "beginner",
+      "simple": "An analogy question gives a pair that is related in some way (Pen : Write) and asks you to find the word, number or letters that complete a second pair in the same way (Knife : Cut). A classification question gives four or five items where all but one share a property, and you pick the odd one out. In both, the skill is finding the exact relation and then testing every option against it.",
+      "deep": [
+        "Word analogies use a small set of relations again and again: worker and tool (carpenter : saw), worker and workplace (doctor : hospital), object and use (pen : write), part and whole (page : book), cause and effect (virus : infection), item and category (mango : fruit), degree (warm : hot), synonym and antonym, young one (dog : puppy) and unit of measure (current : ampere). Put the first pair into a short sentence such as 'a doctor works in a hospital', then try the same sentence on every option.",
+        "Number analogies hide an operation. Check, in this order: squares and cubes plus or minus 1 (7 : 50 is 7² + 1), multiplication by a constant, digit sums and digit products, and primes or consecutive primes. A single pair can fit several rules, so if two options both satisfy your first guess, look for a stricter rule that only one satisfies. Always verify the rule on the given pair before applying it.",
+        "Letter analogies work with alphabet positions (A = 1 … Z = 26) and their reverse (A ↔ Z, B ↔ Y: the two positions add to 27). Common moves are a constant shift (ACE → BDF is +1 each), reversal (PQRS → SRQP), opposite letters, and positions turned into numbers (D : 16 because D = 4 and 4² = 16). Write the positions under the letters rather than counting in your head.",
+        "Classification (odd one out) needs one property that exactly three of four items share. For words, ask about category, function, and form (living or non-living, planet or satellite). For numbers, test prime, square, cube, even or odd, and divisibility. For letter groups, write the gaps between successive letters: BDF, HJL and MOQ have gaps 2, 2 while RTW has 2, 3, so RTW is odd.",
+        "The method that prevents most errors is 'relation first, then every option'. Many distractors are related to the question word but not in the same way (Doctor : Hospital :: Teacher : Student fails because a teacher does not work in a student). When two options seem to fit, prefer the one where the relation holds in the same direction and at the same level of specificity as the given pair."
+      ],
+      "diagram": "Relation first, then test every option\n\n  Given pair  ->  name the relation  ->  apply to each option\n  Doctor : Hospital    'works in'        Teacher : School  OK\n                                         Teacher : Student X\n  Letter values  A B C D E F G ... X  Y  Z\n                 1 2 3 4 5 6 7 ... 24 25 26\n  Opposite pairs: positions add to 27 (A-Z, B-Y, M-N)",
+      "examples": [
+        {
+          "title": "Number analogy with a hidden operation",
+          "body": "6 : 35 :: 9 : ?. Test squares first: 6² = 36 and 36 − 1 = 35, so the rule is n² − 1. Then 9² − 1 = 80. Cross-check with the factored form (n − 1)(n + 1): 5 × 7 = 35 and 8 × 10 = 80, so the same rule fits both ways."
+        },
+        {
+          "title": "Letter-group odd one out",
+          "body": "Which is odd: FIL, CFI, PSV, KNR? Write positions: F 6, I 9, L 12 (gaps 3, 3); C 3, F 6, I 9 (3, 3); P 16, S 19, V 22 (3, 3); K 11, N 14, R 18 (3, 4). KNR breaks the pattern."
+        },
+        {
+          "title": "Word analogy with a close distractor",
+          "body": "Carpenter : Saw :: Tailor : ? with options Cloth, Needle, Shop, Dress. The relation is 'worker uses this tool'. Cloth is the material, Shop is the workplace and Dress is the product; only Needle is the tool, so the answer is Needle."
+        }
+      ],
+      "interview": [
+        {
+          "q": "How would you explain your method for an analogy question you have never seen before?",
+          "a": "I put the first pair into a short sentence that states the relation exactly, then try that same sentence on every option rather than stopping at the first one that feels right. If two options pass, I make the sentence more specific until only one fits."
+        },
+        {
+          "q": "What do you check first in a number analogy?",
+          "a": "Squares and cubes, with or without plus or minus 1, then simple multiplication, then digit sums and primes. These cover most test questions. I always confirm the rule on the given pair before using it on the second number."
+        },
+        {
+          "q": "How do you speed up letter-based questions?",
+          "a": "I memorise a few anchor positions (E 5, J 10, O 15, T 20) and the rule that opposite letters add to 27. Then I write the numbers under the letters and look at the gaps, which turns the question into a small number pattern."
+        },
+        {
+          "q": "In an odd-one-out question two different items seem odd. What do you do?",
+          "a": "I look for the property that makes exactly three items alike, and prefer a precise property (all are cubes) over a loose one (all are odd). The intended answer usually rests on a single clear rule that the setter can defend."
+        }
+      ],
+      "pitfalls": [
+        "Stopping at the first option that seems related instead of testing every option with the same relation.",
+        "Reversing the direction of the relation (Hospital : Doctor is not the same as Doctor : Hospital).",
+        "Counting letter positions in your head and drifting by one; write the numbers down.",
+        "Choosing an odd one out based on a loose property (such as 'odd numbers') when a stricter property (such as 'perfect cubes') separates exactly one item.",
+        "Picking a word that is merely associated with the question word (Teacher : Student) rather than one in the same relation."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Doctor : Hospital :: Teacher : ?",
+          "options": [
+            "Book",
+            "School",
+            "Student",
+            "Chalk"
+          ],
+          "answer": 1,
+          "why": "A doctor works in a hospital; a teacher works in a school. Student and chalk are associated with teachers but not as a workplace."
+        },
+        {
+          "type": "mcq",
+          "q": "7 : 50 :: 12 : ?",
+          "options": [
+            "143",
+            "144",
+            "145",
+            "146"
+          ],
+          "answer": 2,
+          "why": "7² + 1 = 50, so 12² + 1 = 145."
+        },
+        {
+          "type": "mcq",
+          "q": "ACE : BDF :: KMO : ?",
+          "options": [
+            "LNP",
+            "LMN",
+            "JLN",
+            "LOQ"
+          ],
+          "answer": 0,
+          "why": "Each letter moves one place forward: K → L, M → N, O → P."
+        },
+        {
+          "type": "mcq",
+          "q": "Find the odd one out.",
+          "options": [
+            "Mercury",
+            "Venus",
+            "Mars",
+            "Moon"
+          ],
+          "answer": 3,
+          "why": "Mercury, Venus and Mars are planets; the Moon is a natural satellite."
+        },
+        {
+          "type": "mcq",
+          "q": "Find the odd one out: 27, 64, 144, 216",
+          "options": [
+            "27",
+            "64",
+            "144",
+            "216"
+          ],
+          "answer": 2,
+          "why": "27, 64 and 216 are perfect cubes (3³, 4³, 6³); 144 is 12² but not a cube."
+        },
+        {
+          "type": "mcq",
+          "q": "Find the odd letter group.",
+          "options": [
+            "BDF",
+            "RTW",
+            "HJL",
+            "MOQ"
+          ],
+          "answer": 1,
+          "why": "BDF, HJL and MOQ move +2, +2; RTW moves +2, +3."
+        },
+        {
+          "type": "mcq",
+          "q": "3 : 28 :: 5 : ?",
+          "options": [
+            "124",
+            "125",
+            "130",
+            "126"
+          ],
+          "answer": 3,
+          "why": "3³ + 1 = 28, so 5³ + 1 = 126."
+        },
+        {
+          "type": "mcq",
+          "q": "Pen : Write :: Knife : ?",
+          "options": [
+            "Cut",
+            "Sharp",
+            "Kitchen",
+            "Steel"
+          ],
+          "answer": 0,
+          "why": "The relation is object and its use. A knife is used to cut."
+        },
+        {
+          "type": "mcq",
+          "q": "D : 16 :: G : ?",
+          "options": [
+            "36",
+            "49",
+            "42",
+            "64"
+          ],
+          "answer": 1,
+          "why": "D is the 4th letter and 4² = 16. G is the 7th letter, so 7² = 49."
+        },
+        {
+          "type": "short",
+          "q": "Find the odd one out: 121, 169, 225, 289, 323",
+          "answer": "323",
+          "why": "121, 169, 225 and 289 are squares of 11, 13, 15 and 17; 323 = 17 × 19 is not a perfect square."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "First step in any analogy?",
+          "back": "State the relation of the given pair as a short sentence, then test every option with it."
+        },
+        {
+          "front": "Opposite letters rule?",
+          "back": "Positions add to 27: A–Z, B–Y, M–N."
+        },
+        {
+          "front": "Number analogy checks in order?",
+          "back": "Squares/cubes ± 1, multiplication, digit sum/product, primes."
+        },
+        {
+          "front": "Odd letter group: quick check?",
+          "back": "Write the gaps between successive letters; the odd group breaks the gap pattern."
+        },
+        {
+          "front": "Anchor letter positions?",
+          "back": "E 5, J 10, O 15, T 20, Y 25."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix analogy",
+          "url": "https://www.indiabix.com/verbal-reasoning/analogy/"
+        },
+        {
+          "label": "Further practice: IndiaBix classification",
+          "url": "https://www.indiabix.com/verbal-reasoning/classification/"
+        },
+        {
+          "label": "Wikipedia: Analogy",
+          "url": "https://en.wikipedia.org/wiki/Analogy"
+        }
+      ]
+    },
+    {
+      "id": "inequalities",
+      "title": "Inequalities",
+      "section": "Logical reasoning",
+      "level": "intermediate",
+      "simple": "Inequality questions give a chain such as P > Q ≥ R = S and ask whether conclusions like P > S must be true. You read the chain from one letter to the other and see whether all the signs point the same way. If they do, the conclusion follows; if the signs face each other, no relation can be drawn.",
+      "deep": [
+        "Reading a chain: to compare two letters, walk along the chain from one to the other and collect the signs. If every sign points the same way (all > and ≥ or =, or all < and ≤ or =), a relation follows. If two signs face in opposite directions, such as A > B < C, nothing can be said about A and C. The result is strict (> or <) if at least one strict sign appears on the path, otherwise it is ≥ or ≤ (or = if every sign is =).",
+        "Combining statements: when the question gives two or three separate statements, join them at the common letter. From X < Y ≤ Z and W > Z ≥ V you get X < Y ≤ Z < W, so W > X. V hangs off Z on a different branch (V ≤ Z) and cannot be compared with X, because both are only known to be below Z.",
+        "Either-or: if neither conclusion follows alone but the two are about the same pair of letters and between them cover all possibilities, the answer is 'either I or II'. The classic case is a ≥ link: from M ≥ O, neither M > O nor M = O is certain, but one of them must be true. The same works with ≤ (A < B or A = B). Both conclusions must use the same two letters, and they must not overlap.",
+        "Coded inequalities replace the symbols with characters such as @, #, $, % and &. Decode the statement and both conclusions into ordinary symbols on paper before thinking; most mistakes here come from mixing up the codes for ≥ and ≤. The logic after decoding is the same as for direct inequalities.",
+        "Question patterns include 'which expression makes A > E definitely true' (check each option's path from A to E for consistent direction with at least one strict sign) and 'which sign should replace ? so that the conclusion follows'. For the first, reject any option where the signs change direction; for the second, the missing sign must agree with the direction of the rest of the path."
+      ],
+      "diagram": "Walk the chain from one letter to the other\n\n  P  >  Q  >=  R  =  S  <  T\n  P to S : >, >=, =   same way, one strict  ->  P > S\n  P to T : >, >=, =, <  directions clash    ->  no relation\n  S to T : <           ->  T > S\n\n  Either-or:  M >= O  gives neither 'M > O' nor 'M = O'\n              alone, but one of the two must hold",
+      "examples": [
+        {
+          "title": "Two statements joined at a common letter",
+          "body": "Statements: A > B ≥ C, C = D < E. Conclusions: I. A > D  II. E > B. Joined chain: A > B ≥ C = D < E. A to D: >, ≥, = all one way with a strict sign, so A > D follows. B to E: ≥, =, < clash, so II does not follow. Answer: only I."
+        },
+        {
+          "title": "Either-or case",
+          "body": "Statement: T ≤ U = V ≥ W. Conclusions: I. T < V  II. T = V. The path T to V reads ≤, =, which gives T ≤ V. Neither I nor II is certain alone, but together they cover T ≤ V exactly and cannot both be true. Answer: either I or II follows."
+        },
+        {
+          "title": "Coded statement",
+          "body": "Codes: @ is >, # is <, $ is =, % is ≥, & is ≤. Statement: K @ L $ M % N. Decode: K > L = M ≥ N. Conclusion K @ N means K > N, which follows (>, =, ≥ with one strict sign). Conclusion N @ L means N > L, but the chain gives N ≤ L, so it does not follow."
+        }
+      ],
+      "interview": [
+        {
+          "q": "How do you decide whether a conclusion follows from a chain?",
+          "a": "I trace the path between the two letters and check that every sign points the same way. If so, the conclusion follows, strict if any sign on the path is strict. If the signs face each other at any point, no definite relation exists."
+        },
+        {
+          "q": "When is the answer 'either I or II'?",
+          "a": "When neither conclusion follows on its own, both compare the same two letters, and together they cover every possibility without overlapping. The usual source is a ≥ or ≤ on the path, split into > and = (or < and =)."
+        },
+        {
+          "q": "How would you avoid errors in coded inequalities?",
+          "a": "I write the decoded statement and conclusions on paper before reasoning, and keep the code list visible. Under time pressure the brain swaps the codes for ≥ and ≤, so decoding once and working only with standard symbols avoids that."
+        },
+        {
+          "q": "Two letters are both less than a common letter. Can you compare them?",
+          "a": "No. Knowing V ≤ Z and X < Z places both below Z but says nothing about their order with each other. A relation needs a single path with signs in one direction."
+        }
+      ],
+      "pitfalls": [
+        "Concluding a relation across opposing signs such as A > B < C; no relation between A and C can be drawn.",
+        "Calling a result strict when every sign on the path is ≥ or =; it is only ≥.",
+        "Marking 'either I or II' when the two conclusions are about different pairs of letters.",
+        "Swapping the codes for ≥ and ≤ in coded questions; decode everything before reasoning.",
+        "Comparing two letters that only hang off a common letter on separate branches."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Statement: P > Q ≥ R = S < T. Conclusions: I. P > S  II. T > R",
+          "options": [
+            "Both follow",
+            "Only I follows",
+            "Only II follows",
+            "Either I or II follows"
+          ],
+          "answer": 0,
+          "why": "P > Q ≥ R = S gives P > S. T > S = R gives T > R. Both follow."
+        },
+        {
+          "type": "mcq",
+          "q": "Statement: A ≥ B > C ≤ D < E. Conclusions: I. A > D  II. C < E",
+          "options": [
+            "Only I follows",
+            "Only II follows",
+            "Both follow",
+            "Neither follows"
+          ],
+          "answer": 1,
+          "why": "A to D runs ≥, >, ≤: directions clash, so I fails. C ≤ D < E gives C < E, so II follows."
+        },
+        {
+          "type": "mcq",
+          "q": "Statement: M ≥ N = O ≤ P. Conclusions: I. M > O  II. M = O",
+          "options": [
+            "Only I follows",
+            "Only II follows",
+            "Either I or II follows",
+            "Neither follows"
+          ],
+          "answer": 2,
+          "why": "M ≥ N = O gives M ≥ O. Neither part is certain, but one of > or = must hold, so either I or II follows."
+        },
+        {
+          "type": "mcq",
+          "q": "Codes: @ means >, # means <, $ means =, % means ≥, & means ≤. Statement: K @ L $ M % N. Conclusions: I. K @ N  II. N @ L",
+          "options": [
+            "Only II follows",
+            "Both follow",
+            "Neither follows",
+            "Only I follows"
+          ],
+          "answer": 3,
+          "why": "Decoded: K > L = M ≥ N. So K > N (I follows). N ≤ M = L, so N > L is false (II does not follow)."
+        },
+        {
+          "type": "mcq",
+          "q": "Statements: X < Y ≤ Z; W > Z ≥ V. Conclusions: I. W > X  II. V > X",
+          "options": [
+            "Only I follows",
+            "Only II follows",
+            "Either I or II follows",
+            "Neither follows"
+          ],
+          "answer": 0,
+          "why": "X < Y ≤ Z < W gives W > X. V ≤ Z and X < Z sit on separate branches below Z, so V and X cannot be compared."
+        },
+        {
+          "type": "mcq",
+          "q": "Statement: G > H < I ≥ J. Conclusions: I. G > I  II. J < H",
+          "options": [
+            "Only I follows",
+            "Only II follows",
+            "Both follow",
+            "Neither follows"
+          ],
+          "answer": 3,
+          "why": "G to I runs >, < (clash). H to J runs <, ≥ (clash). Neither conclusion is certain."
+        },
+        {
+          "type": "mcq",
+          "q": "Which of the following makes 'A > E' definitely true?",
+          "options": [
+            "A > B ≤ C > D = E",
+            "A = B ≥ C < D > E",
+            "A ≥ B > C = D ≥ E",
+            "A ≥ B = C ≥ D ≥ E"
+          ],
+          "answer": 2,
+          "why": "Only A ≥ B > C = D ≥ E keeps one direction and contains a strict sign. The fourth option gives only A ≥ E; the others change direction."
+        },
+        {
+          "type": "mcq",
+          "q": "Codes: @ means >, # means <, $ means =, % means ≥, & means ≤. Statement: R # S & T $ U. Conclusions: I. U @ R  II. S & U",
+          "options": [
+            "Only I follows",
+            "Both follow",
+            "Only II follows",
+            "Either I or II follows"
+          ],
+          "answer": 1,
+          "why": "Decoded: R < S ≤ T = U. U > R follows (I), and S ≤ U follows (II)."
+        },
+        {
+          "type": "mcq",
+          "q": "Statements: F ≥ G > H; G ≤ K < L. Conclusions: I. F > L  II. L > H",
+          "options": [
+            "Only I follows",
+            "Both follow",
+            "Only II follows",
+            "Neither follows"
+          ],
+          "answer": 2,
+          "why": "H < G ≤ K < L gives L > H. F ≥ G ≤ K: directions clash, so F and L cannot be compared."
+        },
+        {
+          "type": "short",
+          "q": "Statement: J ≤ K = L < M ≥ N. What relation between J and M definitely holds?",
+          "answer": "J < M",
+          "why": "J ≤ K = L < M points one way and contains a strict sign, so J < M. N is not on the path."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "When does a relation follow along a chain?",
+          "back": "When all signs on the path point the same way; strict if any sign is strict."
+        },
+        {
+          "front": "A > B < C: relation between A and C?",
+          "back": "None can be drawn (signs face each other)."
+        },
+        {
+          "front": "Either-or condition?",
+          "back": "Neither follows alone, same pair of letters, together they cover every case (e.g. > and = from ≥)."
+        },
+        {
+          "front": "Coded inequalities first step?",
+          "back": "Decode statement and conclusions into standard symbols on paper."
+        },
+        {
+          "front": "All signs ≥ or = on a path give?",
+          "back": "≥ only, never a strict >."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix logical reasoning",
+          "url": "https://www.indiabix.com/logical-reasoning/questions-and-answers/"
+        },
+        {
+          "label": "Wikipedia: Inequality (mathematics)",
+          "url": "https://en.wikipedia.org/wiki/Inequality_%28mathematics%29"
+        },
+        {
+          "label": "Wikipedia: Transitive relation",
+          "url": "https://en.wikipedia.org/wiki/Transitive_relation"
+        }
+      ]
+    },
+    {
       "id": "seating-arrangements",
       "title": "Seating arrangements",
       "section": "Analytical puzzles",
@@ -2190,6 +2607,208 @@
       ]
     },
     {
+      "id": "selection-decision-making",
+      "title": "Selection and decision making",
+      "section": "Analytical puzzles",
+      "level": "intermediate",
+      "simple": "Decision-making questions give a list of eligibility rules, a few exceptions that send a case to a higher authority, and then describe candidates one by one. For each candidate you check every rule, note which ones fail, and decide: selected, not selected, referred to someone, or data inadequate. A small tick-and-cross table makes these quick and accurate.",
+      "deep": [
+        "Start by turning the rules into short labels with their exact limits: (1) B.Tech ≥ 60%, (2) age 21–26 on the stated date, (3) test ≥ 50%, (4) interview ≥ 40%. Then write each exception next to the rule it relaxes: 'not (1) but B.Tech ≥ 55% and M.Tech → HR Head', 'not (4) but experience ≥ 2 years → Director'. Every exception replaces exactly one main rule; the candidate must still meet all the others.",
+        "Make a table with one row per candidate and one column per rule. Put a tick, a cross, or a question mark (data missing) in each cell. Then decide: all ticks → selected; exactly one cross that is covered by an exception whose extra condition is met → refer; any other cross → not selected; no cross but a question mark → data inadequate. Reading the table left to right is much faster than re-reading the rules for every candidate.",
+        "Boundaries matter. 'At least 60%' includes 60; 'more than 60%' does not. 'Between 21 and 26 (both inclusive)' includes 21 and 26. When age is given as a date of birth, compute the age on the stated reference date, not today's date. Someone born on 15 March 2001 is 25 on 1 July 2026.",
+        "Watch for two failures. If a candidate fails both rule (1) and rule (4), each exception alone would cover one failure, but neither exception allows the other rule to fail, so the candidate is not selected. Likewise, an exception does not apply when its own condition is missed narrowly (53% with an M.Tech is below the 55% floor).",
+        "Data inadequate is the correct choice only when a missing fact could change the decision. If a candidate already fails a rule that has no exception, the missing data is irrelevant and the answer is not selected. Exams often place a candidate with a missing detail who has already failed elsewhere, to punish the reflex answer 'data inadequate'."
+      ],
+      "diagram": "Tabulate before deciding (R1 BTech>=60, R2 age 21-26,\nR3 test>=50, R4 interview>=40)\n\n  Candidate  R1  R2  R3  R4  Extra            Decision\n  Kunal      v   v   x   v   -                Not selected\n  Leela      x   v   v   v   56%, M.Tech      HR Head\n  Mohan      v   v   v   x   2.5 yrs exp      Director\n  Jatin      v   v   ?   v   test missing     Data inadequate\n\n  v = met, x = failed, ? = not given",
+      "examples": [
+        {
+          "title": "No exception for the failed rule",
+          "body": "Kunal: B.Tech 81%, age 24, online test 47%, interview 62%, 4 years of experience. Rule (3) fails and no exception relaxes rule (3); his experience only helps with rule (4). Decision: not selected."
+        },
+        {
+          "title": "Exception to the HR Head",
+          "body": "Leela: B.Tech 56% with an M.Tech, age 23, test 66%, interview 58%. Only rule (1) fails, and she meets the exception's conditions (at least 55% and an M.Tech). Decision: refer to the HR Head."
+        },
+        {
+          "title": "Exception to the Director",
+          "body": "Mohan: B.Tech 61%, age 25, test 59%, interview 33%, 2.5 years of experience. Only rule (4) fails, and he has at least 2 years of experience. Decision: refer to the Director."
+        }
+      ],
+      "interview": [
+        {
+          "q": "How would you organise your work on a set of decision-making questions?",
+          "a": "I rewrite the rules as short labels with exact limits, note which rule each exception relaxes, and build a tick-and-cross table for all candidates. Decisions then come from reading each row, which keeps me consistent and fast across the whole set."
+        },
+        {
+          "q": "When is 'data inadequate' the correct answer?",
+          "a": "Only when no rule has already failed without an exception and a missing fact could still change the outcome. If the candidate already fails a rule that cannot be relaxed, the decision is not selected regardless of the missing detail."
+        },
+        {
+          "q": "What happens when a candidate fails two rules, each of which has its own exception?",
+          "a": "The candidate is not selected, because each exception requires the candidate to meet every other rule. An exception relaxes one rule, not two."
+        },
+        {
+          "q": "How do you handle age given as a date of birth?",
+          "a": "I compute completed years on the reference date stated in the question, checking whether the birthday has passed by that date. The current date is irrelevant."
+        }
+      ],
+      "pitfalls": [
+        "Applying an exception when the candidate also fails another rule; an exception relaxes only its own rule.",
+        "Ignoring the exception's own limit, such as accepting 53% when the exception needs at least 55%.",
+        "Treating 'at least' or 'both inclusive' boundaries as strict and rejecting a candidate who sits exactly on the limit.",
+        "Answering 'data inadequate' for a candidate who has already failed a rule that has no exception.",
+        "Computing age on today's date instead of the reference date given in the rules."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Rules for a graduate-trainee post. A candidate must: (1) hold a B.Tech with at least 60% marks; (2) be 21 to 26 years old (both inclusive) on 1 July 2026; (3) score at least 50% in the online test; (4) score at least 40% in the interview. Exceptions: if a candidate meets every rule except (1) but has at least 55% in the B.Tech and an M.Tech, refer the case to the HR Head. If a candidate meets every rule except (4) but has at least 2 years of work experience, refer the case to the Director. Any other failure means not selected. Candidate: Aarav — B.Tech 72%, age 23, online test 64%, interview 55%.",
+          "options": [
+            "Selected",
+            "Not selected",
+            "Refer to the HR Head",
+            "Refer to the Director"
+          ],
+          "answer": 0,
+          "why": "All four rules are met."
+        },
+        {
+          "type": "mcq",
+          "q": "Rules for a graduate-trainee post. A candidate must: (1) hold a B.Tech with at least 60% marks; (2) be 21 to 26 years old (both inclusive) on 1 July 2026; (3) score at least 50% in the online test; (4) score at least 40% in the interview. Exceptions: if a candidate meets every rule except (1) but has at least 55% in the B.Tech and an M.Tech, refer the case to the HR Head. If a candidate meets every rule except (4) but has at least 2 years of work experience, refer the case to the Director. Any other failure means not selected. Candidate: Bhavna — B.Tech 57% and an M.Tech, age 25, online test 70%, interview 48%.",
+          "options": [
+            "Selected",
+            "Not selected",
+            "Refer to the HR Head",
+            "Refer to the Director"
+          ],
+          "answer": 2,
+          "why": "Only rule (1) fails, and she has at least 55% with an M.Tech, so the HR Head exception applies."
+        },
+        {
+          "type": "mcq",
+          "q": "Rules for a graduate-trainee post. A candidate must: (1) hold a B.Tech with at least 60% marks; (2) be 21 to 26 years old (both inclusive) on 1 July 2026; (3) score at least 50% in the online test; (4) score at least 40% in the interview. Exceptions: if a candidate meets every rule except (1) but has at least 55% in the B.Tech and an M.Tech, refer the case to the HR Head. If a candidate meets every rule except (4) but has at least 2 years of work experience, refer the case to the Director. Any other failure means not selected. Candidate: Chetan — B.Tech 66%, age 24, online test 58%, interview 35%, 3 years of work experience.",
+          "options": [
+            "Selected",
+            "Not selected",
+            "Refer to the HR Head",
+            "Refer to the Director"
+          ],
+          "answer": 3,
+          "why": "Only rule (4) fails, and he has at least 2 years of experience."
+        },
+        {
+          "type": "mcq",
+          "q": "Rules for a graduate-trainee post. A candidate must: (1) hold a B.Tech with at least 60% marks; (2) be 21 to 26 years old (both inclusive) on 1 July 2026; (3) score at least 50% in the online test; (4) score at least 40% in the interview. Exceptions: if a candidate meets every rule except (1) but has at least 55% in the B.Tech and an M.Tech, refer the case to the HR Head. If a candidate meets every rule except (4) but has at least 2 years of work experience, refer the case to the Director. Any other failure means not selected. Candidate: Divya — B.Tech 68%, age 27, online test 80%, interview 60%.",
+          "options": [
+            "Selected",
+            "Not selected",
+            "Refer to the HR Head",
+            "Refer to the Director"
+          ],
+          "answer": 1,
+          "why": "Rule (2) fails (age above 26) and no exception relaxes the age rule."
+        },
+        {
+          "type": "mcq",
+          "q": "Rules for a graduate-trainee post. A candidate must: (1) hold a B.Tech with at least 60% marks; (2) be 21 to 26 years old (both inclusive) on 1 July 2026; (3) score at least 50% in the online test; (4) score at least 40% in the interview. Exceptions: if a candidate meets every rule except (1) but has at least 55% in the B.Tech and an M.Tech, refer the case to the HR Head. If a candidate meets every rule except (4) but has at least 2 years of work experience, refer the case to the Director. Any other failure means not selected. Candidate: Esha — B.Tech 53% and an M.Tech, age 24, online test 61%, interview 50%.",
+          "options": [
+            "Selected",
+            "Not selected",
+            "Refer to the HR Head",
+            "Refer to the Director"
+          ],
+          "answer": 1,
+          "why": "Rule (1) fails and the exception needs at least 55%; 53% is below that."
+        },
+        {
+          "type": "mcq",
+          "q": "Rules for a graduate-trainee post. A candidate must: (1) hold a B.Tech with at least 60% marks; (2) be 21 to 26 years old (both inclusive) on 1 July 2026; (3) score at least 50% in the online test; (4) score at least 40% in the interview. Exceptions: if a candidate meets every rule except (1) but has at least 55% in the B.Tech and an M.Tech, refer the case to the HR Head. If a candidate meets every rule except (4) but has at least 2 years of work experience, refer the case to the Director. Any other failure means not selected. Candidate: Farhan — B.Tech 58% and an M.Tech, age 22, online test 62%, interview 30%, 3 years of work experience.",
+          "options": [
+            "Selected",
+            "Not selected",
+            "Refer to the HR Head",
+            "Refer to the Director"
+          ],
+          "answer": 1,
+          "why": "Rules (1) and (4) both fail. Each exception requires all other rules to be met, so neither applies."
+        },
+        {
+          "type": "mcq",
+          "q": "Rules for a graduate-trainee post. A candidate must: (1) hold a B.Tech with at least 60% marks; (2) be 21 to 26 years old (both inclusive) on 1 July 2026; (3) score at least 50% in the online test; (4) score at least 40% in the interview. Exceptions: if a candidate meets every rule except (1) but has at least 55% in the B.Tech and an M.Tech, refer the case to the HR Head. If a candidate meets every rule except (4) but has at least 2 years of work experience, refer the case to the Director. Any other failure means not selected. Candidate: Gauri — B.Tech exactly 60%, age 21, online test exactly 50%, interview exactly 40%.",
+          "options": [
+            "Selected",
+            "Not selected",
+            "Refer to the HR Head",
+            "Refer to the Director"
+          ],
+          "answer": 0,
+          "why": "Every limit is 'at least' or inclusive, so values exactly on the boundary pass."
+        },
+        {
+          "type": "mcq",
+          "q": "Rules for a graduate-trainee post. A candidate must: (1) hold a B.Tech with at least 60% marks; (2) be 21 to 26 years old (both inclusive) on 1 July 2026; (3) score at least 50% in the online test; (4) score at least 40% in the interview. Exceptions: if a candidate meets every rule except (1) but has at least 55% in the B.Tech and an M.Tech, refer the case to the HR Head. If a candidate meets every rule except (4) but has at least 2 years of work experience, refer the case to the Director. Any other failure means not selected. Candidate: Harish — B.Tech 75%, age 26, online test 66%, interview 38%, 1.5 years of work experience.",
+          "options": [
+            "Selected",
+            "Not selected",
+            "Refer to the HR Head",
+            "Refer to the Director"
+          ],
+          "answer": 1,
+          "why": "Only rule (4) fails, but the Director exception needs at least 2 years of experience."
+        },
+        {
+          "type": "mcq",
+          "q": "Rules for a graduate-trainee post. A candidate must: (1) hold a B.Tech with at least 60% marks; (2) be 21 to 26 years old (both inclusive) on 1 July 2026; (3) score at least 50% in the online test; (4) score at least 40% in the interview. Exceptions: if a candidate meets every rule except (1) but has at least 55% in the B.Tech and an M.Tech, refer the case to the HR Head. If a candidate meets every rule except (4) but has at least 2 years of work experience, refer the case to the Director. Any other failure means not selected. Candidate: Isha — B.Tech 64%, born on 15 March 2001, online test 55%, interview 39%, exactly 2 years of work experience.",
+          "options": [
+            "Selected",
+            "Not selected",
+            "Refer to the HR Head",
+            "Refer to the Director"
+          ],
+          "answer": 3,
+          "why": "On 1 July 2026 she is 25, so rule (2) holds. Only rule (4) fails and her experience meets the 2-year minimum."
+        },
+        {
+          "type": "short",
+          "q": "Rules for a graduate-trainee post. A candidate must: (1) hold a B.Tech with at least 60% marks; (2) be 21 to 26 years old (both inclusive) on 1 July 2026; (3) score at least 50% in the online test; (4) score at least 40% in the interview. Exceptions: if a candidate meets every rule except (1) but has at least 55% in the B.Tech and an M.Tech, refer the case to the HR Head. If a candidate meets every rule except (4) but has at least 2 years of work experience, refer the case to the Director. Any other failure means not selected. Candidate: Jatin — B.Tech 70%, age 23, interview 52%; his online test score is not given. What is the decision?",
+          "answer": "Data inadequate",
+          "why": "Rules (1), (2) and (4) are met; the decision depends on the missing test score, so the data is inadequate."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "First step in a decision-making set?",
+          "back": "Rewrite rules as short labels with exact limits and note which rule each exception relaxes."
+        },
+        {
+          "front": "Candidate fails two rules, each with an exception?",
+          "back": "Not selected; an exception relaxes only one rule."
+        },
+        {
+          "front": "When is 'data inadequate' correct?",
+          "back": "No unexcused failure so far, and a missing fact could change the decision."
+        },
+        {
+          "front": "'At least 60%' and a score of exactly 60%?",
+          "back": "Passes; 'at least' includes the boundary."
+        },
+        {
+          "front": "Age from a date of birth?",
+          "back": "Completed years on the reference date given in the rules."
+        }
+      ],
+      "links": [
+        {
+          "label": "Wikipedia: Decision table",
+          "url": "https://en.wikipedia.org/wiki/Decision_table"
+        },
+        {
+          "label": "Further practice: IndiaBix logical reasoning",
+          "url": "https://www.indiabix.com/logical-reasoning/questions-and-answers/"
+        }
+      ]
+    },
+    {
       "id": "grammar-essentials",
       "title": "Grammar essentials",
       "section": "Grammar",
@@ -2713,6 +3332,434 @@
         {
           "label": "Wikipedia: Cloze test",
           "url": "https://en.wikipedia.org/wiki/Cloze_test"
+        }
+      ]
+    },
+    {
+      "id": "tenses-voice-speech",
+      "title": "Tenses, voice and reported speech",
+      "section": "Grammar",
+      "level": "intermediate",
+      "simple": "English has three times (past, present, future) and four aspects (simple, continuous, perfect, perfect continuous), giving twelve tenses. Time words such as 'since', 'yesterday' or 'by the time' tell you which tense to use. Voice and reported-speech questions test whether you can change a sentence's form while keeping its tense and meaning correct.",
+      "deep": [
+        "The twelve tenses with their markers: simple present for habits and facts (every day, usually); present continuous for actions now (now, at the moment); present perfect for past actions linked to now (already, yet, just, ever, since, for); present perfect continuous for an action running up to now with a duration (for two hours, since morning). Simple past for finished actions at a stated time (yesterday, in 2024, ago); past continuous for an action in progress at a past moment (at 9 p.m. yesterday, while); past perfect for the earlier of two past actions (before, after, by the time + past); past perfect continuous for duration up to a past moment. Future forms mirror these: will + base, will be + -ing, will have + past participle (by next June), will have been + -ing.",
+        "Sequence of tenses: a past main verb usually pushes the dependent clause into a past form (She said that she was tired). Exceptions: universal truths and habitual facts stay in the present (The teacher said that water boils at 100 °C). In first conditional sentences the 'if' clause uses the simple present and the main clause the future (If it rains tomorrow, the match will be postponed); 'will' does not go in the 'if' clause. Never combine the present perfect with a finished-time marker such as 'yesterday' or 'last year'.",
+        "Active to passive: the object becomes the subject, the verb becomes a form of 'be' + past participle in the same tense, and the old subject moves into a 'by' phrase (often dropped). The 'be' form follows the tense: is/am/are written, is being written, has been written, was written, was being written, had been written, will be written, will have been written. Modals take 'be' + past participle (must be submitted, can be done). Perfect continuous tenses and future continuous are usually not turned into the passive in tests. Intransitive verbs (arrive, sleep) have no passive.",
+        "Direct to indirect speech for statements: remove the quotation marks, use 'that', change pronouns to fit the speaker and listener, and if the reporting verb is past, backshift the tense: am/is → was, are → were, do → did, did → had done, has/have done → had done, will → would, can → could, may → might. Time and place words shift too: now → then, today → that day, yesterday → the previous day, tomorrow → the next day, ago → before, here → there, this → that. If the reporting verb is present (says), no backshift happens.",
+        "Questions and commands: for yes-no questions use 'asked if/whether' and statement word order (He asked, \"Are you ready?\" → He asked if I was ready). For wh-questions keep the wh-word and use statement order (She asked me where I lived), with no question mark. Commands and requests use told/ordered/requested + object + to-infinitive, and 'not to' for negatives (The teacher told us not to use phones). Said to becomes told for statements and asked for questions."
+      ],
+      "diagram": "Active -> passive (object 'the report')\n\n  Tense              Active               Passive\n  Simple present     writes               is written\n  Present cont.      is writing           is being written\n  Present perfect    has written          has been written\n  Simple past        wrote                was written\n  Past cont.         was writing          was being written\n  Past perfect       had written          had been written\n  Simple future      will write           will be written\n  Modal              must write           must be written\n\n  Speech backshift: is->was, did->had done, will->would",
+      "examples": [
+        {
+          "title": "Passive across tenses",
+          "body": "Active: The committee will announce the results tomorrow. The object 'the results' becomes the subject; future simple 'will announce' becomes 'will be announced'. Passive: The results will be announced by the committee tomorrow. With a modal: You must submit the form by Friday → The form must be submitted (by you) by Friday."
+        },
+        {
+          "title": "Reported statement with time words",
+          "body": "Ritu said, \"I visited Mysuru yesterday.\" Pronoun I → she; past simple 'visited' → past perfect 'had visited'; 'yesterday' → 'the previous day'. Indirect: Ritu said that she had visited Mysuru the previous day."
+        },
+        {
+          "title": "Reported question and command",
+          "body": "She asked me, \"Where do you live?\" → She asked me where I lived (statement order, no 'do', no question mark). The teacher said to us, \"Do not use mobile phones in the lab.\" → The teacher told us not to use mobile phones in the lab."
+        }
+      ],
+      "interview": [
+        {
+          "q": "How would you explain the difference between the present perfect and the simple past?",
+          "a": "The simple past places a finished action at a definite past time (I cleared the test in March). The present perfect links a past action to now without a finished time (I have cleared the test, so I can apply). That is why markers such as 'yesterday' or 'in March' never go with the present perfect."
+        },
+        {
+          "q": "What is your method for changing a sentence to the passive voice?",
+          "a": "I find the object and make it the subject, identify the tense of the active verb, and use the matching form of 'be' with the past participle. The old subject goes into a 'by' phrase or is dropped if it is obvious. Then I check that the tense has not changed."
+        },
+        {
+          "q": "When do you not backshift tenses in reported speech?",
+          "a": "When the reporting verb is in the present or future (He says), and when the reported clause states a universal truth or a fact that is still true. For example: The teacher said that the earth revolves around the sun."
+        },
+        {
+          "q": "How do reported questions differ from reported statements?",
+          "a": "They use 'asked' with 'if' or 'whether' for yes-no questions, or keep the wh-word, and they switch to statement word order with no auxiliary 'do' and no question mark. Pronoun, tense and time-word changes are the same as for statements."
+        }
+      ],
+      "pitfalls": [
+        "Using the present perfect with a finished time marker ('I have joined yesterday'); use the simple past.",
+        "Changing the tense when converting to the passive; 'is writing' must become 'is being written', not 'was written'.",
+        "Keeping question word order in reported questions ('She asked where did I live').",
+        "Backshifting a universal truth after a past reporting verb ('the sun rose in the east').",
+        "Putting 'will' in the 'if' clause of a first conditional ('If it will rain')."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Choose the correct passive form: The committee will announce the results tomorrow.",
+          "options": [
+            "The results will be announced by the committee tomorrow.",
+            "The results will announced by the committee tomorrow.",
+            "The results are announced by the committee tomorrow.",
+            "The results would be announced by the committee tomorrow."
+          ],
+          "answer": 0,
+          "why": "Simple future passive is will be + past participle; the tense stays future."
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the correct passive form: She is writing a report.",
+          "options": [
+            "A report is written by her.",
+            "A report is being written by her.",
+            "A report was being written by her.",
+            "A report has been written by her."
+          ],
+          "answer": 1,
+          "why": "Present continuous passive is is/am/are being + past participle."
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the correct passive form: You must submit the form by Friday.",
+          "options": [
+            "The form must submitted by you by Friday.",
+            "The form must have submitted by you by Friday.",
+            "The form must be submitted by you by Friday.",
+            "The form must being submitted by you by Friday."
+          ],
+          "answer": 2,
+          "why": "A modal in the passive takes be + past participle: must be submitted."
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the correct indirect form: The professor said, \"The earth revolves around the sun.\"",
+          "options": [
+            "The professor said that the earth revolved around the sun.",
+            "The professor said that the earth had revolved around the sun.",
+            "The professor said that the earth would revolve around the sun.",
+            "The professor said that the earth revolves around the sun."
+          ],
+          "answer": 3,
+          "why": "A universal truth keeps the present tense even after a past reporting verb."
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the correct indirect form: He said, \"I am preparing for TCS NQT.\"",
+          "options": [
+            "He said that I am preparing for TCS NQT.",
+            "He said that he was preparing for TCS NQT.",
+            "He said that he is preparing for TCS NQT.",
+            "He said that he had been prepared for TCS NQT."
+          ],
+          "answer": 1,
+          "why": "Pronoun I becomes he, and the present continuous backshifts to the past continuous after 'said'."
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the correct indirect form: She asked me, \"Where do you live?\"",
+          "options": [
+            "She asked me where I lived.",
+            "She asked me where do I live.",
+            "She asked me where did I live.",
+            "She asked me that where I lived."
+          ],
+          "answer": 0,
+          "why": "Reported wh-questions use statement order and backshift the tense; no 'do' and no 'that'."
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the correct indirect form: The teacher said to us, \"Do not use mobile phones in the lab.\"",
+          "options": [
+            "The teacher said us to not use mobile phones in the lab.",
+            "The teacher told us that do not use mobile phones in the lab.",
+            "The teacher told us not to use mobile phones in the lab.",
+            "The teacher asked us did not use mobile phones in the lab."
+          ],
+          "answer": 2,
+          "why": "Commands use told + object + (not) to-infinitive."
+        },
+        {
+          "type": "mcq",
+          "q": "By the time the interviewer arrived, I ___ for over an hour.",
+          "options": [
+            "had been waiting",
+            "have been waiting",
+            "was waited",
+            "am waiting"
+          ],
+          "answer": 0,
+          "why": "Duration up to a past moment ('by the time … arrived') needs the past perfect continuous."
+        },
+        {
+          "type": "mcq",
+          "q": "I ___ this laptop since my first year of college.",
+          "options": [
+            "had",
+            "am having",
+            "have",
+            "have had"
+          ],
+          "answer": 3,
+          "why": "'Since' + a starting point, with the state continuing now, needs the present perfect: have had."
+        },
+        {
+          "type": "short",
+          "q": "Change to indirect speech: Ritu said, \"I visited Mysuru yesterday.\"",
+          "answer": "Ritu said that she had visited Mysuru the previous day.",
+          "why": "I → she, simple past → past perfect, yesterday → the previous day."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Present perfect never goes with?",
+          "back": "A finished time marker: yesterday, last year, in 2024, ago."
+        },
+        {
+          "front": "Passive of 'is writing'?",
+          "back": "is being written."
+        },
+        {
+          "front": "Passive with a modal?",
+          "back": "Modal + be + past participle (must be submitted)."
+        },
+        {
+          "front": "Backshift: did / has done / will / can?",
+          "back": "had done / had done / would / could."
+        },
+        {
+          "front": "Time words in reported speech?",
+          "back": "today → that day, yesterday → the previous day, tomorrow → the next day, ago → before, now → then."
+        },
+        {
+          "front": "Reported command pattern?",
+          "back": "told/asked/ordered + object + (not) to + base verb."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix change of voice",
+          "url": "https://www.indiabix.com/verbal-ability/change-of-voice/"
+        },
+        {
+          "label": "Further practice: IndiaBix change of speech",
+          "url": "https://www.indiabix.com/verbal-ability/change-of-speech/"
+        },
+        {
+          "label": "Wikipedia: Sequence of tenses",
+          "url": "https://en.wikipedia.org/wiki/Sequence_of_tenses"
+        },
+        {
+          "label": "Wikipedia: English passive voice",
+          "url": "https://en.wikipedia.org/wiki/English_passive_voice"
+        }
+      ]
+    },
+    {
+      "id": "articles-prepositions-agreement",
+      "title": "Articles, prepositions and agreement",
+      "section": "Grammar",
+      "level": "beginner",
+      "simple": "Small words cause many errors in verbal sections. 'A' and 'an' depend on the first sound of the next word, 'the' points to something specific, and some nouns take no article at all. Many prepositions are fixed by the word before them (good at, interested in), and the verb and pronouns must agree in number with the true subject.",
+      "deep": [
+        "A or an goes by sound, not spelling: 'an' before a vowel sound (an hour, an MBA, an honest answer, an FIR) and 'a' before a consonant sound (a university, a European, a one-rupee coin, a useful tip). 'The' marks something specific or already mentioned, unique things (the sun, the internet), superlatives and ordinals (the best, the first round), rivers, oceans and mountain ranges (the Ganga, the Himalayas), and the names of plural or united countries (the UK, the Netherlands).",
+        "Zero article: no article before most proper names of people, cities and single countries (India, Pune), before languages and subjects (She speaks Telugu; He likes physics), before meals, and before institutions when used for their main purpose (go to school, in hospital, to church, to bed). Use 'the' when you mean the building or a specific one: He went to the school to meet the principal. Uncountable and plural nouns used in a general sense also take no article: Water is essential; Engineers solve problems.",
+        "Prepositions: at for clock times and exact points (at 9 a.m., at the gate), on for days, dates and surfaces (on Monday, on 15 August), in for months, years, longer periods and enclosed spaces (in July, in 2026, in the lab). Fixed pairs must be learnt: good at, weak in, interested in, proficient in, capable of, accused of, afraid of, aware of, responsible for, eligible for, depend on, insist on, comply with, deal with, agree with (a person) and to (a proposal), different from, similar to, prefer X to Y, senior to, junior to, superior to. 'Discuss', 'enter', 'reach' and 'request' take no preposition before their object.",
+        "Subject–verb agreement: the verb agrees with the true subject, not the nearest noun. 'Each', 'every', 'either', 'neither', 'one of the …', 'everyone' and 'the number of' take singular verbs. With 'either … or' and 'neither … nor' the verb agrees with the nearer subject. With 'as well as', 'along with', 'together with' and 'in addition to', the verb agrees with the first subject because the added phrase is parenthetical (The manager, as well as his assistants, is). 'A number of' is plural. Collective nouns (team, jury, committee) take a singular verb when the group acts as one unit and a plural verb when the members act separately (The jury are divided in their opinions).",
+        "Pronoun agreement: a pronoun matches its antecedent in number and gender. 'Every employee must submit his or her timesheet' (or 'their', which is accepted in modern usage but tests usually prefer 'his or her'). 'Each of the girls has her own laptop.' A collective noun acting as one unit takes 'it/its' (The company announced its results). Do not mix 'one' with 'you' or 'he': 'One should keep one's promises.' After 'than' and 'as', use the subject form when a verb is understood (She is taller than I [am])."
+      ],
+      "diagram": "Quick rules\n\n  a / an by SOUND     an hour  an MBA   a university  a one-time\n  the                 specific, unique, superlative, ordinal\n  zero article        go to school / to bed, languages, India\n\n  at  9 a.m.     on  Monday, 5 June     in  June, 2026, the lab\n\n  Subject joined by        Verb agrees with\n  either/or, neither/nor   the nearer subject\n  as well as, along with   the first subject\n  each, every, one of      singular\n  a number of              plural",
+      "examples": [
+        {
+          "title": "Sound-based a/an",
+          "body": "He wants to become an engineer at a multinational and later do an MBA from a university abroad. 'An engineer' (vowel sound e), 'a multinational' (consonant sound m), 'an MBA' (the letter M is said 'em'), 'a university' (said 'yoo', a consonant sound)."
+        },
+        {
+          "title": "Agreement with a parenthetical phrase",
+          "body": "The manager, as well as his assistants, ___ attending the meeting. The phrase 'as well as his assistants' is extra information; the subject is 'the manager', which is singular, so the verb is 'is'. Compare: Neither the manager nor his assistants are attending (nearer subject 'assistants' is plural)."
+        },
+        {
+          "title": "Fixed prepositions in one sentence",
+          "body": "Ananya is good at coding but weak in English, so she is interested in a course that will make her eligible for the Deloitte NLA verbal section. Each preposition is fixed by the word before it: good at, weak in, interested in, eligible for."
+        }
+      ],
+      "interview": [
+        {
+          "q": "How would you explain why we say 'an hour' but 'a university'?",
+          "a": "The choice depends on the first sound, not the first letter. 'Hour' starts with a vowel sound because the h is silent, so it takes 'an'. 'University' starts with a 'yoo' sound, which is a consonant sound, so it takes 'a'."
+        },
+        {
+          "q": "Which verb do you use with 'either … or' and 'neither … nor'?",
+          "a": "The verb agrees with the subject nearer to it. 'Neither the students nor the teacher is ready' uses 'is' because 'teacher' is nearer; swapping the order to 'neither the teacher nor the students' gives 'are'."
+        },
+        {
+          "q": "How do 'as well as' and 'along with' affect agreement?",
+          "a": "They add parenthetical information and do not change the subject. The verb agrees with the first noun: 'The captain, along with the players, was felicitated'."
+        },
+        {
+          "q": "When does a collective noun take a plural verb?",
+          "a": "When the sentence focuses on the members acting separately rather than the group acting as one. 'The committee has approved the plan' treats it as one unit; 'The committee are divided over the plan' focuses on members with different views."
+        }
+      ],
+      "pitfalls": [
+        "Choosing a/an by spelling: 'an university' and 'a hour' are wrong because the first sounds are 'yoo' and 'ow'.",
+        "Letting a nearby plural noun control the verb: 'One of my friends have joined' should be 'has joined'.",
+        "Adding a preposition after 'discuss', 'enter' or 'reach': say 'discuss the issue', not 'discuss about the issue'.",
+        "Treating 'as well as' like 'and': 'The manager as well as the interns are' should be 'is'.",
+        "Using 'the' with institutions used for their purpose: 'She goes to the church every Sunday' should drop 'the' unless a particular building is meant."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "___ honest answer is better than ___ clever excuse.",
+          "options": [
+            "An, a",
+            "A, an",
+            "The, an",
+            "A, a"
+          ],
+          "answer": 0,
+          "why": "'Honest' begins with a vowel sound (silent h), so 'an'; 'clever' begins with a consonant sound, so 'a'."
+        },
+        {
+          "type": "mcq",
+          "q": "Rohan is ___ European citizen and his wife is ___ Indian doctor.",
+          "options": [
+            "an, an",
+            "a, an",
+            "an, a",
+            "a, a"
+          ],
+          "answer": 1,
+          "why": "'European' begins with a 'yoo' sound (consonant), so 'a'; 'Indian' begins with a vowel sound, so 'an'."
+        },
+        {
+          "type": "mcq",
+          "q": "It is nearly midnight; the children should go to ___ bed now.",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "no article"
+          ],
+          "answer": 3,
+          "why": "'Go to bed' uses the bed for its purpose (sleeping), so no article is used."
+        },
+        {
+          "type": "mcq",
+          "q": "She is good ___ mathematics but weak ___ English.",
+          "options": [
+            "in, at",
+            "on, in",
+            "at, in",
+            "at, on"
+          ],
+          "answer": 2,
+          "why": "The fixed pairs are 'good at' and 'weak in'."
+        },
+        {
+          "type": "mcq",
+          "q": "The candidate was accused ___ copying in the exam.",
+          "options": [
+            "for",
+            "of",
+            "with",
+            "about"
+          ],
+          "answer": 1,
+          "why": "'Accused of' is the fixed pair."
+        },
+        {
+          "type": "mcq",
+          "q": "Each of the trainees ___ given a laptop on the first day.",
+          "options": [
+            "was",
+            "were",
+            "have been",
+            "are"
+          ],
+          "answer": 0,
+          "why": "'Each' is singular, so the verb is singular: was."
+        },
+        {
+          "type": "mcq",
+          "q": "The manager, as well as his assistants, ___ attending the review meeting.",
+          "options": [
+            "are",
+            "were",
+            "is",
+            "have been"
+          ],
+          "answer": 2,
+          "why": "'As well as his assistants' is parenthetical; the subject 'the manager' is singular."
+        },
+        {
+          "type": "mcq",
+          "q": "Either the students or the teacher ___ to blame for the delay.",
+          "options": [
+            "are",
+            "were",
+            "have",
+            "is"
+          ],
+          "answer": 3,
+          "why": "With 'either … or' the verb agrees with the nearer subject, 'the teacher' (singular)."
+        },
+        {
+          "type": "mcq",
+          "q": "Every employee must submit ___ timesheet by Friday.",
+          "options": [
+            "their's",
+            "his or her",
+            "its",
+            "your"
+          ],
+          "answer": 1,
+          "why": "'Every employee' is singular and refers to a person; 'his or her' agrees in number and gender."
+        },
+        {
+          "type": "short",
+          "q": "Correct the error: \"One of my friends have joined Infosys this month.\"",
+          "answer": "One of my friends has joined Infosys this month.",
+          "why": "The subject is 'one', which is singular, so 'have' becomes 'has'."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "a or an: what decides it?",
+          "back": "The first sound of the next word: an hour, an MBA, a university, a one-time password."
+        },
+        {
+          "front": "Zero article examples?",
+          "back": "go to school / to bed / to church (for their purpose), languages, subjects, most countries and cities."
+        },
+        {
+          "front": "either/or, neither/nor agreement?",
+          "back": "Verb agrees with the nearer subject."
+        },
+        {
+          "front": "as well as / along with agreement?",
+          "back": "Verb agrees with the first subject."
+        },
+        {
+          "front": "'The number of' vs 'a number of'?",
+          "back": "'The number of' is singular; 'a number of' is plural."
+        },
+        {
+          "front": "Verbs that take no preposition before the object?",
+          "back": "discuss, enter, reach, request."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix spotting errors",
+          "url": "https://www.indiabix.com/verbal-ability/spotting-errors/"
+        },
+        {
+          "label": "Wikipedia: English articles",
+          "url": "https://en.wikipedia.org/wiki/English_articles"
+        },
+        {
+          "label": "Wikipedia: Subject-verb agreement",
+          "url": "https://en.wikipedia.org/wiki/Subject%E2%80%93verb_agreement"
+        },
+        {
+          "label": "Wikipedia: English prepositions",
+          "url": "https://en.wikipedia.org/wiki/English_prepositions"
         }
       ]
     },

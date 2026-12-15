@@ -1,0 +1,2085 @@
+{
+  "id": "python-ds",
+  "title": "Python for data science",
+  "summary": "The hands-on code side of data science: notebooks, EDA in pandas, SQL from Python, charts, scikit-learn pipelines, PyTorch training loops, data collection and serving a model with FastAPI. Every topic shows working Python you can run and adapt.",
+  "icon": "bars",
+  "sections": [
+    "Workflow & data",
+    "Visualization",
+    "Machine learning in code",
+    "Deep learning in code",
+    "Data engineering & serving"
+  ],
+  "roadmap": [
+    {
+      "tier": "Tier 1 · Working setup",
+      "goal": "Run reproducible notebooks and scripts, explore a dataset end to end and query a database safely.",
+      "topics": [
+        "notebooks-workflow",
+        "eda-workflow",
+        "sql-with-python"
+      ]
+    },
+    {
+      "tier": "Tier 2 · Communicate with charts",
+      "goal": "Pick the right chart for a question and build clear, honest figures in Matplotlib, Seaborn and Plotly.",
+      "topics": [
+        "data-visualization"
+      ]
+    },
+    {
+      "tier": "Tier 3 · Classical ML in code",
+      "goal": "Build leak-free scikit-learn pipelines, engineer features and tune models with cross-validation.",
+      "topics": [
+        "sklearn-pipelines",
+        "feature-engineering"
+      ]
+    },
+    {
+      "tier": "Tier 4 · Deep learning, data collection and shipping",
+      "goal": "Write a correct PyTorch training loop, collect data responsibly and serve a model behind a validated API.",
+      "topics": [
+        "pytorch-basics",
+        "scraping-and-apis",
+        "model-serving-fastapi"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "title": "Which plot for which question",
+      "columns": [
+        "Question",
+        "Chart",
+        "Python call"
+      ],
+      "rows": [
+        [
+          "How is one number distributed?",
+          "Histogram or box plot",
+          "sns.histplot(df, x='score')"
+        ],
+        [
+          "How do groups compare in spread?",
+          "Box or violin plot",
+          "sns.boxplot(df, x='branch', y='score')"
+        ],
+        [
+          "How does a value change over time?",
+          "Line chart",
+          "ax.plot(df['week'], df['hours'])"
+        ],
+        [
+          "Are two numbers related?",
+          "Scatter plot (alpha or hexbin if dense)",
+          "sns.scatterplot(df, x='hours', y='score')"
+        ],
+        [
+          "Which category is largest?",
+          "Sorted bar chart starting at zero",
+          "ax.bar(names, counts)"
+        ],
+        [
+          "Which variables move together?",
+          "Correlation heatmap",
+          "sns.heatmap(df.corr(numeric_only=True), annot=True)"
+        ],
+        [
+          "Quick overview of a few numeric columns",
+          "Pair plot",
+          "sns.pairplot(df, hue='branch')"
+        ],
+        [
+          "Readers need to hover and zoom",
+          "Interactive Plotly chart",
+          "px.scatter(df, x='hours', y='score', color='branch')"
+        ]
+      ]
+    },
+    {
+      "title": "pandas vs SQL equivalents",
+      "columns": [
+        "Task",
+        "pandas",
+        "SQL"
+      ],
+      "rows": [
+        [
+          "Pick columns",
+          "df[['city', 'amount']]",
+          "SELECT city, amount FROM orders"
+        ],
+        [
+          "Filter rows",
+          "df[df['amount'] > 500]",
+          "WHERE amount > 500"
+        ],
+        [
+          "Sort",
+          "df.sort_values('amount', ascending=False)",
+          "ORDER BY amount DESC"
+        ],
+        [
+          "First n rows",
+          "df.head(10)",
+          "LIMIT 10"
+        ],
+        [
+          "Group and aggregate",
+          "df.groupby('city')['amount'].sum()",
+          "SELECT city, SUM(amount) ... GROUP BY city"
+        ],
+        [
+          "Filter after grouping",
+          "g[g['total'] > 1000]",
+          "HAVING SUM(amount) > 1000"
+        ],
+        [
+          "Inner join",
+          "a.merge(b, on='id')",
+          "a JOIN b ON a.id = b.id"
+        ],
+        [
+          "Left join",
+          "a.merge(b, on='id', how='left')",
+          "a LEFT JOIN b ON a.id = b.id"
+        ],
+        [
+          "Distinct values",
+          "df['city'].unique()",
+          "SELECT DISTINCT city"
+        ],
+        [
+          "Count missing",
+          "df['amount'].isna().sum()",
+          "SUM(CASE WHEN amount IS NULL THEN 1 ELSE 0 END)"
+        ],
+        [
+          "Stack tables",
+          "pd.concat([a, b])",
+          "SELECT ... UNION ALL SELECT ..."
+        ],
+        [
+          "Running total per group",
+          "df.groupby('city')['amount'].cumsum()",
+          "SUM(amount) OVER (PARTITION BY city ORDER BY date)"
+        ]
+      ]
+    }
+  ],
+  "furtherPractice": [
+    {
+      "label": "Kaggle Learn: pandas",
+      "url": "https://www.kaggle.com/learn/pandas"
+    },
+    {
+      "label": "Kaggle Learn: data visualization",
+      "url": "https://www.kaggle.com/learn/data-visualization"
+    },
+    {
+      "label": "Kaggle Learn: intro to machine learning",
+      "url": "https://www.kaggle.com/learn/intro-to-machine-learning"
+    }
+  ],
+  "topics": [
+    {
+      "id": "notebooks-workflow",
+      "title": "Notebooks, scripts and reproducible work",
+      "section": "Workflow & data",
+      "level": "beginner",
+      "simple": "A notebook (Jupyter or Google Colab) lets you run Python in small cells and see tables and charts right under the code, which is perfect for exploring data. Behind the notebook a kernel keeps every variable in memory, so the order in which you run cells matters more than the order they appear on screen. Reproducible work means someone else can rerun your project and get the same numbers: fix random seeds, pin library versions and move finished code into scripts.",
+      "deep": [
+        "A notebook is a front end talking to a kernel, a separate Python process that holds the state. Running a cell sends its code to the kernel; the number in In [7] is the execution counter, not the cell position. If you edit cell 3 after running cell 9, the variables from cell 9 still exist, which is how notebooks end up with hidden state: they work on your machine and fail after Restart & Run All. Make Restart & Run All the last step before sharing any notebook, and treat it as the only honest test that the notebook works top to bottom.",
+        "IPython magics are commands that start with % (one line) or %% (whole cell). %timeit runs a statement many times and reports the mean and spread, which beats a single time.time() measurement that is dominated by noise. %%time times one run of a cell, %load_ext autoreload with %autoreload 2 reloads your own modules after you edit them, %pip install installs into the kernel's environment (a plain !pip may target a different Python), and %debug opens a post-mortem debugger after an exception. Magics are notebook-only syntax; in a script use the timeit module, logging and pdb instead.",
+        "Reproducibility has three layers. Randomness: seed every generator you use, such as random.seed, numpy.random.default_rng(seed), random_state= in scikit-learn and torch.manual_seed, and pass the generator around instead of relying on global state. Environment: record exact versions with pip freeze > requirements.txt or an environment.yml for conda, and note the Python version; Colab images change over time, so a notebook that ran last semester may break today. Data: keep the raw data read-only and version it, or at least record its source, date and a checksum.",
+        "A small project layout keeps exploration and production apart: data/raw (never edited by hand), data/processed (generated by code), notebooks/ for numbered exploration notebooks, src/ for reusable functions (loading, features, training), models/ for saved artefacts, reports/ for figures, plus requirements.txt and a README that says how to run everything. When a notebook cell becomes a function you call twice, move it into src/ and import it; the notebook then reads like a story while the logic is testable.",
+        "Notebooks are excellent for exploration, teaching and reporting because code, output and narrative sit together. Scripts win for anything scheduled, reviewed or reused: they diff cleanly in git, accept command-line arguments through argparse, run under cron or CI, and can be unit tested. A common workflow is explore in a notebook, refactor into src/ functions, drive training from a script such as python -m src.train --seed 7, and keep a short notebook that imports those functions to show results. Tools such as nbconvert or papermill can also execute notebooks headlessly when a notebook must be part of a pipeline.",
+        "In interviews, the signal is judgement: say you restart and rerun before trusting a result, you seed and log configuration with every experiment, you never overwrite raw data, and you can explain why a model trained in a notebook must be reproduced by a script before it is deployed. Colab specifics also come up: the runtime resets after idle time, files in /content disappear, so mount Google Drive or download artefacts, and choose a GPU runtime explicitly when training deep models."
+      ],
+      "diagram": "  Browser / VS Code             Kernel (python process)\n  +------------------+   code   +------------------------+\n  | In [1]: x = 5    | -------> | globals: x=5, df, model |\n  | In [2]: x * 2    | <------- | state lives HERE        |\n  +------------------+  output  +------------------------+\n\n  explore (notebooks/) -> refactor (src/) -> run (scripts)\n  data/raw  --code-->  data/processed  --train.py-->  models/",
+      "examples": [
+        {
+          "title": "Seeding makes randomness repeatable",
+          "body": "Two runs with the same seed produce identical draws; a different seed gives a different sequence. Seed Python's random module and NumPy separately, and prefer a local Generator from default_rng over the global np.random state so each component owns its randomness.",
+          "code": "import random\nimport numpy as np\n\ndef run(seed):\n    random.seed(seed)\n    rng = np.random.default_rng(seed)\n    return random.randint(1, 100), rng.integers(0, 10, size=3).tolist()\n\nprint(run(42) == run(42))  # True: same seed, same numbers\nprint(run(42) == run(7))   # False: different seed",
+          "lang": "python"
+        },
+        {
+          "title": "Timing code outside a notebook",
+          "body": "In a notebook you would write %timeit sum(x * x for x in xs). In a script the timeit module does the same job: it repeats the statement and lets you compare approaches fairly. Here a NumPy vectorised sum of squares is checked against a pure Python loop for both correctness and speed.",
+          "code": "import timeit\nimport numpy as np\n\nxs = list(range(100_000))\narr = np.arange(100_000)\n\nloop = sum(x * x for x in xs)\nvec = int((arr * arr).sum())\nprint(loop == vec)  # True: same answer\n\nt_loop = timeit.timeit(lambda: sum(x * x for x in xs), number=20)\nt_vec = timeit.timeit(lambda: (arr * arr).sum(), number=20)\nprint(f\"vectorised is about {t_loop / t_vec:.0f}x faster\")",
+          "lang": "python"
+        },
+        {
+          "title": "A script entry point with arguments",
+          "body": "When exploration is done, the training step becomes a script with explicit, logged settings. argparse turns --seed 7 into args.seed, and dumping vars(args) as JSON next to the model records exactly how it was produced. Passing argv into main() also makes the function easy to test.",
+          "code": "import argparse\nimport json\n\ndef main(argv=None):\n    p = argparse.ArgumentParser(description=\"Train a baseline model\")\n    p.add_argument(\"--seed\", type=int, default=0)\n    p.add_argument(\"--test-size\", type=float, default=0.2)\n    args = p.parse_args(argv)\n    print(json.dumps(vars(args)))  # log the run configuration\n    return args\n\nif __name__ == \"__main__\":\n    main([\"--seed\", \"7\"])  # prints {\"seed\": 7, \"test_size\": 0.2}",
+          "lang": "python"
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is hidden state in a Jupyter notebook and how do you avoid it?",
+          "a": "The kernel keeps every variable from every cell you have run, in the order you ran them, not the order they appear. Deleting or editing a cell does not remove what it created, so results can depend on cells that no longer exist. I avoid it by keeping cells small, avoiding reassigning the same name across cells, and running Restart & Run All before trusting or sharing results."
+        },
+        {
+          "q": "How do you make an ML experiment reproducible?",
+          "a": "Seed every random source (Python, NumPy, scikit-learn random_state, PyTorch) and log the seed. Pin package versions in requirements.txt or environment.yml and record the Python version. Keep raw data immutable with a recorded source or checksum, and save the configuration and metrics alongside each model artefact so a run can be repeated exactly."
+        },
+        {
+          "q": "When would you move code from a notebook into a script?",
+          "a": "As soon as it must run unattended, be reviewed in git, be reused across notebooks or be tested. Scripts diff cleanly, take arguments, and run in CI or on a schedule. I keep notebooks for exploration and presenting results, importing functions from a src/ package so there is one implementation."
+        },
+        {
+          "q": "What is the difference between %timeit and %%time?",
+          "a": "%timeit runs a single statement many times, in several repeats, and reports a mean and standard deviation, which smooths out noise for fast code. %%time runs the whole cell once and reports wall and CPU time, which suits slow steps such as training a model. Both are IPython magics and do not work in plain Python scripts."
+        },
+        {
+          "q": "Why might a Colab notebook that worked last month fail today?",
+          "a": "Colab's preinstalled library versions change, so an API might have been deprecated or a default changed. Files saved in the runtime are lost when it resets, so data paths may point to nothing. Pinning versions with %pip install package==x.y at the top and saving artefacts to Drive or a bucket prevents both problems."
+        }
+      ],
+      "pitfalls": [
+        "Trusting a notebook that has never been run top to bottom after a restart; out-of-order execution can hide errors and undefined variables.",
+        "Calling np.random.seed once and assuming everything is reproducible; scikit-learn estimators, PyTorch and data loaders each need their own seed or random_state.",
+        "Using !pip install in a notebook and installing into a different Python than the kernel's; use %pip install so the package lands in the active environment.",
+        "Editing files in data/raw by hand, which makes it impossible to rebuild processed data or explain where a number came from.",
+        "Copy-pasting the same cleaning code into several notebooks so that a bug fix in one leaves the others wrong; move shared code into an importable module."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "You run cell A (x = 5), then cell B (x = x * 2), then cell B again. What does print(x) show?",
+          "options": [
+            "10",
+            "5",
+            "20",
+            "NameError"
+          ],
+          "answer": 2,
+          "why": "Cell B runs twice on the same kernel state: 5 -> 10 -> 20. The kernel remembers x between runs, which is exactly how hidden state appears."
+        },
+        {
+          "type": "mcq",
+          "q": "Which IPython magic reports the mean and spread over many runs of one statement?",
+          "options": [
+            "%timeit",
+            "%%time",
+            "%debug",
+            "%autoreload"
+          ],
+          "answer": 0,
+          "why": "%timeit repeats the statement and summarises the timings; %%time runs a cell once."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nimport numpy as np\na = np.random.default_rng(0).integers(0, 100, 3)\nb = np.random.default_rng(0).integers(0, 100, 3)\nprint((a == b).all())",
+          "options": [
+            "False",
+            "It depends on the time of day",
+            "Raises TypeError",
+            "True"
+          ],
+          "answer": 3,
+          "why": "Two generators created with the same seed produce the same sequence, so every element matches."
+        },
+        {
+          "type": "mcq",
+          "q": "Where should a reusable function that cleans phone numbers live in a well-organised project?",
+          "options": [
+            "Copied into each notebook that needs it",
+            "In src/ as a module imported by notebooks and scripts",
+            "In data/raw next to the CSV",
+            "In requirements.txt"
+          ],
+          "answer": 1,
+          "why": "A single importable implementation can be tested and fixed once."
+        },
+        {
+          "type": "mcq",
+          "q": "Which file most directly lets someone else install the same library versions you used?",
+          "options": [
+            "README.md",
+            ".gitignore",
+            "requirements.txt produced by pip freeze",
+            "A screenshot of the notebook"
+          ],
+          "answer": 2,
+          "why": "pip freeze lists exact installed versions, which pip install -r can reproduce."
+        },
+        {
+          "type": "mcq",
+          "q": "A teammate says the notebook 'works for me' but fails for you with NameError: df_clean. Most likely cause?",
+          "options": [
+            "df_clean was created in a cell that was later deleted or edited, so it only exists in their kernel",
+            "Pandas is not installed",
+            "The CSV is too large",
+            "Python 3 does not support underscores in names"
+          ],
+          "answer": 0,
+          "why": "Classic hidden state: the variable survives in their kernel but no cell defines it anymore."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this raise or print?\nimport random\nrandom.seed(1); a = random.random()\nrandom.seed(1); b = random.random()\nprint(a == b, a < 1)",
+          "options": [
+            "False True",
+            "True False",
+            "Raises ValueError",
+            "True True"
+          ],
+          "answer": 3,
+          "why": "Reseeding with the same value restarts the same sequence, and random() returns a float in [0, 1)."
+        },
+        {
+          "type": "mcq",
+          "q": "Which is the best reason to drive model training from a script instead of a notebook?",
+          "options": [
+            "Scripts run faster than notebooks for the same code",
+            "Notebooks cannot import scikit-learn",
+            "Scripts take arguments, diff cleanly in git and can run unattended in CI or on a schedule",
+            "Scripts never need random seeds"
+          ],
+          "answer": 2,
+          "why": "Speed is the same; the gain is reviewability, automation and testability."
+        },
+        {
+          "type": "short",
+          "q": "Name two things beyond random seeds that you must record to reproduce a model's reported accuracy.",
+          "answer": "Exact library and Python versions (requirements.txt or environment.yml) and the exact data version or source with a checksum; also the configuration such as hyperparameters and split.",
+          "why": "Seeds fix randomness, but different library versions or a changed dataset still change the numbers."
+        },
+        {
+          "type": "short",
+          "q": "In a notebook, why use %pip install rather than !pip install?",
+          "answer": "%pip installs into the environment of the running kernel; !pip runs whatever pip is first on the shell PATH, which may belong to another Python.",
+          "why": "Mismatched environments are a frequent cause of ModuleNotFoundError right after a successful install."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Kernel",
+          "back": "The separate Python process behind a notebook that holds all variables; its state depends on the order cells were run."
+        },
+        {
+          "front": "%timeit vs %%time",
+          "back": "%timeit repeats one statement and reports mean and spread; %%time runs the whole cell once."
+        },
+        {
+          "front": "Restart & Run All",
+          "back": "The only honest test that a notebook works from top to bottom without hidden state."
+        },
+        {
+          "front": "Seeds to set in an ML project",
+          "back": "random.seed, numpy default_rng(seed), scikit-learn random_state, torch.manual_seed (plus DataLoader worker seeds)."
+        },
+        {
+          "front": "Notebook vs script",
+          "back": "Notebook: explore and explain. Script: run unattended, take arguments, diff in git, test in CI."
+        }
+      ],
+      "links": [
+        {
+          "label": "IPython built-in magic commands",
+          "url": "https://ipython.readthedocs.io/en/stable/interactive/magics.html"
+        },
+        {
+          "label": "Jupyter documentation",
+          "url": "https://docs.jupyter.org/en/latest/"
+        }
+      ]
+    },
+    {
+      "id": "eda-workflow",
+      "title": "Exploratory data analysis in pandas",
+      "section": "Workflow & data",
+      "level": "beginner",
+      "simple": "Exploratory data analysis (EDA) is the first conversation you have with a new dataset: what columns exist, what types they are, what is missing, what looks wrong and which patterns stand out. You load the data, check types and gaps, remove duplicates, look for outliers, summarise by groups and note what you find. Good EDA ends with written findings and a cleaning plan, not just a pile of charts.",
+      "deep": [
+        "Start with shape and types: df.shape, df.dtypes, df.info() and df.head(). Wrong types are the most common silent bug: numbers read as object because of a stray 'NA' or comma, dates left as strings, IDs read as integers that lose leading zeros. Fix them at load time with read_csv arguments such as dtype={'pin': 'string'}, parse_dates=['date'], na_values=['NA', '-'] and thousands=','. Then use df.describe(include='all') and value_counts() on categorical columns to see ranges, unique counts and typos such as 'delhi ' versus 'Delhi'. The aiml module's pandas topic covers the selection and groupby basics used here.",
+        "Missing values need a strategy per column, decided from why they are missing. Measure first with df.isna().mean() to get the fraction per column. Drop a row only when the missing field is essential and rare; drop a column when it is mostly empty and not informative. Otherwise impute: median for skewed numbers, the most frequent value or an explicit 'Unknown' category for categoricals, and forward fill for time series. When missingness itself carries signal (a customer who never filled income), add a boolean indicator column before imputing. In modelling, do imputation inside a scikit-learn pipeline so statistics are learned from training data only.",
+        "Duplicates come in two forms. Exact duplicates (df.duplicated()) usually mean a file was appended twice; drop them with drop_duplicates(). Key duplicates, the same order_id with different values, need investigation: check with df.duplicated(subset=['order_id'], keep=False) and decide whether to keep the latest, aggregate, or flag a data problem. Normalise text before checking, for example str.strip().str.lower(), or near-identical rows will slip through.",
+        "Outliers are values far from the bulk. The IQR rule computes Q1 and Q3, IQR = Q3 - Q1, and flags points below Q1 - 1.5 x IQR or above Q3 + 1.5 x IQR; it is robust because quartiles are not dragged by extremes, unlike a mean plus or minus three standard deviations. An outlier is a question, not an automatic delete: a 9000 rupee order may be a data-entry error, a bulk buyer or fraud. Options are to fix it, cap it (winsorise with clip), transform the column (log1p), or keep it and use robust models and metrics.",
+        "Summaries answer the business question. groupby with named aggregation, df.groupby('city').agg(n=('amount', 'size'), avg=('amount', 'mean')), produces a readable table; pd.crosstab compares two categoricals, and pivot_table builds a grid of a metric. For relationships between numeric columns, df.corr(numeric_only=True) gives Pearson correlation, which captures only linear association and is sensitive to outliers; method='spearman' uses ranks and handles monotonic but curved relationships. Correlation never establishes causation and a near-zero value can still hide a strong non-linear pattern, so pair it with a scatter plot.",
+        "Document as you go. Keep a findings list in a markdown cell or README: data source and date, row counts before and after each cleaning step, columns dropped and why, the imputation choice per column, suspicious values found and open questions for the data owner. Interviewers who give a take-home dataset grade this narrative heavily, because it shows you understand the data before modelling it. End with a cleaning function in src/ that turns raw data into analysis-ready data in one call."
+      ],
+      "diagram": "  load ---> types ---> missing ---> duplicates ---> outliers\n   |        dtypes     isna().mean  duplicated()    IQR rule\n   v\n  summarise: groupby / crosstab / corr ---> plots\n   |\n   v\n  findings.md: what, how many, why, open questions\n\n  IQR rule:   lo = Q1 - 1.5*IQR      hi = Q3 + 1.5*IQR\n        |----[  Q1 ===== Q3  ]----|    x  <- flagged",
+      "examples": [
+        {
+          "title": "First look: types, gaps and duplicates",
+          "body": "A small orders file has a missing amount, a repeated row and a city typed with a trailing space and lower case. parse_dates gives a real datetime column, isna().sum() counts gaps, duplicated() finds the repeated row, and normalising text merges the two spellings of Delhi.",
+          "code": "import io\nimport pandas as pd\n\ncsv = \"\"\"order_id,city,amount,date\n1,Pune,250,2024-01-03\n2,Delhi,,2024-01-03\n3,Pune,180,2024-01-04\n3,Pune,180,2024-01-04\n4,Chennai,9000,2024-01-05\n5,delhi ,320,2024-01-06\n\"\"\"\ndf = pd.read_csv(io.StringIO(csv), parse_dates=[\"date\"])\nprint(df.dtypes.astype(str).to_dict())\nprint(df.isna().sum().to_dict())\nprint(\"exact duplicates:\", df.duplicated().sum())\n\ndf = df.drop_duplicates()\ndf[\"city\"] = df[\"city\"].str.strip().str.title()\nprint(df[\"city\"].value_counts().to_dict())",
+          "lang": "python"
+        },
+        {
+          "title": "Flagging outliers with the IQR rule",
+          "body": "The quartiles of these order amounts are 220 and 290, so IQR = 70 and the fences are 115 and 395. Only 9000 lies outside. Capping with clip keeps the row but limits its influence, which is one option once you have confirmed it is not a genuine bulk order.",
+          "code": "import pandas as pd\n\ns = pd.Series([250, 180, 320, 210, 260, 9000, 230])\nq1, q3 = s.quantile([0.25, 0.75])\niqr = q3 - q1\nlo, hi = q1 - 1.5 * iqr, q3 + 1.5 * iqr\nprint(q1, q3, iqr, lo, hi)   # 220.0 290.0 70.0 115.0 395.0\nprint(s[(s < lo) | (s > hi)].tolist())   # [9000]\nprint(s.clip(lo, hi).max())  # 395",
+          "lang": "python"
+        },
+        {
+          "title": "Impute with an indicator, then summarise by group",
+          "body": "Missing study hours are filled with the median, but a flag column keeps the fact that they were missing. Named aggregation gives a tidy per-branch table, and the correlation shows how strongly hours and score move together in this sample.",
+          "code": "import numpy as np\nimport pandas as pd\n\ndf = pd.DataFrame({\n    \"branch\": [\"CSE\", \"CSE\", \"ECE\", \"ECE\", \"DS\", \"DS\"],\n    \"hours\": [10, np.nan, 6, 8, 12, 9],\n    \"score\": [78, 70, 60, 66, 85, 74],\n})\ndf[\"hours_missing\"] = df[\"hours\"].isna()\ndf[\"hours\"] = df[\"hours\"].fillna(df[\"hours\"].median())\n\nsummary = df.groupby(\"branch\").agg(\n    n=(\"score\", \"size\"),\n    mean_score=(\"score\", \"mean\"),\n    mean_hours=(\"hours\", \"mean\"),\n)\nprint(summary)\nprint(round(df[\"hours\"].corr(df[\"score\"]), 3))",
+          "lang": "python"
+        }
+      ],
+      "interview": [
+        {
+          "q": "Walk me through your first 15 minutes with a new CSV.",
+          "a": "I check shape, dtypes and head, then fix types at load time (dates, IDs as strings, NA markers). I measure missingness per column with isna().mean(), check exact and key duplicates, and run describe and value_counts to spot impossible ranges and typos. Then I look at the target's distribution and a few group summaries tied to the question, and write down every finding and assumption."
+        },
+        {
+          "q": "How do you decide how to handle missing values?",
+          "a": "I first ask why the value is missing, since missing at random and missing for a reason need different handling. Then per column: drop rows if rare and essential, drop columns if mostly empty, otherwise impute with median, mode or an explicit Unknown category, adding an indicator when missingness may carry signal. Any statistics are fitted on training data only, inside a pipeline, to avoid leakage."
+        },
+        {
+          "q": "Why use the IQR rule rather than mean plus or minus 3 standard deviations?",
+          "a": "The mean and standard deviation are themselves pulled by the outliers you are trying to detect, so extreme values can hide themselves. Quartiles are robust to extremes and do not assume normality. For heavily skewed data I may apply the rule after a log transform."
+        },
+        {
+          "q": "A column has correlation 0.02 with the target. Is it useless?",
+          "a": "Not necessarily. Pearson correlation only measures linear association, so a U-shaped or threshold relationship can show near zero. It can also matter through interactions with other features. I would plot it against the target, try Spearman or mutual information, and let a tree-based model's validation score decide."
+        },
+        {
+          "q": "What does a good EDA write-up contain?",
+          "a": "The data source and date, row counts before and after each cleaning step, type fixes, the missing-value strategy per column, duplicates and outliers found with decisions taken, key summaries and plots tied to the business question, and open questions for the data owner. It should let someone else reproduce the cleaned dataset."
+        }
+      ],
+      "pitfalls": [
+        "Calling df.dropna() on the whole frame early and silently losing most rows because one rarely used column is mostly empty.",
+        "Deleting every IQR outlier automatically; some are real, valuable cases such as bulk orders or fraud you actually want to detect.",
+        "Imputing with statistics computed on the full dataset before the train/test split, which leaks test information into training.",
+        "Reading IDs or PIN codes as integers, which drops leading zeros and invites meaningless arithmetic on them.",
+        "Concluding causation from a correlation matrix, or trusting Pearson correlation on data dominated by a few extreme points."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Which call returns the fraction of missing values in each column?",
+          "options": [
+            "df.isna().sum()",
+            "df.isna().mean()",
+            "df.count()",
+            "df.dropna().shape"
+          ],
+          "answer": 1,
+          "why": "isna() gives booleans; the mean of booleans per column is the fraction True."
+        },
+        {
+          "type": "mcq",
+          "q": "Q1 = 40 and Q3 = 60. Using the 1.5 x IQR rule, which value is flagged as an outlier?",
+          "options": [
+            "30",
+            "85",
+            "12",
+            "95"
+          ],
+          "answer": 3,
+          "why": "IQR = 20, fences are 40 - 30 = 10 and 60 + 30 = 90. Only 95 lies outside."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nimport pandas as pd\ndf = pd.DataFrame({'a': [1, 1, 2], 'b': ['x', 'x', 'y']})\nprint(df.duplicated().sum())",
+          "options": [
+            "1",
+            "0",
+            "2",
+            "3"
+          ],
+          "answer": 0,
+          "why": "The second row repeats the first exactly; duplicated() marks only later copies, so the sum is 1."
+        },
+        {
+          "type": "mcq",
+          "q": "A pin code column 0560001 was read as 560001. Best fix?",
+          "options": [
+            "Multiply by 10",
+            "Use fillna(0)",
+            "Pass dtype={'pin': 'string'} to read_csv",
+            "Convert to float"
+          ],
+          "answer": 2,
+          "why": "Identifiers are labels, not numbers; reading them as strings keeps leading zeros."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nimport pandas as pd\ns = pd.Series([' Pune', 'pune', 'PUNE '])\nprint(s.str.strip().str.lower().nunique())",
+          "options": [
+            "3",
+            "2",
+            "0",
+            "1"
+          ],
+          "answer": 3,
+          "why": "After stripping spaces and lower-casing, all three become 'pune'."
+        },
+        {
+          "type": "mcq",
+          "q": "Income is missing mostly for students, and being a student predicts the target. Best handling?",
+          "options": [
+            "Drop the income column",
+            "Impute the median and add an income_missing indicator column",
+            "Fill with 0 and say nothing",
+            "Drop all rows with missing income"
+          ],
+          "answer": 1,
+          "why": "The indicator preserves the signal carried by missingness while the imputed value keeps the column usable."
+        },
+        {
+          "type": "mcq",
+          "q": "Which correlation is more suitable for a monotonic but curved relationship with a few extreme values?",
+          "options": [
+            "Spearman",
+            "Pearson",
+            "Covariance",
+            "R-squared of a linear fit"
+          ],
+          "answer": 0,
+          "why": "Spearman works on ranks, so it captures monotonic trends and resists outliers."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nimport pandas as pd\ndf = pd.DataFrame({'g': ['a', 'a', 'b'], 'v': [2, 4, 9]})\nprint(df.groupby('g')['v'].mean().tolist())",
+          "options": [
+            "[5.0]",
+            "[2, 4, 9]",
+            "[3.0, 9.0]",
+            "[6, 9]"
+          ],
+          "answer": 2,
+          "why": "Group a averages (2 + 4) / 2 = 3.0, group b is 9.0."
+        },
+        {
+          "type": "short",
+          "q": "Give two legitimate reasons not to delete an outlier you found with the IQR rule.",
+          "answer": "It may be a real and important case (a bulk order, fraud, a top performer), and deleting it biases the data; you can instead cap it, log-transform the column or use robust models.",
+          "why": "Outliers prompt investigation; deletion is only right for confirmed errors."
+        },
+        {
+          "type": "short",
+          "q": "Why should imputation statistics be computed after the train/test split?",
+          "answer": "Otherwise the median or mean includes test rows, leaking information about the test set into training and making the evaluation optimistic.",
+          "why": "Fitting imputers inside a pipeline on training folds only keeps the test set unseen."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "IQR outlier fences",
+          "back": "Q1 - 1.5 x IQR and Q3 + 1.5 x IQR, where IQR = Q3 - Q1."
+        },
+        {
+          "front": "Missingness indicator",
+          "back": "A boolean column recording that a value was missing, added before imputation when missingness may carry signal."
+        },
+        {
+          "front": "Exact vs key duplicates",
+          "back": "Exact: whole row repeated (drop). Key: same ID with different values (investigate)."
+        },
+        {
+          "front": "Pearson vs Spearman",
+          "back": "Pearson: linear association on raw values. Spearman: monotonic association on ranks, robust to outliers."
+        },
+        {
+          "front": "Named aggregation",
+          "back": "df.groupby('k').agg(n=('col', 'size'), avg=('col', 'mean')) gives readable output column names."
+        }
+      ],
+      "links": [
+        {
+          "label": "pandas: working with missing data",
+          "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html"
+        },
+        {
+          "label": "pandas: group by user guide",
+          "url": "https://pandas.pydata.org/docs/user_guide/groupby.html"
+        }
+      ]
+    },
+    {
+      "id": "sql-with-python",
+      "title": "SQL from Python: sqlite3, pandas and SQLAlchemy",
+      "section": "Workflow & data",
+      "level": "intermediate",
+      "simple": "Most company data lives in databases, so a data scientist must query them from Python. The built-in sqlite3 module runs SQL against a file or in-memory database, pandas can read query results straight into a DataFrame, and SQLAlchemy gives one interface for SQLite, PostgreSQL and MySQL. Always pass values as query parameters instead of building SQL strings by hand.",
+      "deep": [
+        "sqlite3 ships with Python. sqlite3.connect('app.db') opens or creates a file database (':memory:' gives a throwaway one), conn.execute(sql, params) runs a statement and returns a cursor, and fetchone(), fetchall() or iterating the cursor read rows as tuples. Set conn.row_factory = sqlite3.Row to access columns by name. Use executemany for bulk inserts; it is far faster than a Python loop of single inserts each with its own commit.",
+        "Never format values into SQL with f-strings, % or +. A name such as Ravi'; DROP TABLE students; -- turns string formatting into SQL injection, and even innocent values like O'Brien break the quoting. Parameterised queries send the SQL text and the values separately: sqlite3 uses ? placeholders with a tuple, or :name placeholders with a dict. The driver handles quoting and types, and the database can reuse the query plan. Parameters cover values only; table or column names cannot be parameters, so whitelist them in code if they must vary.",
+        "Transactions group statements so they succeed or fail together. In sqlite3, using the connection as a context manager (with conn:) commits if the block finishes and rolls back if it raises, which is what you want when an insert in the middle violates a CHECK or UNIQUE constraint. Forgetting to commit is a classic bug: the writes are visible on your own connection but vanish when the program exits. The with block does not close the connection; call conn.close() or use contextlib.closing.",
+        "pandas bridges the two worlds. pd.read_sql('SELECT ... WHERE city = ?', conn, params=('Pune',)) returns a DataFrame, and parse_dates converts date columns on the way in. df.to_sql('orders', conn, if_exists='append', index=False) writes a frame; if_exists='replace' drops and recreates the table, which loses indexes and constraints, so use it only for scratch tables. For large tables pass chunksize to stream results in pieces instead of loading everything at once.",
+        "SQLAlchemy Core is the layer most teams use for real databases. create_engine('postgresql+psycopg://user@host/db') builds a connection pool from a URL; engine.connect() or engine.begin() (which also manages a transaction) gives a connection. You can run raw SQL safely with text('SELECT ... WHERE id = :id') and a parameter dict, or build queries in Python with Table, select(), where() and group_by(), which composes cleanly and works across database dialects. pandas.read_sql accepts an engine or connection directly. The ORM layer maps classes to tables and is more common in application code than in analysis.",
+        "Push work into SQL when it shrinks the data: filtering rows, selecting only needed columns, joins on indexed keys and aggregations that turn millions of rows into a summary. The database is built for this and avoids moving data over the network into memory. Pull into pandas when you need complex reshaping, statistics, plotting or modelling on a result that fits in memory. A good habit is to make the database return the smallest correct table, then do the analysis in Python."
+      ],
+      "diagram": "  Python                               Database\n  +--------------------------+  SQL text +  +----------------+\n  | conn.execute(            |  params   |  | parse, plan,   |\n  |  \"... WHERE id = ?\",     | --------> |  | bind values    |\n  |  (42,))                  | <-------- |  | (no injection) |\n  +--------------------------+   rows    +  +----------------+\n\n  with conn:   BEGIN -> stmt1 -> stmt2 -> COMMIT\n                         error anywhere -> ROLLBACK",
+      "examples": [
+        {
+          "title": "Parameterised inserts and an all-or-nothing transaction",
+          "body": "executemany inserts three rows in one transaction. A malicious-looking name is just a value when passed as a parameter, so it matches nothing and drops nothing. The second transaction fails on the CHECK constraint, so the with block rolls back both of its inserts and the table still has three rows.",
+          "code": "import sqlite3\n\nconn = sqlite3.connect(\":memory:\")\nconn.execute(\"\"\"CREATE TABLE students (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL,\n    cgpa REAL CHECK (cgpa BETWEEN 0 AND 10))\"\"\")\n\nwith conn:  # commits on success\n    conn.executemany(\"INSERT INTO students (name, cgpa) VALUES (?, ?)\",\n                     [(\"Asha\", 8.7), (\"Ravi\", 7.9), (\"Meera\", 9.1)])\n\nevil = \"Ravi'; DROP TABLE students; --\"\nprint(conn.execute(\"SELECT COUNT(*) FROM students WHERE name = ?\",\n                   (evil,)).fetchone())          # (0,)\n\ntry:\n    with conn:  # rolls back on error\n        conn.execute(\"INSERT INTO students (name, cgpa) VALUES (?, ?)\", (\"Kiran\", 8.0))\n        conn.execute(\"INSERT INTO students (name, cgpa) VALUES (?, ?)\", (\"Typo\", 81.0))\nexcept sqlite3.IntegrityError as e:\n    print(\"rolled back:\", e)\n\nprint(conn.execute(\"SELECT COUNT(*) FROM students\").fetchone()[0])  # 3\nconn.close()",
+          "lang": "python"
+        },
+        {
+          "title": "Moving data between pandas and SQL",
+          "body": "to_sql writes a DataFrame as a table, the aggregation runs inside the database, and read_sql brings back only the small summary with a parameter for the threshold.",
+          "code": "import sqlite3\nimport pandas as pd\n\nconn = sqlite3.connect(\":memory:\")\norders = pd.DataFrame({\n    \"city\": [\"Pune\", \"Delhi\", \"Pune\", \"Chennai\", \"Delhi\", \"Pune\"],\n    \"amount\": [250, 400, 180, 900, 320, 610],\n})\norders.to_sql(\"orders\", conn, index=False)\n\nquery = \"\"\"\nSELECT city, COUNT(*) AS n, SUM(amount) AS total\nFROM orders\nWHERE amount >= ?\nGROUP BY city\nORDER BY total DESC\n\"\"\"\nprint(pd.read_sql(query, conn, params=(200,)))\nconn.close()",
+          "lang": "python"
+        },
+        {
+          "title": "SQLAlchemy Core: tables, select and text()",
+          "body": "The same engine API works for SQLite here and PostgreSQL in production; only the URL changes. engine.begin() opens a transaction that commits at the end of the block. The query is built with select() and also run as raw SQL with a named bind parameter.",
+          "code": "from sqlalchemy import (Column, Integer, MetaData, String, Table,\n                        create_engine, func, insert, select, text)\n\nengine = create_engine(\"sqlite:///:memory:\")\nmeta = MetaData()\noffers = Table(\"offers\", meta,\n               Column(\"id\", Integer, primary_key=True),\n               Column(\"company\", String, nullable=False),\n               Column(\"ctc_lpa\", Integer))\nmeta.create_all(engine)\n\nwith engine.begin() as conn:\n    conn.execute(insert(offers), [\n        {\"company\": \"Acme AI\", \"ctc_lpa\": 18},\n        {\"company\": \"Acme AI\", \"ctc_lpa\": 22},\n        {\"company\": \"DataWorks\", \"ctc_lpa\": 12},\n    ])\n\nwith engine.connect() as conn:\n    stmt = (select(offers.c.company, func.max(offers.c.ctc_lpa).label(\"best\"))\n            .group_by(offers.c.company).order_by(offers.c.company))\n    print(conn.execute(stmt).all())   # [('Acme AI', 22), ('DataWorks', 12)]\n    rows = conn.execute(text(\"SELECT company FROM offers WHERE ctc_lpa > :x\"),\n                        {\"x\": 15}).all()\n    print(rows)                       # [('Acme AI',), ('Acme AI',)]",
+          "lang": "python"
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is SQL injection and how do you prevent it in Python?",
+          "a": "It happens when user input is concatenated into SQL text, so crafted input changes the query itself, for example closing a quote and adding DROP TABLE. The fix is parameterised queries: pass values separately with ? or :name placeholders so the driver binds them as data. Identifiers such as table names cannot be parameters, so validate those against a whitelist."
+        },
+        {
+          "q": "What does 'with conn:' do for a sqlite3 connection?",
+          "a": "It wraps the block in a transaction: on normal exit it commits, and if an exception escapes it rolls back. It does not close the connection. This gives all-or-nothing behaviour for multi-statement writes such as a transfer or a batch insert."
+        },
+        {
+          "q": "When would you aggregate in SQL instead of pandas?",
+          "a": "When the raw table is large and the result is small: filtering, joins and group-bys run where the data lives, use indexes, and avoid sending millions of rows over the network. I switch to pandas for reshaping, statistics, plotting and modelling on the reduced result."
+        },
+        {
+          "q": "What is the difference between SQLAlchemy Core and the ORM?",
+          "a": "Core is a SQL expression language: tables, select, insert and joins written in Python and compiled to the right dialect, returning rows. The ORM maps Python classes to tables and tracks objects in a session, which suits applications with business objects. For analysis and pipelines Core or plain text() queries are usually enough and more transparent."
+        },
+        {
+          "q": "What are the risks of df.to_sql(..., if_exists='replace')?",
+          "a": "It drops and recreates the table from the DataFrame's dtypes, so primary keys, indexes, constraints and grants are lost and other readers may see the table missing for a moment. Use 'append' into a table created with a proper schema, or write to a staging table and swap in a transaction."
+        }
+      ],
+      "pitfalls": [
+        "Building queries with f-strings such as f\"WHERE name = '{name}'\", which allows SQL injection and breaks on names containing quotes.",
+        "Forgetting to commit, so inserts appear to work during the session but are missing the next time the database is opened.",
+        "Assuming 'with conn:' closes a sqlite3 connection; it only manages the transaction.",
+        "Running SELECT * on a huge table and filtering in pandas, moving far more data than needed instead of filtering in SQL.",
+        "Trying to pass a table or column name as a ? parameter; placeholders bind values only, so the query fails or silently compares against a string."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Which is the safe way to filter by a user-supplied name in sqlite3?",
+          "options": [
+            "conn.execute(f\"SELECT * FROM s WHERE name = '{name}'\")",
+            "conn.execute(\"SELECT * FROM s WHERE name = '%s'\" % name)",
+            "conn.execute(\"SELECT * FROM s WHERE name = ?\", (name,))",
+            "conn.execute(\"SELECT * FROM s WHERE name = \" + repr(name))"
+          ],
+          "answer": 2,
+          "why": "Only the parameterised form sends the value separately from the SQL text."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nimport sqlite3\nc = sqlite3.connect(':memory:')\nc.execute('CREATE TABLE t (x INTEGER)')\nc.executemany('INSERT INTO t VALUES (?)', [(1,), (2,), (3,)])\nprint(c.execute('SELECT SUM(x) FROM t').fetchone())",
+          "options": [
+            "(6,)",
+            "6",
+            "[(6,)]",
+            "None"
+          ],
+          "answer": 0,
+          "why": "fetchone returns one row as a tuple; the same connection sees its own uncommitted writes."
+        },
+        {
+          "type": "mcq",
+          "q": "A 'with conn:' block inserts two rows, then the second insert violates a UNIQUE constraint. What remains?",
+          "options": [
+            "The first row only",
+            "Both rows",
+            "The table is dropped",
+            "Neither row: the transaction is rolled back"
+          ],
+          "answer": 3,
+          "why": "The context manager rolls back the whole transaction when an exception escapes."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this raise?\nimport sqlite3\nc = sqlite3.connect(':memory:')\nc.execute('CREATE TABLE t (x INTEGER)')\nc.execute('INSERT INTO t VALUES (?)', (1, 2))",
+          "options": [
+            "IntegrityError",
+            "ProgrammingError: incorrect number of bindings",
+            "TypeError",
+            "Nothing, it inserts 1 and ignores 2"
+          ],
+          "answer": 1,
+          "why": "The statement has one ? marker but two values were supplied, which sqlite3 reports as a ProgrammingError."
+        },
+        {
+          "type": "mcq",
+          "q": "Which pandas call writes a DataFrame into an existing table without dropping it?",
+          "options": [
+            "df.to_sql('t', conn, if_exists='append', index=False)",
+            "df.to_sql('t', conn, if_exists='replace')",
+            "pd.read_sql('t', conn)",
+            "df.to_csv('t.db')"
+          ],
+          "answer": 0,
+          "why": "append inserts rows; replace drops and recreates the table."
+        },
+        {
+          "type": "mcq",
+          "q": "In SQLAlchemy, what does engine.begin() give you that engine.connect() does not by default?",
+          "options": [
+            "A faster connection pool",
+            "An ORM session",
+            "A transaction that commits automatically at the end of the with block",
+            "Automatic table creation"
+          ],
+          "answer": 2,
+          "why": "begin() opens a connection inside a transaction that commits on success and rolls back on error."
+        },
+        {
+          "type": "mcq",
+          "q": "A 50-million-row events table must become daily active users per day. Best approach?",
+          "options": [
+            "read_sql('SELECT * FROM events') then groupby in pandas",
+            "Export to CSV and open in Excel",
+            "Loop over rows in Python with fetchone()",
+            "Run COUNT(DISTINCT user_id) ... GROUP BY day in SQL and read the small result"
+          ],
+          "answer": 3,
+          "why": "Aggregate where the data lives and transfer only the summary."
+        },
+        {
+          "type": "mcq",
+          "q": "Why can't you write SELECT * FROM ? with a table-name parameter?",
+          "options": [
+            "Placeholders bind values, not identifiers such as table or column names",
+            "SQLite has no tables",
+            "Parameters only work with INSERT",
+            "It works fine in every database"
+          ],
+          "answer": 0,
+          "why": "Identifiers are part of the query structure; validate them against a whitelist instead."
+        },
+        {
+          "type": "short",
+          "q": "Rewrite safely: conn.execute(f\"SELECT * FROM users WHERE email = '{email}' AND active = {flag}\")",
+          "answer": "conn.execute(\"SELECT * FROM users WHERE email = ? AND active = ?\", (email, flag))",
+          "why": "Both values become bound parameters, so quotes in the email cannot alter the SQL."
+        },
+        {
+          "type": "short",
+          "q": "Your script inserts rows with sqlite3 and exits; the next run finds the table empty. What did you forget and how do you fix it?",
+          "answer": "The transaction was never committed. Call conn.commit() after the writes or wrap them in 'with conn:' so they commit automatically.",
+          "why": "Uncommitted changes are discarded when the connection closes."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "sqlite3 placeholders",
+          "back": "? with a tuple, or :name with a dict. Values only, never table or column names."
+        },
+        {
+          "front": "with conn: (sqlite3)",
+          "back": "Commits on success, rolls back on exception; does not close the connection."
+        },
+        {
+          "front": "pd.read_sql with params",
+          "back": "pd.read_sql(query, conn, params=(...)) runs a parameterised query and returns a DataFrame."
+        },
+        {
+          "front": "to_sql if_exists options",
+          "back": "'fail' (default), 'append' (insert rows), 'replace' (drop and recreate, losing constraints)."
+        },
+        {
+          "front": "Push to SQL when",
+          "back": "Filtering, joining or aggregating large tables into a small result; pull into pandas for modelling and plots."
+        }
+      ],
+      "links": [
+        {
+          "label": "Python sqlite3 documentation",
+          "url": "https://docs.python.org/3/library/sqlite3.html"
+        },
+        {
+          "label": "SQLAlchemy unified tutorial",
+          "url": "https://docs.sqlalchemy.org/en/20/tutorial/index.html"
+        },
+        {
+          "label": "pandas.read_sql reference",
+          "url": "https://pandas.pydata.org/docs/reference/api/pandas.read_sql.html"
+        }
+      ]
+    },
+    {
+      "id": "data-visualization",
+      "title": "Data visualization with Matplotlib, Seaborn and Plotly",
+      "section": "Visualization",
+      "level": "beginner",
+      "simple": "A chart should answer one question faster than a table can. Matplotlib is the base library where you control every part of a figure, Seaborn builds good-looking statistical plots from a DataFrame in one line, and Plotly Express makes interactive charts you can hover and zoom. Pick the chart from the question you are asking, label it clearly and avoid tricks that mislead.",
+      "deep": [
+        "Matplotlib has two layers. A Figure is the whole canvas; an Axes is one plot inside it with its own x-axis, y-axis, title and data. The object-oriented style, fig, ax = plt.subplots(), and then ax.plot, ax.bar, ax.set_xlabel and ax.set_title, is explicit and scales to grids such as plt.subplots(2, 2, figsize=(10, 6)), which returns an array of Axes. The pyplot state machine (plt.plot, plt.title) acts on the current axes and gets confusing with several panels. Finish with fig.tight_layout() or constrained layout to stop labels overlapping, and fig.savefig('chart.png', dpi=150, bbox_inches='tight') to export. Use sharex or sharey when panels should be compared on the same scale.",
+        "Seaborn works on tidy DataFrames: one row per observation, one column per variable, mapped to visual channels with x=, y=, hue=, col= and row=. histplot shows a distribution (add kde=True for a smooth curve), boxplot and violinplot compare distributions across groups, scatterplot shows the relationship between two numbers, heatmap displays a matrix such as df.corr(numeric_only=True) with annot=True, and pairplot draws every pairwise scatter for a quick overview of a small numeric dataset. Axes-level functions accept ax= so they slot into your Matplotlib grid; figure-level functions such as relplot, displot and catplot create their own figure and facet automatically.",
+        "Plotly Express builds interactive figures from a DataFrame with a similar signature, for example px.scatter(df, x='hours', y='score', color='branch', hover_data=['name']). Hovering, zooming and legend toggling come for free, which helps with dashboards, notebooks and sharing an HTML file via fig.write_html('report.html'). Static exports need the extra kaleido package. Interactive charts are heavier and need JavaScript, so a report or paper usually still uses Matplotlib or Seaborn images.",
+        "Choose the chart from the question. Distribution of one number: histogram or box plot. Comparing a number across a few categories: bar chart of a summary (sorted) or box plot when spread matters. Change over time: line chart with time on the x-axis. Relationship between two numbers: scatter plot, with transparency or hexbin for many points. Part of a whole: a stacked bar or a simple sorted bar, since humans judge lengths better than angles. Correlation across many variables: heatmap. If you cannot state the question in one sentence, the chart is not ready.",
+        "Misleading charts are a classic interview topic. A bar chart whose y-axis starts at 95 instead of 0 makes a 2 percent difference look huge, because bar length encodes the value. Dual y-axes let you manufacture any visual correlation. Pie charts with many slices, 3D effects and rainbow colour maps distort comparisons; prefer perceptually uniform maps such as viridis, and colour-blind-safe palettes. Unlabelled axes, missing units, cherry-picked date ranges and averages without the count or spread also mislead. Line charts may start away from zero, because their message is the change, but say so.",
+        "Good habits: a title that states the finding ('CSE students who practise 2+ hours score 12 points higher'), labelled axes with units, sorted bars, direct labels instead of a far-away legend, consistent colours for the same category across charts, and figure size chosen for where the chart will be read. In a notebook, assign the result of a plotting call or end with a semicolon to avoid printing object reprs, and close figures in loops with plt.close(fig) to save memory."
+      ],
+      "diagram": "  Figure (whole canvas, fig.savefig)\n  +-----------------------------------------------+\n  |  Axes [0]                 Axes [1]            |\n  |  +-------------------+    +-------------------+\n  |  | title             |    | title             |\n  |  | y |   *  *        |    | y |  __           |\n  |  |   | *  *  *       |    |   | |  |__        |\n  |  |   +-------- x     |    |   +-------- x     |\n  |  +-------------------+    +-------------------+\n  +-----------------------------------------------+\n  fig, axes = plt.subplots(1, 2, figsize=(10, 4))",
+      "examples": [
+        {
+          "title": "Matplotlib figure and axes, done properly",
+          "body": "Two panels share one figure: a line chart of weekly practice and a sorted bar chart. Every axis gets a label, the bar chart starts at zero, and the figure is saved with tight bounding boxes. The Agg backend writes files without opening a window, which is how charts are made on servers.",
+          "code": "import matplotlib\nmatplotlib.use(\"Agg\")  # no window needed\nimport matplotlib.pyplot as plt\n\nweeks = [1, 2, 3, 4, 5, 6]\nhours = [4, 6, 5, 8, 9, 11]\ntopics = {\"Arrays\": 14, \"SQL\": 9, \"Graphs\": 5, \"DP\": 7}\nnames, counts = zip(*sorted(topics.items(), key=lambda kv: kv[1], reverse=True))\n\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4))\nax1.plot(weeks, hours, marker=\"o\")\nax1.set_xlabel(\"Week\")\nax1.set_ylabel(\"Practice hours\")\nax1.set_title(\"Practice is trending up\")\n\nax2.bar(names, counts, color=\"#1B2A41\")\nax2.set_ylim(0, max(counts) * 1.15)\nax2.set_ylabel(\"Problems solved\")\nax2.set_title(\"Arrays lead, graphs lag\")\nfor i, c in enumerate(counts):\n    ax2.text(i, c + 0.3, str(c), ha=\"center\")\n\nfig.tight_layout()\nfig.savefig(\"progress.png\", dpi=150, bbox_inches=\"tight\")\nprint(len(fig.axes), [a.get_title() for a in fig.axes])\nplt.close(fig)",
+          "lang": "python"
+        },
+        {
+          "title": "Seaborn: distribution, groups and a correlation heatmap",
+          "body": "A synthetic tidy DataFrame is plotted three ways on one grid by passing ax= to Seaborn's axes-level functions: a histogram of scores, a box plot by branch and an annotated correlation heatmap. Generating the data with a seeded Generator keeps the example offline and reproducible.",
+          "code": "import matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\nimport numpy as np\nimport pandas as pd\nimport seaborn as sns\n\nrng = np.random.default_rng(0)\nn = 120\ndf = pd.DataFrame({\n    \"branch\": rng.choice([\"CSE\", \"DS\", \"ECE\"], n),\n    \"hours\": rng.uniform(0, 12, n).round(1),\n})\ndf[\"score\"] = (50 + 3 * df[\"hours\"] + rng.normal(0, 6, n)).round(1)\ndf[\"mock\"] = (df[\"score\"] * 0.8 + rng.normal(0, 5, n)).round(1)\n\nfig, axes = plt.subplots(1, 3, figsize=(15, 4))\nsns.histplot(data=df, x=\"score\", bins=15, kde=True, ax=axes[0])\nsns.boxplot(data=df, x=\"branch\", y=\"score\", order=[\"CSE\", \"DS\", \"ECE\"], ax=axes[1])\ncorr = df[[\"hours\", \"score\", \"mock\"]].corr()\nsns.heatmap(corr, annot=True, fmt=\".2f\", cmap=\"viridis\", vmin=-1, vmax=1, ax=axes[2])\naxes[0].set_title(\"Score distribution\")\naxes[1].set_title(\"Score by branch\")\naxes[2].set_title(\"Correlation\")\nfig.tight_layout()\nfig.savefig(\"eda.png\", dpi=120)\nprint(corr.round(2).loc[\"hours\", \"score\"] > 0.8)  # True: strong link by design",
+          "lang": "python"
+        },
+        {
+          "title": "Plotly Express: an interactive scatter saved as HTML",
+          "body": "px.scatter maps columns to position, colour and hover text. The figure is a plain object you can inspect, and write_html produces a self-contained file that anyone can open in a browser and explore by hovering or zooming.",
+          "code": "import pandas as pd\nimport plotly.express as px\n\ndf = pd.DataFrame({\n    \"name\": [\"Asha\", \"Ravi\", \"Meera\", \"Kiran\", \"Zoya\", \"Dev\"],\n    \"branch\": [\"CSE\", \"DS\", \"DS\", \"ECE\", \"CSE\", \"DS\"],\n    \"hours\": [10, 7, 12, 5, 9, 11],\n    \"score\": [82, 71, 90, 60, 79, 86],\n})\nfig = px.scatter(df, x=\"hours\", y=\"score\", color=\"branch\",\n                 hover_data=[\"name\"],\n                 labels={\"hours\": \"Weekly practice (h)\", \"score\": \"Mock score\"},\n                 title=\"More practice, higher mock scores\")\nfig.write_html(\"scores.html\", include_plotlyjs=\"cdn\")\nprint(len(fig.data), sorted(t.name for t in fig.data))  # 3 ['CSE', 'DS', 'ECE']",
+          "lang": "python"
+        }
+      ],
+      "interview": [
+        {
+          "q": "Explain Matplotlib's Figure and Axes.",
+          "a": "The Figure is the whole canvas that you save; an Axes is one plotting area inside it with its own axes, labels and data. plt.subplots(rows, cols) returns the figure and an array of Axes, and calling methods on a specific Axes keeps multi-panel code explicit, unlike the pyplot state machine that acts on whatever axes is current."
+        },
+        {
+          "q": "Which chart would you use to compare salary distributions across five companies?",
+          "a": "A box plot or violin plot, one per company, because it shows median, spread and outliers rather than one number. With few points per company I would overlay the raw points with a strip or swarm plot. A bar chart of means would hide the spread and be distorted by outliers."
+        },
+        {
+          "q": "Give three ways a chart can mislead.",
+          "a": "A truncated y-axis on a bar chart exaggerates small differences; dual y-axes can create apparent correlation by rescaling; and pie or 3D charts distort comparisons. Cherry-picked time windows and showing averages without counts or spread also mislead."
+        },
+        {
+          "q": "When would you choose Plotly over Seaborn?",
+          "a": "When readers need to explore: hover for details, zoom into a dense region or toggle series, as in a dashboard, a notebook shared with stakeholders or a standalone HTML report. For static reports, papers and quick EDA, Seaborn on Matplotlib is lighter and prints cleanly."
+        },
+        {
+          "q": "What does Seaborn's hue argument do, and what is a figure-level function?",
+          "a": "hue maps a column to colour, splitting the plot by category with a legend. Figure-level functions such as relplot, displot and catplot create their own figure and can facet into a grid with col= and row=; axes-level functions such as scatterplot or boxplot draw onto one Axes passed with ax=."
+        }
+      ],
+      "pitfalls": [
+        "Starting a bar chart's y-axis above zero, which makes small differences look dramatic because bar length encodes value.",
+        "Mixing plt.* calls and ax.* calls in a multi-panel figure, so titles and labels land on the wrong subplot.",
+        "Using a rainbow colour map (jet) or red-green pairs, which distort ordering and exclude colour-blind readers; prefer viridis or a colour-blind-safe palette.",
+        "Plotting thousands of overlapping points with full opacity, hiding density; use alpha, smaller markers, hexbin or a 2D histogram.",
+        "Creating figures inside a loop without plt.close(fig), which leaks memory and eventually triggers a too-many-figures warning."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "What does this print?\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nfig, axes = plt.subplots(2, 3)\nprint(axes.shape)",
+          "options": [
+            "(3, 2)",
+            "(2, 3)",
+            "6",
+            "(1, 6)"
+          ],
+          "answer": 1,
+          "why": "A 2 x 3 grid returns a 2-D NumPy array of Axes with shape (2, 3)."
+        },
+        {
+          "type": "mcq",
+          "q": "Best chart to show how one student's weekly mock score changed over 12 weeks?",
+          "options": [
+            "Pie chart",
+            "Histogram",
+            "Heatmap",
+            "Line chart with week on the x-axis"
+          ],
+          "answer": 3,
+          "why": "Change over an ordered time axis is the line chart's job."
+        },
+        {
+          "type": "mcq",
+          "q": "Which Seaborn function draws a matrix such as a correlation table with colour and numbers?",
+          "options": [
+            "sns.heatmap(corr, annot=True)",
+            "sns.histplot(corr)",
+            "sns.pairplot(corr)",
+            "sns.lineplot(corr)"
+          ],
+          "answer": 0,
+          "why": "heatmap colours each cell; annot=True writes the values."
+        },
+        {
+          "type": "mcq",
+          "q": "A bar chart shows placement rates 91% and 94% with the y-axis from 90 to 95. What is the problem?",
+          "options": [
+            "Bars should be horizontal",
+            "The colours are wrong",
+            "The truncated axis makes a 3-point gap look like a several-fold difference",
+            "Percentages cannot be plotted"
+          ],
+          "answer": 2,
+          "why": "Bar length must start at zero to be proportional to the value."
+        },
+        {
+          "type": "mcq",
+          "q": "Which call saves a Matplotlib figure without clipping long labels?",
+          "options": [
+            "plt.show()",
+            "fig.savefig('a.png', bbox_inches='tight')",
+            "fig.close('a.png')",
+            "ax.save('a.png')"
+          ],
+          "answer": 1,
+          "why": "bbox_inches='tight' expands the saved area to include all labels."
+        },
+        {
+          "type": "mcq",
+          "q": "You want a quick look at every pairwise relationship among 5 numeric columns. Which call?",
+          "options": [
+            "sns.boxplot(df)",
+            "px.pie(df)",
+            "plt.bar(df)",
+            "sns.pairplot(df)"
+          ],
+          "answer": 3,
+          "why": "pairplot draws a grid of scatter plots with distributions on the diagonal."
+        },
+        {
+          "type": "mcq",
+          "q": "Which colour map is perceptually uniform and a safe default for ordered values?",
+          "options": [
+            "viridis",
+            "jet",
+            "rainbow",
+            "A random list of colours"
+          ],
+          "answer": 0,
+          "why": "viridis changes lightness evenly and reads correctly in greyscale and for most colour-blind viewers."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nimport plotly.express as px\nimport pandas as pd\ndf = pd.DataFrame({'x': [1, 2, 3, 4], 'y': [2, 4, 1, 3], 'g': ['a', 'b', 'a', 'b']})\nfig = px.scatter(df, x='x', y='y', color='g')\nprint(len(fig.data))",
+          "options": [
+            "4",
+            "1",
+            "2",
+            "0"
+          ],
+          "answer": 2,
+          "why": "Plotly Express creates one trace per colour group: a and b."
+        },
+        {
+          "type": "short",
+          "q": "Name the chart you would use for each: (a) distribution of CGPA, (b) CGPA vs coding score, (c) offers per company sorted.",
+          "answer": "(a) histogram or box plot, (b) scatter plot, (c) sorted bar chart (horizontal if names are long).",
+          "why": "Each chart type matches one kind of question: distribution, relationship, comparison."
+        },
+        {
+          "type": "short",
+          "q": "Why is fig, ax = plt.subplots() preferred over plain plt.plot() in larger scripts?",
+          "answer": "It gives explicit handles to the figure and each Axes, so labels, titles and data go to the intended subplot and the code scales to grids; pyplot's implicit current axes becomes ambiguous with several panels.",
+          "why": "Explicit objects also make functions reusable: pass ax in, draw on it."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Figure vs Axes",
+          "back": "Figure: the whole canvas you save. Axes: one plot inside it with its own x and y axes."
+        },
+        {
+          "front": "Question -> chart",
+          "back": "Distribution: histogram/box. Over time: line. Two numbers: scatter. Categories: sorted bar. Matrix: heatmap."
+        },
+        {
+          "front": "Seaborn hue",
+          "back": "Maps a column to colour, splitting the plot by category."
+        },
+        {
+          "front": "Truncated axis rule",
+          "back": "Bar charts start at zero; line charts may zoom in but should say so."
+        },
+        {
+          "front": "Plotly Express export",
+          "back": "fig.write_html('file.html') saves an interactive, shareable chart; static images need kaleido."
+        }
+      ],
+      "links": [
+        {
+          "label": "Matplotlib quick start guide",
+          "url": "https://matplotlib.org/stable/users/explain/quick_start.html"
+        },
+        {
+          "label": "Seaborn tutorial",
+          "url": "https://seaborn.pydata.org/tutorial.html"
+        },
+        {
+          "label": "Plotly Express in Python",
+          "url": "https://plotly.com/python/plotly-express/"
+        }
+      ]
+    },
+    {
+      "id": "sklearn-pipelines",
+      "title": "scikit-learn pipelines, validation and tuning",
+      "section": "Machine learning in code",
+      "level": "intermediate",
+      "simple": "scikit-learn gives every model the same simple interface: fit learns from training data, predict makes predictions, and transformers use fit and transform to prepare data. A Pipeline chains preparation and model into one object, so the exact same steps run in training and in prediction and test data never leaks into training. Cross-validation and grid search then help you pick settings honestly.",
+      "deep": [
+        "Every estimator follows one API. fit(X, y) learns parameters from data; for a transformer such as StandardScaler that means the mean and standard deviation, for a model the weights. transform(X) applies learned parameters to any data, and fit_transform(X) does both on the same data in one call. predict(X) and predict_proba(X) come from models, and learned attributes end in an underscore, such as scaler.mean_ or model.coef_. The golden rule: call fit or fit_transform on training data only, and only transform on validation, test or production data.",
+        "train_test_split(X, y, test_size=0.2, random_state=42, stratify=y) holds out a test set. stratify=y keeps the class ratio the same in both parts, which matters for imbalanced labels, where a random split can leave the test set with very few positives. Time-ordered data must not be shuffled: split by date or use TimeSeriesSplit so the model never trains on the future. Grouped data, for example several rows per student, needs GroupKFold so the same student is never on both sides.",
+        "Leakage is any path by which information from the evaluation data reaches training. Scaling or imputing the full dataset before splitting, selecting features using the whole dataset, or target-encoding with all labels all inflate scores. Pipeline([('prep', ...), ('model', ...)]) fixes this structurally: when cross-validation calls pipe.fit on the training folds, every step is fitted there and only transformed on the held-out fold. ColumnTransformer applies different preprocessing to different columns, for example SimpleImputer plus StandardScaler for numeric columns and SimpleImputer plus OneHotEncoder(handle_unknown='ignore') for categorical columns, and glues the results side by side.",
+        "cross_val_score(pipe, X, y, cv=5, scoring='f1') trains and scores five times on different folds and returns an array; report its mean and standard deviation, not the best fold. For classifiers an integer cv uses StratifiedKFold automatically. cross_validate returns several metrics and fit times at once. GridSearchCV(pipe, param_grid, cv=5, scoring=...) tries every combination; parameters of steps are addressed with double underscores, for example model__C or prep__num__imputer__strategy. RandomizedSearchCV samples n_iter combinations from distributions such as scipy.stats.loguniform and is usually better when there are many parameters. After fitting, best_params_, best_score_ and best_estimator_ (refit on all training data) are available; the untouched test set is scored once at the very end.",
+        "The sklearn.metrics module has a function per metric: accuracy_score, precision_score, recall_score, f1_score, roc_auc_score (which needs scores or probabilities, not hard labels), confusion_matrix, classification_report, mean_absolute_error, mean_squared_error and r2_score. Metric names are passed as scoring strings in search and cross-validation, for example 'roc_auc', 'f1_macro' or 'neg_mean_absolute_error'; errors are negated so that higher is always better. The aiml module's model-evaluation topic explains which metric to choose; this topic is about computing them correctly.",
+        "Persist the whole fitted pipeline, not just the model: joblib.dump(pipe, 'model.joblib') and joblib.load later, so preprocessing travels with it. Record the scikit-learn version, because pickles are not guaranteed to load across versions, and never load a joblib or pickle file from an untrusted source, because unpickling can execute arbitrary code. Put the training code in a script so the artefact can be rebuilt."
+      ],
+      "diagram": "  raw X ----------------------------------------------+\n   |  train_test_split(stratify=y)                     |\n   v                                                   v\n  X_train --pipe.fit--> [ColumnTransformer]-->[model]  X_test\n                        num: impute->scale              |\n                        cat: impute->one-hot            |\n                              learned on train only     |\n  X_test --pipe.predict--> same fitted steps (transform) +\n\n  GridSearchCV: for each params -> 5 folds -> mean score",
+      "examples": [
+        {
+          "title": "A leak-free pipeline with ColumnTransformer",
+          "body": "Numeric and categorical columns get their own preprocessing, and the whole chain is one estimator. Because the split is stratified, both parts keep the same placement rate (about 32 percent here). The test set is only ever transformed by steps that were fitted on the training rows.",
+          "code": "import numpy as np\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\n\nrng = np.random.default_rng(0)\nn = 400\ndf = pd.DataFrame({\n    \"cgpa\": rng.normal(7.5, 1.0, n).round(2),\n    \"problems\": rng.integers(0, 300, n).astype(float),\n    \"branch\": rng.choice([\"CSE\", \"DS\", \"ECE\"], n),\n})\ndf.loc[rng.choice(n, 20, replace=False), \"problems\"] = np.nan\nlogit = 1.2 * (df[\"cgpa\"] - 7.5) + 0.012 * (df[\"problems\"].fillna(150) - 150) - 0.9\ndf[\"placed\"] = (rng.random(n) < 1 / (1 + np.exp(-logit))).astype(int)\n\nX, y = df.drop(columns=\"placed\"), df[\"placed\"]\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, stratify=y, random_state=42)\nprint(round(y_tr.mean(), 2), round(y_te.mean(), 2))   # same class ratio\n\nprep = ColumnTransformer([\n    (\"num\", Pipeline([(\"impute\", SimpleImputer(strategy=\"median\")),\n                      (\"scale\", StandardScaler())]), [\"cgpa\", \"problems\"]),\n    (\"cat\", OneHotEncoder(handle_unknown=\"ignore\"), [\"branch\"]),\n])\npipe = Pipeline([(\"prep\", prep), (\"model\", LogisticRegression(max_iter=1000))])\npipe.fit(X_tr, y_tr)\nprint(\"test accuracy:\", round(pipe.score(X_te, y_te), 3))\nprint(pipe.named_steps[\"prep\"].get_feature_names_out().tolist())",
+          "lang": "python"
+        },
+        {
+          "title": "Cross-validation and grid search on the pipeline",
+          "body": "cross_val_score gives a mean and spread over five stratified folds. GridSearchCV reaches into the pipeline with double-underscore names and refits the best combination on all training data. The test set is scored once, at the end, with metric functions.",
+          "code": "import numpy as np\nfrom sklearn.datasets import make_classification\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import classification_report, confusion_matrix, roc_auc_score\nfrom sklearn.model_selection import GridSearchCV, cross_val_score, train_test_split\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nX, y = make_classification(n_samples=600, n_features=10, n_informative=4,\n                           weights=[0.7, 0.3], random_state=1)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\n\npipe = Pipeline([(\"scale\", StandardScaler()),\n                 (\"model\", LogisticRegression(max_iter=1000))])\nscores = cross_val_score(pipe, X_tr, y_tr, cv=5, scoring=\"f1\")\nprint(f\"CV F1 {scores.mean():.3f} +/- {scores.std():.3f}\")\n\ngrid = GridSearchCV(pipe, {\"model__C\": [0.01, 0.1, 1, 10],\n                           \"model__class_weight\": [None, \"balanced\"]},\n                    cv=5, scoring=\"f1\")\ngrid.fit(X_tr, y_tr)\nprint(\"best:\", grid.best_params_)\n\nbest = grid.best_estimator_\npred = best.predict(X_te)\nprint(confusion_matrix(y_te, pred))\nprint(\"ROC-AUC:\", round(roc_auc_score(y_te, best.predict_proba(X_te)[:, 1]), 3))\nprint(classification_report(y_te, pred, digits=3))",
+          "lang": "python"
+        },
+        {
+          "title": "fit vs transform, and saving the whole pipeline",
+          "body": "The scaler learns its mean from training data only; transforming the test data reuses that mean, so the transformed test mean is not exactly zero, which is correct. The fitted pipeline is then saved and reloaded with joblib and gives identical predictions.",
+          "code": "import joblib\nimport numpy as np\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nX_train = np.array([[1.0], [2.0], [3.0], [4.0]])\ny_train = np.array([0, 0, 1, 1])\nX_test = np.array([[10.0]])\n\nscaler = StandardScaler().fit(X_train)\nprint(scaler.mean_)                 # [2.5]\nprint(scaler.transform(X_test))     # [[6.70820393]] uses the TRAIN mean and std\n\npipe = make_pipeline(StandardScaler(), LogisticRegression()).fit(X_train, y_train)\njoblib.dump(pipe, \"placement_model.joblib\")\nloaded = joblib.load(\"placement_model.joblib\")\nprint(loaded.predict(X_test), (loaded.predict_proba(X_test) == pipe.predict_proba(X_test)).all())",
+          "lang": "python"
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is the difference between fit, transform and fit_transform?",
+          "a": "fit learns parameters from data, such as a scaler's mean and standard deviation; transform applies already-learned parameters to data; fit_transform does both on the same data and may be faster. You call fit_transform on training data and only transform on validation, test and production data, otherwise statistics from those sets leak into the model."
+        },
+        {
+          "q": "How does a Pipeline prevent data leakage during cross-validation?",
+          "a": "cross_val_score calls fit on the whole pipeline for each training fold, so imputers, scalers, encoders and selectors are fitted on that fold only and merely transform the held-out fold. If you preprocess the whole dataset first, each held-out fold has already influenced the statistics and the CV score is optimistic."
+        },
+        {
+          "q": "Why and when do you use stratify in train_test_split?",
+          "a": "For classification, especially with imbalanced classes, stratify=y keeps the class proportions the same in train and test, so the test set is representative and metrics are stable. It does not apply to regression directly, and for time series you split by time instead of shuffling."
+        },
+        {
+          "q": "GridSearchCV or RandomizedSearchCV?",
+          "a": "Grid search is exhaustive and fine for a few parameters with a few values each. Randomized search samples a fixed budget of combinations from distributions, covers wide or continuous ranges better and scales when many parameters matter, since only a few usually drive performance. Either way the final test set is evaluated once, after the search."
+        },
+        {
+          "q": "How do you name a hyperparameter of a step inside a pipeline?",
+          "a": "With step names joined by double underscores: for Pipeline([('prep', ct), ('model', LogisticRegression())]) it is model__C, and for a scaler inside a ColumnTransformer branch it could be prep__num__scale__with_mean. pipe.get_params().keys() lists every valid name."
+        },
+        {
+          "q": "What should you save when you deploy a scikit-learn model?",
+          "a": "The entire fitted pipeline with joblib, so preprocessing and model travel together, plus the scikit-learn and Python versions, the feature list, training data version and validation metrics. Only load artefacts you trust, since unpickling can execute code."
+        }
+      ],
+      "pitfalls": [
+        "Calling scaler.fit_transform(X_test), which refits the scaler on test data and silently changes the feature scale the model expects.",
+        "Scaling, imputing or selecting features on the full dataset before cross-validation, which leaks held-out information into training and inflates scores.",
+        "Using the test set to choose hyperparameters, then reporting test accuracy as if it were unseen; tune with CV on training data and test once.",
+        "Saving only the model object and re-implementing preprocessing in the serving code, which causes training-serving skew.",
+        "Passing hard predictions instead of probabilities to roc_auc_score, which collapses the ranking and gives a misleading AUC."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Which line correctly prepares the test set after scaler = StandardScaler().fit(X_train)?",
+          "options": [
+            "scaler.fit_transform(X_test)",
+            "StandardScaler().fit_transform(X_test)",
+            "scaler.transform(X_test)",
+            "scaler.fit(X_test)"
+          ],
+          "answer": 2,
+          "why": "Test data must be transformed with statistics learned on training data."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nfrom sklearn.preprocessing import StandardScaler\nimport numpy as np\ns = StandardScaler().fit(np.array([[2.0], [4.0], [6.0]]))\nprint(s.mean_[0], s.transform([[4.0]])[0][0])",
+          "options": [
+            "4.0 0.0",
+            "4.0 1.0",
+            "0.0 4.0",
+            "Raises NotFittedError"
+          ],
+          "answer": 0,
+          "why": "The mean is 4, so 4 is transformed to (4 - 4) / std = 0."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the correct grid key for C of a LogisticRegression step named 'clf' in a pipeline?",
+          "options": [
+            "C",
+            "clf.C",
+            "clf_C",
+            "clf__C"
+          ],
+          "answer": 3,
+          "why": "Step name, two underscores, parameter name."
+        },
+        {
+          "type": "mcq",
+          "q": "What happens here?\nfrom sklearn.linear_model import LogisticRegression\nimport numpy as np\nm = LogisticRegression()\nm.predict(np.array([[1.0, 2.0]]))",
+          "options": [
+            "Returns array([0])",
+            "Raises NotFittedError",
+            "Returns probabilities",
+            "Raises ValueError about feature count"
+          ],
+          "answer": 1,
+          "why": "Predicting before fit raises sklearn.exceptions.NotFittedError."
+        },
+        {
+          "type": "mcq",
+          "q": "Your dataset is 95% negative. Which split keeps the 5% positives in both train and test?",
+          "options": [
+            "train_test_split(X, y, stratify=y)",
+            "train_test_split(X, y, shuffle=False)",
+            "train_test_split(X, y, test_size=0.5)",
+            "Taking the first 80% of rows"
+          ],
+          "answer": 0,
+          "why": "stratify preserves class proportions."
+        },
+        {
+          "type": "mcq",
+          "q": "cross_val_score returns [0.81, 0.79, 0.84, 0.80, 0.81]. What should you report?",
+          "options": [
+            "0.84, the best fold",
+            "0.79, the worst fold",
+            "Only the last fold",
+            "Mean 0.81 with standard deviation about 0.017"
+          ],
+          "answer": 3,
+          "why": "Report the mean and spread across folds."
+        },
+        {
+          "type": "mcq",
+          "q": "Why use OneHotEncoder(handle_unknown='ignore') in a production pipeline?",
+          "options": [
+            "It speeds up training",
+            "A category unseen in training becomes all zeros instead of raising an error",
+            "It removes rare categories",
+            "It sorts the categories"
+          ],
+          "answer": 1,
+          "why": "New branches or cities appear in live data; ignore maps them to an all-zero vector."
+        },
+        {
+          "type": "mcq",
+          "q": "Which needs predicted probabilities or scores rather than hard labels?",
+          "options": [
+            "accuracy_score",
+            "confusion_matrix",
+            "roc_auc_score",
+            "precision_score"
+          ],
+          "answer": 2,
+          "why": "ROC-AUC measures ranking quality across thresholds, so it needs continuous scores."
+        },
+        {
+          "type": "short",
+          "q": "A teammate scales the entire dataset, then runs 5-fold CV and gets 0.93. Why may this be optimistic, and what is the fix?",
+          "answer": "The scaler saw the held-out folds, leaking their statistics into training. Put the scaler in a Pipeline with the model and pass the pipeline to cross_val_score so it is refitted per fold.",
+          "why": "With scaling alone the leak is small, but the same pattern with imputation, feature selection or target encoding can inflate scores a lot."
+        },
+        {
+          "type": "short",
+          "q": "After GridSearchCV(...).fit(X_train, y_train), which attribute gives the model to evaluate on the test set, and on what data was it trained?",
+          "answer": "best_estimator_; with refit=True (the default) it is retrained with the best parameters on the full training set.",
+          "why": "Score it once on the untouched test set."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "fit / transform / fit_transform",
+          "back": "Learn parameters / apply them / both on the same data. fit only on training data."
+        },
+        {
+          "front": "Pipeline parameter naming",
+          "back": "step__param, nested with more double underscores, e.g. prep__num__impute__strategy."
+        },
+        {
+          "front": "stratify=y",
+          "back": "Keeps class proportions equal in train and test splits."
+        },
+        {
+          "front": "best_estimator_",
+          "back": "The pipeline with the best grid parameters, refit on all training data (refit=True)."
+        },
+        {
+          "front": "joblib.dump(pipe)",
+          "back": "Save the whole fitted pipeline; record library versions; never load untrusted files."
+        }
+      ],
+      "links": [
+        {
+          "label": "scikit-learn: pipelines and composite estimators",
+          "url": "https://scikit-learn.org/stable/modules/compose.html"
+        },
+        {
+          "label": "scikit-learn: cross-validation",
+          "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+        },
+        {
+          "label": "scikit-learn: common pitfalls",
+          "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+        }
+      ]
+    },
+    {
+      "id": "feature-engineering",
+      "title": "Feature engineering in practice",
+      "section": "Machine learning in code",
+      "level": "intermediate",
+      "simple": "Models only see numbers, so feature engineering turns raw columns such as city names, dates and free text into useful numeric inputs. Good features often improve a model more than switching algorithms. You also have to handle imbalanced labels, where one class is rare, so the model does not simply ignore it.",
+      "deep": [
+        "Categorical encoding. One-hot encoding creates a 0/1 column per category and suits nominal data with modest cardinality (city, branch); use OneHotEncoder(handle_unknown='ignore') and min_frequency or max_categories to group rare values. Ordinal encoding maps ordered categories to integers in a defined order, for example ['low', 'medium', 'high'] -> 0, 1, 2; pass categories explicitly, because the default alphabetical order is usually wrong. For tree models, ordinal codes of nominal categories often work acceptably, but linear models would wrongly read them as distances.",
+        "Target encoding replaces each category with the mean of the target for that category, which is powerful for high-cardinality columns such as college or PIN code. Its risk is leakage: if a row's own label is included in its category mean, rare categories effectively memorise the answer and validation scores look excellent while production performance collapses. Safe use requires out-of-fold encoding and smoothing toward the global mean; scikit-learn's TargetEncoder (1.3+) does cross-fitting inside fit_transform for exactly this reason. Hashing or frequency encoding are leak-free alternatives.",
+        "Numeric transforms. Scaling (StandardScaler, MinMaxScaler, RobustScaler for outliers) matters for distance-based and gradient-based models such as k-NN, SVM, logistic regression and neural networks, and does not matter for trees. Log or Box-Cox transforms tame right-skewed values such as income. Binning with KBinsDiscretizer or pd.cut turns a number into ranges, which can capture thresholds for linear models at the cost of detail. Interaction features multiply or combine columns, such as problems_per_week = problems / weeks or PolynomialFeatures(degree=2, interaction_only=True), letting linear models express effects that depend on two inputs.",
+        "Dates and text. From a timestamp derive year, month, day of week, hour, is_weekend, days since an event and, for cyclic values such as hour or month, sine and cosine pairs so 23:00 sits next to 00:00. Never feed the raw timestamp as an integer to a model expecting stable patterns. For text, TfidfVectorizer turns documents into sparse vectors where words frequent in a document but rare across the corpus get high weight; ngram_range=(1, 2), min_df and sublinear_tf help. TF-IDF plus logistic regression remains a strong baseline before trying transformers, as the aiml nlp-basics topic explains.",
+        "Feature selection reduces noise, training time and overfitting. Filter methods score features independently: VarianceThreshold drops constants, SelectKBest with f_classif or mutual_info_classif keeps the top k. Wrapper methods such as RFE refit a model while removing the weakest features. Embedded methods use the model itself: L1-regularised logistic regression drives useless coefficients to zero, and SelectFromModel can use tree importances. Selection must be inside the pipeline and cross-validation, because choosing features with all labels is a strong form of leakage.",
+        "Imbalanced labels, such as 3 percent fraud, make accuracy meaningless and push models toward predicting the majority. First choose a metric such as recall, precision, F1 or PR-AUC, and tune the decision threshold on validation data. Then reweight: class_weight='balanced' in many scikit-learn models scales the loss by inverse class frequency. Resampling, either random undersampling of the majority or oversampling such as SMOTE from the imbalanced-learn package, must be applied to training folds only, never before the split, otherwise synthetic copies of test points end up in training. Report results on the original, untouched class distribution."
+      ],
+      "diagram": "  raw column           ->  engineered features\n  city = 'Pune'        ->  city_Pune=1 city_Delhi=0 ...\n  level = 'medium'     ->  level=1     (low<medium<high)\n  ts = 2024-07-14 21:30 -> dow=6 weekend=1 hour_sin hour_cos\n  income = 1,20,000    ->  log1p(income) = 11.70\n  'great mentor, ...'  ->  TF-IDF sparse vector\n  problems, weeks      ->  problems_per_week\n\n  imbalance: 97% no / 3% yes -> class_weight='balanced'\n             resample TRAIN folds only, evaluate on real mix",
+      "examples": [
+        {
+          "title": "One-hot, ordinal and date features in one ColumnTransformer",
+          "body": "City is nominal, so it is one-hot encoded and an unseen city becomes all zeros. Difficulty is ordered, so OrdinalEncoder gets the order explicitly. Date parts and a weekend flag are derived with pandas before the transformer.",
+          "code": "import pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import OneHotEncoder, OrdinalEncoder\n\ndf = pd.DataFrame({\n    \"city\": [\"Pune\", \"Delhi\", \"Pune\", \"Hyderabad\"],\n    \"difficulty\": [\"low\", \"high\", \"medium\", \"low\"],\n    \"ts\": pd.to_datetime([\"2024-07-13 21:30\", \"2024-07-15 09:00\",\n                          \"2024-07-16 18:45\", \"2024-07-20 23:10\"]),\n})\ndf[\"dow\"] = df[\"ts\"].dt.dayofweek          # Monday = 0\ndf[\"is_weekend\"] = (df[\"dow\"] >= 5).astype(int)\ndf[\"hour\"] = df[\"ts\"].dt.hour\n\nct = ColumnTransformer([\n    (\"city\", OneHotEncoder(handle_unknown=\"ignore\"), [\"city\"]),\n    (\"diff\", OrdinalEncoder(categories=[[\"low\", \"medium\", \"high\"]]), [\"difficulty\"]),\n], remainder=\"passthrough\", verbose_feature_names_out=False)\nX = ct.fit_transform(df.drop(columns=\"ts\"))\nprint(ct.get_feature_names_out().tolist())\nprint(X[0].tolist())\n\nnew = pd.DataFrame({\"city\": [\"Chennai\"], \"difficulty\": [\"high\"],\n                    \"dow\": [2], \"is_weekend\": [0], \"hour\": [10]})\nprint(ct.transform(new)[0].tolist())  # unseen city -> zeros",
+          "lang": "python"
+        },
+        {
+          "title": "TF-IDF text features with a linear model",
+          "body": "A handful of interview-feedback comments are vectorised with unigrams and bigrams and classified with logistic regression. The vocabulary and IDF weights are learned in fit, so new text is only transformed.",
+          "code": "from sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import make_pipeline\n\ntexts = [\n    \"clear explanation and clean code\", \"strong problem solving, clean code\",\n    \"great communication and clear thinking\", \"explained trade-offs clearly\",\n    \"could not finish the problem\", \"struggled with basics and edge cases\",\n    \"unclear explanation, messy code\", \"missed edge cases and froze\",\n]\nlabels = [1, 1, 1, 1, 0, 0, 0, 0]  # 1 = positive feedback\n\nclf = make_pipeline(TfidfVectorizer(ngram_range=(1, 2)), LogisticRegression())\nclf.fit(texts, labels)\nvec = clf.named_steps[\"tfidfvectorizer\"]\nprint(len(vec.vocabulary_) > 20, \"clean code\" in vec.vocabulary_)  # True True\nprint(clf.predict([\"clean code and clear explanation\", \"missed edge cases\"]))  # [1 0]",
+          "lang": "python"
+        },
+        {
+          "title": "Imbalance: class_weight changes recall on the rare class",
+          "body": "With 5 percent positives, plain logistic regression favours the majority class. class_weight='balanced' raises the cost of missing a positive, trading some precision for much higher recall. Both are evaluated on the same untouched, stratified test split.",
+          "code": "from sklearn.datasets import make_classification\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import precision_score, recall_score\nfrom sklearn.model_selection import train_test_split\n\nX, y = make_classification(n_samples=4000, n_features=8, n_informative=3,\n                           weights=[0.95, 0.05], flip_y=0.01, random_state=7)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, stratify=y, test_size=0.3, random_state=7)\n\nfor cw in [None, \"balanced\"]:\n    m = LogisticRegression(class_weight=cw, max_iter=1000).fit(X_tr, y_tr)\n    p = m.predict(X_te)\n    print(cw, \"recall\", round(recall_score(y_te, p), 2),\n          \"precision\", round(precision_score(y_te, p), 2))",
+          "lang": "python"
+        }
+      ],
+      "interview": [
+        {
+          "q": "One-hot or ordinal encoding: how do you choose?",
+          "a": "One-hot for nominal categories with no order and moderate cardinality, because integers would imply a false distance for linear or distance-based models. Ordinal encoding for genuinely ordered categories, with the order given explicitly. For tree models, ordinal codes of nominal features are often acceptable and keep dimensionality low."
+        },
+        {
+          "q": "What is target encoding and what goes wrong with it?",
+          "a": "It replaces a category with the average target value for that category. Computed naively on all training rows, each row's own label leaks into its feature, rare categories memorise the target and validation looks far better than reality. Use out-of-fold encoding with smoothing toward the global mean, as scikit-learn's TargetEncoder does, and keep it inside the pipeline."
+        },
+        {
+          "q": "Which models need feature scaling and which do not?",
+          "a": "Models using distances or gradient-based optimisation with regularisation need it: k-NN, k-means, SVM, logistic and linear regression with penalties, PCA and neural networks. Tree-based models such as random forests and gradient boosting split on thresholds and are unaffected by monotonic scaling."
+        },
+        {
+          "q": "How do you encode hour of day for a model?",
+          "a": "As a pair sin(2 pi h / 24) and cos(2 pi h / 24), so 23:00 and 00:00 are close in feature space. Alternatively one-hot encode the hour or bin it into periods. A raw integer makes 23 look far from 0."
+        },
+        {
+          "q": "How do you handle a 2% positive class?",
+          "a": "Pick metrics that reflect the rare class (recall, precision, PR-AUC), stratify splits, and start with class_weight='balanced' and threshold tuning on validation data. If needed, resample, but only inside training folds, for example with an imbalanced-learn pipeline, and always evaluate on data with the real class ratio."
+        }
+      ],
+      "pitfalls": [
+        "Ordinal-encoding nominal categories alphabetically for a linear model, which invents an order and spacing that do not exist.",
+        "Target-encoding with in-sample means, letting each row see its own label and producing excellent validation scores that collapse in production.",
+        "Oversampling or applying SMOTE before the train/test split, so synthetic neighbours of test points leak into training.",
+        "Selecting features with SelectKBest on the full dataset and then cross-validating, which makes even random features look predictive.",
+        "Feeding raw timestamps or IDs as numeric features, letting the model learn row order or arbitrary codes instead of real patterns."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Which encoding suits the column 'year of study' with values first, second, third, fourth for a linear model?",
+          "options": [
+            "Ordinal encoding with the order given explicitly",
+            "One-hot encoding is the only option",
+            "Target encoding",
+            "Hashing"
+          ],
+          "answer": 0,
+          "why": "The values are ordered, so ordinal integers in the right order carry real information."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nimport pandas as pd\nprint(pd.get_dummies(pd.Series(['a', 'b', 'a'])).shape)",
+          "options": [
+            "(3, 1)",
+            "(2, 3)",
+            "(3, 2)",
+            "(1, 3)"
+          ],
+          "answer": 2,
+          "why": "Three rows, one column per distinct value (a, b)."
+        },
+        {
+          "type": "mcq",
+          "q": "Which model is unaffected by StandardScaler?",
+          "options": [
+            "k-nearest neighbours",
+            "Random forest",
+            "SVM with RBF kernel",
+            "Logistic regression with L2 penalty"
+          ],
+          "answer": 1,
+          "why": "Trees split on thresholds, which are unchanged by monotonic rescaling."
+        },
+        {
+          "type": "mcq",
+          "q": "A target-encoded 'college' feature gives 0.99 validation AUC but 0.70 in production. Most likely cause?",
+          "options": [
+            "The model was too small",
+            "Too few trees",
+            "TF-IDF was misconfigured",
+            "Leakage from computing category means including each row's own label"
+          ],
+          "answer": 3,
+          "why": "In-sample target encoding leaks labels, especially for rare categories."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nv = TfidfVectorizer().fit(['data science', 'data engineering'])\nprint(sorted(v.vocabulary_))",
+          "options": [
+            "['data', 'engineering', 'science']",
+            "['data science', 'data engineering']",
+            "['science', 'engineering']",
+            "['data']"
+          ],
+          "answer": 0,
+          "why": "The default analyser splits into single words and builds a vocabulary of three unique terms."
+        },
+        {
+          "type": "mcq",
+          "q": "When is it correct to apply random oversampling of the minority class?",
+          "options": [
+            "Before the train/test split",
+            "On the test set",
+            "On the training fold only, inside cross-validation",
+            "Never, under any circumstances"
+          ],
+          "answer": 2,
+          "why": "Resampling must not touch held-out data, or evaluation becomes optimistic."
+        },
+        {
+          "type": "mcq",
+          "q": "What does class_weight='balanced' do in LogisticRegression?",
+          "options": [
+            "Drops majority rows",
+            "Weights each class's loss by the inverse of its frequency",
+            "Creates synthetic minority samples",
+            "Sets the decision threshold to 0.5"
+          ],
+          "answer": 1,
+          "why": "Mistakes on the rare class cost more, pushing the boundary toward higher recall."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nimport numpy as np\nh = np.array([0, 23])\nprint(np.round(np.cos(2 * np.pi * h / 24), 2))",
+          "options": [
+            "[0. 1.]",
+            "[ 1. -1.]",
+            "[0. 0.]",
+            "[1.   0.97]"
+          ],
+          "answer": 3,
+          "why": "cos(0) = 1 and cos(2 pi x 23/24) is about 0.97, showing 23:00 sits close to midnight."
+        },
+        {
+          "type": "short",
+          "q": "Give two features you would derive from a 'last_login' timestamp for a churn model.",
+          "answer": "Days since last login relative to the prediction date, and day-of-week or hour of the last login (or counts of logins in the last 7 and 30 days).",
+          "why": "Recency relative to a reference date is usually far more useful than the raw timestamp."
+        },
+        {
+          "type": "short",
+          "q": "Why must feature selection be inside the cross-validation loop?",
+          "answer": "Selecting features using all labels lets held-out folds influence which features survive, so CV scores are optimistic; with many noise features, even random ones can appear predictive.",
+          "why": "Put the selector in the Pipeline so it is refitted on each training fold."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "One-hot vs ordinal",
+          "back": "One-hot: nominal, no order. Ordinal: ordered categories with an explicit order."
+        },
+        {
+          "front": "Target encoding risk",
+          "back": "Label leakage; use out-of-fold means with smoothing (TargetEncoder) inside the pipeline."
+        },
+        {
+          "front": "Cyclical time features",
+          "back": "sin(2 pi h / 24) and cos(2 pi h / 24) so 23:00 sits next to 00:00."
+        },
+        {
+          "front": "TF-IDF",
+          "back": "Term frequency times inverse document frequency: high for words common in a document but rare in the corpus."
+        },
+        {
+          "front": "Imbalance toolkit",
+          "back": "Right metric, stratified split, class_weight='balanced', threshold tuning, resample training folds only."
+        }
+      ],
+      "links": [
+        {
+          "label": "scikit-learn: preprocessing data",
+          "url": "https://scikit-learn.org/stable/modules/preprocessing.html"
+        },
+        {
+          "label": "scikit-learn: text feature extraction",
+          "url": "https://scikit-learn.org/stable/modules/feature_extraction.html"
+        },
+        {
+          "label": "scikit-learn: feature selection",
+          "url": "https://scikit-learn.org/stable/modules/feature_selection.html"
+        }
+      ]
+    },
+    {
+      "id": "pytorch-basics",
+      "title": "PyTorch basics: tensors to a training loop",
+      "section": "Deep learning in code",
+      "level": "intermediate",
+      "simple": "PyTorch is the most common library for building neural networks in Python. Tensors are like NumPy arrays that can run on a GPU and remember how they were computed, so PyTorch can work out gradients automatically. You describe a model as an nn.Module, feed it batches from a DataLoader, and repeat a short loop: predict, measure the loss, compute gradients and update the weights.",
+      "deep": [
+        "A tensor is an n-dimensional array with a dtype (torch.float32 by default for floats), a shape and a device. Creation mirrors NumPy: torch.tensor(data), torch.zeros(2, 3), torch.arange(6).reshape(2, 3), torch.randn(4, 3). Broadcasting, slicing, @ for matrix multiplication and reductions such as sum(dim=1) also behave like NumPy. torch.from_numpy(arr) and tensor.numpy() share memory on the CPU, so changing one changes the other. Shape bugs are the most common error, so print x.shape freely while building a model.",
+        "Autograd records the operations applied to tensors with requires_grad=True and builds a graph. Calling loss.backward() walks that graph backwards and stores d(loss)/d(parameter) in each parameter's .grad. Gradients accumulate by design (useful for gradient accumulation across micro-batches), so every step must clear them with optimizer.zero_grad(). Wrap inference in torch.no_grad() (or torch.inference_mode()) so no graph is built, which saves memory and time, and use tensor.detach() to cut a value out of the graph before logging or converting it.",
+        "Models subclass nn.Module: create layers in __init__ (nn.Linear, nn.Conv2d, nn.Dropout, nn.BatchNorm1d) and describe the computation in forward. Calling model(x) runs forward plus hooks; model.parameters() yields the learnable tensors for the optimiser, and nn.Sequential is a shortcut for simple stacks. Losses expect specific inputs: nn.CrossEntropyLoss takes raw logits of shape (N, C) and integer class labels of shape (N,), because it applies log-softmax internally; nn.BCEWithLogitsLoss takes logits and float targets for binary or multi-label problems. Adding your own softmax before CrossEntropyLoss is a frequent silent bug.",
+        "Data flows through a Dataset, which returns one (x, y) example by index via __len__ and __getitem__, and a DataLoader, which batches, shuffles (shuffle=True for training only) and can load in parallel with num_workers. TensorDataset wraps tensors already in memory. The training loop per batch is: move the batch to the device, optimizer.zero_grad(), pred = model(xb), loss = loss_fn(pred, yb), loss.backward(), optimizer.step(). Call model.train() before training and model.eval() before validation, because dropout and batch normalisation behave differently in the two modes; eval() does not turn off gradients, which is why no_grad is also needed.",
+        "Device handling: device = 'cuda' if torch.cuda.is_available() else 'cpu' (or 'mps' on Apple silicon), then model.to(device) once and xb.to(device) for every batch. Tensors on different devices cannot be combined, which raises an 'expected all tensors to be on the same device' error. Save weights with torch.save(model.state_dict(), 'model.pt') and restore by building the same class and calling load_state_dict. Before a long training run, overfit a single small batch: a correct model and loop should drive the loss close to zero within a few hundred steps. If it cannot, there is a bug in shapes, labels, the loss or the optimiser wiring, and training on the full dataset will only hide it.",
+        "TensorFlow with Keras is the other major framework. Keras offers a higher-level workflow: define layers with keras.Sequential or the functional API, then model.compile(optimizer, loss, metrics) and model.fit(x, y, epochs, validation_data), with callbacks for early stopping and checkpoints; the loop is hidden unless you write a custom train_step. PyTorch exposes the loop explicitly, which many find easier to debug and is dominant in research and in the Hugging Face ecosystem, while TensorFlow has mature deployment tools such as TF Serving and TF Lite. Keras 3 can also run on a PyTorch or JAX backend. Concepts transfer directly: tensors, layers, losses, optimisers and train versus evaluation mode."
+      ],
+      "diagram": "  for epoch:\n    model.train()\n    for xb, yb in train_loader:          # DataLoader batches\n      xb, yb = xb.to(dev), yb.to(dev)\n      opt.zero_grad()      # clear old grads\n      loss = loss_fn(model(xb), yb)      # forward\n      loss.backward()      # autograd fills p.grad\n      opt.step()           # p -= lr * grad (roughly)\n    model.eval()\n    with torch.no_grad():  # validation, no graph\n      val_loss = loss_fn(model(Xv), yv)",
+      "examples": [
+        {
+          "title": "Tensors and autograd in five lines",
+          "body": "For y = x^3 + 2x the derivative is 3x^2 + 2, which is 14 at x = 2; backward() stores exactly that in x.grad. The second part shows shapes and matrix multiplication, the operations you will check most often while debugging. This example was written from the official API; PyTorch was not installed in the authoring environment, so it was not executed there.",
+          "code": "import torch\n\nx = torch.tensor(2.0, requires_grad=True)\ny = x ** 3 + 2 * x\ny.backward()\nprint(x.grad)                 # tensor(14.)\n\na = torch.arange(6, dtype=torch.float32).reshape(2, 3)\nprint(a.shape, a.dtype)       # torch.Size([2, 3]) torch.float32\nprint((a @ a.T).shape)        # torch.Size([2, 2])\nprint(a.sum(dim=1))           # tensor([ 3., 12.])",
+          "lang": "python"
+        },
+        {
+          "title": "A complete training loop with DataLoader, eval mode and device moves",
+          "body": "A small network learns a noisy linear rule. The loop follows the fixed order zero_grad, forward, loss, backward, step; validation runs in eval mode under no_grad. Validation MSE should fall towards the noise variance of about 0.01. Written from the official API and not executed in the authoring environment, so exact printed numbers will vary by machine.",
+          "code": "import torch\nfrom torch import nn\nfrom torch.utils.data import DataLoader, TensorDataset\n\ntorch.manual_seed(0)\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n\nX = torch.randn(512, 3)\ntrue_w = torch.tensor([[2.0], [-1.0], [0.5]])\ny = X @ true_w + 0.3 + 0.1 * torch.randn(512, 1)\ntrain_dl = DataLoader(TensorDataset(X[:400], y[:400]), batch_size=32, shuffle=True)\nval_X, val_y = X[400:].to(device), y[400:].to(device)\n\n\nclass Regressor(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.net = nn.Sequential(nn.Linear(3, 16), nn.ReLU(), nn.Linear(16, 1))\n\n    def forward(self, x):\n        return self.net(x)\n\n\nmodel = Regressor().to(device)\nloss_fn = nn.MSELoss()\nopt = torch.optim.Adam(model.parameters(), lr=1e-2)\n\nfor epoch in range(30):\n    model.train()\n    for xb, yb in train_dl:\n        xb, yb = xb.to(device), yb.to(device)\n        opt.zero_grad()\n        loss = loss_fn(model(xb), yb)\n        loss.backward()\n        opt.step()\n    model.eval()\n    with torch.no_grad():\n        val_loss = loss_fn(model(val_X), val_y).item()\n    if (epoch + 1) % 10 == 0:\n        print(f\"epoch {epoch + 1}: val MSE {val_loss:.4f}\")\n\ntorch.save(model.state_dict(), \"regressor.pt\")",
+          "lang": "python"
+        },
+        {
+          "title": "Sanity check: overfit one tiny batch",
+          "body": "Eight random examples with random labels can be memorised by a 64-unit network. If loss does not approach zero and accuracy does not reach 1.0, look for a bug before training on real data: softmax applied before CrossEntropyLoss, labels of the wrong dtype or shape, a missing zero_grad, or an optimiser built over the wrong parameters. Written from the official API; not executed in the authoring environment.",
+          "code": "import torch\nfrom torch import nn\n\ntorch.manual_seed(1)\nxb = torch.randn(8, 10)\nyb = torch.randint(0, 3, (8,))          # class indices, dtype int64\n\nmodel = nn.Sequential(nn.Linear(10, 64), nn.ReLU(), nn.Linear(64, 3))\nloss_fn = nn.CrossEntropyLoss()          # expects raw logits\nopt = torch.optim.Adam(model.parameters(), lr=1e-2)\n\nfor step in range(300):\n    opt.zero_grad()\n    loss = loss_fn(model(xb), yb)\n    loss.backward()\n    opt.step()\n\nwith torch.no_grad():\n    acc = (model(xb).argmax(dim=1) == yb).float().mean().item()\nprint(f\"loss {loss.item():.4f}, train accuracy {acc:.2f}\")  # loss near 0, 1.00",
+          "lang": "python"
+        }
+      ],
+      "interview": [
+        {
+          "q": "Why do we call optimizer.zero_grad() every iteration?",
+          "a": "PyTorch accumulates gradients into .grad on every backward call instead of overwriting them. Without clearing, each step would use the sum of all previous gradients and training would diverge or behave erratically. Accumulation is intentional so you can sum gradients over several micro-batches before one step when memory is limited."
+        },
+        {
+          "q": "What is the difference between model.eval() and torch.no_grad()?",
+          "a": "model.eval() switches layers such as dropout and batch normalisation to inference behaviour: dropout stops dropping units and batch norm uses running statistics. torch.no_grad() stops autograd from recording operations, saving memory and time. They are independent, so validation and inference normally use both."
+        },
+        {
+          "q": "What inputs does nn.CrossEntropyLoss expect?",
+          "a": "Raw, unnormalised logits of shape (N, C) and integer class indices of shape (N,) with dtype long, or class probabilities of the same shape as the logits. It applies log-softmax internally, so adding a softmax layer before it squashes gradients and slows or breaks learning."
+        },
+        {
+          "q": "How would you debug a model whose training loss does not decrease?",
+          "a": "First try to overfit one small batch; if that fails the bug is in the code, not the data. Check shapes and label dtypes, that zero_grad, backward and step are called in order, that the optimiser holds model.parameters(), and the learning rate. Then inspect inputs (normalised? labels aligned?), gradients for NaN or zeros, and log loss per step."
+        },
+        {
+          "q": "How does a training loop differ between PyTorch and Keras?",
+          "a": "In PyTorch you write the loop yourself: batches from a DataLoader, forward, loss, backward, optimiser step, and explicit train and eval modes. Keras wraps this in compile and fit with callbacks, which is quicker for standard problems but hides the details. Both use the same concepts, and Keras 3 can even run on PyTorch."
+        },
+        {
+          "q": "How do you move training to a GPU?",
+          "a": "Pick a device with torch.cuda.is_available(), call model.to(device) once before creating the optimiser state, and move every batch with xb.to(device). All tensors in an operation must be on the same device. For speed, use pin_memory=True and num_workers in the DataLoader and consider mixed precision with torch.autocast."
+        }
+      ],
+      "pitfalls": [
+        "Forgetting optimizer.zero_grad(), so gradients from earlier batches keep adding up and updates become wrong.",
+        "Applying softmax before nn.CrossEntropyLoss, or passing one-hot float labels where class indices are expected.",
+        "Validating without model.eval(), so dropout stays active and batch norm updates its running statistics with validation data.",
+        "Moving the model to the GPU but not the batch (or the reverse), causing a device-mismatch RuntimeError.",
+        "Accumulating loss for logging with total += loss instead of loss.item(), which keeps every graph alive and steadily leaks memory."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "What does this print?\nimport torch\nx = torch.tensor(3.0, requires_grad=True)\ny = x * x\ny.backward()\nprint(x.grad)",
+          "options": [
+            "tensor(9.)",
+            "tensor(3.)",
+            "tensor(6.)",
+            "None"
+          ],
+          "answer": 2,
+          "why": "dy/dx = 2x = 6 at x = 3."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nimport torch\nx = torch.tensor(3.0, requires_grad=True)\nfor _ in range(2):\n    (x * x).backward()\nprint(x.grad)",
+          "options": [
+            "tensor(12.)",
+            "tensor(6.)",
+            "tensor(36.)",
+            "Raises RuntimeError"
+          ],
+          "answer": 0,
+          "why": "Each backward adds 6 into x.grad because gradients accumulate; nothing cleared them."
+        },
+        {
+          "type": "mcq",
+          "q": "How many learnable parameters does nn.Linear(10, 5) have?",
+          "options": [
+            "50",
+            "15",
+            "10",
+            "55"
+          ],
+          "answer": 3,
+          "why": "A 5 x 10 weight matrix (50) plus 5 biases."
+        },
+        {
+          "type": "mcq",
+          "q": "What happens here?\nimport torch\na = torch.zeros(4, 3)\nb = torch.zeros(4, 3)\nprint((a @ b).shape)",
+          "options": [
+            "Prints torch.Size([4, 3])",
+            "Raises RuntimeError: shapes cannot be multiplied",
+            "Prints torch.Size([4, 4])",
+            "Prints torch.Size([3, 3])"
+          ],
+          "answer": 1,
+          "why": "Matrix multiplication needs the inner sizes to match: (4, 3) @ (4, 3) has 3 != 4. a @ b.T would give (4, 4)."
+        },
+        {
+          "type": "mcq",
+          "q": "Which order is correct inside the training loop?",
+          "options": [
+            "zero_grad, forward, loss, backward, step",
+            "forward, step, loss, backward, zero_grad",
+            "backward, forward, zero_grad, step",
+            "step, zero_grad, forward, backward"
+          ],
+          "answer": 0,
+          "why": "Clear old gradients, compute the loss, fill new gradients, then update."
+        },
+        {
+          "type": "mcq",
+          "q": "What does model.eval() change?",
+          "options": [
+            "It disables gradient tracking",
+            "It freezes the weights permanently",
+            "It moves the model to the CPU",
+            "Dropout and batch normalisation switch to inference behaviour"
+          ],
+          "answer": 3,
+          "why": "Gradient tracking is controlled separately by torch.no_grad()."
+        },
+        {
+          "type": "mcq",
+          "q": "Your model's final layer is nn.Softmax and the loss is nn.CrossEntropyLoss. What is wrong?",
+          "options": [
+            "Nothing, this is standard",
+            "CrossEntropyLoss only works for regression",
+            "CrossEntropyLoss already applies log-softmax, so the extra softmax squashes gradients",
+            "Softmax must come after the loss"
+          ],
+          "answer": 2,
+          "why": "Feed raw logits to CrossEntropyLoss; use softmax only when you need probabilities at inference."
+        },
+        {
+          "type": "mcq",
+          "q": "A model cannot reach low loss even on one batch of 8 examples. What does this suggest?",
+          "options": [
+            "The dataset is too small",
+            "A bug in the model, loss, labels or optimiser wiring",
+            "You need more epochs on the full data",
+            "The GPU is too slow"
+          ],
+          "answer": 1,
+          "why": "A correct setup memorises a tiny batch easily; failure points to code problems."
+        },
+        {
+          "type": "short",
+          "q": "Why should validation run inside torch.no_grad()?",
+          "answer": "No gradients are needed, so skipping graph construction saves memory and time and avoids accidentally keeping graphs alive.",
+          "why": "Combine it with model.eval() for correct dropout and batch-norm behaviour."
+        },
+        {
+          "type": "short",
+          "q": "Write the two lines that pick a device and move a model to it.",
+          "answer": "device = 'cuda' if torch.cuda.is_available() else 'cpu'; model = model.to(device)",
+          "why": "Every batch must also be moved with xb.to(device)."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Training step order",
+          "back": "zero_grad -> forward -> loss -> backward -> step."
+        },
+        {
+          "front": "model.eval() vs no_grad",
+          "back": "eval: dropout and batch-norm inference mode. no_grad: no autograd graph. Use both for validation."
+        },
+        {
+          "front": "CrossEntropyLoss input",
+          "back": "Raw logits (N, C) and long class indices (N,); it applies log-softmax itself."
+        },
+        {
+          "front": "Overfit one batch",
+          "back": "A sanity check: a correct pipeline drives loss near zero on a tiny batch."
+        },
+        {
+          "front": "Saving a PyTorch model",
+          "back": "torch.save(model.state_dict(), path); rebuild the class and call load_state_dict to restore."
+        }
+      ],
+      "links": [
+        {
+          "label": "PyTorch: learn the basics",
+          "url": "https://pytorch.org/tutorials/beginner/basics/intro.html"
+        },
+        {
+          "label": "PyTorch autograd mechanics",
+          "url": "https://pytorch.org/docs/stable/notes/autograd.html"
+        }
+      ]
+    },
+    {
+      "id": "scraping-and-apis",
+      "title": "Collecting data: APIs and web scraping",
+      "section": "Data engineering & serving",
+      "level": "intermediate",
+      "simple": "Much useful data comes from the web, either from APIs that return clean JSON or from web pages that you parse. The requests library sends HTTP requests, and BeautifulSoup pulls text out of HTML. Responsible collection means using timeouts, handling errors, respecting rate limits, robots.txt and a site's terms, and preferring an official API when one exists.",
+      "deep": [
+        "requests.get(url, params={...}, headers={...}, timeout=10) sends a GET request; params are URL-encoded for you, headers carry an identifying User-Agent, an Accept type or an Authorization token, and timeout (seconds, or a (connect, read) tuple) prevents a request from hanging forever, since requests has no default timeout. The Response has status_code, headers, text and json(). Call response.raise_for_status() to turn 4xx and 5xx codes into an HTTPError instead of silently parsing an error page. Use a requests.Session to reuse connections and default headers across many calls, and keep tokens in environment variables, never in code or notebooks you share.",
+        "Status codes guide what to do. 200 means success, 201 created, 204 success with no body. 301 and 302 are redirects, which requests follows by default. 400 is a bad request (fix your parameters), 401 and 403 are authentication or permission problems, 404 not found and 429 too many requests (slow down, and read the Retry-After header). 500, 502, 503 and 504 are server-side and often temporary, so they are worth retrying; 4xx errors other than 429 usually are not, because repeating the same request gives the same answer.",
+        "APIs return large results in pages. Page-number pagination passes page=1, 2, ... until an empty page; offset/limit pagination passes offset and limit; cursor pagination returns a next token or a next URL (often in a Link header or a 'next' field) that you follow until it is absent, which is stable even when data changes between calls. Rate limits cap requests per minute; respect them with a pause between calls and by honouring 429 responses. Retries should use exponential backoff with jitter, waiting roughly base x 2^attempt plus a little randomness, so many clients do not hammer a recovering server in sync. urllib3's Retry mounted on a Session through HTTPAdapter implements this declaratively.",
+        "When there is no API, BeautifulSoup parses HTML into a tree. BeautifulSoup(html, 'html.parser') builds the tree; find and find_all match tags by name and attributes, while select and select_one take CSS selectors such as 'ul#jobs li.job a'. get_text(strip=True) extracts text and tag['href'] or tag.get('href') reads attributes; urllib.parse.urljoin turns relative links into absolute ones. Many modern sites render content with JavaScript, so the HTML you download may be empty; often the page itself loads a JSON endpoint you can call directly. Browser automation tools such as Playwright are a heavier last resort.",
+        "Ethics and law matter as much as code. Read the site's terms of service, which may forbid automated collection, and check robots.txt, which states which paths crawlers may visit; Python's urllib.robotparser can check a URL for your user agent. Identify yourself with a descriptive User-Agent, keep request rates low, cache responses so you never download the same page twice, and collect only what you need. Do not scrape behind logins, bypass CAPTCHAs or paywalls, or collect personal data; in India the Digital Personal Data Protection Act 2023 applies to personal data, and similar laws exist elsewhere. When an official API or a public dataset exists, use it.",
+        "Production collection code is boring on purpose: a Session with timeouts and retries, logging of every failed URL, idempotent writes (upsert by a stable ID so reruns do not duplicate rows), raw responses stored before parsing so parsers can be fixed and rerun, and schema checks on the parsed output. Interviewers like candidates who mention these, because a scraper that silently returns half the data is worse than one that fails loudly."
+      ],
+      "diagram": "  client                                    server\n  GET /jobs?page=1  (timeout=10, UA)  -->\n                                      <--  200 + JSON + next=2\n  GET /jobs?page=2                    -->\n                                      <--  429 Retry-After: 2\n  wait 2 s (backoff: 1, 2, 4 ... + jitter)\n  GET /jobs?page=2                    -->\n                                      <--  200 + JSON, no next\n  done -> store raw -> parse -> validate -> upsert by id",
+      "examples": [
+        {
+          "title": "Parsing HTML with BeautifulSoup and CSS selectors",
+          "body": "The HTML is inline so the example runs offline. select finds every job item, select_one reads the location, attributes come from tag['href'], and urljoin builds absolute links. Checking the class list shows which posting is closed.",
+          "code": "from urllib.parse import urljoin\nfrom bs4 import BeautifulSoup\n\nhtml = \"\"\"<html><body>\n<h1>Openings</h1>\n<ul id=\"jobs\">\n  <li class=\"job\"><a href=\"/jobs/101\">Data Analyst Intern</a> <span class=\"loc\">Pune</span></li>\n  <li class=\"job\"><a href=\"/jobs/102\">ML Engineer</a> <span class=\"loc\">Bengaluru</span></li>\n  <li class=\"job closed\"><a href=\"/jobs/103\">SDE I</a> <span class=\"loc\">Hyderabad</span></li>\n</ul>\n</body></html>\"\"\"\n\nsoup = BeautifulSoup(html, \"html.parser\")\nprint(soup.h1.get_text())\nbase = \"https://careers.example.com\"\nfor li in soup.select(\"ul#jobs li.job\"):\n    a = li.select_one(\"a\")\n    print(a.get_text(strip=True), \"|\", urljoin(base, a[\"href\"]), \"|\",\n          li.select_one(\".loc\").get_text(), \"| open\" if \"closed\" not in li[\"class\"] else \"| closed\")",
+          "lang": "python"
+        },
+        {
+          "title": "requests done properly: params, headers, timeouts, retries and status codes",
+          "body": "A Session carries a User-Agent and a Retry policy that backs off on 429 and 5xx responses. Preparing a request shows how params are URL-encoded without sending anything, and raise_for_status turns an error status into an exception. The fetch function is what you would call against a real API; it is defined but not called here so the example runs offline.",
+          "code": "import requests\nfrom requests.adapters import HTTPAdapter\nfrom urllib3.util.retry import Retry\n\nsession = requests.Session()\nsession.headers.update({\"User-Agent\": \"campus-study-bot/0.1 (learning project)\",\n                        \"Accept\": \"application/json\"})\nretry = Retry(total=4, backoff_factor=0.5,\n              status_forcelist=[429, 500, 502, 503, 504],\n              allowed_methods=[\"GET\"], respect_retry_after_header=True)\nsession.mount(\"https://\", HTTPAdapter(max_retries=retry))\n\ndef fetch(url, **params):\n    r = session.get(url, params=params, timeout=(3.05, 10))\n    r.raise_for_status()           # 4xx/5xx -> requests.HTTPError\n    return r.json()\n\nreq = requests.Request(\"GET\", \"https://api.example.com/jobs\",\n                       params={\"q\": \"data science\", \"city\": \"Pune\", \"page\": 2})\nprint(session.prepare_request(req).url)\n\nbad = requests.Response()\nbad.status_code, bad.url, bad.reason = 404, \"https://api.example.com/jobs/999\", \"Not Found\"\ntry:\n    bad.raise_for_status()\nexcept requests.HTTPError as e:\n    print(\"HTTPError:\", e)",
+          "lang": "python"
+        },
+        {
+          "title": "Cursor pagination, rate limits, backoff and robots.txt",
+          "body": "A fake API returns pages with a next cursor and fails once with 429, so the loop is deterministic and offline. The client waits with exponential backoff plus jitter (shrunk here so the example is quick), follows the cursor until it disappears, and checks robots.txt rules before visiting paths.",
+          "code": "import random\nimport time\nfrom urllib.robotparser import RobotFileParser\n\nPAGES = {None: ([1, 2, 3], \"c2\"), \"c2\": ([4, 5, 6], \"c3\"), \"c3\": ([7], None)}\ncalls = {\"n\": 0}\n\ndef fake_api(cursor):\n    calls[\"n\"] += 1\n    if calls[\"n\"] == 2:\n        return 429, None                       # rate limited once\n    items, nxt = PAGES[cursor]\n    return 200, {\"items\": items, \"next\": nxt}\n\ndef get_with_backoff(cursor, max_tries=5, base=0.01):\n    for attempt in range(max_tries):\n        status, body = fake_api(cursor)\n        if status == 200:\n            return body\n        if status == 429 or status >= 500:\n            time.sleep(base * 2 ** attempt + random.uniform(0, base))\n            continue\n        raise RuntimeError(f\"giving up: {status}\")\n    raise RuntimeError(\"too many retries\")\n\nitems, cursor = [], None\nwhile True:\n    page = get_with_backoff(cursor)\n    items += page[\"items\"]\n    cursor = page[\"next\"]\n    if cursor is None:\n        break\n    time.sleep(0.01)                           # polite pause between pages\nprint(items, \"calls:\", calls[\"n\"])           # [1, 2, 3, 4, 5, 6, 7] calls: 4\n\nrp = RobotFileParser()\nrp.parse([\"User-agent: *\", \"Disallow: /private/\", \"Allow: /\"])\nprint(rp.can_fetch(\"campus-study-bot\", \"https://example.com/jobs\"))       # True\nprint(rp.can_fetch(\"campus-study-bot\", \"https://example.com/private/x\"))  # False",
+          "lang": "python"
+        }
+      ],
+      "interview": [
+        {
+          "q": "Why should every requests call have a timeout?",
+          "a": "requests waits indefinitely by default, so one unresponsive server can hang a script or exhaust a worker pool. A timeout, ideally separate connect and read values, turns that into an exception you can retry or log. It is one of the most common production bugs in data collection code."
+        },
+        {
+          "q": "Which HTTP errors would you retry, and how?",
+          "a": "Retry transient failures: 429 Too Many Requests (honouring Retry-After), 500, 502, 503, 504, and connection or read timeouts. Do not retry most 4xx errors such as 400, 401, 403 or 404, since repeating gives the same result. Use exponential backoff with jitter and a cap on attempts, for example urllib3 Retry mounted on a Session."
+        },
+        {
+          "q": "How do you handle pagination in an API?",
+          "a": "Follow the API's scheme: increment page or offset until an empty page, or follow the next cursor or Link header until it is absent. Cursor pagination is preferred because it stays consistent when records are added during the crawl. I store raw pages, deduplicate by ID and pause between calls to respect rate limits."
+        },
+        {
+          "q": "What are the ethical and legal checks before scraping a site?",
+          "a": "Check for an official API or dataset first; read the terms of service and robots.txt; avoid logins, paywalls and CAPTCHAs; keep request rates low with a clear User-Agent; avoid personal data and comply with data protection law such as India's DPDP Act; and cache to avoid repeated downloads. If in doubt, ask the site owner."
+        },
+        {
+          "q": "The HTML you downloaded has no job listings although the browser shows them. Why?",
+          "a": "The page probably renders listings with JavaScript after loading, so the initial HTML is a shell. Open the browser's network tab to find the JSON endpoint the page calls and use that directly, within the terms of use. If no endpoint is usable, a headless browser such as Playwright is the heavier fallback."
+        }
+      ],
+      "pitfalls": [
+        "Calling requests.get without a timeout, so a single stalled server hangs the whole job indefinitely.",
+        "Parsing response.json() without checking the status, so an HTML error page or a rate-limit message raises a confusing decode error or is stored as data.",
+        "Retrying immediately in a tight loop on 429 or 503, which makes the overload worse and can get your IP blocked; back off exponentially with jitter.",
+        "Ignoring robots.txt, terms of service or personal-data rules because the data is technically visible in a browser.",
+        "Hard-coding an API token in a notebook that is later pushed to GitHub; read it from an environment variable instead."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "What does this print?\nimport requests\nr = requests.Request('GET', 'https://api.example.com/s', params={'q': 'data science', 'page': 2}).prepare()\nprint(r.url)",
+          "options": [
+            "https://api.example.com/s?q=data+science&page=2",
+            "https://api.example.com/s",
+            "https://api.example.com/s?q=data science&page=2",
+            "Raises MissingSchema"
+          ],
+          "answer": 0,
+          "why": "requests URL-encodes params, turning the space into +, without sending anything."
+        },
+        {
+          "type": "mcq",
+          "q": "A server responds 429. What should a well-behaved client do?",
+          "options": [
+            "Retry immediately in a loop",
+            "Switch to a new IP address",
+            "Treat the data as empty and continue",
+            "Wait (respecting Retry-After) and retry with backoff"
+          ],
+          "answer": 3,
+          "why": "429 means slow down; honour the server's hint and back off."
+        },
+        {
+          "type": "mcq",
+          "q": "Which status code is usually NOT worth retrying?",
+          "options": [
+            "503",
+            "502",
+            "404",
+            "429"
+          ],
+          "answer": 2,
+          "why": "Not Found will not change on retry; the others are often transient."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nfrom bs4 import BeautifulSoup\ns = BeautifulSoup('<p class=\"a\">x</p><p>y</p><p class=\"a\">z</p>', 'html.parser')\nprint([p.text for p in s.select('p.a')])",
+          "options": [
+            "['x', 'y', 'z']",
+            "['x', 'z']",
+            "['x']",
+            "[]"
+          ],
+          "answer": 1,
+          "why": "The CSS selector p.a matches only paragraphs with class a."
+        },
+        {
+          "type": "mcq",
+          "q": "With exponential backoff base 1 second, roughly how long is the wait before the 4th retry (attempt index 3)?",
+          "options": [
+            "8 seconds plus jitter",
+            "3 seconds",
+            "4 seconds",
+            "1 second"
+          ],
+          "answer": 0,
+          "why": "base x 2^3 = 8 seconds, with a little random jitter added."
+        },
+        {
+          "type": "mcq",
+          "q": "What does requests do by default if you omit timeout?",
+          "options": [
+            "Times out after 30 seconds",
+            "Times out after 5 seconds",
+            "Retries three times",
+            "Waits indefinitely"
+          ],
+          "answer": 3,
+          "why": "requests has no default timeout; always pass one."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is cursor pagination preferred over page numbers for a feed that changes while you crawl?",
+          "options": [
+            "It uses fewer bytes",
+            "It is required by HTTP",
+            "Items inserted during the crawl do not shift pages, so you avoid skipping or duplicating records",
+            "It disables rate limits"
+          ],
+          "answer": 2,
+          "why": "Offsets move when new items arrive; a cursor marks a fixed position."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nfrom urllib.robotparser import RobotFileParser\nrp = RobotFileParser()\nrp.parse(['User-agent: *', 'Disallow: /admin/'])\nprint(rp.can_fetch('bot', 'https://site.com/admin/login'), rp.can_fetch('bot', 'https://site.com/jobs'))",
+          "options": [
+            "True True",
+            "False True",
+            "False False",
+            "True False"
+          ],
+          "answer": 1,
+          "why": "/admin/ is disallowed for every agent; other paths are allowed."
+        },
+        {
+          "type": "short",
+          "q": "Name four things a responsible scraper does besides parsing HTML.",
+          "answer": "Checks for an official API, respects robots.txt and terms of service, sets a timeout and descriptive User-Agent, rate-limits with backoff, caches responses, and avoids personal data.",
+          "why": "Any four of these show engineering care and legal awareness."
+        },
+        {
+          "type": "short",
+          "q": "Why call response.raise_for_status() before response.json()?",
+          "answer": "It converts 4xx and 5xx responses into an HTTPError, so an error page or rate-limit message is not parsed or stored as if it were valid data.",
+          "why": "Failing loudly makes errors visible and retryable."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "requests essentials",
+          "back": "params=, headers=, timeout=, raise_for_status(), json(); Session for reuse."
+        },
+        {
+          "front": "Retryable statuses",
+          "back": "429 (honour Retry-After), 500, 502, 503, 504 and timeouts; not 400, 401, 403, 404."
+        },
+        {
+          "front": "Exponential backoff",
+          "back": "Wait base x 2^attempt plus random jitter, with a maximum number of attempts."
+        },
+        {
+          "front": "BeautifulSoup selectors",
+          "back": "select('css') for many, select_one('css') for one; get_text(strip=True); tag['href']."
+        },
+        {
+          "front": "Scraping ethics",
+          "back": "API first, robots.txt, terms of service, low rate, clear User-Agent, no personal data, cache."
+        }
+      ],
+      "links": [
+        {
+          "label": "Requests: quickstart",
+          "url": "https://requests.readthedocs.io/en/latest/user/quickstart/"
+        },
+        {
+          "label": "Beautiful Soup documentation",
+          "url": "https://www.crummy.com/software/BeautifulSoup/bs4/doc/"
+        },
+        {
+          "label": "Python urllib.robotparser",
+          "url": "https://docs.python.org/3/library/urllib.robotparser.html"
+        }
+      ]
+    },
+    {
+      "id": "model-serving-fastapi",
+      "title": "Serving a model with FastAPI",
+      "section": "Data engineering & serving",
+      "level": "advanced",
+      "simple": "A trained model is only useful when other programs can ask it for predictions. FastAPI turns a Python function into a web endpoint: a client sends JSON, pydantic checks the input, the model predicts and the API returns JSON. You load the model once when the server starts, validate every request, and package everything in a Docker image so it runs the same everywhere.",
+      "deep": [
+        "FastAPI builds on type hints. A class that inherits from pydantic's BaseModel declares the request body, for example cgpa: float = Field(ge=0, le=10) and branch: Literal['CSE', 'DS', 'ECE']; an endpoint function decorated with @app.post('/predict') that takes this model as a parameter automatically parses the JSON, validates it and returns a 422 response with a precise error list when the input is wrong. response_model declares and filters the output. The same type hints generate interactive OpenAPI documentation at /docs, which is a convenient way to test an endpoint and to hand a contract to a frontend team.",
+        "Load the model once, not per request. Reading a joblib or PyTorch file can take hundreds of milliseconds and lots of memory, so loading inside the endpoint multiplies latency and can exhaust memory under load. FastAPI's lifespan context manager runs code at startup and shutdown: load the pipeline into a module-level dict or app.state before yield and release it after. Add a /health endpoint that reports whether the model is loaded, which load balancers and Kubernetes probes use. Store the model version and return it in responses so predictions can be traced.",
+        "Validation is a security and quality feature. Constrain ranges and categories, cap list lengths for batch endpoints, reject unknown fields with model_config = ConfigDict(extra='forbid') where appropriate, and convert the validated object to the exact DataFrame columns the pipeline was trained on, in the same order. This is where training-serving skew is prevented: the deployed artefact should be the same fitted Pipeline that was evaluated, so preprocessing is identical. Log inputs and outputs (without personal data) so drift can be monitored later.",
+        "Flask is the older, minimal framework: routes are functions returning dicts or responses, and you parse request.get_json() and validate by hand or with a library. It runs on WSGI and is synchronous. FastAPI runs on ASGI, supports async def endpoints for I/O-bound work, validates with pydantic and generates docs automatically, which is why it is now popular for ML APIs. In FastAPI, a plain def endpoint runs in a thread pool, which is appropriate for CPU-bound model.predict calls; an async def endpoint should only await I/O, because CPU-heavy work inside it blocks the event loop. Serve FastAPI with uvicorn, for example uvicorn app:app --host 0.0.0.0 --port 8000, adding --workers or a process manager to use several CPU cores.",
+        "Docker packages the code, the Python version, the pinned dependencies and the model file into an image: a Dockerfile starts FROM python:3.11-slim, copies requirements.txt and runs pip install, copies the app and model, and ends with CMD [\"uvicorn\", \"app:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]. docker build -t placement-api . and docker run -p 8000:8000 placement-api then behave the same on a laptop, a CI runner or a cloud service such as Cloud Run, ECS or a Kubernetes cluster. Copy requirements before the source code so the dependency layer is cached between builds.",
+        "Latency is the time per request; throughput is requests per second. Most per-row overhead in scikit-learn and PyTorch is fixed cost per call, so predicting 1000 rows in one vectorised call is far faster than 1000 single-row calls. Offer a batch endpoint for offline clients, and for high-traffic real-time services use dynamic micro-batching that groups requests arriving within a few milliseconds. Measure p50, p95 and p99 latency rather than the average, keep the model in memory, warm it up at startup, and for deep models consider ONNX export, quantisation or a GPU server. If predictions do not need to be real time, a scheduled batch job that writes scores to a table is simpler and cheaper than any API."
+      ],
+      "diagram": "  client JSON --> POST /predict\n                    |\n                    v\n         pydantic: Applicant(cgpa 0-10, branch in {..})\n           | invalid -> 422 with field errors\n           v valid\n         DataFrame([fields]) --> pipeline.predict_proba\n           (pipeline loaded ONCE at startup via lifespan)\n                    |\n                    v\n         {\"placed_probability\": 0.73, \"model_version\": \"..\"}\n\n  Dockerfile -> image -> uvicorn app:app --port 8000",
+      "examples": [
+        {
+          "title": "A FastAPI prediction service with validation and startup loading",
+          "body": "The model is loaded once in the lifespan handler; requests are validated by pydantic before the model sees them; a batch endpoint caps request size. Save this as app.py next to placement_model.joblib, a fitted pipeline trained on cgpa, problems and branch columns (the ColumnTransformer pipeline from the sklearn-pipelines topic saved with joblib.dump), and run uvicorn app:app --reload, then open /docs. FastAPI was not installed in the authoring environment, so this example was written from the official API and not executed there; the pydantic validation was checked separately.",
+          "code": "from contextlib import asynccontextmanager\nfrom typing import Literal\n\nimport joblib\nimport pandas as pd\nfrom fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel, Field\n\nMODEL_VERSION = \"2024-07-01\"\nml = {}\n\n\nclass Applicant(BaseModel):\n    cgpa: float = Field(ge=0, le=10)\n    problems: int = Field(ge=0, le=5000)\n    branch: Literal[\"CSE\", \"DS\", \"ECE\"]\n\n\nclass Prediction(BaseModel):\n    placed_probability: float\n    model_version: str\n\n\n@asynccontextmanager\nasync def lifespan(app: FastAPI):\n    ml[\"model\"] = joblib.load(\"placement_model.joblib\")  # once, at startup\n    yield\n    ml.clear()\n\n\napp = FastAPI(title=\"Placement model\", lifespan=lifespan)\n\n\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ok\", \"model_loaded\": \"model\" in ml}\n\n\ndef score(rows: list[Applicant]) -> list[Prediction]:\n    X = pd.DataFrame([r.model_dump() for r in rows])  # training column names\n    probs = ml[\"model\"].predict_proba(X)[:, 1]\n    return [Prediction(placed_probability=round(float(p), 4),\n                       model_version=MODEL_VERSION) for p in probs]\n\n\n@app.post(\"/predict\", response_model=Prediction)\ndef predict(applicant: Applicant):\n    return score([applicant])[0]\n\n\n@app.post(\"/predict-batch\", response_model=list[Prediction])\ndef predict_batch(applicants: list[Applicant]):\n    if not 1 <= len(applicants) <= 256:\n        raise HTTPException(status_code=413, detail=\"send 1 to 256 rows\")\n    return score(applicants)\n\n# Run:  uvicorn app:app --host 0.0.0.0 --port 8000\n# Call: curl -X POST localhost:8000/predict -H \"Content-Type: application/json\"\n#         -d '{\"cgpa\": 8.4, \"problems\": 220, \"branch\": \"DS\"}'",
+          "lang": "python"
+        },
+        {
+          "title": "The same idea in Flask, tested without a server",
+          "body": "Flask leaves validation to you, so pydantic is used explicitly and errors are turned into a 422 response by hand. Flask's test client calls the route in-process, which is also how you would unit test an API. A tiny pipeline is trained inline so the example is self-contained.",
+          "code": "from typing import Literal\n\nimport pandas as pd\nfrom flask import Flask, jsonify, request\nfrom pydantic import BaseModel, Field, ValidationError\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\n\nclass Applicant(BaseModel):\n    cgpa: float = Field(ge=0, le=10)\n    problems: int = Field(ge=0, le=5000)\n\n\ntrain = pd.DataFrame({\"cgpa\": [6.1, 6.8, 7.2, 8.0, 8.6, 9.1],\n                      \"problems\": [20, 60, 90, 180, 250, 320]})\nmodel = make_pipeline(StandardScaler(), LogisticRegression()).fit(train, [0, 0, 0, 1, 1, 1])\n\napp = Flask(__name__)\n\n\n@app.post(\"/predict\")\ndef predict():\n    try:\n        a = Applicant.model_validate(request.get_json())\n    except ValidationError as e:\n        return jsonify(errors=[err[\"loc\"][0] for err in e.errors()]), 422\n    p = model.predict_proba(pd.DataFrame([a.model_dump()]))[0, 1]\n    return jsonify(placed_probability=round(float(p), 3))\n\n\nclient = app.test_client()\nok = client.post(\"/predict\", json={\"cgpa\": 8.8, \"problems\": 260})\nbad = client.post(\"/predict\", json={\"cgpa\": 11, \"problems\": -5})\nprint(ok.status_code, ok.get_json()[\"placed_probability\"] > 0.5)  # 200 True\nprint(bad.status_code, bad.get_json())  # 422 {'errors': ['cgpa', 'problems']}",
+          "lang": "python"
+        },
+        {
+          "title": "Why batching matters for latency",
+          "body": "Scoring 2000 rows one call at a time pays the fixed per-call overhead 2000 times; one vectorised call pays it once. The predictions are identical, only the cost differs. This is the reason to offer a batch endpoint and to micro-batch under heavy traffic.",
+          "code": "import time\nimport numpy as np\nfrom sklearn.ensemble import RandomForestClassifier\n\nrng = np.random.default_rng(0)\nX = rng.normal(size=(3000, 8))\ny = (X[:, 0] + X[:, 1] > 0).astype(int)\nmodel = RandomForestClassifier(n_estimators=50, random_state=0).fit(X[:1000], y[:1000])\nrows = X[1000:]\n\nt0 = time.perf_counter()\none_by_one = [model.predict_proba(r.reshape(1, -1))[0, 1] for r in rows]\nt1 = time.perf_counter()\nbatched = model.predict_proba(rows)[:, 1]\nt2 = time.perf_counter()\n\nprint(np.allclose(one_by_one, batched))                     # True\nprint(f\"per-row calls: {t1 - t0:.2f}s, one batch: {t2 - t1:.3f}s\")\nprint(f\"batching is about {(t1 - t0) / (t2 - t1):.0f}x faster\")",
+          "lang": "python"
+        }
+      ],
+      "interview": [
+        {
+          "q": "Why load the model at startup instead of inside the endpoint?",
+          "a": "Deserialising a model is slow and memory-hungry, so doing it per request adds large latency and can run the server out of memory under concurrency. Loading once in FastAPI's lifespan handler keeps one copy in memory shared by all requests. A health endpoint can then report readiness only after the model has loaded."
+        },
+        {
+          "q": "What does pydantic give you in a FastAPI endpoint?",
+          "a": "Declarative request and response schemas: types, ranges, allowed values and required fields. FastAPI parses JSON into the model, coerces compatible types, returns a 422 with field-level errors on invalid input, and documents the schema in OpenAPI at /docs. It stops bad inputs before they reach the model."
+        },
+        {
+          "q": "FastAPI vs Flask for serving a model?",
+          "a": "Flask is minimal and synchronous on WSGI, with manual validation and no built-in schema docs. FastAPI is ASGI-based, supports async endpoints, validates with type hints and pydantic and generates OpenAPI docs, which reduces boilerplate and errors. For CPU-bound prediction both work; in FastAPI use a plain def endpoint so the work runs in the thread pool rather than blocking the event loop."
+        },
+        {
+          "q": "How do you prevent training-serving skew in an API?",
+          "a": "Ship the exact fitted pipeline that was evaluated, including preprocessing, rather than reimplementing transformations in the API. Build the input DataFrame with the same column names and types used in training, pin library versions in the Docker image, and log inputs and predictions to compare live distributions with training data."
+        },
+        {
+          "q": "Your API's p99 latency is too high. What would you look at?",
+          "a": "Whether the model is loaded per request, per-row prediction instead of batching, CPU-heavy work inside async endpoints blocking the event loop, too few workers for the CPU count, cold starts, and model size. Fixes include micro-batching, more uvicorn workers or replicas, a smaller or quantised model, caching repeated inputs and profiling the preprocessing."
+        },
+        {
+          "q": "What does Docker add to a model service?",
+          "a": "A reproducible image containing the OS libraries, Python version, pinned packages, code and model, so the service runs identically on a laptop, in CI and in the cloud. It also makes scaling and rollback simple because each version is a tagged, immutable image."
+        }
+      ],
+      "pitfalls": [
+        "Calling joblib.load inside the request handler, which multiplies latency and memory use under concurrent traffic.",
+        "Doing CPU-heavy model.predict inside an async def endpoint, which blocks the event loop and stalls every other request.",
+        "Building the input DataFrame with columns in a different order or with different names than in training, silently producing wrong predictions.",
+        "Accepting unbounded batch sizes or unvalidated values, letting one request exhaust memory or push nonsense into the model.",
+        "Measuring only average latency; tail latency (p95, p99) is what users and service-level objectives feel."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "What HTTP status does FastAPI return automatically when the request body fails pydantic validation?",
+          "options": [
+            "400",
+            "500",
+            "404",
+            "422"
+          ],
+          "answer": 3,
+          "why": "422 Unprocessable Entity with a list of field errors."
+        },
+        {
+          "type": "mcq",
+          "q": "What happens here?\nfrom pydantic import BaseModel, Field\nclass A(BaseModel):\n    cgpa: float = Field(ge=0, le=10)\nA(cgpa=11)",
+          "options": [
+            "Raises ValidationError",
+            "Returns A(cgpa=10.0)",
+            "Returns A(cgpa=11.0)",
+            "Raises TypeError"
+          ],
+          "answer": 0,
+          "why": "le=10 rejects 11; pydantic raises ValidationError, which FastAPI would turn into a 422."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nfrom pydantic import BaseModel\nclass A(BaseModel):\n    cgpa: float\nprint(A(cgpa='8.5').cgpa + 1)",
+          "options": [
+            "Raises ValidationError",
+            "8.51",
+            "9.5",
+            "'8.51'"
+          ],
+          "answer": 2,
+          "why": "In the default lax mode pydantic coerces the numeric string '8.5' to the float 8.5."
+        },
+        {
+          "type": "mcq",
+          "q": "Where should a FastAPI app load a 300 MB model?",
+          "options": [
+            "Inside every request handler",
+            "In the lifespan startup handler, once",
+            "In the client",
+            "In a background thread per request"
+          ],
+          "answer": 1,
+          "why": "One load at startup, shared by all requests."
+        },
+        {
+          "type": "mcq",
+          "q": "A CPU-bound predict call is placed in an async def endpoint. What is the risk?",
+          "options": [
+            "Pydantic stops validating",
+            "It cannot return JSON",
+            "It blocks the event loop, stalling other requests",
+            "Docker refuses to run it"
+          ],
+          "answer": 2,
+          "why": "Use a plain def endpoint (thread pool) or run the work in an executor."
+        },
+        {
+          "type": "mcq",
+          "q": "Which command serves app = FastAPI() defined in main.py on port 8000 for all interfaces?",
+          "options": [
+            "uvicorn main:app --host 0.0.0.0 --port 8000",
+            "python -m flask run main",
+            "fastapi main.py 8000",
+            "gunicorn app.main"
+          ],
+          "answer": 0,
+          "why": "uvicorn takes module:variable, plus host and port."
+        },
+        {
+          "type": "mcq",
+          "q": "Why copy requirements.txt and pip install before copying the source code in a Dockerfile?",
+          "options": [
+            "It makes the image smaller",
+            "Docker requires that order",
+            "It disables caching",
+            "The dependency layer is cached and not rebuilt when only code changes"
+          ],
+          "answer": 3,
+          "why": "Layers are cached; code changes then rebuild only the final layers."
+        },
+        {
+          "type": "mcq",
+          "q": "Scoring 10,000 rows takes 40 s one row per call and 0.3 s in one call. Best explanation?",
+          "options": [
+            "The model is retrained on each call",
+            "Fixed per-call overhead dominates, and vectorised batch prediction pays it once",
+            "Batching changes the predictions",
+            "Python lists are faster than arrays"
+          ],
+          "answer": 1,
+          "why": "Validation, conversion and dispatch overheads repeat per call; batching amortises them."
+        },
+        {
+          "type": "short",
+          "q": "List three checks you would add to a /predict endpoint's input model.",
+          "answer": "Numeric range limits (for example cgpa between 0 and 10), allowed category values (Literal), required fields with correct types, a cap on batch size, and forbidding unknown fields.",
+          "why": "Validation keeps garbage out of the model and returns clear errors to clients."
+        },
+        {
+          "type": "short",
+          "q": "Why should the API return a model_version with each prediction?",
+          "answer": "So every prediction can be traced to the exact model artefact, which is needed for debugging, monitoring drift, A/B tests and rollbacks.",
+          "why": "Logs that tie inputs, outputs and versions make production issues diagnosable."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "FastAPI request validation",
+          "back": "Declare a pydantic BaseModel parameter; invalid JSON gets an automatic 422 with field errors."
+        },
+        {
+          "front": "lifespan",
+          "back": "Async context manager that runs startup code before yield (load model) and shutdown code after."
+        },
+        {
+          "front": "def vs async def endpoint",
+          "back": "def runs in a thread pool (fine for CPU-bound predict); async def must only await I/O."
+        },
+        {
+          "front": "uvicorn command",
+          "back": "uvicorn module:app --host 0.0.0.0 --port 8000 (--workers N for more processes)."
+        },
+        {
+          "front": "Latency vs throughput",
+          "back": "Latency: time per request (watch p95/p99). Throughput: requests per second; batching raises it."
+        }
+      ],
+      "links": [
+        {
+          "label": "FastAPI tutorial: request body",
+          "url": "https://fastapi.tiangolo.com/tutorial/body/"
+        },
+        {
+          "label": "FastAPI lifespan events",
+          "url": "https://fastapi.tiangolo.com/advanced/events/"
+        },
+        {
+          "label": "FastAPI in containers (Docker)",
+          "url": "https://fastapi.tiangolo.com/deployment/docker/"
+        }
+      ]
+    }
+  ]
+}

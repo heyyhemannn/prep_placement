@@ -16,7 +16,10 @@
       "goal": "Read any C snippet and predict its output: types, conversions, arrays and strings.",
       "topics": [
         "c-basics",
-        "c-arrays-strings"
+        "c-arrays-strings",
+        "c-operators-io",
+        "c-control-flow",
+        "c-functions-recursion"
       ]
     },
     {
@@ -36,7 +39,9 @@
         "c-storage-classes",
         "c-preprocessor",
         "c-undefined-behaviour",
-        "c-file-io"
+        "c-file-io",
+        "c-bitwise",
+        "c-data-structures"
       ]
     },
     {
@@ -501,6 +506,654 @@
         {
           "label": "Further practice on C programming",
           "url": "https://www.geeksforgeeks.org/c-programming-language/"
+        }
+      ]
+    },
+    {
+      "id": "c-operators-io",
+      "title": "Operators, conversions & formatted I/O",
+      "section": "C basics",
+      "level": "beginner",
+      "simple": "Operators combine values: arithmetic (+ - * / %), comparison, logical (&& || !), bitwise and assignment. Precedence decides which operator binds first and associativity decides the order among equals, exactly like BODMAS but with more levels. printf prints values using format specifiers such as %d and %f, and scanf reads values into variables, which is why it needs their addresses (&x).",
+      "deep": [
+        "Precedence and associativity decide how an expression is grouped, not when its parts are evaluated. `a + b * c` groups as a + (b * c), and `a = b = 5` groups right to left as a = (b = 5). Unary operators and assignment are right-associative; almost everything else is left-associative. The common surprises are that comparison binds tighter than the bitwise operators, so `x & 1 == 0` means x & (1 == 0), and that `*p++` means *(p++). When in doubt, add parentheses: they cost nothing and remove the question.",
+        "The order in which operands are evaluated is mostly unspecified. Only &&, ||, the comma operator and ?: promise left-to-right evaluation with a sequence point after the first operand, which is why `p != NULL && p->x > 0` is safe. Modifying the same variable twice, or modifying it and also reading it for another purpose, without a sequence point between is undefined behaviour: `i = i++`, `i++ + i++`, `a[i] = i++` and `printf(\"%d %d\", i, i++)` have no correct output. A well-formed question will never ask you for their output; the right answer is \"undefined\". By contrast `j = i++` and `x = ++i + 5` are perfectly defined: post-increment yields the old value, pre-increment the new one.",
+        "Integer division truncates toward zero (since C99), so -7 / 2 is -3, and the remainder takes the sign of the dividend so that (a / b) * b + a % b == a always holds: -7 % 2 is -1 and 7 % -2 is 1. Division or modulo by zero is undefined. If either operand is floating point, / performs real division, which is why `5 / 2` is 2 but `5 / 2.0` is 2.5 and `(double)5 / 2` is also 2.5, while `(double)(5 / 2)` is 2.0 because the cast happens after the integer division.",
+        "Before arithmetic, char and short are promoted to int (integer promotion), and then the usual arithmetic conversions bring both operands to a common type. If one operand is unsigned int and the other is int, the int is converted to unsigned. That is the classic trap: `-1 < 1u` is false because -1 becomes UINT_MAX. The same happens when comparing an int with sizeof or strlen results (size_t). gcc and clang flag this with -Wsign-compare, which -Wall -Wextra enables. An explicit cast such as (int) or (double) converts a single value; converting an out-of-range value to a signed type is implementation-defined, and converting a too-large double to int is undefined.",
+        "printf matches each specifier to the next argument, and the types must agree: %d int, %u unsigned, %ld long, %lld long long, %zu size_t, %f double (float arguments are promoted to double, so %f serves both), %e scientific, %c a character, %s a string, %x and %o hex and octal, %p a void pointer and %% a literal percent sign. A width pads (%5d), a precision limits decimals (%.2f) or characters (%.3s), and - left-aligns. printf returns the number of characters it wrote. scanf is stricter: %f reads a float and %lf reads a double, every non-string argument needs & because scanf must write into the variable, and scanf returns how many items it converted (or EOF), which is the only reliable way to detect bad input.",
+        "Escape sequences put special characters into literals: \\n newline, \\t tab, \\\\ backslash, \\' and \\\" quotes, \\0 the null character, and \\x41 or \\101 for a character by code. The qualifier const makes an object read-only through that name, so assigning to it is a compile error. volatile tells the compiler the value can change outside the program's control (a hardware register, a variable changed by a signal handler), so every read must really go to memory and cannot be optimised away. A variable can be both: `const volatile int *status` is a register the program reads but must never write."
+      ],
+      "diagram": " Lvl Operators                              Assoc\n  1  ()  []  ->  .  x++  x--                 left->right\n  2  ++x --x  +x -x  !  ~  (type)  *p  &x\n     sizeof                                 right->left\n  3  *  /  %                                left->right\n  4  +  -                                   left->right\n  5  <<  >>                                 left->right\n  6  <  <=  >  >=                           left->right\n  7  ==  !=                                 left->right\n  8  &          9  ^          10  |         left->right\n 11  &&         12  ||                      left->right\n 13  ?:                                     right->left\n 14  =  +=  -=  *=  /=  %=  &=  ^=  |=  <<=  >>=  right->left\n 15  ,  (comma)                             left->right\n\n Trap: x & 1 == 0   is   x & (1 == 0)   because == beats &",
+      "examples": [
+        {
+          "title": "Division, modulo and casts",
+          "body": "Truncation is toward zero and the remainder follows the dividend. The position of the cast decides whether the division is integer or floating point. Output: \"-3 -1 3 1\", then \"2 2.50 2.00\".",
+          "code": "#include <stdio.h>\n\nint main(void) {\n    int a = -7, b = 2;\n    printf(\"%d %d %d %d\\n\", a / b, a % b, 7 / 2, 7 % -2);\n\n    int total = 5, parts = 2;\n    double good = (double)total / parts;   /* cast first: 2.5 */\n    double late = (double)(total / parts); /* divide first: 2.0 */\n    printf(\"%d %.2f %.2f\\n\", total / parts, good, late);\n    return 0;\n}",
+          "lang": "c"
+        },
+        {
+          "title": "The signed/unsigned comparison trap",
+          "body": "Comparing -1 with an unsigned value converts -1 to the largest unsigned number. Compilers warn about this with -Wsign-compare; the fix is to make both sides the same signedness. Assuming 32-bit int, the program prints \"4294967295\", \"-1 < 1u is false\" and \"fixed: -1 < 1 is true\".",
+          "code": "#include <stdio.h>\n\nint main(void) {\n    int neg = -1;\n    unsigned int one = 1;\n    printf(\"%u\\n\", (unsigned int)neg);\n    if ((unsigned int)neg < one)      /* what neg < one really does */\n        printf(\"-1 < 1u is true\\n\");\n    else\n        printf(\"-1 < 1u is false\\n\");\n    if (neg < (int)one)               /* compare as signed values */\n        printf(\"fixed: -1 < 1 is true\\n\");\n    return 0;\n}",
+          "lang": "c"
+        },
+        {
+          "title": "Format specifiers and checking scanf",
+          "body": "scanf returns how many values it converted, so the loop stops cleanly at the first word that is not a number or at end of input. With input \"12 7 30 x\" it prints one row per number (right-aligned, left-aligned, zero-padded, hex and octal), for example \"|   12|12   |00012|c|14|\", then \"count=3 avg=16.33\" and \"100% done\".",
+          "code": "#include <stdio.h>\n\nint main(void) {\n    int value, count = 0;\n    long long sum = 0;\n    while (scanf(\"%d\", &value) == 1) {\n        printf(\"|%5d|%-5d|%05d|%x|%o|\\n\", value, value, value, value, value);\n        sum += value;\n        count++;\n    }\n    if (count > 0)\n        printf(\"count=%d avg=%.2f\\n\", count, (double)sum / count);\n    printf(\"100%% done\\n\");\n    return 0;\n}",
+          "lang": "c"
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is the difference between precedence and order of evaluation?",
+          "a": "Precedence and associativity decide how operands are grouped with operators, so a + b * c means a + (b * c). Order of evaluation decides which operand is computed first at run time, and in C it is unspecified for most operators: in f() + g() either call may run first. Only &&, ||, ?: and the comma operator guarantee left-to-right evaluation."
+        },
+        {
+          "q": "Why is `i = i++;` wrong, and what should a candidate answer if asked for its output?",
+          "a": "It modifies i twice with no sequence point in between, which is undefined behaviour, so no output is correct and a compiler may do anything. The right answer is that the behaviour is undefined and the code must be rewritten, for example as i++ or i = i + 1. Statements like j = i++ are fine because i is modified only once."
+        },
+        {
+          "q": "Why does `if (-1 < sizeof(int))` take the false branch?",
+          "a": "sizeof yields size_t, an unsigned type at least as wide as int, so the usual arithmetic conversions turn -1 into the largest size_t value before comparing. The comparison is then a huge number < 4, which is false. Casting sizeof to int, or avoiding negative values in unsigned comparisons, fixes it."
+        },
+        {
+          "q": "Why does scanf need & but printf does not?",
+          "a": "C passes arguments by value. printf only needs the values to print, so it receives copies. scanf must store into the caller's variables, so it needs their addresses. Arrays used with %s already decay to an address, which is why `scanf(\"%s\", name)` has no &."
+        },
+        {
+          "q": "What do const and volatile mean, and can a variable be both?",
+          "a": "const means the program may not modify the object through that name; the compiler rejects assignments to it. volatile means the value can change outside the normal flow of the program, so the compiler must reload it on every access instead of caching it. A memory-mapped status register is typically declared const volatile: the program reads it fresh each time but never writes it."
+        },
+        {
+          "q": "What is the difference between %f in printf and %f in scanf?",
+          "a": "In printf, float arguments are promoted to double, so %f prints both float and double (%lf is also accepted since C99). In scanf the argument is a pointer, and no promotion happens, so %f expects float * and %lf expects double *. Using %f to read into a double stores the wrong bit pattern."
+        }
+      ],
+      "pitfalls": [
+        "Writing `if (x & 1 == 0)` to test for even numbers: == binds tighter than &, so it computes x & 0, which is always 0. Write `(x & 1) == 0`.",
+        "Comparing a signed loop counter with strlen(s) or sizeof: the int is converted to unsigned, so a negative value suddenly looks huge and the loop misbehaves.",
+        "Using %d to print a long or size_t, or %lf with scanf into a float; mismatched specifiers are undefined behaviour and print garbage on 64-bit systems.",
+        "Expecting `5 / 2` to give 2.5 or writing `(double)(a / b)`; the integer division has already thrown the fraction away before the cast.",
+        "Ignoring the return value of scanf; when the input is not a number the variable is left unchanged and the bad text stays in the buffer, which often causes an infinite loop."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "What does this print?\nint a = -7, b = 2;\nprintf(\"%d %d\", a / b, a % b);",
+          "options": [
+            "-4 1",
+            "-3 -1",
+            "-3 1",
+            "-4 -1"
+          ],
+          "answer": 1,
+          "why": "C truncates the quotient toward zero, giving -3, and the remainder takes the sign of the dividend: -7 - (-3 * 2) = -1."
+        },
+        {
+          "type": "mcq",
+          "q": "Assuming 32-bit int, what does this print?\nint i = -1;\nunsigned int u = 1;\nif (i < u) printf(\"less\");\nelse printf(\"not less\");",
+          "options": [
+            "less",
+            "Compilation error",
+            "not less",
+            "Runtime error"
+          ],
+          "answer": 2,
+          "why": "In a comparison between int and unsigned int, the int is converted to unsigned, so -1 becomes 4294967295, which is not less than 1."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nint x = 5;\nint y = x++ + 10;\nprintf(\"%d %d\", x, y);",
+          "options": [
+            "5 15",
+            "6 16",
+            "5 16",
+            "6 15"
+          ],
+          "answer": 3,
+          "why": "x++ yields the old value 5, so y = 15, and x becomes 6 afterwards. x is modified only once, so this is well defined."
+        },
+        {
+          "type": "mcq",
+          "q": "What is printed on the screen?\nint n = printf(\"Hi\\n\");\nprintf(\"%d\", n);",
+          "options": [
+            "Hi on one line, then 3",
+            "Hi on one line, then 2",
+            "Hi3 with no line break",
+            "Hi on one line, then 0"
+          ],
+          "answer": 0,
+          "why": "printf returns the number of characters written. \"Hi\\n\" is three characters: H, i and the newline."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nint a = 2, b = 3, c = 4;\nprintf(\"%d\", a + b * c % 5);",
+          "options": [
+            "0",
+            "4",
+            "20",
+            "9"
+          ],
+          "answer": 1,
+          "why": "* and % have the same precedence and associate left to right: b * c = 12, 12 % 5 = 2, then 2 + 2 = 4."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nint a = 0, b = 5;\nif (a && ++b) printf(\"yes \");\nprintf(\"%d\", b);",
+          "options": [
+            "yes 6",
+            "6",
+            "yes 5",
+            "5"
+          ],
+          "answer": 3,
+          "why": "&& stops as soon as the left operand is 0, so ++b never runs and b stays 5. The if body does not run either."
+        },
+        {
+          "type": "mcq",
+          "q": "Which line causes a compilation error?\n1  const int limit = 10;\n2  int count = 0;\n3  count = count + limit;\n4  limit = limit + 1;\n5  printf(\"%d\", count);",
+          "options": [
+            "Line 1",
+            "Line 3",
+            "Line 5",
+            "Line 4"
+          ],
+          "answer": 3,
+          "why": "limit is const, so assigning to it on line 4 is rejected by the compiler. Reading it on line 3 is fine."
+        },
+        {
+          "type": "mcq",
+          "q": "Which statement has undefined behaviour (assume int i = 1, j;)?",
+          "options": [
+            "j = i++;",
+            "i = i++ + 1;",
+            "j = ++i * 2;",
+            "i += 2;"
+          ],
+          "answer": 1,
+          "why": "i = i++ + 1 modifies i twice (by ++ and by =) without a sequence point between, so it is undefined. The other statements modify i at most once."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nprintf(\"[%6.2f][%-4d][%.3s]\", 3.14159, 42, \"campus\");",
+          "options": [
+            "[3.14][42][cam]",
+            "[  3.14][42  ][cam]",
+            "[  3.14][  42][camp]",
+            "[3.14  ][42  ][cam]"
+          ],
+          "answer": 1,
+          "why": "%6.2f pads 3.14 to six characters on the left, %-4d left-aligns 42 in four columns, and %.3s prints at most three characters."
+        },
+        {
+          "type": "short",
+          "q": "What does this print?\nprintf(\"%x %o %c\", 255, 8, 65);",
+          "answer": "ff 10 A",
+          "why": "255 in hexadecimal is ff, 8 in octal is 10, and %c prints the character with code 65, which is A in ASCII."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Which operators guarantee left-to-right evaluation?",
+          "back": "&&, ||, ?: and the comma operator. Each has a sequence point after its first operand."
+        },
+        {
+          "front": "-7 / 2 and -7 % 2 in C",
+          "back": "-3 and -1. Division truncates toward zero; the remainder has the sign of the dividend."
+        },
+        {
+          "front": "int compared with unsigned int",
+          "back": "The int is converted to unsigned, so -1 < 1u is false (-1 becomes UINT_MAX)."
+        },
+        {
+          "front": "scanf %f vs %lf",
+          "back": "%f reads into float *, %lf reads into double *. In printf both print a double."
+        },
+        {
+          "front": "Return values of printf and scanf",
+          "back": "printf: characters written (negative on error). scanf: items successfully converted, or EOF."
+        }
+      ],
+      "links": [
+        {
+          "label": "C operator precedence (cppreference)",
+          "url": "https://en.cppreference.com/w/c/language/operator_precedence"
+        },
+        {
+          "label": "printf family and format specifiers (cppreference)",
+          "url": "https://en.cppreference.com/w/c/io/fprintf"
+        },
+        {
+          "label": "Implicit conversions in C (cppreference)",
+          "url": "https://en.cppreference.com/w/c/language/conversion"
+        }
+      ]
+    },
+    {
+      "id": "c-control-flow",
+      "title": "Control flow, loops & pattern printing",
+      "section": "C basics",
+      "level": "beginner",
+      "simple": "Control flow decides which statements run and how often. if/else and switch choose between paths, while, do-while and for repeat a block, and break and continue change a loop's normal course. Pattern programs (pyramids of stars or numbers) are just two nested loops: the outer loop picks the row and the inner loops print that row's spaces and symbols.",
+      "deep": [
+        "An if tests any scalar expression: zero is false, everything else is true. That is why `if (x = 5)` compiles (it assigns, then tests 5) and is always true; -Wall warns about it. An else always binds to the nearest unmatched if, whatever the indentation says. In `if (a) if (b) s1; else s2;` the else belongs to if (b), so s2 runs only when a is true and b is false. Braces around every branch remove the ambiguity, and gcc reports a misleading layout with -Wmisleading-indentation.",
+        "switch evaluates an integer expression once and jumps to the matching case label; case labels must be integer constant expressions (no ranges, strings or doubles) and must be distinct. Execution then falls through every following label until a break or the end of the switch, which is useful for grouping cases (case 'a': case 'e': ...) and a frequent bug otherwise. default runs when nothing matches, can be placed anywhere, and falls through like any other label if it has no break. If nothing matches and there is no default, the whole switch is skipped.",
+        "while checks its condition before each iteration, so the body may run zero times. do-while checks after, so the body always runs at least once, which suits menus and input validation; note the semicolon after `while (cond);`. for (init; cond; step) is a while loop with the bookkeeping in one place. Any part may be empty: `for (;;)` loops forever. The comma operator lets the init and step contain several expressions, as in `for (i = 0, j = n - 1; i < j; i++, j--)`; it evaluates left to right and yields the right operand. A stray semicolon, `for (i = 0; i < n; i++);`, gives the loop an empty body and the block below runs once.",
+        "break leaves the innermost loop or switch only; continue skips to the next iteration (for a for loop, the step expression still runs; for a while loop, control goes straight to the condition, so forgetting to update the counter before continue makes an infinite loop). goto jumps to a label in the same function. It makes the flow hard to follow and can jump past initialisations, so avoid it in normal code. The one widely accepted use in C is a single cleanup label at the end of a function that releases resources on every error path.",
+        "Every pattern problem reduces to a formula for row i: how many leading spaces, how many symbols and what each symbol is. For a centred star pyramid of n rows, row i (1 to n) has n - i spaces and 2i - 1 stars. A number triangle prints j for column j, or a running counter for Floyd's triangle. Character patterns use 'A' + j because characters are small integers. Write the table of row number, spaces and symbols first, find the formula, then code one inner loop per column group. The work is O(n^2) because the total number of printed characters grows with the square of n."
+      ],
+      "diagram": " Centred pyramid, n = 4      row i: spaces = n - i, stars = 2i - 1\n\n col:  1 2 3 4 5 6 7       i | spaces | stars\n i=1   . . . * . . .       1 |   3    |   1\n i=2   . . * * * . .       2 |   2    |   3\n i=3   . * * * * * .       3 |   1    |   5\n i=4   * * * * * * *       4 |   0    |   7\n\n for (i = 1; i <= n; i++) {          outer loop: one row\n     for (s = 1; s <= n - i; s++)    inner loop 1: spaces\n         putchar(' ');\n     for (k = 1; k <= 2*i - 1; k++)  inner loop 2: stars\n         putchar('*');\n     putchar('\\n');\n }",
+      "examples": [
+        {
+          "title": "Three patterns from one row/column plan",
+          "body": "A star pyramid, a number triangle and a letter triangle for n = 4. Only the formulas inside the inner loops differ. The program prints the pyramid, then 1 / 1 2 / 1 2 3 / 1 2 3 4, then A / A B / A B C / A B C D.",
+          "code": "#include <stdio.h>\n\nint main(void) {\n    int n = 4;\n    for (int i = 1; i <= n; i++) {            /* centred star pyramid */\n        for (int s = 1; s <= n - i; s++) putchar(' ');\n        for (int k = 1; k <= 2 * i - 1; k++) putchar('*');\n        putchar('\\n');\n    }\n    for (int i = 1; i <= n; i++) {            /* number triangle */\n        for (int j = 1; j <= i; j++) printf(\"%d \", j);\n        putchar('\\n');\n    }\n    for (int i = 0; i < n; i++) {             /* letter triangle */\n        for (int j = 0; j <= i; j++) printf(\"%c \", 'A' + j);\n        putchar('\\n');\n    }\n    return 0;\n}",
+          "lang": "c"
+        },
+        {
+          "title": "switch with deliberate fall-through and a do-while menu",
+          "body": "Vowel cases share one body by falling through. The do-while reads at least one character and stops at end of input or on q. With input \"aXe?q\" it prints: a vowel, X consonant, e vowel, ? other, then bye.",
+          "code": "#include <stdio.h>\n#include <ctype.h>\n\nint main(void) {\n    int ch;\n    do {\n        ch = getchar();\n        if (ch == EOF || ch == 'q' || ch == '\\n') break;\n        switch (tolower(ch)) {\n        case 'a': case 'e': case 'i': case 'o': case 'u':\n            printf(\"%c vowel\\n\", ch);\n            break;\n        default:\n            if (isalpha(ch)) printf(\"%c consonant\\n\", ch);\n            else printf(\"%c other\\n\", ch);\n            break;\n        }\n    } while (1);\n    printf(\"bye\\n\");\n    return 0;\n}",
+          "lang": "c"
+        },
+        {
+          "title": "break, continue and the comma operator",
+          "body": "The first loop skips multiples of 3 and stops at 8, so it adds 1 + 2 + 4 + 5 + 7. The second uses two indices to check a palindrome. Output: \"sum=19\" and \"level is a palindrome\".",
+          "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    int sum = 0;\n    for (int i = 1; i <= 10; i++) {\n        if (i % 3 == 0) continue;   /* skip 3, 6, 9 */\n        if (i == 8) break;          /* leave the loop */\n        sum += i;\n    }\n    printf(\"sum=%d\\n\", sum);\n\n    const char *w = \"level\";\n    int ok = 1;\n    for (size_t i = 0, j = strlen(w) - 1; i < j; i++, j--)\n        if (w[i] != w[j]) { ok = 0; break; }\n    printf(\"%s %s a palindrome\\n\", w, ok ? \"is\" : \"is not\");\n    return 0;\n}",
+          "lang": "c"
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is the dangling else problem and how does C resolve it?",
+          "a": "With two ifs and one else, it is not obvious from the text which if owns the else. C always attaches an else to the nearest preceding if that has no else, regardless of indentation. Putting braces around every branch makes the intent explicit and avoids the bug."
+        },
+        {
+          "q": "When would you choose do-while over while?",
+          "a": "When the body must run at least once before the condition makes sense, such as showing a menu or reading input and then validating it. while may run zero times because it tests first; do-while tests after the body."
+        },
+        {
+          "q": "What are the restrictions on switch case labels?",
+          "a": "The controlling expression must have integer type (char and enum count), and each label must be a distinct integer constant expression. You cannot switch on strings or floating values, and you cannot write ranges in standard C. Without break, execution falls through into the next label."
+        },
+        {
+          "q": "What is the difference between break and continue inside a for loop?",
+          "a": "break exits the innermost enclosing loop (or switch) immediately. continue skips the rest of the current iteration; in a for loop the step expression still runs and then the condition is tested again. Neither affects outer loops; leaving nested loops needs a flag, a return or, rarely, a goto."
+        },
+        {
+          "q": "Is goto ever acceptable in C?",
+          "a": "It is legal but makes control flow hard to follow, so most style guides forbid it. The accepted exception is jumping forward to a single cleanup section at the end of a function, which frees memory and closes files on every error path. Even then it should only jump forward and never into a block past a declaration."
+        }
+      ],
+      "pitfalls": [
+        "Writing `if (x = 0)` instead of `if (x == 0)`; the assignment makes the condition always false and silently changes x.",
+        "A semicolon right after for(...) or while(...), which makes the loop body empty; the braces below run once (or the while loop hangs).",
+        "Forgetting break in a switch, so a matched case falls through and runs the code of the cases below it.",
+        "Updating the loop counter after a continue in a while loop; the update is skipped and the loop never ends.",
+        "Trusting indentation to decide which if owns an else; the compiler attaches it to the nearest unmatched if."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "What does this print?\nint a = 5, b = 10;\nif (a > 10)\n    if (b > 5) printf(\"X\");\nelse printf(\"Y\");\nprintf(\"Z\");",
+          "options": [
+            "YZ",
+            "XZ",
+            "Z",
+            "XYZ"
+          ],
+          "answer": 2,
+          "why": "The else belongs to the inner if (b > 5). Since a > 10 is false, the whole inner if/else is skipped and only Z is printed."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nint x = 2;\nswitch (x) {\ncase 1: printf(\"A\");\ncase 2: printf(\"B\");\ncase 3: printf(\"C\"); break;\ndefault: printf(\"D\");\n}",
+          "options": [
+            "B",
+            "BC",
+            "BCD",
+            "C"
+          ],
+          "answer": 1,
+          "why": "Execution enters at case 2, prints B, falls through to case 3, prints C and stops at break."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nint x = 5;\nswitch (x) {\ndefault: printf(\"D\");\ncase 1: printf(\"1\"); break;\ncase 2: printf(\"2\");\n}",
+          "options": [
+            "D",
+            "1",
+            "D12",
+            "D1"
+          ],
+          "answer": 3,
+          "why": "No case matches 5, so control goes to default even though it is written first. It has no break, so it falls through into case 1 and stops at that break."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nint i;\nfor (i = 0; i < 5; i++);\nprintf(\"%d\", i);",
+          "options": [
+            "5",
+            "01234",
+            "4",
+            "0"
+          ],
+          "answer": 0,
+          "why": "The semicolon is the empty loop body. The loop runs until i is 5, and then printf runs once."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nint n = 10;\ndo {\n    printf(\"%d \", n);\n    n++;\n} while (n < 5);",
+          "options": [
+            "Nothing",
+            "10",
+            "5",
+            "An infinite sequence 10 11 12 and so on"
+          ],
+          "answer": 1,
+          "why": "A do-while body runs once before the condition is tested. 11 < 5 is false, so the loop ends after printing 10."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nint i, j;\nfor (i = 0, j = 10; i < j; i += 2, j -= 2);\nprintf(\"%d %d\", i, j);",
+          "options": [
+            "4 6",
+            "6 6",
+            "6 4",
+            "8 2"
+          ],
+          "answer": 2,
+          "why": "The pairs go (0,10), (2,8), (4,6), (6,4). At (6,4) the condition i < j fails."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nint count = 0;\nfor (int i = 0; i < 4; i++)\n    for (int j = i; j < 4; j++)\n        count++;\nprintf(\"%d\", count);",
+          "options": [
+            "16",
+            "6",
+            "12",
+            "10"
+          ],
+          "answer": 3,
+          "why": "The inner loop runs 4, 3, 2 and 1 times for i = 0 to 3, so count = 10."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nint x = 3;\nwhile (x--)\n    printf(\"%d\", x);\nprintf(\" %d\", x);",
+          "options": [
+            "321 0",
+            "210 -1",
+            "210 0",
+            "3210 -1"
+          ],
+          "answer": 1,
+          "why": "x-- tests the old value and then decrements: tests 3, 2, 1 print 2, 1, 0. The final test sees 0, stops the loop, and still decrements x to -1."
+        },
+        {
+          "type": "mcq",
+          "q": "How many times is \"hi\" printed?\nfor (int i = 1; i <= 20; i *= 2)\n    printf(\"hi\\n\");",
+          "options": [
+            "5",
+            "4",
+            "20",
+            "10"
+          ],
+          "answer": 0,
+          "why": "i takes the values 1, 2, 4, 8 and 16; the next value, 32, fails the test. That is 5 iterations."
+        },
+        {
+          "type": "short",
+          "q": "In a centred star pyramid of n rows, how many leading spaces and how many stars are printed on row i (1-based)?",
+          "answer": "n - i spaces and 2i - 1 stars",
+          "why": "The last row has 2n - 1 stars and no spaces. Each row above loses one star on each side, so it gains one space and loses two stars."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Which if does an else belong to?",
+          "back": "The nearest preceding if in the same block that does not already have an else."
+        },
+        {
+          "front": "Minimum runs of while vs do-while body",
+          "back": "while: zero. do-while: one, because the test comes after the body."
+        },
+        {
+          "front": "What happens after a matched case with no break?",
+          "back": "Execution falls through into the next case or default body until a break or the end of the switch."
+        },
+        {
+          "front": "continue in a for loop vs a while loop",
+          "back": "for: jumps to the step expression, then the test. while: jumps straight to the test, so any update after continue is skipped."
+        },
+        {
+          "front": "Row formula for a centred pyramid of n rows",
+          "back": "Row i prints n - i spaces then 2i - 1 symbols."
+        }
+      ],
+      "links": [
+        {
+          "label": "switch statement (cppreference)",
+          "url": "https://en.cppreference.com/w/c/language/switch"
+        },
+        {
+          "label": "C statements: loops, jumps, selection (cppreference)",
+          "url": "https://en.cppreference.com/w/c/language/statements"
+        }
+      ]
+    },
+    {
+      "id": "c-functions-recursion",
+      "title": "Functions, recursion & command-line arguments",
+      "section": "C basics",
+      "level": "intermediate",
+      "simple": "A function is a named block of code that takes arguments, does one job and can return a value. C copies every argument into the function (call by value), so to let a function change the caller's variable you pass its address. A recursive function calls itself on a smaller problem and must have a base case where it stops; each call gets its own copy of its local variables on the stack.",
+      "deep": [
+        "A declaration tells the compiler a function's name, return type and parameter types; a definition also supplies the body. A declaration with parameter types is a prototype, and it lets the compiler check every call: the wrong number of arguments is an error and arguments are converted to the parameter types. Prototypes usually live in header files so several .c files can share them. Since C99, calling a function with no visible declaration is an error (implicit int was removed). Note that in C before C23, `int f();` means \"unknown parameters\", while `int f(void);` means \"no parameters\".",
+        "C has only call by value. The parameter is a fresh local variable initialised with a copy of the argument, so changing it never affects the caller. To simulate call by reference, the caller passes an address (&x) and the function writes through the pointer (*p = ...), which is exactly how swap and scanf work. Arrays seem to be passed by reference, but what is copied is the pointer the array decays into (see the pointers and functions topic). A function returns one value; to return several, write through pointer parameters or return a struct. Never return the address of a non-static local variable, because that storage ends when the function returns.",
+        "Each call creates a stack frame holding the parameters, local variables and the return address. Recursion simply pushes a new frame for each self-call, so every level has its own n. A correct recursive function has a base case that returns without recursing and a recursive case that moves toward it. Without a reachable base case the frames pile up until the stack overflows and the program crashes. Depth matters: the default stack is a few megabytes, so recursing a million levels deep on a linked list is risky even when each frame is small.",
+        "To trace a recursive print, remember that code before the recursive call runs on the way down and code after it runs on the way back up, in reverse order. For `void f(int n) { if (n == 0) return; printf(\"%d\", n); f(n - 1); }`, f(3) prints 321; moving the printf after the call prints 123; keeping both prints 321123. For value-returning recursion, write the calls as a tree and add up from the leaves. fib(n) with two recursive calls makes an exponential number of calls, which is why it is usually rewritten as a loop or memoised.",
+        "A call is a tail call when it is the very last action, with nothing left to do after it returns, as in `return fact_acc(n - 1, acc * n);`. Optimising compilers (gcc and clang at -O2) can turn tail recursion into a loop that reuses one frame, but the C standard does not require it, so do not depend on it for deep recursion. `int main(int argc, char *argv[])` receives the command-line words: argc counts them including the program name, argv[0] is the program name, argv[argc] is NULL, and every argument is a string, so numbers need atoi or strtol.",
+        "Variadic functions such as printf take a variable number of arguments, declared with `...` after at least one named parameter. Inside, stdarg.h provides va_list, va_start, va_arg (which needs the correct promoted type: char and short arrive as int, float as double) and va_end. The function needs some way to know how many arguments arrived, such as a count parameter, a format string or a sentinel value. A function pointer such as `int (*op)(int, int)` stores the address of a function, so code can choose the operation at run time; the pointers and functions topic covers callbacks and qsort comparators."
+      ],
+      "diagram": " f(3) where f(n) { if (n == 0) return;\n                  printf(n); f(n-1); printf(n); }\n\n call stack grows down          output so far\n +-----------------+\n | main            |\n +-----------------+\n | f  n=3          |  print 3 before call   -> 3\n +-----------------+\n | f  n=2          |  print 2 before call   -> 32\n +-----------------+\n | f  n=1          |  print 1 before call   -> 321\n +-----------------+\n | f  n=0  return  |  base case, frame popped\n +-----------------+\n   unwinding: n=1 prints 1, n=2 prints 2, n=3 prints 3\n   final output: 321123",
+      "examples": [
+        {
+          "title": "Call by value vs passing an address",
+          "body": "swap_copy works on copies and changes nothing in main; swap_ptr writes through the addresses. min_max returns two results through pointer parameters. Output: \"after swap_copy: 1 2\", \"after swap_ptr: 2 1\" and \"min=-4 max=9\".",
+          "code": "#include <stdio.h>\n\nvoid swap_copy(int a, int b) { int t = a; a = b; b = t; }\nvoid swap_ptr(int *a, int *b) { int t = *a; *a = *b; *b = t; }\n\nvoid min_max(const int *v, int n, int *lo, int *hi) {\n    *lo = *hi = v[0];\n    for (int i = 1; i < n; i++) {\n        if (v[i] < *lo) *lo = v[i];\n        if (v[i] > *hi) *hi = v[i];\n    }\n}\n\nint main(void) {\n    int x = 1, y = 2;\n    swap_copy(x, y);\n    printf(\"after swap_copy: %d %d\\n\", x, y);\n    swap_ptr(&x, &y);\n    printf(\"after swap_ptr: %d %d\\n\", x, y);\n\n    int data[] = {3, -4, 9, 0};\n    int lo, hi;\n    min_max(data, 4, &lo, &hi);\n    printf(\"min=%d max=%d\\n\", lo, hi);\n    return 0;\n}",
+          "lang": "c"
+        },
+        {
+          "title": "Tracing recursion: before, after and tail calls",
+          "body": "down prints on the way in, up prints on the way out. fact_acc is tail recursive because the recursive call is the last action. Output: \"3 2 1\", \"1 2 3\", \"5! = 120\" and \"digits of 4096 sum to 19\".",
+          "code": "#include <stdio.h>\n\nvoid down(int n) { if (n == 0) return; printf(\"%d \", n); down(n - 1); }\nvoid up(int n)   { if (n == 0) return; up(n - 1); printf(\"%d \", n); }\n\nlong fact_acc(int n, long acc) {          /* tail recursive */\n    if (n <= 1) return acc;\n    return fact_acc(n - 1, acc * n);\n}\n\nint digit_sum(int n) { return n == 0 ? 0 : n % 10 + digit_sum(n / 10); }\n\nint main(void) {\n    down(3); printf(\"\\n\");\n    up(3);   printf(\"\\n\");\n    printf(\"5! = %ld\\n\", fact_acc(5, 1));\n    printf(\"digits of 4096 sum to %d\\n\", digit_sum(4096));\n    return 0;\n}",
+          "lang": "c"
+        },
+        {
+          "title": "Command-line arguments and a variadic sum",
+          "body": "Run as ./calc 4 5 6. argv holds strings, so strtol converts them. sum_ints uses a count parameter to know how many variadic arguments to read. Output: \"program: ./calc, 3 numbers\", \"total=15\" and \"sum_ints(4, 1, 2, 3, 4) = 10\".",
+          "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <stdarg.h>\n\nint sum_ints(int count, ...) {\n    va_list ap;\n    va_start(ap, count);\n    int total = 0;\n    for (int i = 0; i < count; i++) total += va_arg(ap, int);\n    va_end(ap);\n    return total;\n}\n\nint main(int argc, char *argv[]) {\n    printf(\"program: %s, %d numbers\\n\", argv[0], argc - 1);\n    long total = 0;\n    for (int i = 1; i < argc; i++) total += strtol(argv[i], NULL, 10);\n    printf(\"total=%ld\\n\", total);\n    printf(\"sum_ints(4, 1, 2, 3, 4) = %d\\n\", sum_ints(4, 1, 2, 3, 4));\n    return 0;\n}",
+          "lang": "c"
+        }
+      ],
+      "interview": [
+        {
+          "q": "Does C support call by reference?",
+          "a": "No. Every argument is passed by value, meaning the function receives a copy. Call by reference is simulated by passing a pointer: the pointer itself is copied, but both copies point at the caller's variable, so writing through it changes the original. Arrays look like an exception only because they decay to a pointer to their first element."
+        },
+        {
+          "q": "What is the difference between a function declaration and a definition?",
+          "a": "A declaration (prototype) states the name, return type and parameter types so the compiler can check calls; it can appear many times. A definition also provides the body and allocates the code; it must appear exactly once in the program. Headers hold declarations and one .c file holds the definition."
+        },
+        {
+          "q": "What happens in memory during recursion, and what causes stack overflow?",
+          "a": "Each call pushes a stack frame with its own parameters, locals and return address, and the frame is popped when the call returns. If the base case is missing or unreachable, or the recursion is simply too deep, frames keep accumulating until the stack limit is exceeded and the program crashes. Converting to a loop or using an explicit stack avoids the limit."
+        },
+        {
+          "q": "What is tail recursion and does C guarantee its optimisation?",
+          "a": "A recursive call is a tail call when nothing remains to be done after it returns, so the current frame is no longer needed. gcc and clang usually turn such calls into jumps at -O2, giving constant stack use, but the C standard does not require this. Code that would overflow without the optimisation should be written as a loop."
+        },
+        {
+          "q": "What are argc and argv?",
+          "a": "argc is the number of command-line words including the program name, and argv is an array of argc string pointers followed by a NULL pointer. argv[0] is usually the program name and argv[1] the first real argument. All arguments are strings, so numeric values must be converted with strtol or atoi."
+        },
+        {
+          "q": "How does a variadic function know how many arguments it received?",
+          "a": "It cannot find out by itself; the caller must tell it. printf counts the conversion specifiers in its format string, other functions take an explicit count or stop at a sentinel such as NULL or -1. Reading more arguments with va_arg than were passed, or reading them with the wrong type, is undefined behaviour."
+        }
+      ],
+      "pitfalls": [
+        "Writing a swap that takes int parameters and expecting the caller's variables to change; only the local copies are swapped.",
+        "Returning the address of a local array or variable; the frame is gone after return and the pointer dangles.",
+        "A recursive function whose base case is never reached for some inputs, such as f(n - 2) with a base case of n == 0 when called with an odd n.",
+        "Using argv[1] without checking argc first; when no argument is given, argv[1] is NULL and dereferencing it crashes.",
+        "Calling va_arg(ap, char) or va_arg(ap, float); these types are promoted to int and double when passed through ..., so the code must read the promoted type."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "What does this program print?\nvoid f(int n) {\n    if (n == 0) return;\n    printf(\"%d\", n);\n    f(n - 1);\n    printf(\"%d\", n);\n}\nint main(void) { f(3); return 0; }",
+          "options": [
+            "321123",
+            "123321",
+            "321",
+            "123"
+          ],
+          "answer": 0,
+          "why": "Each call prints n before recursing and again after the deeper calls return. Going down gives 321 and unwinding gives 123."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this program print?\nint f(int n) {\n    if (n <= 1) return 1;\n    return n + f(n - 2);\n}\nint main(void) { printf(\"%d\", f(7)); return 0; }",
+          "options": [
+            "16",
+            "28",
+            "15",
+            "13"
+          ],
+          "answer": 0,
+          "why": "f(7) = 7 + f(5) = 7 + 5 + f(3) = 7 + 5 + 3 + f(1), and f(1) returns 1, so the total is 16."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this program print?\nvoid swap(int a, int b) { int t = a; a = b; b = t; }\nint main(void) {\n    int x = 1, y = 2;\n    swap(x, y);\n    printf(\"%d %d\", x, y);\n    return 0;\n}",
+          "options": [
+            "2 1",
+            "1 1",
+            "1 2",
+            "2 2"
+          ],
+          "answer": 2,
+          "why": "swap receives copies of x and y. Swapping the copies does not touch the variables in main."
+        },
+        {
+          "type": "mcq",
+          "q": "The program is run as ./prog one two. What does it print?\nint main(int argc, char *argv[]) {\n    printf(\"%d %s\", argc, argv[1]);\n    return 0;\n}",
+          "options": [
+            "2 one",
+            "3 ./prog",
+            "3 one",
+            "2 two"
+          ],
+          "answer": 2,
+          "why": "argc counts the program name too, so it is 3. argv[0] is ./prog and argv[1] is one."
+        },
+        {
+          "type": "mcq",
+          "q": "Which line causes a compilation error?\n1  #include <stdio.h>\n2  int area(int w, int h);\n3  int main(void) {\n4      printf(\"%d\", area(5));\n5      return 0;\n6  }\n7  int area(int w, int h) { return w * h; }",
+          "options": [
+            "Line 2",
+            "Line 4",
+            "Line 7",
+            "No line, it prints 5"
+          ],
+          "answer": 1,
+          "why": "The prototype on line 2 says area takes two int arguments, so the call with one argument on line 4 is rejected."
+        },
+        {
+          "type": "mcq",
+          "q": "How many times is fib called in total, including the first call?\nint calls = 0;\nint fib(int n) {\n    calls++;\n    if (n < 2) return n;\n    return fib(n - 1) + fib(n - 2);\n}\nint main(void) { fib(5); printf(\"%d\", calls); return 0; }",
+          "options": [
+            "5",
+            "8",
+            "9",
+            "15"
+          ],
+          "answer": 3,
+          "why": "Calls(n) = 1 + Calls(n-1) + Calls(n-2) with Calls(0) = Calls(1) = 1, giving 1, 1, 3, 5, 9, 15 for n = 0 to 5."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this program print?\nint sum(int count, ...) {\n    va_list ap;\n    va_start(ap, count);\n    int s = 0;\n    for (int i = 0; i < count; i++) s += va_arg(ap, int);\n    va_end(ap);\n    return s;\n}\nint main(void) { printf(\"%d\", sum(3, 4, 5, 6, 7)); return 0; }",
+          "options": [
+            "22",
+            "25",
+            "15",
+            "18"
+          ],
+          "answer": 2,
+          "why": "count is 3, so only the first three variadic arguments (4, 5 and 6) are read. The extra 7 is ignored."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this program print?\nint add(int a, int b) { return a + b; }\nint mul(int a, int b) { return a * b; }\nint main(void) {\n    int (*op)(int, int) = add;\n    int r = op(2, 3);\n    op = mul;\n    printf(\"%d\", op(r, 4));\n    return 0;\n}",
+          "options": [
+            "9",
+            "24",
+            "20",
+            "14"
+          ],
+          "answer": 2,
+          "why": "op first points to add, so r = 5. Then op points to mul and op(5, 4) is 20."
+        },
+        {
+          "type": "short",
+          "q": "A recursive function has no base case that is ever reached. What happens when it runs?",
+          "answer": "Stack overflow: the program crashes (typically a segmentation fault)",
+          "why": "Every call pushes a new frame and none returns, so the stack limit is eventually exceeded."
+        },
+        {
+          "type": "short",
+          "q": "What does this program print?\nvoid p(int n) {\n    if (n > 0) { p(n / 2); printf(\"%d\", n % 2); }\n}\nint main(void) { p(13); return 0; }",
+          "answer": "1101",
+          "why": "The remainder is printed after the recursive call, so the bits come out most significant first: 13 is 1101 in binary."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Declaration vs definition of a function",
+          "back": "Declaration (prototype): name, return type, parameter types; may repeat. Definition: also the body; exactly once."
+        },
+        {
+          "front": "How to change a caller's variable from a function",
+          "back": "Pass its address and write through the pointer: void inc(int *p) { (*p)++; } called as inc(&x)."
+        },
+        {
+          "front": "Code before vs after the recursive call",
+          "back": "Before runs on the way down (in call order); after runs on the way back up (reverse order)."
+        },
+        {
+          "front": "argc and argv for ./a.out x y",
+          "back": "argc = 3, argv[0] = \"./a.out\", argv[1] = \"x\", argv[2] = \"y\", argv[3] = NULL."
+        },
+        {
+          "front": "The four stdarg.h macros",
+          "back": "va_list (type), va_start(ap, last_named), va_arg(ap, type), va_end(ap)."
+        }
+      ],
+      "links": [
+        {
+          "label": "Functions in C (cppreference)",
+          "url": "https://en.cppreference.com/w/c/language/functions"
+        },
+        {
+          "label": "Variadic functions (cppreference)",
+          "url": "https://en.cppreference.com/w/c/variadic"
+        },
+        {
+          "label": "Tail call (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Tail_call"
         }
       ]
     },
@@ -1917,6 +2570,433 @@
         {
           "label": "Further practice on C programming",
           "url": "https://www.geeksforgeeks.org/c-programming-language/"
+        }
+      ]
+    },
+    {
+      "id": "c-bitwise",
+      "title": "Bitwise operators & bit manipulation",
+      "section": "C advanced",
+      "level": "intermediate",
+      "simple": "Bitwise operators work on the individual 0/1 bits of an integer: & (AND), | (OR), ^ (XOR), ~ (NOT) and the shifts << and >>. A mask is a number with 1s in the positions you care about, and with it you can set, clear, flip or test a single bit. These tricks appear in embedded code, flags, permissions and many aptitude-style coding questions.",
+      "deep": [
+        "For each bit position, & gives 1 only if both bits are 1, | gives 1 if either is 1, ^ gives 1 if the bits differ, and ~ flips every bit. With two's complement representation (used by every mainstream machine and required from C23), ~x equals -x - 1, so ~5 is -6 and ~0 is -1. These operators are different from the logical &&, || and !, which treat the whole value as true or false and short-circuit. Note the precedence: &, ^ and | bind more loosely than == and !=, so `(x & mask) == 0` needs its parentheses.",
+        "x << k shifts bits left and fills with zeros; for unsigned values it equals x * 2^k modulo 2^width. x >> k shifts right; for unsigned values it fills with zeros and equals x / 2^k. Several cases are dangerous: shifting by a negative amount or by at least the width of the type (1 << 32 with 32-bit int) is undefined, left-shifting a negative value or shifting a 1 into the sign bit of a signed int is undefined, and right-shifting a negative signed value is implementation-defined (gcc and clang copy the sign bit, an arithmetic shift). The practical rule: do bit manipulation on unsigned types and write masks as 1u << k.",
+        "With mask m = 1u << k: set bit k with x |= m, clear it with x &= ~m, toggle it with x ^= m, and test it with (x & m) != 0 or (x >> k) & 1u. Several bits can be handled at once with a wider mask, for example x & 0xFu keeps the low four bits. The lowest set bit is x & -x (on unsigned values), and x & (x - 1) clears the lowest set bit. That last identity powers Brian Kernighan's bit count, which loops once per set bit instead of once per bit position, and the power-of-two test `x != 0 && (x & (x - 1)) == 0`, because a power of two has exactly one bit set.",
+        "XOR has three useful properties: a ^ a = 0, a ^ 0 = a, and it is commutative and associative. They explain the XOR swap (a ^= b; b ^= a; a ^= b;) and the classic \"find the number that appears once when every other appears twice\" trick: XOR everything and the pairs cancel. The swap is mostly a curiosity: a temporary variable is clearer and just as fast, and if both pointers refer to the same object, the first step sets it to zero and the value is lost.",
+        "Bit fields let a struct pack small values into the bits of an integer: `struct flags { unsigned int ready : 1; unsigned int mode : 3; };`. Assigning a value too large for an unsigned bit field keeps only the low bits (9 into a 3-bit field becomes 1). You cannot take the address of a bit field, and the order and padding of bit fields are implementation-defined, so do not use them to match a file or network format byte for byte. For that, use explicit shifts and masks.",
+        "Endianness is the byte order of multi-byte values in memory. A little-endian machine (x86, most ARM systems) stores the least significant byte at the lowest address; big-endian stores the most significant byte first, which is also the network byte order. To check, store 1 in an unsigned int and look at its first byte through an unsigned char pointer: 1 means little-endian. Shifts and masks act on values, not on memory, so `(x >> 8) & 0xFF` gives the same result on every machine; endianness only matters when you reinterpret raw bytes."
+      ],
+      "diagram": " x = 0xB6 = 1011 0110          bit:  7 6 5 4  3 2 1 0\n\n set bit 0     x |  0000 0001  = 1011 0111\n clear bit 2   x & ~0000 0100  = 1011 0010\n toggle bit 7  x ^  1000 0000  = 0011 0110\n test bit 4    x &  0001 0000  = 0001 0000  -> non-zero, bit is 1\n\n Kernighan: x & (x - 1) removes the lowest 1 bit\n   1011 0110 -> 1011 0100 -> 1011 0000 -> 1010 0000\n   -> 1000 0000 -> 0000 0000            5 steps = 5 set bits\n\n Memory of unsigned int 0x11223344 (addresses grow ->)\n   little-endian:  44 33 22 11\n   big-endian:     11 22 33 44",
+      "examples": [
+        {
+          "title": "Set, clear, toggle and test with macros",
+          "body": "Masks are built from 1u so all the arithmetic is unsigned. print_bits shows the low 8 bits. Output: \"10110110\", \"10110111\", \"10110011\", \"00110011\", \"bit 4 is 1\".",
+          "code": "#include <stdio.h>\n\n#define BIT(k)          (1u << (k))\n#define SET(x, k)       ((x) |= BIT(k))\n#define CLEAR(x, k)     ((x) &= ~BIT(k))\n#define TOGGLE(x, k)    ((x) ^= BIT(k))\n#define TEST(x, k)      (((x) >> (k)) & 1u)\n\nvoid print_bits(unsigned int x) {\n    for (int k = 7; k >= 0; k--) putchar(TEST(x, k) ? '1' : '0');\n    putchar('\\n');\n}\n\nint main(void) {\n    unsigned int x = 0xB6;\n    print_bits(x);\n    SET(x, 0);    print_bits(x);\n    CLEAR(x, 2);  print_bits(x);\n    TOGGLE(x, 7); print_bits(x);\n    printf(\"bit 4 is %u\\n\", TEST(x, 4));\n    return 0;\n}",
+          "lang": "c"
+        },
+        {
+          "title": "Counting bits, powers of two and the single number",
+          "body": "Kernighan's loop runs once per set bit. The power-of-two test must exclude zero. XOR-ing a list where every value but one appears twice leaves the odd one out. Output: \"0xB6 has 5 set bits\", \"1 0 1 0\" and \"single=7\".",
+          "code": "#include <stdio.h>\n\nint count_bits(unsigned int x) {\n    int n = 0;\n    while (x) { x &= x - 1; n++; }\n    return n;\n}\n\nint is_pow2(unsigned int x) { return x != 0 && (x & (x - 1)) == 0; }\n\nint main(void) {\n    printf(\"0xB6 has %d set bits\\n\", count_bits(0xB6));\n    printf(\"%d %d %d %d\\n\", is_pow2(64), is_pow2(96), is_pow2(1), is_pow2(0));\n\n    int v[] = {4, 7, 9, 4, 9};\n    int single = 0;\n    for (int i = 0; i < 5; i++) single ^= v[i];\n    printf(\"single=%d\\n\", single);\n    return 0;\n}",
+          "lang": "c"
+        },
+        {
+          "title": "Bit fields, the XOR swap trap and an endianness check",
+          "body": "Masking 9 with 7 keeps the three low bits that fit the field, which is the value an unsigned 3-bit field would store. Swapping a variable with itself by XOR zeroes it. The byte check prints \"little-endian\" on x86 and ARM laptops and phones, and \"big-endian\" on big-endian hardware. Output on a typical machine: \"mode=1 ready=1\", \"xor self-swap: 0\" and \"little-endian\".",
+          "code": "#include <stdio.h>\n\nstruct flags {\n    unsigned int ready : 1;\n    unsigned int mode : 3;\n};\n\nvoid xor_swap(int *a, int *b) { *a ^= *b; *b ^= *a; *a ^= *b; }\n\nint main(void) {\n    struct flags f = {0, 0};\n    f.ready = 1;\n    unsigned int wanted = 9;\n    f.mode = wanted & 7u;        /* 9 does not fit in 3 bits; keep 001 */\n    printf(\"mode=%u ready=%u\\n\", (unsigned)f.mode, (unsigned)f.ready);\n\n    int v = 7;\n    xor_swap(&v, &v);            /* same object: becomes 0 */\n    printf(\"xor self-swap: %d\\n\", v);\n\n    unsigned int one = 1;\n    unsigned char *first = (unsigned char *)&one;\n    printf(\"%s\\n\", *first == 1 ? \"little-endian\" : \"big-endian\");\n    return 0;\n}",
+          "lang": "c"
+        }
+      ],
+      "interview": [
+        {
+          "q": "How do you check whether a number is a power of two in O(1)?",
+          "a": "A power of two has exactly one set bit, and subtracting 1 turns that bit off and every lower bit on, so x & (x - 1) is zero. The full test is x != 0 && (x & (x - 1)) == 0; the x != 0 part is needed because 0 would otherwise pass."
+        },
+        {
+          "q": "Explain Brian Kernighan's algorithm for counting set bits.",
+          "a": "x & (x - 1) clears the lowest set bit of x. Repeating it until x becomes zero and counting the iterations gives the number of set bits. It runs in O(number of set bits) rather than O(number of bit positions), which is faster for sparse values."
+        },
+        {
+          "q": "Is right shift of a negative number arithmetic or logical in C?",
+          "a": "The standard leaves it implementation-defined for signed values; gcc and clang perform an arithmetic shift that copies the sign bit, so -8 >> 1 gives -4 there. Left-shifting a negative value is undefined. For portable bit work, use unsigned types, where both shifts fill with zeros."
+        },
+        {
+          "q": "Why is the XOR swap not used in real code?",
+          "a": "It is harder to read than a temporary variable and modern compilers produce code that is just as fast or faster with a temporary. It also fails when both operands are the same object: a ^= a sets it to zero before the other steps run, so swap(&x, &x) destroys x."
+        },
+        {
+          "q": "How do you find the endianness of a machine in C?",
+          "a": "Store a known multi-byte value such as 1 in an unsigned int and inspect its lowest-addressed byte through an unsigned char pointer. If that byte is 1 the machine is little-endian, otherwise big-endian. Character pointers are allowed to alias any object, so this check is well defined."
+        }
+      ],
+      "pitfalls": [
+        "Writing `if (x & 1 == 0)`: == has higher precedence than &, so the test is x & 0, which is always false. Parenthesise as (x & 1) == 0.",
+        "Shifting by the type width or more, such as 1 << 32 for a 32-bit int, or writing 1 << 31 with a signed int; both are undefined. Use 1u and keep the count below the width.",
+        "Using ~ on a narrow unsigned type and forgetting integer promotion: for unsigned char c = 0x0F, ~c is the int -16, not 0xF0, until it is converted back to unsigned char.",
+        "Treating the XOR swap as safe for any two pointers; when they alias the same variable, the value becomes zero.",
+        "Relying on bit field layout or on raw byte order when writing binary files or network packets; both vary by compiler and machine. Serialise with explicit shifts instead."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "What does this print?\nprintf(\"%d %d %d\", 12 & 10, 12 | 10, 12 ^ 10);",
+          "options": [
+            "8 14 6",
+            "8 6 14",
+            "14 8 6",
+            "6 14 8"
+          ],
+          "answer": 0,
+          "why": "12 is 1100 and 10 is 1010. AND gives 1000 = 8, OR gives 1110 = 14, XOR gives 0110 = 6."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nunsigned int x = 0x0F;\nx = x | (1u << 6);\nx = x & ~(1u << 1);\nprintf(\"%u\", x);",
+          "options": [
+            "79",
+            "77",
+            "13",
+            "64"
+          ],
+          "answer": 1,
+          "why": "0x0F | 0x40 = 0x4F = 79. Clearing bit 1 (value 2) gives 77."
+        },
+        {
+          "type": "mcq",
+          "q": "On a two's complement machine, what does this print?\nprintf(\"%d %d\", ~5, ~0);",
+          "options": [
+            "-5 0",
+            "10 1",
+            "-6 -1",
+            "5 1"
+          ],
+          "answer": 2,
+          "why": "In two's complement ~x equals -x - 1, so ~5 is -6 and ~0 is -1."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nint x = 6;\nif (x & 1 == 0) printf(\"even\");\nelse printf(\"odd\");",
+          "options": [
+            "even",
+            "Compilation error",
+            "Nothing",
+            "odd"
+          ],
+          "answer": 3,
+          "why": "== binds tighter than &, so the condition is x & (1 == 0) = 6 & 0 = 0, which is false. The else branch prints odd even though 6 is even."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nunsigned int x = 0xB6;\nint n = 0;\nwhile (x) { x &= x - 1; n++; }\nprintf(\"%d\", n);",
+          "options": [
+            "4",
+            "5",
+            "6",
+            "8"
+          ],
+          "answer": 1,
+          "why": "0xB6 is 1011 0110, which has five 1 bits. Each iteration removes the lowest set bit, so the loop runs five times."
+        },
+        {
+          "type": "mcq",
+          "q": "Which expression is true exactly when the unsigned value n is a power of two?",
+          "options": [
+            "n & (n - 1) == 0",
+            "(n & (n - 1)) == 0",
+            "n != 0 && (n & (n - 1)) == 0",
+            "(n | (n - 1)) == 0"
+          ],
+          "answer": 2,
+          "why": "A power of two has one set bit, so n & (n - 1) is zero, but zero also passes that test, so n != 0 is required. Option A parses as n & ((n - 1) == 0)."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this program print?\nvoid xswap(int *a, int *b) { *a ^= *b; *b ^= *a; *a ^= *b; }\nint main(void) {\n    int v = 7;\n    xswap(&v, &v);\n    printf(\"%d\", v);\n    return 0;\n}",
+          "options": [
+            "7",
+            "14",
+            "Compilation error",
+            "0"
+          ],
+          "answer": 3,
+          "why": "Both pointers refer to v, so the first step computes v ^ v = 0 and every later step keeps it 0."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nunsigned int a = 40;\nprintf(\"%u %u\", a >> 3, a << 2);",
+          "options": [
+            "5 160",
+            "5 80",
+            "320 10",
+            "4 160"
+          ],
+          "answer": 0,
+          "why": "Right shift by 3 divides by 8 (40 / 8 = 5) and left shift by 2 multiplies by 4 (160) for unsigned values."
+        },
+        {
+          "type": "short",
+          "q": "Write one statement that clears bit 3 of the unsigned variable x and leaves every other bit unchanged.",
+          "answer": "x &= ~(1u << 3);",
+          "why": "~(1u << 3) has every bit set except bit 3, so AND-ing keeps all other bits and forces bit 3 to 0."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this print?\nint v[] = {5, 3, 5, 8, 3};\nint r = 0;\nfor (int i = 0; i < 5; i++) r ^= v[i];\nprintf(\"%d\", r);",
+          "options": [
+            "24",
+            "0",
+            "8",
+            "3"
+          ],
+          "answer": 2,
+          "why": "XOR is commutative and a ^ a = 0, so the two 5s and the two 3s cancel and only 8 remains."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Set, clear, toggle, test bit k of x",
+          "back": "x |= 1u<<k; x &= ~(1u<<k); x ^= 1u<<k; (x >> k) & 1u."
+        },
+        {
+          "front": "What does x & (x - 1) do?",
+          "back": "Clears the lowest set bit. Used for Kernighan's bit count and the power-of-two test."
+        },
+        {
+          "front": "~x in two's complement",
+          "back": "-x - 1. So ~0 is -1 and ~5 is -6."
+        },
+        {
+          "front": "Which shifts are undefined in C?",
+          "back": "Shift count negative or >= the type width; left shift of a negative value or into the sign bit. Right shift of a negative value is implementation-defined."
+        },
+        {
+          "front": "Little-endian meaning",
+          "back": "The least significant byte is stored at the lowest address. x86 and most ARM systems are little-endian."
+        }
+      ],
+      "links": [
+        {
+          "label": "Bitwise operation (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bitwise_operation"
+        },
+        {
+          "label": "Bit fields (cppreference)",
+          "url": "https://en.cppreference.com/w/c/language/bit_field"
+        },
+        {
+          "label": "Endianness (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Endianness"
+        }
+      ]
+    },
+    {
+      "id": "c-data-structures",
+      "title": "Linked lists, stacks & queues in C",
+      "section": "C advanced",
+      "level": "advanced",
+      "simple": "A linked list is a chain of nodes where each node stores a value and a pointer to the next node, so it can grow and shrink one node at a time with malloc and free. A stack is last-in first-out (like a pile of plates) and a queue is first-in first-out (like a ticket line). Both can be built on a fixed array, which can overflow and underflow, or on a linked list, which grows until memory runs out.",
+      "deep": [
+        "A singly linked list node is `struct node { int data; struct node *next; };`, and the list is represented by a pointer to the first node (head), with NULL meaning empty. Inserting at the head is O(1): allocate a node, point its next at the old head and make it the new head. Inserting at the tail is O(n) unless you also keep a tail pointer. Any function that may change the head must either return the new head or take a `struct node **head`; passing `struct node *head` by value changes only a local copy, a very common bug in interviews.",
+        "To delete the first node with a given value, walk with a pointer to the previous node (or a pointer-to-pointer) so you can relink prev->next = cur->next before calling free(cur). Handle the cases of an empty list, deleting the head and a value that is not present. Reversing a list in place uses three pointers: prev (starts NULL), cur (starts at head) and next; each step saves cur->next, points cur->next back at prev, then advances both. It runs in O(n) time and O(1) extra space. Freeing the whole list must save the next pointer before freeing the current node, because reading cur->next after free(cur) is a use-after-free.",
+        "An array stack keeps an index top that starts at -1. push checks overflow (top == MAX - 1) and then stores at ++top; pop checks underflow (top == -1) and then returns the value at top--. Every operation is O(1). A linked-list stack pushes and pops at the head, so it is also O(1) and only overflows when malloc returns NULL. Stacks are used for function calls, undo, expression evaluation, bracket matching and depth-first search.",
+        "A queue adds at the rear and removes from the front. With a plain array where front only moves forward, the slots before front are wasted, and the queue reports full even when it is mostly empty. A circular queue fixes this by wrapping indices with % capacity: rear = (rear + 1) % N. To tell full from empty, either keep a count of elements (full when count == N) or leave one slot unused (empty when front == rear, full when (rear + 1) % N == front), in which case only N - 1 elements fit.",
+        "A linked-list queue keeps both front and rear pointers so that enqueue (at the rear) and dequeue (at the front) are both O(1). When the last node is removed, rear must also be reset to NULL, otherwise the next enqueue writes through a dangling pointer. In every malloc-based structure, check the return value of malloc, free every node exactly once and set freed pointers to NULL; run the program under valgrind or with -fsanitize=address to catch leaks and use-after-free. The dynamic memory topic covers malloc and free themselves."
+      ],
+      "diagram": " Singly linked list         head\n                            |\n                            v\n                         +----+---+   +----+---+   +----+------+\n                         | 10 | o-+-->| 20 | o-+-->| 30 | NULL |\n                         +----+---+   +----+---+   +----+------+\n\n Reverse: prev <- cur    next = cur->next; cur->next = prev;\n                         prev = cur; cur = next;\n\n Circular queue, N = 5, count method     enqueue: rear = (rear+1)%N\n   index:  0    1    2    3    4         dequeue: front = (front+1)%N\n         +----+----+----+----+----+\n         | 50 |    | 20 | 30 | 40 |      front = 2, rear = 0\n         +----+----+----+----+----+      count = 4\n           ^rear     ^front",
+      "examples": [
+        {
+          "title": "Singly linked list: insert, delete, reverse, free",
+          "body": "Functions that can change the head take struct node **. delete_value relinks before freeing, and free_all saves next before each free. Output: \"list: 5 10 20 30\", \"after delete 20: 5 10 30\", \"reversed: 30 10 5\" and \"freed\".",
+          "code": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct node { int data; struct node *next; };\n\nstatic struct node *new_node(int v) {\n    struct node *n = malloc(sizeof *n);\n    if (!n) { perror(\"malloc\"); exit(1); }\n    n->data = v;\n    n->next = NULL;\n    return n;\n}\n\nvoid insert_head(struct node **head, int v) {\n    struct node *n = new_node(v);\n    n->next = *head;\n    *head = n;\n}\n\nvoid insert_tail(struct node **head, int v) {\n    struct node **pp = head;\n    while (*pp) pp = &(*pp)->next;   /* walk to the last next field */\n    *pp = new_node(v);\n}\n\nint delete_value(struct node **head, int v) {\n    for (struct node **pp = head; *pp; pp = &(*pp)->next) {\n        if ((*pp)->data == v) {\n            struct node *gone = *pp;\n            *pp = gone->next;           /* relink, then free */\n            free(gone);\n            return 1;\n        }\n    }\n    return 0;\n}\n\nstruct node *reverse(struct node *head) {\n    struct node *prev = NULL, *cur = head;\n    while (cur) {\n        struct node *next = cur->next;\n        cur->next = prev;\n        prev = cur;\n        cur = next;\n    }\n    return prev;\n}\n\nvoid print(const char *label, const struct node *h) {\n    printf(\"%s:\", label);\n    for (; h; h = h->next) printf(\" %d\", h->data);\n    printf(\"\\n\");\n}\n\nvoid free_all(struct node **head) {\n    struct node *cur = *head;\n    while (cur) {\n        struct node *next = cur->next;  /* save before free */\n        free(cur);\n        cur = next;\n    }\n    *head = NULL;\n}\n\nint main(void) {\n    struct node *head = NULL;\n    insert_tail(&head, 10);\n    insert_tail(&head, 20);\n    insert_tail(&head, 30);\n    insert_head(&head, 5);\n    print(\"list\", head);\n    delete_value(&head, 20);\n    print(\"after delete 20\", head);\n    head = reverse(head);\n    print(\"reversed\", head);\n    free_all(&head);\n    printf(\"%s\\n\", head == NULL ? \"freed\" : \"leak\");\n    return 0;\n}",
+          "lang": "c"
+        },
+        {
+          "title": "Array stack and circular queue with overflow and underflow checks",
+          "body": "The stack uses top = -1 for empty. The circular queue keeps a count so all N slots are usable. Output: \"pop 30\", \"stack overflow at 4\", \"dequeued 1 2\", \"queue: 3 4 5 6 7\", \"queue full, 8 rejected\" and \"stack underflow\".",
+          "code": "#include <stdio.h>\n\n#define MAX 3\nint stack[MAX], top = -1;\n\nint push(int v) {\n    if (top == MAX - 1) return 0;      /* overflow */\n    stack[++top] = v;\n    return 1;\n}\nint pop(int *out) {\n    if (top == -1) return 0;           /* underflow */\n    *out = stack[top--];\n    return 1;\n}\n\n#define N 5\nint q[N], front = 0, rear = -1, count = 0;\n\nint enqueue(int v) {\n    if (count == N) return 0;\n    rear = (rear + 1) % N;\n    q[rear] = v;\n    count++;\n    return 1;\n}\nint dequeue(int *out) {\n    if (count == 0) return 0;\n    *out = q[front];\n    front = (front + 1) % N;\n    count--;\n    return 1;\n}\n\nint main(void) {\n    int v;\n    push(10); push(20); push(30);\n    pop(&v); printf(\"pop %d\\n\", v);\n    push(40);\n    if (!push(4)) printf(\"stack overflow at 4\\n\");\n\n    for (int i = 1; i <= 5; i++) enqueue(i);\n    int a, b;\n    dequeue(&a); dequeue(&b);\n    printf(\"dequeued %d %d\\n\", a, b);\n    enqueue(6); enqueue(7);              /* wraps to slots 0 and 1 */\n    printf(\"queue:\");\n    for (int i = 0, k = front; i < count; i++, k = (k + 1) % N)\n        printf(\" %d\", q[k]);\n    printf(\"\\n\");\n    if (!enqueue(8)) printf(\"queue full, 8 rejected\\n\");\n\n    while (pop(&v)) { }\n    if (!pop(&v)) printf(\"stack underflow\\n\");\n    return 0;\n}",
+          "lang": "c"
+        },
+        {
+          "title": "Linked-list stack and queue",
+          "body": "The stack pushes and pops at the head. The queue keeps front and rear and resets rear to NULL when it becomes empty. Output: \"stack pops: 3 2 1\" and \"queue serves: 1 2 3\".",
+          "code": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct node { int data; struct node *next; };\n\nvoid push(struct node **top, int v) {\n    struct node *n = malloc(sizeof *n);\n    if (!n) exit(1);\n    n->data = v; n->next = *top; *top = n;\n}\nint pop(struct node **top, int *out) {\n    if (!*top) return 0;\n    struct node *n = *top;\n    *out = n->data; *top = n->next; free(n);\n    return 1;\n}\n\nstruct queue { struct node *front, *rear; };\n\nvoid enqueue(struct queue *q, int v) {\n    struct node *n = malloc(sizeof *n);\n    if (!n) exit(1);\n    n->data = v; n->next = NULL;\n    if (q->rear) q->rear->next = n; else q->front = n;\n    q->rear = n;\n}\nint dequeue(struct queue *q, int *out) {\n    if (!q->front) return 0;\n    struct node *n = q->front;\n    *out = n->data;\n    q->front = n->next;\n    if (!q->front) q->rear = NULL;      /* queue became empty */\n    free(n);\n    return 1;\n}\n\nint main(void) {\n    struct node *top = NULL;\n    struct queue q = {NULL, NULL};\n    for (int i = 1; i <= 3; i++) { push(&top, i); enqueue(&q, i); }\n    int v;\n    printf(\"stack pops:\");\n    while (pop(&top, &v)) printf(\" %d\", v);\n    printf(\"\\nqueue serves:\");\n    while (dequeue(&q, &v)) printf(\" %d\", v);\n    printf(\"\\n\");\n    return 0;\n}",
+          "lang": "c"
+        }
+      ],
+      "interview": [
+        {
+          "q": "How do you reverse a singly linked list in place?",
+          "a": "Walk the list with three pointers: prev (initially NULL), cur (initially head) and next. At each node save next = cur->next, set cur->next = prev, then move prev = cur and cur = next. When cur becomes NULL, prev is the new head. It takes O(n) time and O(1) extra space."
+        },
+        {
+          "q": "Why does `void insert_head(struct node *head, int v)` not work?",
+          "a": "head is passed by value, so the function only changes its local copy and the caller's head still points at the old first node; the new node is leaked. Either return the new head and assign it in the caller, or pass struct node **head and write *head = new_node."
+        },
+        {
+          "q": "How do you distinguish a full circular queue from an empty one?",
+          "a": "With only front and rear, both states can make front and rear look the same. Either keep a separate count (empty when 0, full when N) or deliberately leave one slot unused, so empty is front == rear and full is (rear + 1) % N == front, at the cost of storing only N - 1 items."
+        },
+        {
+          "q": "Array-based stack or linked-list stack: which would you choose?",
+          "a": "An array stack is cache friendly, needs no allocation per push and has O(1) operations, but has a fixed capacity unless it is resized. A linked-list stack grows freely but pays for a malloc and a pointer per element. For a known maximum size, the array version is simpler and faster."
+        },
+        {
+          "q": "How would you find the middle of a linked list in one pass?",
+          "a": "Use two pointers starting at head: slow moves one node and fast moves two nodes per step. When fast reaches the end (fast == NULL or fast->next == NULL), slow is at the middle. The same idea, with a meeting check, detects a cycle (Floyd's algorithm)."
+        }
+      ],
+      "pitfalls": [
+        "Freeing a node and then reading node->next to continue the loop; save the next pointer before calling free.",
+        "Passing the head pointer by value to a function that inserts at the front or deletes the first node, so the caller never sees the change.",
+        "Forgetting to set rear = NULL when a linked-list queue becomes empty; the next enqueue writes into freed memory.",
+        "Checking stack overflow with top == MAX instead of top == MAX - 1 when top starts at -1, which allows one write past the array.",
+        "Advancing a circular queue index with rear++ and no % N, which walks off the end of the array instead of wrapping."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "An array stack starts empty. After push(1), push(2), push(3), pop(), push(4), pop(), pop(), what values were popped, in order?\nint s[10], top = -1;\nvoid push(int v) { s[++top] = v; }\nint pop(void) { return s[top--]; }\nint main(void) {\n    push(1); push(2); push(3);\n    printf(\"%d \", pop());\n    push(4);\n    printf(\"%d \", pop());\n    printf(\"%d\", pop());\n    return 0;\n}",
+          "options": [
+            "3 2 1",
+            "1 2 3",
+            "3 4 2",
+            "4 3 2"
+          ],
+          "answer": 2,
+          "why": "pop removes the most recent value: 3, then 4 (pushed after the first pop), then 2."
+        },
+        {
+          "type": "mcq",
+          "q": "A queue receives enqueue(1), enqueue(2), enqueue(3), dequeue(), enqueue(4), dequeue(). Which value is now at the front?",
+          "options": [
+            "1",
+            "2",
+            "4",
+            "3"
+          ],
+          "answer": 3,
+          "why": "The two dequeues remove 1 and then 2 in arrival order, leaving 3 and 4 with 3 at the front."
+        },
+        {
+          "type": "mcq",
+          "q": "A circular queue on an array of 5 slots leaves one slot empty to tell full from empty. How many elements can it hold at most?",
+          "options": [
+            "4",
+            "5",
+            "6",
+            "3"
+          ],
+          "answer": 0,
+          "why": "Full is (rear + 1) % N == front, which happens when N - 1 = 4 slots are in use."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this program print?\nstruct node { int data; struct node *next; };\nvoid push(struct node *head, int v) {\n    struct node *n = malloc(sizeof *n);\n    n->data = v;\n    n->next = head;\n    head = n;\n}\nint main(void) {\n    struct node *head = NULL;\n    push(head, 5);\n    printf(\"%s\", head == NULL ? \"empty\" : \"not empty\");\n    return 0;\n}",
+          "options": [
+            "not empty",
+            "empty",
+            "5",
+            "Compilation error"
+          ],
+          "answer": 1,
+          "why": "head is passed by value, so the assignment inside push changes only the local copy. main's head is still NULL (and the node leaks)."
+        },
+        {
+          "type": "mcq",
+          "q": "In this loop that frees a list, which line causes undefined behaviour?\n1  struct node *cur = head;\n2  while (cur != NULL) {\n3      free(cur);\n4      cur = cur->next;\n5  }",
+          "options": [
+            "Line 1",
+            "Line 2",
+            "Line 3",
+            "Line 4"
+          ],
+          "answer": 3,
+          "why": "Line 4 reads cur->next after cur has been freed, a use-after-free. Save next = cur->next before calling free."
+        },
+        {
+          "type": "mcq",
+          "q": "What does this program print?\nstruct node { int data; struct node *next; };\nint main(void) {\n    struct node c = {3, NULL}, b = {2, &c}, a = {1, &b};\n    struct node *prev = NULL, *cur = &a;\n    while (cur) {\n        struct node *next = cur->next;\n        cur->next = prev;\n        prev = cur;\n        cur = next;\n    }\n    for (cur = prev; cur; cur = cur->next) printf(\"%d\", cur->data);\n    return 0;\n}",
+          "options": [
+            "123",
+            "1",
+            "321",
+            "3"
+          ],
+          "answer": 2,
+          "why": "The loop reverses the links so prev ends at the old last node: the list now reads 3, 2, 1."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the time complexity of inserting at the tail of a singly linked list of n nodes when only a head pointer is kept?",
+          "options": [
+            "O(1)",
+            "O(log n)",
+            "O(n log n)",
+            "O(n)"
+          ],
+          "answer": 3,
+          "why": "The code must walk all n nodes to reach the last one. Keeping a tail pointer makes it O(1)."
+        },
+        {
+          "type": "mcq",
+          "q": "An array stack of capacity MAX uses top = -1 for empty. Which condition means the stack is full?",
+          "options": [
+            "top == MAX - 1",
+            "top == MAX",
+            "top == 0",
+            "top > MAX"
+          ],
+          "answer": 0,
+          "why": "Valid indices are 0 to MAX - 1, so the stack is full once top has reached MAX - 1."
+        },
+        {
+          "type": "short",
+          "q": "A circular queue with N = 5 has front = 3 and rear = 4. After two successful enqueues, what is the value of rear?",
+          "answer": "1",
+          "why": "rear advances as (4 + 1) % 5 = 0 and then (0 + 1) % 5 = 1."
+        },
+        {
+          "type": "short",
+          "q": "Which data structure does the C runtime use to manage function calls and recursion?",
+          "answer": "A stack (the call stack)",
+          "why": "Each call pushes a frame and each return pops the most recent one, which is last-in first-out behaviour."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Insert at head of a singly linked list",
+          "back": "n->next = *head; *head = n;  O(1). Take struct node ** or return the new head."
+        },
+        {
+          "front": "Reverse a linked list in place",
+          "back": "prev = NULL; while (cur) { next = cur->next; cur->next = prev; prev = cur; cur = next; } head = prev."
+        },
+        {
+          "front": "Array stack overflow and underflow tests (top starts at -1)",
+          "back": "Overflow: top == MAX - 1. Underflow: top == -1."
+        },
+        {
+          "front": "Circular queue index update",
+          "back": "rear = (rear + 1) % N on enqueue, front = (front + 1) % N on dequeue."
+        },
+        {
+          "front": "Freeing a whole list safely",
+          "back": "Save next = cur->next, then free(cur), then cur = next; finally set head = NULL."
+        }
+      ],
+      "links": [
+        {
+          "label": "Linked list (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Linked_list"
+        },
+        {
+          "label": "Circular buffer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Circular_buffer"
+        },
+        {
+          "label": "Stack data type (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Stack_(abstract_data_type)"
         }
       ]
     },

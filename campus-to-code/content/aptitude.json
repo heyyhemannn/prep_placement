@@ -19,7 +19,8 @@
         "simplification",
         "percentages",
         "ratio-proportion",
-        "averages"
+        "averages",
+        "problems-on-ages"
       ]
     },
     {
@@ -28,7 +29,8 @@
       "topics": [
         "profit-loss",
         "mixtures-alligation",
-        "interest"
+        "interest",
+        "partnership"
       ]
     },
     {
@@ -945,6 +947,208 @@
         {
           "label": "Further practice: IndiaBix aptitude",
           "url": "https://www.indiabix.com/aptitude/questions-and-answers/"
+        }
+      ]
+    },
+    {
+      "id": "problems-on-ages",
+      "title": "Problems on ages",
+      "section": "Numbers",
+      "level": "beginner",
+      "simple": "Age questions describe people's ages at two or more moments (now, some years ago, some years from now) and ask for one of them. Everyone gets older by the same number of years, so the gap between two people's ages never changes. Pick one unknown, write every age in terms of it at the right moment, and form one equation.",
+      "deep": [
+        "Set up a timeline first. Write the moments across (n years ago, now, m years later) and the people down, then fill each cell. If the present age is x, the age n years ago is x − n and m years later is x + m. Every person in the question moves by the same amount between two columns, which is why age problems reduce to one or two linear equations.",
+        "The difference of two ages is constant at every moment, while their sum changes by twice the number of years (one year for each person) and their ratio drifts towards 1 as time passes. Use this as a sanity check: if a ratio such as 1 : 4 is followed by a later ratio of 2 : 5, the later ratio must be closer to 1, and it is. A later ratio further from 1 means you have read 'ago' as 'hence'.",
+        "Ratio shortcut: if the present ages are ax and bx and after t years the ratio becomes c : d, cross-multiplying d(ax + t) = c(bx + t) gives x = t(c − d)/(ad − bc). For 'n years ago' put t = −n. In exams it is often faster to test the options: the right option must give whole-number ages at both moments and match both ratios.",
+        "Sum and difference shortcut: if the sum of two present ages is S and the difference is D, the ages are (S + D)/2 and (S − D)/2. When a problem says 'A is k times as old as B was n years ago', write both ages at that past moment before forming the equation. For averages, convert to totals first: the total age of a group of p people rises by p each year.",
+        "The classic trap is using one variable for two different moments. If you let x be the son's age ten years ago, then his present age is x + 10, not x. Decide once whether x stands for a past or a present age, label it on your timeline and convert everything else from that label. Finally, check that the answer gives sensible ages (no negative ages, a parent clearly older than the child) at every moment mentioned."
+      ],
+      "diagram": "Timeline method (present ages S and F)\n\n            5 yrs ago   NOW     10 yrs later\n  Son        S - 5       S        S + 10\n  Father     F - 5       F        F + 10\n  Gap        F - S     F - S      F - S     <- never changes\n  Sum      S+F-10      S+F       S+F+20    <- moves 2 per year",
+      "examples": [
+        {
+          "title": "Two moments, two conditions",
+          "body": "Five years ago Tara was three times as old as her brother; five years from now she will be twice his age. Let the brother's present age be b. Five years ago: T − 5 = 3(b − 5), so T = 3b − 10. Five years later: (3b − 10) + 5 = 2(b + 5), so 3b − 5 = 2b + 10 and b = 15. Tara is 35. Check: 30 = 3 × 10 and 40 = 2 × 20."
+        },
+        {
+          "title": "Ratio now and later",
+          "body": "The ages of Kiran and Lata are in the ratio 4 : 5, and in 6 years the ratio will be 5 : 6. Write 6(4x + 6) = 5(5x + 6): 24x + 36 = 25x + 30, so x = 6. Kiran is 24 and Lata is 30. With the shortcut x = t(c − d)/(ad − bc) = 6(5 − 6)/(24 − 25) = 6."
+        },
+        {
+          "title": "Avoiding the one-variable trap",
+          "body": "Ten years ago a father was four times as old as his son; now he is two and a half times as old. Let s be the son's age ten years ago, so the father was 4s then. Today the son is s + 10 and the father is 4s + 10. Then 4s + 10 = 2.5(s + 10) gives 1.5s = 15, s = 10. Son 20, father 50. Writing the present father's age as 4s would have mixed two moments."
+        }
+      ],
+      "interview": [
+        {
+          "q": "Why is the difference between two people's ages a useful invariant?",
+          "a": "Both people age by the same number of years between any two moments, so the difference stays fixed. If a question gives the difference at one moment, you know it at every moment. This often removes one unknown straight away."
+        },
+        {
+          "q": "How would you explain the timeline table to a junior who keeps making sign errors?",
+          "a": "Draw columns for each moment and rows for each person, put the unknown in exactly one cell and fill the rest by adding or subtracting years along the row. Every condition in the question then reads straight off one column. The sign errors disappear because 'ago' is always to the left and 'hence' to the right."
+        },
+        {
+          "q": "When would you test options instead of forming equations?",
+          "a": "When the question asks for a single present age and the options are whole numbers. Substitute an option, build the other ages and check both conditions; the wrong ones usually give a fraction or a broken ratio within seconds. Equations are safer when the answer is a ratio or a sum."
+        },
+        {
+          "q": "A ratio of ages is 3 : 5 now. What can you say about the ratio ten years later without solving?",
+          "a": "It will be closer to 1, so it is larger than 3/5 but still below 1. Adding the same number to the numerator and denominator of a proper fraction moves it towards 1. Any option below 3/5 can be rejected immediately."
+        }
+      ],
+      "pitfalls": [
+        "Letting x be a past age and then using x as the present age in the next condition; label which moment each variable belongs to.",
+        "Adding the years to only one person: if '6 years hence' applies to the ratio, both ages get + 6.",
+        "Treating 'A is twice as old as B was' as if B's present age were meant; the word 'was' moves B to the past.",
+        "Forgetting that a group's total age grows by the number of members each year when averages are involved.",
+        "Accepting an answer that makes someone's age negative or a parent younger than a child at one of the moments."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "The present ages of Anil and his father are in the ratio 1 : 4. After 10 years the ratio will be 2 : 5. What is the father's present age?",
+          "options": [
+            "36 years",
+            "40 years",
+            "44 years",
+            "48 years"
+          ],
+          "answer": 1,
+          "why": "5(x + 10) = 2(4x + 10) gives 3x = 30, x = 10. Father = 4 × 10 = 40. Check: after 10 years 20 : 50 = 2 : 5."
+        },
+        {
+          "type": "mcq",
+          "q": "The sum of the present ages of Meera and Kabir is 52 years. Six years ago Meera was three times as old as Kabir. How old is Meera now?",
+          "options": [
+            "30 years",
+            "33 years",
+            "36 years",
+            "40 years"
+          ],
+          "answer": 2,
+          "why": "M − 6 = 3(K − 6) gives M = 3K − 12. With M + K = 52: 4K − 12 = 52, K = 16, M = 36."
+        },
+        {
+          "type": "mcq",
+          "q": "Three years ago the average age of a husband, wife and child was 27 years. Five years ago the average age of the wife and child was 20 years. What is the husband's present age?",
+          "options": [
+            "36 years",
+            "38 years",
+            "42 years",
+            "40 years"
+          ],
+          "answer": 3,
+          "why": "Present total of all three = 3 × 27 + 3 × 3 = 90. Present total of wife and child = 2 × 20 + 2 × 5 = 50. Husband = 90 − 50 = 40."
+        },
+        {
+          "type": "mcq",
+          "q": "A father is three times as old as his son. After 12 years he will be twice as old as his son. What is the sum of their present ages?",
+          "options": [
+            "48 years",
+            "44 years",
+            "52 years",
+            "56 years"
+          ],
+          "answer": 0,
+          "why": "3s + 12 = 2(s + 12) gives s = 12, father 36, sum 48."
+        },
+        {
+          "type": "mcq",
+          "q": "Priya is 8 years older than Sana. Eight years ago Priya was twice as old as Sana. What is Sana's present age?",
+          "options": [
+            "12 years",
+            "16 years",
+            "20 years",
+            "24 years"
+          ],
+          "answer": 1,
+          "why": "Eight years ago Priya was S and Sana was S − 8 (difference stays 8). S = 2(S − 8) gives S = 16."
+        },
+        {
+          "type": "mcq",
+          "q": "Ten years from now Ravi's age will be one and a half times his age five years ago. What is his present age?",
+          "options": [
+            "25 years",
+            "30 years",
+            "35 years",
+            "40 years"
+          ],
+          "answer": 2,
+          "why": "R + 10 = 1.5(R − 5) gives 0.5R = 17.5, so R = 35. Check: 45 = 1.5 × 30."
+        },
+        {
+          "type": "mcq",
+          "q": "The ages of A and B are in the ratio 5 : 3. Four years from now the ratio will be 3 : 2. What was the ratio of their ages four years ago?",
+          "options": [
+            "2 : 1",
+            "3 : 2",
+            "5 : 3",
+            "7 : 4"
+          ],
+          "answer": 0,
+          "why": "2(5x + 4) = 3(3x + 4) gives x = 4, so the ages are 20 and 12. Four years ago they were 16 and 8, a ratio of 2 : 1."
+        },
+        {
+          "type": "mcq",
+          "q": "Three siblings were born exactly 3 years apart. The sum of their present ages is 51 years. How old is the eldest?",
+          "options": [
+            "17 years",
+            "19 years",
+            "23 years",
+            "20 years"
+          ],
+          "answer": 3,
+          "why": "y + (y + 3) + (y + 6) = 51 gives y = 14, so the eldest is 20 (the middle sibling is 17 = 51/3)."
+        },
+        {
+          "type": "mcq",
+          "q": "A man is four times as old as his son. In 16 years he will be twice as old as his son. What is the man's present age?",
+          "options": [
+            "32 years",
+            "28 years",
+            "36 years",
+            "40 years"
+          ],
+          "answer": 0,
+          "why": "4s + 16 = 2(s + 16) gives 2s = 16, s = 8, man 32. Check: in 16 years 48 = 2 × 24."
+        },
+        {
+          "type": "short",
+          "q": "Nikhil's mother was 26 when he was born. Her present age is one more than twice Nikhil's present age. How old is Nikhil now?",
+          "answer": "25 years",
+          "why": "The difference is always 26, so the mother is N + 26. N + 26 = 2N + 1 gives N = 25; the mother is 51."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Which quantity never changes in an age problem?",
+          "back": "The difference between two people's ages."
+        },
+        {
+          "front": "Ratio ax : bx becomes c : d after t years. Shortcut for x?",
+          "back": "x = t(c − d)/(ad − bc); use t = −n for 'n years ago'."
+        },
+        {
+          "front": "Total age of a group of p people after k years?",
+          "back": "Present total + p × k."
+        },
+        {
+          "front": "Sum S and difference D of two ages give the ages as?",
+          "back": "(S + D)/2 and (S − D)/2."
+        },
+        {
+          "front": "Most common setup error?",
+          "back": "Using one variable for ages at two different moments; label each variable with its moment."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix problems on ages",
+          "url": "https://www.indiabix.com/aptitude/problems-on-ages/"
+        },
+        {
+          "label": "Khan Academy algebra (linear equations)",
+          "url": "https://www.khanacademy.org/math/algebra"
         }
       ]
     },
@@ -2118,6 +2322,209 @@
         {
           "label": "Compound interest (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Compound_interest"
+        }
+      ]
+    },
+    {
+      "id": "partnership",
+      "title": "Partnership",
+      "section": "Commercial math",
+      "level": "intermediate",
+      "simple": "When people invest money together in a business, the profit is shared in proportion to how much each person put in and for how long. Money invested for 12 months earns twice the share of the same money invested for 6 months. A partner who also runs the business may first take a salary or commission, and only the rest is shared.",
+      "deep": [
+        "The basic rule: each partner's share of profit (or loss) is proportional to capital × time. Multiply each partner's investment by the number of months it stayed in the business to get 'capital-months', reduce the ratio, then divide the profit in that ratio. If everyone invests for the same period, time cancels and the profit is shared in the ratio of capitals alone.",
+        "Simple partnership means every partner's capital stays in for the same period, so only capitals matter. Compound partnership means capitals or periods differ: someone joins after a few months, leaves early, or adds or withdraws money midway. For a partner whose capital changes, split the year into pieces and add them: ₹50,000 for 6 months then ₹30,000 for 6 months is 50,000 × 6 + 30,000 × 6 capital-months.",
+        "Entry and exit: 'B joined after 4 months' means B's money worked for 12 − 4 = 8 months in a one-year business. 'C left 3 months before the year ended' means 9 months. Read whether the question counts from the start of the business or from the end of the year; the wording 'after' and 'before the end' is where most marks are lost.",
+        "Working and sleeping partners: a working (active) partner manages the business and is often paid a monthly salary or a commission before the profit is divided; a sleeping partner only invests. Deduct the salary or commission from the total profit first, then share the remainder by capital × time, and finally add the salary back to the working partner's share. If the commission is 'x% of the profit after charging the commission', then commission = x/(100 + x) of the total profit, not x/100 of it.",
+        "Reverse questions give the profit ratio and ask for capital or time. Since share ∝ capital × time, capital ratio = (share ratio) ÷ (time ratio) and time ratio = (share ratio) ÷ (capital ratio). Write each partner as a fraction share/time, then scale to whole numbers. Always check by rebuilding the capital-months and confirming they give the stated profit ratio.",
+        "Speed tips: reduce capitals to thousands before multiplying, cancel common factors across partners early, and if two partners' capital-months come out equal, their shares are equal whatever the total profit. Losses are shared in exactly the same ratio as profits."
+      ],
+      "diagram": "Capital-months for a one-year business (12 months)\n\n  Partner  Capital    Months in   Capital x months\n  P        80,000     12          9,60,000\n  Q       1,20,000    9 (joined   10,80,000\n                      after 3)\n  R       1,60,000    6 (joined    9,60,000\n                      after 6)\n  Ratio  P : Q : R = 96 : 108 : 96 = 8 : 9 : 8",
+      "examples": [
+        {
+          "title": "Simple partnership",
+          "body": "Asha, Bilal and Chitra invest ₹2,00,000, ₹3,00,000 and ₹5,00,000 for the whole year and earn ₹1,50,000. All periods are equal, so share in the capital ratio 2 : 3 : 5 (10 parts, ₹15,000 each): Asha ₹30,000, Bilal ₹45,000, Chitra ₹75,000."
+        },
+        {
+          "title": "A partner joins midway",
+          "body": "Rahul starts a business with ₹60,000. Sneha joins after 5 months with ₹90,000. The year's profit is ₹45,000. Capital-months: Rahul 60,000 × 12 = 7,20,000; Sneha 90,000 × 7 = 6,30,000. Ratio 72 : 63 = 8 : 7, so Rahul gets ₹24,000 and Sneha ₹21,000."
+        },
+        {
+          "title": "Working partner's commission",
+          "body": "Anu (working) and Bala (sleeping) have capitals in the ratio 2 : 1 for the whole year; Anu takes 10% of the profit of ₹90,000 as commission. Commission = ₹9,000; the remaining ₹81,000 splits 2 : 1 as ₹54,000 and ₹27,000. Anu receives ₹63,000 in all, Bala ₹27,000. Had the commission been 10% of the profit after commission, it would be 10/110 of ₹66,000 = ₹6,000 on a ₹66,000 profit."
+        }
+      ],
+      "interview": [
+        {
+          "q": "Why is profit shared by capital × time and not by capital alone?",
+          "a": "Money that stays longer in the business has been at risk and in use for longer, so it has contributed more to the result. Capital × time (capital-months) measures that contribution. When everyone invests for the same period, the time factor cancels and the capital ratio is enough."
+        },
+        {
+          "q": "How do you handle a partner who withdraws part of the capital midway?",
+          "a": "Split that partner's year into periods with a constant amount and add the capital-months for each period. For example, ₹50,000 for 6 months and then ₹30,000 for 6 months gives 3,00,000 + 1,80,000 = 4,80,000. Then compare with the other partners as usual."
+        },
+        {
+          "q": "How would you explain the difference between a working partner and a sleeping partner?",
+          "a": "Both invest money, but only the working partner runs the business. The working partner is usually paid a salary or commission first, out of the profit, and then shares the remainder with everyone else by capital × time. The sleeping partner gets only the capital-based share."
+        },
+        {
+          "q": "Given the profit ratio and the times, how do you find the capital ratio quickly?",
+          "a": "Divide each partner's share by that partner's time: capital ∝ share/time. If the profit ratio is 5 : 3 and the times are 10 and 6 months, the capital ratio is 5/10 : 3/6 = 1 : 1. Verify by multiplying back."
+        }
+      ],
+      "pitfalls": [
+        "Counting 'joined after 4 months' as 4 months of investment; the money actually works for 12 − 4 = 8 months.",
+        "Sharing the whole profit by capital ratio before removing the working partner's salary or commission.",
+        "Taking x% of total profit when the question says x% of the profit remaining after the commission; that is x/(100 + x) of the total.",
+        "Ignoring a mid-year withdrawal or addition and using the opening capital for the full year.",
+        "Mixing months and years in the same ratio, for example one partner's time in months and another's in years."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "A and B invest ₹40,000 and ₹60,000 for one year and earn a profit of ₹15,000. What is B's share?",
+          "options": [
+            "₹9,000",
+            "₹6,000",
+            "₹7,500",
+            "₹10,000"
+          ],
+          "answer": 0,
+          "why": "Equal periods, so share in 40 : 60 = 2 : 3. B gets 3/5 × 15,000 = ₹9,000."
+        },
+        {
+          "type": "mcq",
+          "q": "Arjun starts a business with ₹30,000. Bina joins after 4 months with ₹45,000. Out of a year-end profit of ₹28,000, how much does Bina get?",
+          "options": [
+            "₹12,000",
+            "₹14,000",
+            "₹16,800",
+            "₹11,200"
+          ],
+          "answer": 1,
+          "why": "Arjun 30,000 × 12 = 3,60,000; Bina 45,000 × 8 = 3,60,000. The capital-months are equal, so each gets ₹14,000."
+        },
+        {
+          "type": "mcq",
+          "q": "X invests ₹50,000 and withdraws ₹20,000 after 6 months. Y invests ₹45,000 for the whole year. Out of a profit of ₹34,000, what is X's share?",
+          "options": [
+            "₹17,000",
+            "₹18,000",
+            "₹16,000",
+            "₹15,000"
+          ],
+          "answer": 2,
+          "why": "X = 50,000 × 6 + 30,000 × 6 = 4,80,000; Y = 45,000 × 12 = 5,40,000. Ratio 8 : 9, so X gets 8/17 × 34,000 = ₹16,000."
+        },
+        {
+          "type": "mcq",
+          "q": "A working partner first takes 10% of the profit as commission; the rest is divided between him and a sleeping partner in the ratio 3 : 2. If the profit is ₹50,000, how much does the working partner receive in all?",
+          "options": [
+            "₹27,000",
+            "₹30,000",
+            "₹32,000",
+            "₹35,000"
+          ],
+          "answer": 2,
+          "why": "Commission ₹5,000. Remaining ₹45,000 × 3/5 = ₹27,000. Total 5,000 + 27,000 = ₹32,000."
+        },
+        {
+          "type": "mcq",
+          "q": "P, Q and R invest capitals in the ratio 3 : 4 : 5 for 4, 3 and 2 months respectively. Out of a profit of ₹51,000, what is R's share?",
+          "options": [
+            "₹17,000",
+            "₹15,000",
+            "₹18,000",
+            "₹21,250"
+          ],
+          "answer": 1,
+          "why": "Capital × time = 12 : 12 : 10 = 6 : 6 : 5. R gets 5/17 × 51,000 = ₹15,000."
+        },
+        {
+          "type": "mcq",
+          "q": "A and B share profits in the ratio 5 : 3. A's money was invested for 10 months and B's for 6 months. What is the ratio of their capitals?",
+          "options": [
+            "5 : 3",
+            "25 : 9",
+            "3 : 5",
+            "1 : 1"
+          ],
+          "answer": 3,
+          "why": "Capital ∝ share/time = 5/10 : 3/6 = 1/2 : 1/2 = 1 : 1."
+        },
+        {
+          "type": "mcq",
+          "q": "Deepa invests ₹24,000 for 12 months. Eshwar invests ₹36,000 but joins later. If they share the year's profit equally, after how many months did Eshwar join?",
+          "options": [
+            "4 months",
+            "3 months",
+            "6 months",
+            "8 months"
+          ],
+          "answer": 0,
+          "why": "Equal shares need equal capital-months: 36,000 × t = 24,000 × 12, so t = 8 months of investment. He joined after 12 − 8 = 4 months."
+        },
+        {
+          "type": "mcq",
+          "q": "A, B and C invest in the ratio 2 : 3 : 5 for a full year. A manages the business and is paid ₹1,000 per month from the profit before sharing. If the annual profit is ₹72,000, what is A's total income from the business?",
+          "options": [
+            "₹12,000",
+            "₹24,000",
+            "₹14,400",
+            "₹26,400"
+          ],
+          "answer": 1,
+          "why": "Salary = 12 × 1,000 = ₹12,000. Remaining ₹60,000 × 2/10 = ₹12,000. Total ₹24,000."
+        },
+        {
+          "type": "mcq",
+          "q": "P starts with ₹80,000. Q joins after 3 months with ₹1,20,000, and R joins after 6 months with ₹1,60,000. Out of a year-end profit of ₹1,00,000, what is Q's share?",
+          "options": [
+            "₹32,000",
+            "₹40,000",
+            "₹33,333",
+            "₹36,000"
+          ],
+          "answer": 3,
+          "why": "Capital-months: P 9,60,000, Q 10,80,000, R 9,60,000, ratio 8 : 9 : 8. Q gets 9/25 × 1,00,000 = ₹36,000."
+        },
+        {
+          "type": "short",
+          "q": "Hari invests ₹25,000 for 12 months and Isha invests ₹35,000 for 9 months. The total profit is ₹82,000. By how much does Isha's share exceed Hari's?",
+          "answer": "₹2,000",
+          "why": "Capital-months 3,00,000 : 3,15,000 = 20 : 21. Hari ₹40,000, Isha ₹42,000; difference ₹2,000."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Profit share is proportional to?",
+          "back": "Capital × time (capital-months)."
+        },
+        {
+          "front": "Simple vs compound partnership?",
+          "back": "Simple: same period for all, share by capital. Compound: different periods or changing capital, share by capital × time."
+        },
+        {
+          "front": "'Joined after k months' in a 12-month year means the money worked for?",
+          "back": "12 − k months."
+        },
+        {
+          "front": "Commission of x% of profit after commission equals what fraction of total profit?",
+          "back": "x/(100 + x)."
+        },
+        {
+          "front": "Capital ratio from profit ratio and time?",
+          "back": "Capital ∝ share ÷ time."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix partnership",
+          "url": "https://www.indiabix.com/aptitude/partnership/"
+        },
+        {
+          "label": "Partnership (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Partnership"
         }
       ]
     },

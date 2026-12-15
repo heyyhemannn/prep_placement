@@ -1,0 +1,2118 @@
+{
+ "note": "Depth tiers and exam weights are editorial estimates; see docs/SOURCES.md for the exam patterns behind them.",
+ "topics": {
+  "aiml:classification": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "aiml:cnn-rnn": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "aiml:descriptive-stats": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "aiml:inferential-stats": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "aiml:linear-algebra-calculus": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "aiml:ml-in-production": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "aiml:ml-workflow": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "aiml:model-evaluation": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "aiml:neural-networks": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "aiml:nlp-basics": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "aiml:numpy": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "aiml:pandas": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "aiml:probability-distributions": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "aiml:rag-and-agents": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "aiml:regression": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "aiml:sql-analytics": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "aiml:transformers-llms": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "aiml:trees-ensembles": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "aiml:unsupervised": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "aptitude:averages": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "aptitude:data-interpretation": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": [
+    "aptitude:percentages"
+   ]
+  },
+  "aptitude:geometry": {
+   "tier": "B",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 3,
+   "prereqs": []
+  },
+  "aptitude:interest": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": [
+    "aptitude:percentages"
+   ]
+  },
+  "aptitude:logarithms-equations": {
+   "tier": "B",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": []
+  },
+  "aptitude:mensuration": {
+   "tier": "B",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 3,
+   "prereqs": [
+    "aptitude:geometry"
+   ]
+  },
+  "aptitude:mixtures-alligation": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": [
+    "aptitude:averages"
+   ]
+  },
+  "aptitude:number-system": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 4,
+   "prereqs": []
+  },
+  "aptitude:partnership": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 1.5,
+   "prereqs": [
+    "aptitude:ratio-proportion"
+   ]
+  },
+  "aptitude:percentages": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": []
+  },
+  "aptitude:permutations-combinations": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 4,
+   "prereqs": []
+  },
+  "aptitude:probability": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": [
+    "aptitude:permutations-combinations"
+   ]
+  },
+  "aptitude:problems-on-ages": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 1.5,
+   "prereqs": [
+    "aptitude:ratio-proportion"
+   ]
+  },
+  "aptitude:profit-loss": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": [
+    "aptitude:percentages"
+   ]
+  },
+  "aptitude:progressions": {
+   "tier": "B",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": []
+  },
+  "aptitude:ratio-proportion": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "aptitude:simplification": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "aptitude:time-speed-distance": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 4,
+   "prereqs": []
+  },
+  "aptitude:time-work": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": []
+  },
+  "c-cpp:c-arrays-strings": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": [
+    "c-cpp:c-control-flow"
+   ]
+  },
+  "c-cpp:c-basics": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "c-cpp:c-bitwise": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": []
+  },
+  "c-cpp:c-control-flow": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation",
+    "tcs-advanced"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": [
+    "c-cpp:c-operators-io"
+   ]
+  },
+  "c-cpp:c-data-structures": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "weight": "med",
+   "hours": 4,
+   "prereqs": [
+    "c-cpp:c-dynamic-memory",
+    "c-cpp:c-structs"
+   ]
+  },
+  "c-cpp:c-dynamic-memory": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": [
+    "c-cpp:c-pointers"
+   ]
+  },
+  "c-cpp:c-file-io": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "low",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "c-cpp:c-functions-recursion": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": [
+    "c-cpp:c-control-flow"
+   ]
+  },
+  "c-cpp:c-operators-io": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": [
+    "c-cpp:c-basics"
+   ]
+  },
+  "c-cpp:c-pointers": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "high",
+   "hours": 4,
+   "prereqs": [
+    "c-cpp:c-arrays-strings"
+   ]
+  },
+  "c-cpp:c-pointers-functions": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": [
+    "c-cpp:c-pointers"
+   ]
+  },
+  "c-cpp:c-preprocessor": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "med",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "c-cpp:c-storage-classes": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": []
+  },
+  "c-cpp:c-structs": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": [
+    "c-cpp:c-pointers"
+   ]
+  },
+  "c-cpp:c-undefined-behaviour": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "low",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "c-cpp:cpp-classes": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 2.5,
+   "prereqs": []
+  },
+  "c-cpp:cpp-exceptions": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 2.5,
+   "prereqs": []
+  },
+  "c-cpp:cpp-inheritance": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 2.5,
+   "prereqs": []
+  },
+  "c-cpp:cpp-move-semantics": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 2.5,
+   "prereqs": []
+  },
+  "c-cpp:cpp-rule-of-five": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 2.5,
+   "prereqs": []
+  },
+  "c-cpp:cpp-smart-pointers": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 2.5,
+   "prereqs": []
+  },
+  "c-cpp:cpp-stl-algorithms": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 2.5,
+   "prereqs": []
+  },
+  "c-cpp:cpp-stl-containers": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 2.5,
+   "prereqs": []
+  },
+  "c-cpp:cpp-templates": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 2.5,
+   "prereqs": []
+  },
+  "dsa:arrays": {
+   "tier": "A",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 4,
+   "prereqs": []
+  },
+  "dsa:backtracking": {
+   "tier": "C",
+   "exams": [
+    "tcs-advanced"
+   ],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": [
+    "dsa:recursion"
+   ]
+  },
+  "dsa:binary-search": {
+   "tier": "A",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": [
+    "dsa:sorting"
+   ]
+  },
+  "dsa:bit-manipulation": {
+   "tier": "B",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "low",
+   "hours": 2,
+   "prereqs": []
+  },
+  "dsa:bst": {
+   "tier": "B",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": [
+    "dsa:trees"
+   ]
+  },
+  "dsa:complexity": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-advanced"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": []
+  },
+  "dsa:dynamic-programming": {
+   "tier": "B",
+   "exams": [
+    "tcs-advanced"
+   ],
+   "weight": "med",
+   "hours": 6,
+   "prereqs": [
+    "dsa:recursion"
+   ]
+  },
+  "dsa:graphs": {
+   "tier": "C",
+   "exams": [
+    "tcs-advanced"
+   ],
+   "weight": "low",
+   "hours": 5,
+   "prereqs": [
+    "dsa:queues"
+   ]
+  },
+  "dsa:greedy": {
+   "tier": "B",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 3,
+   "prereqs": [
+    "dsa:sorting"
+   ]
+  },
+  "dsa:hashing": {
+   "tier": "A",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": []
+  },
+  "dsa:heaps": {
+   "tier": "B",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": []
+  },
+  "dsa:linked-lists": {
+   "tier": "B",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 3,
+   "prereqs": []
+  },
+  "dsa:number-theory": {
+   "tier": "A",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": []
+  },
+  "dsa:prefix-sums": {
+   "tier": "B",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": [
+    "dsa:arrays"
+   ]
+  },
+  "dsa:queues": {
+   "tier": "B",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": []
+  },
+  "dsa:recursion": {
+   "tier": "A",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": []
+  },
+  "dsa:segment-tree": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "dsa:shortest-paths": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": [
+    "dsa:graphs"
+   ]
+  },
+  "dsa:sliding-window": {
+   "tier": "B",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": [
+    "dsa:arrays"
+   ]
+  },
+  "dsa:sorting": {
+   "tier": "A",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": []
+  },
+  "dsa:stacks": {
+   "tier": "A",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "dsa:strings": {
+   "tier": "A",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 4,
+   "prereqs": []
+  },
+  "dsa:trees": {
+   "tier": "B",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 4,
+   "prereqs": [
+    "dsa:recursion"
+   ]
+  },
+  "dsa:tries": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 2,
+   "prereqs": []
+  },
+  "dsa:two-pointers": {
+   "tier": "B",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": [
+    "dsa:arrays"
+   ]
+  },
+  "dsa:union-find": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 2,
+   "prereqs": []
+  },
+  "engineering:api-design": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 2,
+   "prereqs": []
+  },
+  "engineering:cloud-devops-basics": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": []
+  },
+  "engineering:design-patterns": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "engineering:git": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "low",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "engineering:hld-case-studies": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 4,
+   "prereqs": []
+  },
+  "engineering:hld-fundamentals": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "engineering:linux": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "low",
+   "hours": 2,
+   "prereqs": []
+  },
+  "engineering:lld-approach": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "engineering:oop-pillars": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "engineering:sdlc": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "engineering:solid": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 2,
+   "prereqs": []
+  },
+  "engineering:web-basics": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "low",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "interview:behavioural": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "interview:group-discussion": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "interview:hr-questions": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "interview:offers": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "interview:online-assessments": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "interview:product-companies": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "interview:project-explanation": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "interview:resume": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "interview:service-companies": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "interview:star-stories": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "java-python:java-basics": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "java-python:java-classes-constructors": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": [
+    "java-python:java-basics"
+   ]
+  },
+  "java-python:java-collections": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 4,
+   "prereqs": [
+    "java-python:java-generics"
+   ]
+  },
+  "java-python:java-exceptions": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "java-python:java-generics": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": []
+  },
+  "java-python:java-inheritance-polymorphism": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": [
+    "java-python:java-classes-constructors"
+   ]
+  },
+  "java-python:java-io-serialization": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "java-python:java-jvm": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 2,
+   "prereqs": []
+  },
+  "java-python:java-lambdas-optional": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "low",
+   "hours": 2,
+   "prereqs": []
+  },
+  "java-python:java-multithreading": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 3,
+   "prereqs": []
+  },
+  "java-python:java-nested-object-methods": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": [
+    "java-python:java-oop"
+   ]
+  },
+  "java-python:java-oop": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": [
+    "java-python:java-basics"
+   ]
+  },
+  "java-python:java-streams": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": [
+    "java-python:java-lambdas-optional"
+   ]
+  },
+  "java-python:java-strings": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "java-python:java-wrappers-core-apis": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": []
+  },
+  "java-python:language-comparison": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 1,
+   "prereqs": []
+  },
+  "java-python:python-basics": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "java-python:python-closures-context-managers": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "low",
+   "hours": 2,
+   "prereqs": [
+    "java-python:python-functions"
+   ]
+  },
+  "java-python:python-comprehensions": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "med",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "java-python:python-concurrency": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "java-python:python-data-structures": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": []
+  },
+  "java-python:python-decorators": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": [
+    "java-python:python-functions"
+   ]
+  },
+  "java-python:python-exceptions": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "java-python:python-files-formats-logging": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "low",
+   "hours": 2,
+   "prereqs": []
+  },
+  "java-python:python-functions": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "java-python:python-generators": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": []
+  },
+  "java-python:python-internals": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "java-python:python-modules-environments": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "java-python:python-oop": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": [
+    "java-python:python-functions"
+   ]
+  },
+  "java-python:python-regex-datetime-typing": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 2,
+   "prereqs": []
+  },
+  "java-python:python-stdlib": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": []
+  },
+  "java-python:python-syntax-strings": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": []
+  },
+  "java-python:python-testing-performance": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 2,
+   "prereqs": []
+  },
+  "networks-coa:compiler-phases": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "low",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "networks-coa:cpu-architecture": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 2,
+   "prereqs": []
+  },
+  "networks-coa:dns": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 1,
+   "prereqs": []
+  },
+  "networks-coa:flow-congestion-control": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 2,
+   "prereqs": []
+  },
+  "networks-coa:http-https": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "networks-coa:io-interrupts": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "networks-coa:ip-addressing": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "networks-coa:memory-hierarchy": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "low",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "networks-coa:network-models": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "networks-coa:network-security": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": []
+  },
+  "networks-coa:number-representation": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "networks-coa:parsing-basics": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 2,
+   "prereqs": []
+  },
+  "networks-coa:physical-datalink": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "low",
+   "hours": 2,
+   "prereqs": []
+  },
+  "networks-coa:pipelining": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 2,
+   "prereqs": []
+  },
+  "networks-coa:routing": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "low",
+   "hours": 2,
+   "prereqs": []
+  },
+  "networks-coa:subnetting": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": [
+    "networks-coa:ip-addressing"
+   ]
+  },
+  "networks-coa:tcp-udp": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "os-dbms:concurrency-control": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "low",
+   "hours": 2,
+   "prereqs": [
+    "os-dbms:transactions"
+   ]
+  },
+  "os-dbms:cpu-scheduling": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": [
+    "os-dbms:processes"
+   ]
+  },
+  "os-dbms:dbms-intro": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 1,
+   "prereqs": []
+  },
+  "os-dbms:deadlocks": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "os-dbms:disk-scheduling": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "low",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "os-dbms:er-model": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "os-dbms:file-systems": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "low",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "os-dbms:indexing": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": []
+  },
+  "os-dbms:memory-management": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": []
+  },
+  "os-dbms:normalization": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": [
+    "os-dbms:relational-model"
+   ]
+  },
+  "os-dbms:nosql": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "os-dbms:os-intro": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 1,
+   "prereqs": []
+  },
+  "os-dbms:processes": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "os-dbms:relational-model": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "os-dbms:sql-advanced": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 3,
+   "prereqs": [
+    "os-dbms:sql-joins"
+   ]
+  },
+  "os-dbms:sql-basics": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": []
+  },
+  "os-dbms:sql-joins": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": [
+    "os-dbms:sql-basics"
+   ]
+  },
+  "os-dbms:synchronization": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 3,
+   "prereqs": [
+    "os-dbms:threads"
+   ]
+  },
+  "os-dbms:threads": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": []
+  },
+  "os-dbms:transactions": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "os-dbms:virtual-memory": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": [
+    "os-dbms:memory-management"
+   ]
+  },
+  "programming:control-flow": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation",
+    "tcs-advanced"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "programming:data-types": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "high",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "programming:error-handling": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "programming:file-handling": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "programming:functions": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "programming:intro": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "programming:io": {
+   "tier": "A",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 1,
+   "prereqs": []
+  },
+  "programming:memory-model": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "programming:operators": {
+   "tier": "A",
+   "exams": [
+    "deloitte-nla",
+    "tcs-foundation"
+   ],
+   "weight": "high",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "programming:pointers-references": {
+   "tier": "B",
+   "exams": [
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "programming:recursion": {
+   "tier": "A",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "python-ds:data-visualization": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "python-ds:eda-workflow": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "python-ds:feature-engineering": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "python-ds:model-serving-fastapi": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "python-ds:notebooks-workflow": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "python-ds:pytorch-basics": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "python-ds:scraping-and-apis": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "python-ds:sklearn-pipelines": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "python-ds:sql-with-python": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 3,
+   "prereqs": []
+  },
+  "reasoning-verbal:analogy-classification": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "reasoning-verbal:articles-prepositions-agreement": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": []
+  },
+  "reasoning-verbal:blood-relations": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "reasoning-verbal:clocks-calendars": {
+   "tier": "B",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": []
+  },
+  "reasoning-verbal:coding-decoding": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "reasoning-verbal:cubes-dice": {
+   "tier": "B",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "low",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "reasoning-verbal:data-sufficiency": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": []
+  },
+  "reasoning-verbal:directions": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "reasoning-verbal:email-writing": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 1,
+   "prereqs": []
+  },
+  "reasoning-verbal:fill-in-blanks-cloze": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "reasoning-verbal:grammar-essentials": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": []
+  },
+  "reasoning-verbal:inequalities": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "reasoning-verbal:number-letter-series": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "reasoning-verbal:para-jumbles": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": []
+  },
+  "reasoning-verbal:puzzles": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 4,
+   "prereqs": [
+    "reasoning-verbal:seating-arrangements"
+   ]
+  },
+  "reasoning-verbal:reading-comprehension": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": []
+  },
+  "reasoning-verbal:seating-arrangements": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 4,
+   "prereqs": []
+  },
+  "reasoning-verbal:selection-decision-making": {
+   "tier": "B",
+   "exams": [
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "low",
+   "hours": 2,
+   "prereqs": []
+  },
+  "reasoning-verbal:sentence-correction": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": [
+    "reasoning-verbal:grammar-essentials"
+   ]
+  },
+  "reasoning-verbal:statements-assumptions-conclusions": {
+   "tier": "B",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": []
+  },
+  "reasoning-verbal:syllogisms": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "tcs-advanced",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 2,
+   "prereqs": []
+  },
+  "reasoning-verbal:tenses-voice-speech": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 2,
+   "prereqs": [
+    "reasoning-verbal:grammar-essentials"
+   ]
+  },
+  "reasoning-verbal:verbal-communication": {
+   "tier": "C",
+   "exams": [],
+   "weight": "low",
+   "hours": 1,
+   "prereqs": []
+  },
+  "reasoning-verbal:visual-patterns": {
+   "tier": "B",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "weight": "med",
+   "hours": 1.5,
+   "prereqs": []
+  },
+  "reasoning-verbal:vocabulary": {
+   "tier": "A",
+   "exams": [
+    "tcs-foundation",
+    "deloitte-nla"
+   ],
+   "weight": "high",
+   "hours": 3,
+   "prereqs": []
+  }
+ }
+}
