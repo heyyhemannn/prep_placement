@@ -1,0 +1,3581 @@
+{
+  "id": "reasoning-verbal",
+  "title": "Logical reasoning & verbal ability",
+  "summary": "Methods, diagrams and original practice for the reasoning and English sections of TCS NQT, Infosys, Accenture, Wipro, Cognizant and product-company aptitude rounds.",
+  "icon": "target",
+  "sections": [
+    "Logical reasoning",
+    "Analytical puzzles",
+    "Grammar",
+    "Vocabulary & reading",
+    "Writing"
+  ],
+  "roadmap": [
+    {
+      "tier": "Tier 1 · Quick wins",
+      "goal": "Rule-based topics that reward a fixed method; aim for full marks here first.",
+      "topics": [
+        "number-letter-series",
+        "coding-decoding",
+        "directions",
+        "blood-relations",
+        "grammar-essentials",
+        "fill-in-blanks-cloze"
+      ]
+    },
+    {
+      "tier": "Tier 2 · Core reasoning and English",
+      "goal": "Diagram-driven reasoning and the verbal question types every service-company test uses.",
+      "topics": [
+        "syllogisms",
+        "clocks-calendars",
+        "cubes-dice",
+        "visual-patterns",
+        "sentence-correction",
+        "vocabulary",
+        "para-jumbles"
+      ]
+    },
+    {
+      "tier": "Tier 3 · Puzzles and critical reasoning",
+      "goal": "Multi-step sets and argument questions that separate strong scores in product-company rounds.",
+      "topics": [
+        "seating-arrangements",
+        "puzzles",
+        "data-sufficiency",
+        "statements-assumptions-conclusions",
+        "reading-comprehension"
+      ]
+    },
+    {
+      "tier": "Tier 4 · Communication",
+      "goal": "Email tasks and spoken English for the written round and the interview.",
+      "topics": [
+        "email-writing",
+        "verbal-communication"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "title": "Syllogism quick reference",
+      "columns": [
+        "Statement",
+        "Diagram",
+        "Valid conversion",
+        "Common trap"
+      ],
+      "rows": [
+        [
+          "All A are B",
+          "A inside B",
+          "Some B are A",
+          "Reading it as All B are A"
+        ],
+        [
+          "No A is B",
+          "A and B separate",
+          "No B is A; Some A are not B",
+          "Forgetting it can be reversed"
+        ],
+        [
+          "Some A are B",
+          "A and B overlap",
+          "Some B are A",
+          "Assuming Some A are not B"
+        ],
+        [
+          "Some A are not B",
+          "Part of A outside B",
+          "None",
+          "Converting it to Some B are not A"
+        ]
+      ]
+    },
+    {
+      "title": "Clock and calendar formulas",
+      "columns": [
+        "Need",
+        "Formula",
+        "Example"
+      ],
+      "rows": [
+        [
+          "Angle between hands",
+          "|30H - 5.5M|",
+          "3:40 gives 130 degrees"
+        ],
+        [
+          "Hands coincide after H o'clock",
+          "60H / 11 minutes past H",
+          "4 o'clock: 21 9/11 min"
+        ],
+        [
+          "Odd days in a year",
+          "Normal 1, leap 2",
+          "2025 adds 1 day"
+        ],
+        [
+          "Odd days in centuries",
+          "100y 5, 200y 3, 300y 1, 400y 0",
+          "1600 years give 0"
+        ],
+        [
+          "Mirror clock (vertical)",
+          "11:60 - shown time",
+          "4:20 shows 7:40"
+        ]
+      ]
+    }
+  ],
+  "furtherPractice": [
+    {
+      "label": "IndiaBix logical reasoning",
+      "url": "https://www.indiabix.com/logical-reasoning/questions-and-answers/"
+    },
+    {
+      "label": "IndiaBix verbal reasoning",
+      "url": "https://www.indiabix.com/verbal-reasoning/questions-and-answers/"
+    },
+    {
+      "label": "IndiaBix verbal ability",
+      "url": "https://www.indiabix.com/verbal-ability/questions-and-answers/"
+    }
+  ],
+  "topics": [
+    {
+      "id": "number-letter-series",
+      "title": "Number and letter series",
+      "section": "Logical reasoning",
+      "level": "beginner",
+      "simple": "A series is a list of numbers or letters built by a hidden rule. Your job is to find the rule from the given terms and use it to produce the next term or spot the term that breaks it. Most placement series use differences, multiplication, squares and cubes, or letter positions in the alphabet.",
+      "deep": [
+        "Start every number series with the difference table. Write the gaps between consecutive terms; if they are constant you have an arithmetic series, if the gaps themselves grow by a constant you have a second-order series (like n squared plus something). If the gaps grow very fast, switch to ratios: a roughly constant ratio such as x2, x3 or x2 + 1 points to a multiplicative rule.",
+        "Memorise the anchors that hide inside series: squares up to 30 squared, cubes up to 15 cubed, primes up to 100 and the forms n squared plus or minus 1 and n cubed plus or minus 1. A series such as 120, 99, 80, 63 is instantly 11 squared minus 1, 10 squared minus 1 and so on once you recognise 121, 100, 81 and 64.",
+        "When a series looks irregular, test whether it is two series interleaved. Split the odd positions and the even positions and solve each separately. Long series (8 or more terms) in TCS and Infosys papers are very often interleaved.",
+        "For letters, convert to positions: A=1 to Z=26. The anchor word EJOTY gives 5, 10, 15, 20, 25, so you can locate any letter quickly. The opposite letter of a letter at position p is at 27 minus p (A-Z, B-Y, M-N). Wrap around after Z by subtracting 26.",
+        "For \"find the wrong term\" questions, guess the rule from the majority of terms, regenerate the whole series, and compare term by term. The wrong term is the one place where your regenerated series and the given series disagree; never pick a term just because it looks odd."
+      ],
+      "diagram": "Difference table for 7, 10, 16, 25, 37, ?\n\n  7     10     16     25     37     52\n     +3     +6     +9    +12    +15        1st differences\n        +3     +3     +3     +3            2nd differences\n\nLetter positions:  A1 B2 C3 D4 E5 ... J10 ... O15 ... T20 ... Y25 Z26\nAnchor EJOTY = 5, 10, 15, 20, 25     Opposite of p = 27 - p",
+      "examples": [
+        {
+          "title": "Second-order differences",
+          "body": "Series: 7, 10, 16, 25, 37, ?. First differences are 3, 6, 9, 12, so they rise by 3 each time. The next difference is 15, giving 37 + 15 = 52."
+        },
+        {
+          "title": "Interleaved series",
+          "body": "Series: 1, 4, 2, 8, 3, 12, 4, ?. Odd positions read 1, 2, 3, 4. Even positions read 4, 8, 12, so the missing even-position term is 16. Answer: 16."
+        },
+        {
+          "title": "Letter pairs moving in opposite directions",
+          "body": "Series: AZ, CX, EV, GT, ?. The first letters go A, C, E, G (+2) and the second letters go Z, X, V, T (-2). Next pair: I and R, so the answer is IR."
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is your first step when you see an unfamiliar number series?",
+          "a": "I write the first differences under the terms. If they are constant or form their own simple pattern, I am done quickly; if they grow too fast I check ratios, and if nothing fits I split the series into odd and even positions."
+        },
+        {
+          "q": "How do you handle letter series quickly without counting on fingers?",
+          "a": "I convert letters to positions using the EJOTY anchor (E5, J10, O15, T20, Y25) and then treat it as a number series. Opposite letters are 27 minus the position, which handles reversed patterns instantly."
+        },
+        {
+          "q": "How would you find the wrong term in a series?",
+          "a": "I infer the rule from the majority of terms, regenerate the series from the first term, and compare. The term that differs from the regenerated value is wrong. This avoids choosing a term only because it looks unusual."
+        }
+      ],
+      "pitfalls": [
+        "Stopping at first differences: many series only become regular at second differences or as ratios.",
+        "Forgetting to wrap letters after Z; position 28 is B (28 - 26), not an error.",
+        "Ignoring interleaving in long series, which makes a simple pattern look random.",
+        "Choosing a \"wrong term\" by intuition instead of regenerating the series and comparing each term."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Find the next term: 3, 7, 15, 31, 63, ?",
+          "options": [
+            "125",
+            "127",
+            "126",
+            "129"
+          ],
+          "answer": 1,
+          "why": "Each term is double the previous plus 1: 63 x 2 + 1 = 127. Equivalently the terms are 2^n - 1."
+        },
+        {
+          "type": "mcq",
+          "q": "Find the next term: 2, 6, 12, 20, 30, ?",
+          "options": [
+            "40",
+            "36",
+            "42",
+            "44"
+          ],
+          "answer": 2,
+          "why": "Terms are n(n + 1): 1x2, 2x3, 3x4, 4x5, 5x6, so the next is 6x7 = 42. Differences 4, 6, 8, 10, 12 confirm it."
+        },
+        {
+          "type": "mcq",
+          "q": "Find the next term: 7, 10, 16, 25, 37, ?",
+          "options": [
+            "49",
+            "50",
+            "55",
+            "52"
+          ],
+          "answer": 3,
+          "why": "Differences are 3, 6, 9, 12, so the next difference is 15 and 37 + 15 = 52."
+        },
+        {
+          "type": "mcq",
+          "q": "Find the next letter: C, F, J, O, ?",
+          "options": [
+            "T",
+            "U",
+            "V",
+            "W"
+          ],
+          "answer": 1,
+          "why": "Positions 3, 6, 10, 15 have differences 3, 4, 5, so the next difference is 6: 15 + 6 = 21 = U."
+        },
+        {
+          "type": "mcq",
+          "q": "Find the next term: AZ, CX, EV, GT, ?",
+          "options": [
+            "HS",
+            "IS",
+            "IR",
+            "JR"
+          ],
+          "answer": 2,
+          "why": "First letters move +2 (A, C, E, G, I) and second letters move -2 (Z, X, V, T, R). Answer IR."
+        },
+        {
+          "type": "mcq",
+          "q": "Which term is wrong? 2, 5, 10, 17, 26, 38, 50",
+          "options": [
+            "17",
+            "26",
+            "50",
+            "38"
+          ],
+          "answer": 3,
+          "why": "The rule is n^2 + 1: 2, 5, 10, 17, 26, 37, 50. The sixth term should be 37, so 38 is wrong."
+        },
+        {
+          "type": "short",
+          "q": "Find the next term: 1, 4, 2, 8, 3, 12, 4, ?",
+          "answer": "16",
+          "why": "Two interleaved series: odd positions 1, 2, 3, 4 and even positions 4, 8, 12, 16. The missing term is an even-position term, so 16."
+        },
+        {
+          "type": "mcq",
+          "q": "Find the next term: 120, 99, 80, 63, 48, ?",
+          "options": [
+            "35",
+            "36",
+            "33",
+            "37"
+          ],
+          "answer": 0,
+          "why": "Terms are 11^2 - 1, 10^2 - 1, 9^2 - 1, 8^2 - 1, 7^2 - 1, so the next is 6^2 - 1 = 35."
+        },
+        {
+          "type": "short",
+          "q": "Find the next group: BDF, HJL, NPR, ?",
+          "answer": "TVX",
+          "why": "Letters run in steps of 2 across the groups: B D F H J L N P R, so the next three letters are T V X."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "EJOTY anchor",
+          "back": "E=5, J=10, O=15, T=20, Y=25 for fast letter positions."
+        },
+        {
+          "front": "Opposite letter of position p",
+          "back": "27 - p (A-Z, B-Y, M-N)."
+        },
+        {
+          "front": "Differences grow by a constant",
+          "back": "Second-order series; the formula is quadratic in n."
+        },
+        {
+          "front": "Long series that looks random",
+          "back": "Split into odd and even positions and solve each."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix logical reasoning",
+          "url": "https://www.indiabix.com/logical-reasoning/questions-and-answers/"
+        },
+        {
+          "label": "Wikipedia: Integer sequence",
+          "url": "https://en.wikipedia.org/wiki/Integer_sequence"
+        }
+      ]
+    },
+    {
+      "id": "coding-decoding",
+      "title": "Coding and decoding",
+      "section": "Logical reasoning",
+      "level": "beginner",
+      "simple": "In coding-decoding, a word or sentence is changed into a code by a fixed rule, such as shifting each letter forward, reversing the word or replacing letters with numbers. You are shown one coded example, you discover the rule, and you apply the same rule to a new word.",
+      "deep": [
+        "Write the plain word and its code one above the other and convert both to alphabet positions. The difference row tells you the rule at a glance: a constant +1 or -2 is a shift cipher, a pattern like +1, -1, +1, -1 is an alternating shift, and a row where each pair sums to 27 means opposite letters.",
+        "If the code uses the same letters as the word in a new order, it is a positional code: full reversal, swapping halves, or reversing each half. Check the first and last letters first; a reversed word keeps its letters but swaps the ends.",
+        "Number codes are usually built from letter positions: the sum of positions, the positions written side by side, the product, or the position multiplied by a fixed number. Test the sum first because it is the most common, then concatenation.",
+        "Sentence codes (word-to-code tables) are solved by intersection. If a word appears in two sentences, its code is the code common to both coded sentences. Repeat across every pair of sentences until each word is fixed; a word that appears only once can be pinned down only after everything else in its sentence is known.",
+        "Always verify your rule on every letter of the example before using it. A rule that fits three letters but fails on the fourth is the most common reason for a wrong answer in this topic."
+      ],
+      "diagram": "Shift cipher check: TABLE -> UZCKF\n\n  Word :  T   A   B   L   E\n  Pos  : 20   1   2  12   5\n  Code :  U   Z   C   K   F\n  Pos  : 21  26   3  11   6\n  Diff : +1  -1  +1  -1  +1     (A - 1 wraps to Z)\n\nSentence codes: common word <-> common code\n  sky is blue    = ka lo mi\n  blue pen here  = tu mi ra      blue = mi (1 and 2)\n  pen is cheap   = ra ka zo      is = ka, pen = ra",
+      "examples": [
+        {
+          "title": "Alternating shift",
+          "body": "TABLE is coded UZCKF. Positions change by +1, -1, +1, -1, +1 (A moves back to Z). Applying the same rule to CHAIR: C+1=D, H-1=G, A+1=B, I-1=H, R+1=S, so CHAIR becomes DGBHS."
+        },
+        {
+          "title": "Opposite letters",
+          "body": "GOAL is coded TLZO. G(7) and T(20) add to 27, as do O-L, A-Z and L-O, so every letter is replaced by its opposite. MIND becomes N, R, M, W, that is NRMW."
+        },
+        {
+          "title": "Sentence intersection",
+          "body": "\"sky is blue\" = \"ka lo mi\", \"blue pen here\" = \"tu mi ra\", \"pen is cheap\" = \"ra ka zo\". Blue is common to sentences 1 and 2, so blue = mi. Is is common to 1 and 3, so is = ka. Pen is common to 2 and 3, so pen = ra. Then sky = lo, here = tu and cheap = zo."
+        }
+      ],
+      "interview": [
+        {
+          "q": "How do you discover the rule in a letter code?",
+          "a": "I write both words as alphabet positions and compute the difference for each letter. A constant difference, an alternating difference or a constant sum of 27 identifies shift, alternating and opposite-letter codes respectively."
+        },
+        {
+          "q": "How do you decode a word in a sentence-code question?",
+          "a": "I find two sentences that share the word and intersect their codes. The code common to both is the code for the shared word, and I repeat the process to eliminate the rest."
+        },
+        {
+          "q": "What would you do if your rule fits most but not all letters?",
+          "a": "I discard it and look again, because a valid rule must fit every letter. Usually the miss reveals a wrap-around after Z or an alternating pattern I overlooked."
+        }
+      ],
+      "pitfalls": [
+        "Forgetting wrap-around: Z + 1 is A and A - 1 is Z.",
+        "Assuming the order of codes in a coded sentence matches the order of words; in most questions it does not.",
+        "Testing the rule on only the first two letters instead of the whole word.",
+        "Mixing up coding (word to code) and decoding (code to word) directions when the question asks the reverse."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "If COLD is coded as DPME, how is WARM coded?",
+          "options": [
+            "XBSM",
+            "XBSN",
+            "VZQL",
+            "XCSN"
+          ],
+          "answer": 1,
+          "why": "Each letter moves forward by 1: W-X, A-B, R-S, M-N, so WARM is XBSN."
+        },
+        {
+          "type": "mcq",
+          "q": "If PLANT is coded as TNALP, how is FRESH coded?",
+          "options": [
+            "HSERF",
+            "HSREF",
+            "HERSF",
+            "SHERF"
+          ],
+          "answer": 0,
+          "why": "The code is the word written backwards. FRESH reversed is HSERF."
+        },
+        {
+          "type": "mcq",
+          "q": "If GOAL is coded as TLZO, how is MIND coded?",
+          "options": [
+            "NRMV",
+            "MRNW",
+            "NRMW",
+            "NSMW"
+          ],
+          "answer": 2,
+          "why": "Each letter is replaced by its opposite (positions add to 27): M13-N14, I9-R18, N14-M13, D4-W23, giving NRMW."
+        },
+        {
+          "type": "mcq",
+          "q": "If BAD = 7 using the sum of letter positions, what is FACE?",
+          "options": [
+            "14",
+            "15",
+            "16",
+            "13"
+          ],
+          "answer": 1,
+          "why": "B2 + A1 + D4 = 7 confirms the rule. F6 + A1 + C3 + E5 = 15."
+        },
+        {
+          "type": "short",
+          "q": "If CAT is written as 3120 (letter positions written side by side), how is BEE written?",
+          "answer": "255",
+          "why": "C=3, A=1, T=20 gives 3-1-20. B=2, E=5, E=5 gives 255."
+        },
+        {
+          "type": "mcq",
+          "q": "In a code language, \"sky is blue\" = \"ka lo mi\", \"blue pen here\" = \"tu mi ra\" and \"pen is cheap\" = \"ra ka zo\". What is the code for \"sky\"?",
+          "options": [
+            "ka",
+            "mi",
+            "tu",
+            "lo"
+          ],
+          "answer": 3,
+          "why": "blue = mi (common to sentences 1 and 2) and is = ka (common to 1 and 3). The only code left in sentence 1 is lo, so sky = lo."
+        },
+        {
+          "type": "short",
+          "q": "In the same code language, what is the code for \"here\"?",
+          "answer": "tu",
+          "why": "pen = ra (common to sentences 2 and 3) and blue = mi, so the remaining code in sentence 2, tu, stands for here."
+        },
+        {
+          "type": "mcq",
+          "q": "If TABLE is coded as UZCKF, how is CHAIR coded?",
+          "options": [
+            "DIBJS",
+            "DGBHS",
+            "BGZHQ",
+            "DGBHT"
+          ],
+          "answer": 1,
+          "why": "The shifts alternate +1, -1, +1, -1, +1. C-D, H-G, A-B, I-H, R-S gives DGBHS."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Constant difference between word and code",
+          "back": "Shift cipher; apply the same shift with wrap-around."
+        },
+        {
+          "front": "Each letter pair sums to 27",
+          "back": "Opposite-letter code (A-Z, B-Y)."
+        },
+        {
+          "front": "Same letters, new order",
+          "back": "Positional code: reversal, half swap or half reversal."
+        },
+        {
+          "front": "Sentence codes",
+          "back": "Intersect the codes of two sentences that share a word."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix verbal reasoning",
+          "url": "https://www.indiabix.com/verbal-reasoning/questions-and-answers/"
+        },
+        {
+          "label": "Wikipedia: Substitution cipher",
+          "url": "https://en.wikipedia.org/wiki/Substitution_cipher"
+        }
+      ]
+    },
+    {
+      "id": "blood-relations",
+      "title": "Blood relations",
+      "section": "Logical reasoning",
+      "level": "beginner",
+      "simple": "Blood-relation questions describe a family in words, and you must work out how two people are related. The safe method is to draw a small family tree: put each generation on its own row, mark males and females, and join married couples. Then read the answer straight off the tree.",
+      "deep": [
+        "Use a fixed notation: + for male, - for female, = for a married couple, a vertical line down to children and a horizontal line between siblings. Older generations go higher. Drawing takes ten seconds and removes almost every mistake caused by holding relations in your head.",
+        "Break long statements from the end that is closest to the speaker. In \"He is the son of my paternal grandfather's only son\", start with \"my paternal grandfather\", then \"his only son\" (the speaker's father), then \"his son\" (the speaker or the speaker's brother). Since a man is being pointed at by someone else, he is the brother.",
+        "Learn the standard vocabulary precisely: paternal means on the father's side, maternal on the mother's side; a nephew or niece is a sibling's child; a cousin is an uncle's or aunt's child; an in-law is related through marriage. Mother's brother is a maternal uncle; father's sister is a paternal aunt.",
+        "In coded relations (P + Q means P is the father of Q and so on), translate each symbol into a tree edge before answering. Unless the question says otherwise, exams assume that a wife's child is also her husband's child, but they never assume a person's gender from a relation that does not state it. If gender is missing, prefer gender-neutral answers or choose \"cannot be determined\".",
+        "Count generations as a quick check: grandparent is +2, parent +1, sibling and cousin 0, child -1, grandchild -2. If your answer lands on the wrong generation, retrace the chain."
+      ],
+      "diagram": "Family tree notation:  + male   - female   = married\n\n         D(+) = (-)               generation +2\n              |\n         C(-) = (+)               generation +1\n              |\n      +-------+-------+\n    A(-)            B(?)          generation 0\n\n\"A is B's sister, C is B's mother, D is C's father.\"\nA is two generations below D and female: granddaughter.",
+      "examples": [
+        {
+          "title": "Reading a chain",
+          "body": "Introducing a woman, Arjun says, \"Her mother is the only daughter of my mother.\" The only daughter of Arjun's mother is Arjun's sister. The woman is his sister's daughter, so she is his niece."
+        },
+        {
+          "title": "Coded relations",
+          "body": "P + Q: P is the father of Q. P - Q: P is the wife of Q. P x Q: P is the brother of Q. P / Q: P is the daughter of Q. In \"M / N - O x R\", M is the daughter of N, N is the wife of O (so M is O's daughter), and O is the brother of R. M is the daughter of R's brother, so M is R's niece."
+        },
+        {
+          "title": "Spotting \"self\"",
+          "body": "Pointing to a photo, Sunil says, \"She is the daughter of the only son of my father.\" Sunil is a son of his father; if the father has only one son, that son is Sunil. So she is Sunil's daughter."
+        }
+      ],
+      "interview": [
+        {
+          "q": "Why draw a family tree instead of reasoning verbally?",
+          "a": "Relations nest quickly and it is easy to lose a generation or flip a side of the family. A tree with fixed symbols makes generations and genders visible, so the answer can be read rather than recalled."
+        },
+        {
+          "q": "How do you treat a person whose gender is not given?",
+          "a": "I mark them with a question mark and avoid gendered answers. If the options force a gender and the data does not give it, the correct choice is \"cannot be determined\"."
+        },
+        {
+          "q": "What is the difference between a nephew and a cousin?",
+          "a": "A nephew is the son of your sibling, one generation below you. A cousin is the child of your uncle or aunt and is in your own generation."
+        }
+      ],
+      "pitfalls": [
+        "Assuming gender from a name or role when the question does not state it.",
+        "Treating \"my grandfather's only son\" as the father without checking whether it is the paternal or maternal grandfather.",
+        "Missing that the speaker may be the person described (\"the only son of my father\").",
+        "Reading coded symbols in the wrong direction (P + Q as Q is the father of P)."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Pointing to a man, Kavya says, \"He is the son of my paternal grandfather's only son.\" How is the man related to Kavya?",
+          "options": [
+            "Cousin",
+            "Brother",
+            "Uncle",
+            "Nephew"
+          ],
+          "answer": 1,
+          "why": "Her paternal grandfather's only son is her father. The son of her father is her brother."
+        },
+        {
+          "type": "mcq",
+          "q": "A is B's sister. C is B's mother. D is C's father. How is A related to D?",
+          "options": [
+            "Granddaughter",
+            "Daughter",
+            "Niece",
+            "Grandmother"
+          ],
+          "answer": 0,
+          "why": "A is a daughter of C (sibling of B), and C is D's daughter. A is female and two generations below D: granddaughter."
+        },
+        {
+          "type": "mcq",
+          "q": "P + Q means P is the father of Q; P - Q means P is the wife of Q; P x Q means P is the brother of Q; P / Q means P is the daughter of Q. In \"M / N - O x R\", how is M related to R?",
+          "options": [
+            "Daughter",
+            "Sister",
+            "Niece",
+            "Cousin"
+          ],
+          "answer": 2,
+          "why": "M is the daughter of N, whose husband is O, so M is O's daughter. O is R's brother, so M is R's niece."
+        },
+        {
+          "type": "mcq",
+          "q": "Introducing a woman, Arjun says, \"Her mother is the only daughter of my mother.\" How is the woman related to Arjun?",
+          "options": [
+            "Sister",
+            "Niece",
+            "Daughter",
+            "Cousin"
+          ],
+          "answer": 1,
+          "why": "The only daughter of Arjun's mother is Arjun's sister; the woman is her daughter, hence Arjun's niece."
+        },
+        {
+          "type": "short",
+          "q": "X and Y are siblings. Z is X's father. W is Z's sister. V is W's son. How is V related to Y?",
+          "answer": "Cousin",
+          "why": "Z is also Y's father. W is their paternal aunt, so her son V is Y's cousin."
+        },
+        {
+          "type": "mcq",
+          "q": "Rohan's father is the only brother of Meena. How is Meena related to Rohan?",
+          "options": [
+            "Mother",
+            "Sister",
+            "Grandmother",
+            "Aunt"
+          ],
+          "answer": 3,
+          "why": "Meena is the sister of Rohan's father, so she is Rohan's paternal aunt."
+        },
+        {
+          "type": "mcq",
+          "q": "Pointing to a photo, Sunil says, \"She is the daughter of the only son of my father.\" How is she related to Sunil?",
+          "options": [
+            "Daughter",
+            "Niece",
+            "Sister",
+            "Granddaughter"
+          ],
+          "answer": 0,
+          "why": "Sunil is a son of his father; as the only son, that son is Sunil himself. She is Sunil's daughter."
+        },
+        {
+          "type": "mcq",
+          "q": "J is the husband of K. L is the wife of K's only son. How is L related to J?",
+          "options": [
+            "Daughter",
+            "Sister-in-law",
+            "Daughter-in-law",
+            "Niece"
+          ],
+          "answer": 2,
+          "why": "K's only son is also J's son. L is that son's wife, so she is J's daughter-in-law."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Tree symbols",
+          "back": "+ male, - female, = married, vertical line to children."
+        },
+        {
+          "front": "Nephew or niece",
+          "back": "Child of your brother or sister (one generation down)."
+        },
+        {
+          "front": "Paternal vs maternal",
+          "back": "Paternal: father's side. Maternal: mother's side."
+        },
+        {
+          "front": "Gender not stated",
+          "back": "Do not assume it; answer neutrally or \"cannot be determined\"."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix logical reasoning",
+          "url": "https://www.indiabix.com/logical-reasoning/questions-and-answers/"
+        },
+        {
+          "label": "Wikipedia: Family tree",
+          "url": "https://en.wikipedia.org/wiki/Family_tree"
+        }
+      ]
+    },
+    {
+      "id": "directions",
+      "title": "Direction sense",
+      "section": "Logical reasoning",
+      "level": "beginner",
+      "simple": "Direction questions describe someone walking and turning, then ask where they end up or which way they face. Put the start at the origin of a graph, with north up and east right, and update the coordinates after each walk. The final distance comes from Pythagoras.",
+      "deep": [
+        "Use coordinates: north is +y, south is -y, east is +x, west is -x. Every walk adds to one coordinate. At the end, the displacement from the start is the square root of x squared plus y squared, and the direction comes from the signs of x and y (positive x and negative y means south-east).",
+        "Turning is relative to the way you currently face. Facing north, right is east and left is west. Facing south, right is west and left is east. A clean rule: a right turn is 90 degrees clockwise and a left turn is 90 degrees anticlockwise from your current heading.",
+        "For angle turns, measure the heading clockwise from north: N=0, NE=45, E=90, SE=135, S=180, SW=225, W=270, NW=315. Add clockwise turns and subtract anticlockwise turns, then reduce modulo 360.",
+        "Shadow questions rely on the sun: in the morning the sun is in the east, so shadows fall west; in the evening shadows fall east. At noon in India the shadow is very short and points roughly north, but exams usually avoid noon.",
+        "Learn the common Pythagorean triples (3-4-5, 6-8-10, 5-12-13, 8-15-17) so you can read distances without calculation."
+      ],
+      "diagram": "Walk: 5 N, turn right 3 km, turn right 9 km\n\n          N (+y)\n          |\n     (0,5)+-----> (3,5)\n          |         |\n W -------O---------|------ E (+x)      O = start (0,0)\n          |         |\n          |         v\n          |       (3,-4)  end\n          S\nDistance = sqrt(3^2 + 4^2) = 5 km, direction: south-east",
+      "examples": [
+        {
+          "title": "Turns and displacement",
+          "body": "Ravi walks 5 km north, turns right and walks 3 km, then turns right and walks 9 km. Facing north, right is east: (0,5) to (3,5). Facing east, right is south: (3,5) to (3,-4). Distance = sqrt(9 + 16) = 5 km and the end point is south-east of the start."
+        },
+        {
+          "title": "Heading with angles",
+          "body": "Facing north, a person turns 90 degrees clockwise and then 135 degrees anticlockwise. Heading = 0 + 90 - 135 = -45, which is 315 degrees: north-west."
+        },
+        {
+          "title": "Shadow",
+          "body": "At 7 a.m. Meera faces her own shadow. The sun is in the east, so the shadow falls to the west and she is facing west."
+        }
+      ],
+      "interview": [
+        {
+          "q": "How do you avoid confusion between left and right after several turns?",
+          "a": "I track the current heading as an angle from north and convert each right turn to +90 and each left turn to -90. That removes the need to imagine myself turning."
+        },
+        {
+          "q": "How do you find the final direction from the start point?",
+          "a": "I look at the signs of the final coordinates. If x is positive and y negative, the point is south-east; if one coordinate is zero, it is exactly on a cardinal direction."
+        },
+        {
+          "q": "Why do shadow questions mention the time of day?",
+          "a": "The time fixes the sun's position. Morning sun is east so shadows point west, evening sun is west so shadows point east, and that lets you deduce the facing direction."
+        }
+      ],
+      "pitfalls": [
+        "Turning right relative to the page instead of relative to the current heading.",
+        "Adding distances along the path instead of computing the straight-line displacement.",
+        "Answering the direction of the start from the end when the question asks the end from the start (they are opposite).",
+        "Forgetting that a heading of -45 degrees is 315 degrees, north-west."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Ravi walks 5 km north, turns right and walks 3 km, then turns right and walks 9 km. Where is he now relative to his starting point?",
+          "options": [
+            "5 km north-east",
+            "7 km south-east",
+            "5 km south-east",
+            "4 km south"
+          ],
+          "answer": 2,
+          "why": "Coordinates go (0,5), (3,5), (3,-4). Distance = sqrt(3^2 + 4^2) = 5 km, with x positive and y negative: south-east."
+        },
+        {
+          "type": "mcq",
+          "q": "A person facing north turns 90 degrees clockwise and then 135 degrees anticlockwise. Which direction does the person face now?",
+          "options": [
+            "North-east",
+            "North-west",
+            "South-west",
+            "West"
+          ],
+          "answer": 1,
+          "why": "Heading = 0 + 90 - 135 = -45 degrees = 315 degrees, which is north-west."
+        },
+        {
+          "type": "mcq",
+          "q": "At 7 a.m., Meera stands facing her own shadow. Which direction is she facing?",
+          "options": [
+            "East",
+            "North",
+            "South",
+            "West"
+          ],
+          "answer": 3,
+          "why": "The morning sun is in the east, so her shadow falls to the west. Facing the shadow means facing west."
+        },
+        {
+          "type": "short",
+          "q": "From point P, Anil walks 10 m east, 6 m north, 4 m west and 6 m south. How far and in which direction is he from P?",
+          "answer": "6 m east",
+          "why": "Coordinates: (10,0), (10,6), (6,6), (6,0). He is 6 m east of P."
+        },
+        {
+          "type": "mcq",
+          "q": "A and B start from the same point. A walks 8 km north and B walks 6 km west. How far apart are they?",
+          "options": [
+            "14 km",
+            "10 km",
+            "12 km",
+            "7 km"
+          ],
+          "answer": 1,
+          "why": "Their paths are perpendicular, so the distance is sqrt(8^2 + 6^2) = 10 km."
+        },
+        {
+          "type": "mcq",
+          "q": "Kiran walks 4 km south, turns left and walks 6 km, turns left and walks 4 km, then turns right and walks 2 km. Where is she from the start?",
+          "options": [
+            "8 km east",
+            "6 km east",
+            "8 km west",
+            "2 km north"
+          ],
+          "answer": 0,
+          "why": "Facing south, left is east: (6,-4). Facing east, left is north: (6,0). Facing north, right is east: (8,0). She is 8 km east of the start."
+        },
+        {
+          "type": "mcq",
+          "q": "Town A is 12 km west of town B, and town C is 5 km north of B. In which direction is C from A?",
+          "options": [
+            "North-west",
+            "North-east",
+            "South-east",
+            "East"
+          ],
+          "answer": 1,
+          "why": "Put B at (0,0): A is (-12,0) and C is (0,5). From A, C is to the east and north, so north-east (13 km away)."
+        },
+        {
+          "type": "mcq",
+          "q": "A man facing south turns left, then left again, then right. Which way does he face?",
+          "options": [
+            "West",
+            "North",
+            "East",
+            "South"
+          ],
+          "answer": 2,
+          "why": "South, left turn gives east, left again gives north, then a right turn gives east."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Right turn as a heading change",
+          "back": "+90 degrees (clockwise)."
+        },
+        {
+          "front": "Heading 315 degrees",
+          "back": "North-west."
+        },
+        {
+          "front": "Morning shadow",
+          "back": "Falls west because the sun is in the east."
+        },
+        {
+          "front": "Triples to remember",
+          "back": "3-4-5, 6-8-10, 5-12-13, 8-15-17."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix logical reasoning",
+          "url": "https://www.indiabix.com/logical-reasoning/questions-and-answers/"
+        },
+        {
+          "label": "Wikipedia: Cardinal direction",
+          "url": "https://en.wikipedia.org/wiki/Cardinal_direction"
+        }
+      ]
+    },
+    {
+      "id": "syllogisms",
+      "title": "Syllogisms",
+      "section": "Logical reasoning",
+      "level": "intermediate",
+      "simple": "A syllogism gives two or more statements such as \"All pens are books\" and asks which conclusions must be true. You ignore real-world facts and draw circles (a Venn diagram) for each group. A conclusion follows only if it is true in every possible way of drawing the circles.",
+      "deep": [
+        "There are four statement types. \"All A are B\" puts circle A fully inside B. \"No A is B\" keeps A and B apart. \"Some A are B\" means the circles overlap at least partly (and A could even be inside B). \"Some A are not B\" means part of A lies outside B. The two \"some\" forms are the ones students usually over-read.",
+        "Method: draw the most basic diagram that satisfies all statements, then try to break the conclusion by drawing another valid diagram in which it is false. If you can break it, it does not follow. If no valid diagram can break it, it follows. This \"try to break it\" habit is faster and safer than memorising rule tables.",
+        "Useful conversions: \"All A are B\" gives \"Some A are B\" and \"Some B are A\" but never \"All B are A\". \"No A is B\" gives \"No B is A\" and \"Some A are not B\". \"Some A are B\" gives \"Some B are A\". \"Some A are not B\" has no valid conversion.",
+        "Possibility conclusions (\"All A being C is a possibility\") follow if at least one valid diagram makes them true. They fail only when some statement forbids them; for instance \"Some kites are planes\" and \"No plane is a ship\" make \"All kites are ships\" impossible, because the kites that are planes can never be ships.",
+        "Either-or case: if neither conclusion follows alone but the two are about the same pair of terms and together cover every case (\"Some A are B\" with \"No A is B\", or \"All A are B\" with \"Some A are not B\"), the answer is \"either I or II follows\". Both conclusions must be about the same subject and predicate."
+      ],
+      "diagram": "All pens are books.   Some books are tables.\n\n      +--------------- books ----------------+\n      |                                      |\n      |   +------+              +------------+--------+\n      |   | pens |              |  books &   |        |\n      |   +------+              |  tables    | tables |\n      |                         +------------+--------+\n      |                                      |\n      +--------------------------------------+\n\"Some tables are books\": always true (the overlap exists).\n\"Some pens are tables\": not certain; pens may sit apart.",
+      "examples": [
+        {
+          "title": "Break the conclusion",
+          "body": "All pens are books. Some books are tables. Conclusion I: Some pens are tables. Draw pens inside books and tables overlapping books in a region away from pens; every statement is satisfied but I is false, so I does not follow. Conclusion II: Some tables are books, which is a direct conversion of \"Some books are tables\", so it follows. Answer: only II."
+        },
+        {
+          "title": "Possibility",
+          "body": "Some kites are planes. No plane is a ship. I: Some kites are not ships. The kites that are planes cannot be ships, so I follows. II: Some ships being kites is a possibility. Kites that are not planes may overlap ships without breaking any statement, so II follows too. Answer: both."
+        },
+        {
+          "title": "Either-or",
+          "body": "Some doctors are singers. Some singers are teachers. I: Some doctors are teachers. II: No doctor is a teacher. Neither is certain, but one of them must be true because they are complementary statements about doctors and teachers. Answer: either I or II."
+        }
+      ],
+      "interview": [
+        {
+          "q": "Why can \"All A are B\" not be converted into \"All B are A\"?",
+          "a": "Because A sitting inside B says nothing about the parts of B outside A. All mangoes are fruits, but not all fruits are mangoes. The valid conversion is only \"Some B are A\"."
+        },
+        {
+          "q": "How do you test whether a conclusion definitely follows?",
+          "a": "I try to draw a valid Venn diagram where the conclusion is false. If such a diagram exists the conclusion does not follow; if every valid diagram makes it true, it follows."
+        },
+        {
+          "q": "When is the answer \"either I or II\"?",
+          "a": "When neither conclusion is certain alone, both concern the same two terms, and together they cover all cases, such as \"Some A are B\" and \"No A is B\"."
+        }
+      ],
+      "pitfalls": [
+        "Using real-world knowledge (\"pens are not books\") instead of the given statements.",
+        "Treating \"Some A are B\" as \"Some A are not B\"; the first does not imply the second.",
+        "Concluding a definite \"Some A are C\" from two \"some\" statements, which never follows.",
+        "Marking \"either-or\" when the two conclusions are about different terms."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Statements: All pens are books. Some books are tables. Conclusions: I. Some pens are tables. II. Some tables are books.",
+          "options": [
+            "Only I follows",
+            "Only II follows",
+            "Both follow",
+            "Neither follows"
+          ],
+          "answer": 1,
+          "why": "II is a conversion of \"Some books are tables\". I can be broken by drawing pens inside books away from tables."
+        },
+        {
+          "type": "mcq",
+          "q": "Statements: No cat is a dog. All dogs are animals. Conclusions: I. Some animals are not cats. II. No animal is a cat.",
+          "options": [
+            "Only I follows",
+            "Only II follows",
+            "Both follow",
+            "Neither follows"
+          ],
+          "answer": 0,
+          "why": "The dogs are animals and are not cats, so some animals are not cats. Cats could still overlap animals outside the dog region, so II is not certain."
+        },
+        {
+          "type": "mcq",
+          "q": "Statements: Some apples are fruits. All fruits are sweet. Conclusions: I. Some apples are sweet. II. All sweet things are fruits.",
+          "options": [
+            "Only II follows",
+            "Both follow",
+            "Only I follows",
+            "Neither follows"
+          ],
+          "answer": 2,
+          "why": "The apples that are fruits lie inside sweet, so I follows. \"All fruits are sweet\" cannot be reversed into \"All sweet things are fruits\"."
+        },
+        {
+          "type": "mcq",
+          "q": "Statements: All roses are flowers. No flower is a stone. Conclusions: I. No rose is a stone. II. Some stones are roses.",
+          "options": [
+            "Only I follows",
+            "Only II follows",
+            "Both follow",
+            "Neither follows"
+          ],
+          "answer": 0,
+          "why": "Roses sit inside flowers, which are separated from stones, so no rose is a stone. II contradicts I."
+        },
+        {
+          "type": "mcq",
+          "q": "Statements: Some kites are planes. No plane is a ship. Conclusions: I. Some kites are not ships. II. Some ships being kites is a possibility.",
+          "options": [
+            "Only I follows",
+            "Only II follows",
+            "Neither follows",
+            "Both follow"
+          ],
+          "answer": 3,
+          "why": "Kites that are planes cannot be ships, so I follows. Kites outside planes may overlap ships without breaking any statement, so the possibility in II also holds."
+        },
+        {
+          "type": "mcq",
+          "q": "Statements: All A are B. All B are C. Conclusions: I. All C are A. II. Some C are A.",
+          "options": [
+            "Only I follows",
+            "Only II follows",
+            "Both follow",
+            "Neither follows"
+          ],
+          "answer": 1,
+          "why": "A is inside B inside C, so some C are A. C can be much larger than A, so \"All C are A\" does not follow."
+        },
+        {
+          "type": "mcq",
+          "q": "Statements: Some doctors are singers. Some singers are teachers. Conclusions: I. Some doctors are teachers. II. No doctor is a teacher.",
+          "options": [
+            "Only I follows",
+            "Either I or II follows",
+            "Both follow",
+            "Only II follows"
+          ],
+          "answer": 1,
+          "why": "Neither is certain, but they form a complementary pair about doctors and teachers, so exactly one must be true."
+        },
+        {
+          "type": "short",
+          "q": "Statements: All engineers are graduates. Some graduates are managers. Does \"Some engineers are managers\" definitely follow? Answer yes or no.",
+          "answer": "No",
+          "why": "Managers may overlap graduates only in the part outside engineers, so the conclusion can be broken."
+        },
+        {
+          "type": "mcq",
+          "q": "Statements: Some chairs are tables. All tables are wooden. Conclusions: I. All chairs are wooden. II. No chair is wooden.",
+          "options": [
+            "Only I follows",
+            "Only II follows",
+            "Either I or II follows",
+            "Neither follows"
+          ],
+          "answer": 3,
+          "why": "The chairs that are tables are wooden, so II is false. Other chairs may lie outside wooden, so I is not certain. They are not a complementary pair because \"some chairs are wooden\" is already certain."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "All A are B converts to",
+          "back": "Some B are A (never All B are A)."
+        },
+        {
+          "front": "No A is B converts to",
+          "back": "No B is A, and Some A are not B."
+        },
+        {
+          "front": "Some + Some",
+          "back": "No definite conclusion between the end terms."
+        },
+        {
+          "front": "Possibility conclusion",
+          "back": "Follows unless some statement forbids it."
+        },
+        {
+          "front": "Either-or pairs",
+          "back": "Some/No or All/Some-not about the same two terms."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix logical reasoning",
+          "url": "https://www.indiabix.com/logical-reasoning/questions-and-answers/"
+        },
+        {
+          "label": "Wikipedia: Syllogism",
+          "url": "https://en.wikipedia.org/wiki/Syllogism"
+        },
+        {
+          "label": "Wikipedia: Venn diagram",
+          "url": "https://en.wikipedia.org/wiki/Venn_diagram"
+        }
+      ]
+    },
+    {
+      "id": "statements-assumptions-conclusions",
+      "title": "Statements, assumptions and conclusions",
+      "section": "Logical reasoning",
+      "level": "intermediate",
+      "simple": "These critical-reasoning questions give a short statement and ask what the speaker must be taking for granted (assumption), what definitely follows (conclusion), or which action is sensible (course of action). Stay strictly inside the statement and avoid adding your own opinions or outside facts.",
+      "deep": [
+        "An assumption is an unstated belief without which the statement would make no sense. Test it with negation: turn the assumption into its opposite and ask whether the statement still makes sense. If negating it breaks the statement, the assumption is implicit. \"Register before Friday to get a certificate\" assumes some people want the certificate; if nobody wanted it, the notice would be pointless.",
+        "A conclusion must follow from the statement alone. Words like \"always\", \"only\", \"guarantees\" and \"all\" in a conclusion are warning signs, because the statement rarely supports such strong claims. Correlation in data (\"those who attended got more offers\") supports a conclusion about association, not about cause.",
+        "A course of action should be practical, address the stated problem directly and not be extreme. \"Cancel the aptitude round\" to fix late test links is extreme; \"send links a day earlier by e-mail and SMS\" addresses the cause.",
+        "Strengthen and weaken questions ask which new fact most affects an argument. Find the conclusion and the evidence, then look for the gap between them. The best weakener offers another explanation for the evidence (for example a seasonal rise that would have happened anyway); the best strengthener rules such alternatives out.",
+        "Argument strength questions ask whether a reason is strong: a strong argument is relevant, addresses the core of the question and is not based on a single example, an emotional appeal or a vague claim."
+      ],
+      "diagram": "Argument map\n\n  EVIDENCE  --------( gap / assumption )-------->  CONCLUSION\n  footfall rose 30%     \"nothing else changed\"     timings helped\n\n  Weaken  : attack the gap  (exam season raises footfall anyway)\n  Strengthen: close the gap (footfall in past exam seasons flat)\n\nNegation test: NOT(assumption) -> does the statement still work?\n   no  -> assumption is implicit\n   yes -> not an assumption",
+      "examples": [
+        {
+          "title": "Negation test",
+          "body": "Office notice: \"Use the stairs; the lift is under maintenance.\" Assumption I: people would otherwise use the lift. Negate it: if nobody used the lift, the notice is pointless, so I is implicit. Assumption II: the stairs are usable. Negate it: if the stairs were blocked, telling people to use them makes no sense, so II is implicit too."
+        },
+        {
+          "title": "Correlation is not a guarantee",
+          "body": "All 40 students who attended a mock-interview workshop got offers, while 25 of 60 who skipped it did. \"The workshop guarantees an offer\" does not follow: stronger students may have chosen to attend. \"Attendance was associated with a higher offer rate in this batch\" does follow."
+        },
+        {
+          "title": "Weakening an argument",
+          "body": "Claim: extending library timings increased study hours, because footfall rose 30% after the change. The strongest weakener is that the change coincided with exam season, which raises footfall by about 30% every year, since it explains the evidence without the timings."
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is the difference between an assumption and a conclusion?",
+          "a": "An assumption is unstated and comes before the statement; the statement depends on it. A conclusion comes after; it is what the statement allows you to infer."
+        },
+        {
+          "q": "How do you check if an assumption is implicit?",
+          "a": "I negate it and see if the statement still makes sense. If the negation makes the statement pointless or contradictory, the assumption is implicit."
+        },
+        {
+          "q": "What makes a course of action acceptable?",
+          "a": "It must be practical, directly address the cause of the problem described and be proportionate. Extreme actions such as banning or cancelling something entirely are usually rejected."
+        }
+      ],
+      "pitfalls": [
+        "Bringing in outside knowledge or personal opinions.",
+        "Accepting conclusions with absolute words like \"always\", \"only\" or \"guarantees\".",
+        "Treating a correlation as proof of cause.",
+        "Choosing an extreme course of action because it would technically solve the problem."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Notice: \"Register for the campus coding contest before Friday to receive a participation certificate.\" Assumptions: I. Some students want participation certificates. II. Registration after Friday is impossible.",
+          "options": [
+            "Only I is implicit",
+            "Only II is implicit",
+            "Both are implicit",
+            "Neither is implicit"
+          ],
+          "answer": 0,
+          "why": "Without I the incentive is pointless. The notice only links Friday to the certificate; late registration might still be allowed without one, so II is not implied."
+        },
+        {
+          "type": "mcq",
+          "q": "Statement: \"The city should build more metro lines to reduce road traffic.\" Assumptions: I. Metro lines can reduce road traffic. II. The city has no buses.",
+          "options": [
+            "Only II is implicit",
+            "Both are implicit",
+            "Neither is implicit",
+            "Only I is implicit"
+          ],
+          "answer": 3,
+          "why": "The recommendation only makes sense if metros can cut traffic. Nothing suggests the city lacks buses."
+        },
+        {
+          "type": "mcq",
+          "q": "Data: all 40 students who attended a mock-interview workshop got offers; 25 of the 60 who skipped it got offers. Conclusions: I. The workshop guarantees an offer. II. In this batch, attendance was associated with a higher offer rate.",
+          "options": [
+            "Only I follows",
+            "Only II follows",
+            "Both follow",
+            "Neither follows"
+          ],
+          "answer": 1,
+          "why": "The data shows an association (100% vs about 42%), but it cannot show a guarantee, since other factors such as student strength may explain it."
+        },
+        {
+          "type": "mcq",
+          "q": "Problem: many final-year students miss the aptitude round because the test link reaches them late. Courses of action: I. Send links at least a day early by e-mail and SMS. II. Cancel aptitude rounds.",
+          "options": [
+            "Only I follows",
+            "Only II follows",
+            "Both follow",
+            "Neither follows"
+          ],
+          "answer": 0,
+          "why": "I addresses the cause directly and is practical. II is an extreme reaction that removes the round instead of fixing the delivery."
+        },
+        {
+          "type": "mcq",
+          "q": "Argument: \"Extending library timings increased study hours, because footfall rose 30% after the change.\" Which fact weakens it most?",
+          "options": [
+            "The library also bought new chairs",
+            "The change coincided with exam season, which raises footfall by about 30% every year",
+            "Students say they like the library",
+            "The timings were extended by two hours"
+          ],
+          "answer": 1,
+          "why": "It gives an alternative explanation that accounts for the whole rise without the new timings."
+        },
+        {
+          "type": "short",
+          "q": "Statement: \"Only candidates with 60% or more in B.Tech are eligible.\" Ritu scored 58%. Does \"Ritu is not eligible\" follow? Answer yes or no.",
+          "answer": "Yes",
+          "why": "\"Only\" sets 60% as a necessary condition. Ritu is below it, so she is not eligible."
+        },
+        {
+          "type": "mcq",
+          "q": "Office notice: \"Use the stairs; the lift is under maintenance.\" Assumptions: I. People would otherwise use the lift. II. The stairs are usable.",
+          "options": [
+            "Only I is implicit",
+            "Only II is implicit",
+            "Neither is implicit",
+            "Both are implicit"
+          ],
+          "answer": 3,
+          "why": "Negating either one makes the notice pointless: if nobody used the lift there is nothing to redirect, and if the stairs were unusable the advice fails."
+        },
+        {
+          "type": "mcq",
+          "q": "Should every engineering student learn a second programming language? Argument I: Yes, it broadens problem-solving approaches and job options. Argument II: No, one language is enough because Ravi got placed knowing only Java.",
+          "options": [
+            "Only I is strong",
+            "Only II is strong",
+            "Both are strong",
+            "Neither is strong"
+          ],
+          "answer": 0,
+          "why": "I gives a relevant general reason. II rests on a single example, which is weak evidence for a general policy."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Assumption test",
+          "back": "Negate it; if the statement breaks, it is implicit."
+        },
+        {
+          "front": "Red-flag words in conclusions",
+          "back": "Always, only, never, guarantees, all."
+        },
+        {
+          "front": "Best weakener",
+          "back": "An alternative explanation for the same evidence."
+        },
+        {
+          "front": "Good course of action",
+          "back": "Practical, aimed at the cause, not extreme."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix verbal reasoning",
+          "url": "https://www.indiabix.com/verbal-reasoning/questions-and-answers/"
+        },
+        {
+          "label": "Wikipedia: Critical thinking",
+          "url": "https://en.wikipedia.org/wiki/Critical_thinking"
+        }
+      ]
+    },
+    {
+      "id": "clocks-calendars",
+      "title": "Clocks and calendars",
+      "section": "Logical reasoning",
+      "level": "intermediate",
+      "simple": "Clock questions are about the angle between the hands and when they meet; calendar questions ask which day of the week a date falls on. Both are solved by a few formulas: the angle formula for clocks and the odd days method for calendars.",
+      "deep": [
+        "The minute hand moves 6 degrees per minute and the hour hand 0.5 degrees per minute, so the minute hand gains 5.5 degrees per minute. At H hours and M minutes the angle between them is |30H - 5.5M|. If the result exceeds 180, subtract it from 360 to get the smaller angle.",
+        "The hands coincide when 30H = 5.5M, that is at M = 60H / 11 minutes past H. They coincide 11 times in 12 hours (22 times a day), are opposite 11 times in 12 hours, and are at right angles 22 times in 12 hours (44 times a day). The count is 11 rather than 12 because between 11 and 1 o'clock they coincide only once, at 12.",
+        "Odd days are the days left over after complete weeks. A normal year has 1 odd day and a leap year has 2. A century of 100 years has 5 odd days, 200 years 3, 300 years 1 and 400 years 0. A year is a leap year if it is divisible by 4, except century years, which must be divisible by 400 (2000 is leap, 1900 and 2100 are not).",
+        "To find the day of a date: count odd days in the completed centuries and years before it, then in the completed months of its own year, then add the date. Reduce modulo 7; 0 is Sunday, 1 Monday and so on up to 6 Saturday. For shifting a known day, the same date next year moves forward by 1 day (2 if a 29 February is crossed).",
+        "Mirror-image clocks: for a mirror placed vertically, the real time is 11:60 minus the time shown (use 23:60 on 24-hour clocks). For a water image (horizontal mirror) the real time is 18:30 minus the shown time, adjusting when the subtraction crosses the hour."
+      ],
+      "diagram": "Clock speeds\n  minute hand : 6 deg per minute\n  hour hand   : 0.5 deg per minute (30 deg per hour)\n  gain        : 5.5 deg per minute\n\n  angle = |30H - 5.5M|       3:40 -> |90 - 220| = 130 deg\n  meet  : M = 60H / 11       4:?? -> 240/11 = 21 9/11 min\n\nOdd days\n  normal year 1, leap year 2, 100y 5, 200y 3, 300y 1, 400y 0\n  months (non-leap) J F M A M J J A S O N D\n                    3 0 3 2 3 2 3 3 2 3 2 3\n  0 Sun 1 Mon 2 Tue 3 Wed 4 Thu 5 Fri 6 Sat",
+      "examples": [
+        {
+          "title": "Angle between hands",
+          "body": "At 9:15, angle = |30 x 9 - 5.5 x 15| = |270 - 82.5| = 187.5 degrees. This is the larger angle, so the smaller one is 360 - 187.5 = 172.5 degrees."
+        },
+        {
+          "title": "When do the hands meet?",
+          "body": "Between 4 and 5, set the angle to zero: 30 x 4 = 5.5M, so M = 120 / 5.5 = 240/11 = 21 9/11 minutes. Check: at 4:21 9/11 the minute hand is at 6 x 21.82 = 130.9 degrees and the hour hand at 120 + 0.5 x 21.82 = 130.9 degrees. The hands meet at 4:21 9/11."
+        },
+        {
+          "title": "Day of the week by odd days",
+          "body": "15 August 1947. Completed years: 1600 years give 0 odd days; 300 years give 1; 46 more years contain 11 leap years and 35 normal years, giving 22 + 35 = 57, which is 1 odd day. Total so far 2. In 1947: Jan 3, Feb 0, Mar 3, Apr 2, May 3, Jun 2, Jul 3 and 15 days of August give 1, a total of 17, which is 3. Overall 2 + 3 = 5, which is Friday."
+        }
+      ],
+      "interview": [
+        {
+          "q": "Derive the angle formula for a clock.",
+          "a": "The hour hand is at 30H + 0.5M degrees and the minute hand at 6M degrees from 12. Their difference is 30H - 5.5M, and the absolute value gives the angle; subtract from 360 if it exceeds 180."
+        },
+        {
+          "q": "Why does a century have 5 odd days?",
+          "a": "100 years contain 24 leap years and 76 normal years (the century year itself is not leap unless divisible by 400). That is 48 + 76 = 124 odd days, and 124 mod 7 = 5."
+        },
+        {
+          "q": "How many times are the hands at right angles in a day?",
+          "a": "44 times. They are at 90 degrees twice in most hours, but the occurrences at 3:00 and 9:00 are shared between neighbouring hours, giving 22 in 12 hours and 44 in 24 hours."
+        }
+      ],
+      "pitfalls": [
+        "Forgetting that the hour hand moves during the hour (0.5 degrees per minute).",
+        "Reporting the reflex angle when the question asks for the angle between the hands.",
+        "Treating every century year as a leap year; 1900 and 2100 are not.",
+        "Counting odd days of the current month in full instead of only up to the given date."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "What is the angle between the hands of a clock at 3:40?",
+          "options": [
+            "140 degrees",
+            "130 degrees",
+            "120 degrees",
+            "150 degrees"
+          ],
+          "answer": 1,
+          "why": "|30 x 3 - 5.5 x 40| = |90 - 220| = 130 degrees."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the smaller angle between the hands at 9:15?",
+          "options": [
+            "187.5 degrees",
+            "180 degrees",
+            "172.5 degrees",
+            "165 degrees"
+          ],
+          "answer": 2,
+          "why": "|270 - 82.5| = 187.5 degrees, so the smaller angle is 360 - 187.5 = 172.5 degrees."
+        },
+        {
+          "type": "mcq",
+          "q": "How many times do the hands of a clock coincide in 12 hours?",
+          "options": [
+            "12",
+            "11",
+            "24",
+            "22"
+          ],
+          "answer": 1,
+          "why": "The minute hand gains a full lap on the hour hand every 12/11 hours, so they meet 11 times in 12 hours."
+        },
+        {
+          "type": "mcq",
+          "q": "At what time between 4 and 5 o'clock are the hands together?",
+          "options": [
+            "4:20",
+            "4:21 9/11",
+            "4:43 7/11",
+            "4:22 2/11"
+          ],
+          "answer": 1,
+          "why": "Set 30 x 4 = 5.5M, so M = 120 / 5.5 = 21 9/11 minutes."
+        },
+        {
+          "type": "mcq",
+          "q": "On which day of the week was 15 August 1947?",
+          "options": [
+            "Thursday",
+            "Saturday",
+            "Sunday",
+            "Friday"
+          ],
+          "answer": 3,
+          "why": "Odd days: 1600 years 0, 300 years 1, 46 years 57 (= 1), and 1 Jan to 15 Aug 1947 gives 17 (= 3). Total 5, which is Friday."
+        },
+        {
+          "type": "mcq",
+          "q": "1 January 2025 was a Wednesday. What day was 1 January 2026?",
+          "options": [
+            "Thursday",
+            "Friday",
+            "Tuesday",
+            "Wednesday"
+          ],
+          "answer": 0,
+          "why": "2025 is not a leap year, so it has 1 odd day. Wednesday + 1 = Thursday."
+        },
+        {
+          "type": "mcq",
+          "q": "Which of these years is a leap year?",
+          "options": [
+            "1900",
+            "2100",
+            "2000",
+            "2200"
+          ],
+          "answer": 2,
+          "why": "Century years are leap only if divisible by 400. Only 2000 qualifies."
+        },
+        {
+          "type": "short",
+          "q": "The mirror image of a wall clock shows 4:20. What is the actual time?",
+          "answer": "7:40",
+          "why": "For a vertical mirror, actual time = 11:60 - 4:20 = 7:40."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Angle between hands",
+          "back": "|30H - 5.5M|; subtract from 360 if above 180."
+        },
+        {
+          "front": "Hands coincide between H and H+1",
+          "back": "At 60H/11 minutes past H."
+        },
+        {
+          "front": "Odd days per 100/200/300/400 years",
+          "back": "5, 3, 1, 0."
+        },
+        {
+          "front": "Leap-year rule for centuries",
+          "back": "Divisible by 400 (2000 yes, 1900 no)."
+        },
+        {
+          "front": "Mirror clock",
+          "back": "Real time = 11:60 - shown time."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix logical reasoning",
+          "url": "https://www.indiabix.com/logical-reasoning/questions-and-answers/"
+        },
+        {
+          "label": "Wikipedia: Clock angle problem",
+          "url": "https://en.wikipedia.org/wiki/Clock_angle_problem"
+        },
+        {
+          "label": "Wikipedia: Determination of the day of the week",
+          "url": "https://en.wikipedia.org/wiki/Determination_of_the_day_of_the_week"
+        }
+      ]
+    },
+    {
+      "id": "seating-arrangements",
+      "title": "Seating arrangements",
+      "section": "Analytical puzzles",
+      "level": "intermediate",
+      "simple": "Seating questions give clues about who sits where in a row or around a table, and you must place everyone. Draw empty seats first, place the fixed clues (ends, middle, opposite), then fill the rest by trying the few options left. Left and right depend on which way people are facing.",
+      "deep": [
+        "Linear rows: number the seats 1 to n from the left end as you look at the page. If people face north (towards you looking away), their right is your right, so \"right of X\" means a higher seat number. If they face south, their right is your left, so reverse it. Write the facing direction above the diagram before you begin.",
+        "Circular tables with everyone facing the centre: your right hand points anticlockwise and your left hand points clockwise. Number seats clockwise from 0; then the immediate left of seat k is k + 1, the immediate right is k - 1, and the seat opposite is k + n/2 (for even n). If people face outward, swap left and right.",
+        "Order the clues by how much they fix. Definite clues (X is at an end, X is opposite Y, X sits third from the left) go first. Relative clues (X is immediately right of Y) go next. Negative clues (X is not next to Y) are used last to eliminate branches. In circular arrangements, fix one person at the top seat because rotation does not create a new arrangement.",
+        "When two placements remain, write both as separate rows of a small table and run every remaining clue against each. Usually one branch fails quickly. If both survive, the question will ask only about what is common to both, or the answer is \"cannot be determined\".",
+        "Counting questions such as \"how many people sit between P and Q\" count the seats strictly between them, and in a circle you must say which way round (usually the shorter side, unless stated)."
+      ],
+      "diagram": "Linear, facing north (their right = higher seat number)\n  seat:   1    2    3    4    5    6\n          P    S    R    U    Q    T\n\nCircular, 6 seats, facing centre; seats numbered clockwise\n                  A(0)\n        B(5)               C(1)\n\n        F(4)               E(2)\n                  D(3)\nFacing centre: left = clockwise (k+1), right = anticlockwise (k-1)\nOpposite = k + 3",
+      "examples": [
+        {
+          "title": "Linear row (facing north)",
+          "body": "Six people P, Q, R, S, T, U sit in a row facing north. R is third from the left end. T is at the right end. Q is immediately left of T. U is not at either end. S is immediately right of P. Placing fixed clues: R=3, T=6, Q=5. Seats 1, 2 and 4 remain for P, S and U. S immediately right of P forces P=1, S=2 (P=4 would need S=5, which is taken). U=4 and is not at an end, as required. Final: P S R U Q T."
+        },
+        {
+          "title": "Circular table (facing centre)",
+          "body": "A, B, C, D, E, F sit around a round table facing the centre. A is opposite D. B is immediately right of A. E is opposite B. F is not adjacent to A. Fix A at seat 0, so D=3. Right is anticlockwise, so B=5. E is opposite B, so E=2. Seats 1 and 4 remain; F cannot be next to A (seats 1 and 5), so F=4 and C=1. Clockwise from A: A, C, E, D, F, B."
+        }
+      ],
+      "interview": [
+        {
+          "q": "How do you decide left and right in a circular arrangement?",
+          "a": "If everyone faces the centre, a person's left is clockwise and right is anticlockwise when viewed from above. If they face outward it is the opposite. I write this rule beside the diagram before placing anyone."
+        },
+        {
+          "q": "Which clue do you place first?",
+          "a": "The most restrictive one: fixed positions such as ends, middle seats or opposite pairs. Relative clues come next and negative clues are used last to eliminate options."
+        },
+        {
+          "q": "What if two arrangements satisfy all clues?",
+          "a": "I keep both branches and answer only what is true in both. If the asked fact differs between them, the correct answer is that it cannot be determined."
+        }
+      ],
+      "pitfalls": [
+        "Using the reader's left and right for people who face south or face outward.",
+        "Fixing more than one person arbitrarily in a circle; only the first placement is free.",
+        "Counting the end people themselves in \"how many sit between\" questions.",
+        "Applying a negative clue too early and dropping a branch that was still valid."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "In the linear example (P S R U Q T, facing north), who sits second to the right of S?",
+          "options": [
+            "R",
+            "U",
+            "Q",
+            "P"
+          ],
+          "answer": 1,
+          "why": "S is in seat 2. Facing north, right means higher seat numbers, so second to the right is seat 4: U."
+        },
+        {
+          "type": "short",
+          "q": "In the same row, who sits at the left end?",
+          "answer": "P",
+          "why": "Seat 1 is P."
+        },
+        {
+          "type": "mcq",
+          "q": "In the same row, how many people sit between P and Q?",
+          "options": [
+            "2",
+            "4",
+            "3",
+            "1"
+          ],
+          "answer": 2,
+          "why": "P is in seat 1 and Q in seat 5, so seats 2, 3 and 4 lie between them: 3 people."
+        },
+        {
+          "type": "mcq",
+          "q": "In the circular example (clockwise A, C, E, D, F, B, facing centre), who sits immediately to the left of A?",
+          "options": [
+            "B",
+            "C",
+            "F",
+            "E"
+          ],
+          "answer": 1,
+          "why": "Facing the centre, left is clockwise. Clockwise from A (seat 0) is seat 1, which is C."
+        },
+        {
+          "type": "mcq",
+          "q": "In the same circle, who sits opposite C?",
+          "options": [
+            "F",
+            "D",
+            "B",
+            "E"
+          ],
+          "answer": 0,
+          "why": "C is in seat 1; the opposite seat is 1 + 3 = 4, which is F."
+        },
+        {
+          "type": "mcq",
+          "q": "In the same circle, who sits immediately to the right of D?",
+          "options": [
+            "F",
+            "C",
+            "B",
+            "E"
+          ],
+          "answer": 3,
+          "why": "Right is anticlockwise: from seat 3 that is seat 2, which is E."
+        },
+        {
+          "type": "mcq",
+          "q": "W, X, Y and Z sit around a square table, one per side, facing the centre. W is opposite Y and X is immediately to the right of W. Who is immediately to the left of W?",
+          "options": [
+            "X",
+            "Z",
+            "Y",
+            "Cannot be determined"
+          ],
+          "answer": 1,
+          "why": "Seats 0 to 3 clockwise: W=0, Y=2. Right is anticlockwise, so X=3. The only seat left is 1, clockwise from W, which is W's left: Z."
+        },
+        {
+          "type": "mcq",
+          "q": "Five people stand in a row facing south. From their own point of view, G stands at the left end. At which compass end of the row is G?",
+          "options": [
+            "West end",
+            "East end",
+            "North end",
+            "South end"
+          ],
+          "answer": 1,
+          "why": "A person facing south has east on the left-hand side, so G stands at the east end of the row."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Facing centre: left is",
+          "back": "Clockwise (seat k + 1)."
+        },
+        {
+          "front": "Facing south in a row: their right is",
+          "back": "West, which is the reader's left on a north-up page."
+        },
+        {
+          "front": "Opposite seat with n seats",
+          "back": "k + n/2 (n even)."
+        },
+        {
+          "front": "Clue order",
+          "back": "Fixed positions, then relative clues, then negative clues."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix logical reasoning",
+          "url": "https://www.indiabix.com/logical-reasoning/questions-and-answers/"
+        },
+        {
+          "label": "Wikipedia: Logic puzzle",
+          "url": "https://en.wikipedia.org/wiki/Logic_puzzle"
+        }
+      ]
+    },
+    {
+      "id": "puzzles",
+      "title": "Analytical puzzles",
+      "section": "Analytical puzzles",
+      "level": "advanced",
+      "simple": "Puzzles give a set of people and a set of slots, such as floors, days or subjects, with clues connecting them. You build a table, fill in what is certain, and use the other clues to rule out options until each person has exactly one slot. Then several questions are asked from the same finished table.",
+      "deep": [
+        "Identify the dimensions first. A floor puzzle has one ordered dimension (floor 1 to 5). A scheduling puzzle has an ordered dimension (days) plus a category (topic). A grid puzzle has two or more unordered categories (branch and city). Build a table whose rows are the ordered slots or the people and whose columns are the categories.",
+        "Fill direct facts immediately (\"Q speaks on Wednesday\"). Then chain relative clues (\"B lives immediately above E\" turns a fixed E into a fixed B). Keep negative clues in a side list and apply them whenever a slot has only two candidates left.",
+        "When stuck, branch on the clue with the fewest possibilities. Write each branch as a separate row in the table and push all clues through each. A contradiction kills the branch. Most placement puzzles are designed so that at most one or two branches are needed.",
+        "Use the elimination grid for categories: a small cross-table with people down the side and options across the top, marking X for impossible and a tick for certain. A row or column with only one blank left gives a tick, and every tick crosses out the rest of its row and column.",
+        "Answer the questions only after the table is complete and each clue has been re-checked against it. In the exam, one minute spent verifying saves the five questions that depend on the same table."
+      ],
+      "diagram": "Floor puzzle (floor 1 = bottom)      Scheduling puzzle\n+-------+--------+                   +-----+--------+----------+\n| Floor | Person |                   | Day | Person | Topic    |\n+-------+--------+                   +-----+--------+----------+\n|   5   |   C    |                   | Mon |   R    | Cloud    |\n|   4   |   A    |                   | Tue |   P    | AI       |\n|   3   |   B    |                   | Wed |   Q    | Security |\n|   2   |   E    |                   | Thu |   S    | Data     |\n|   1   |   D    |                   +-----+--------+----------+\n+-------+--------+",
+      "examples": [
+        {
+          "title": "Floor puzzle, step by step",
+          "body": "Five people A to E live on floors 1 (bottom) to 5, one per floor. Clues: E lives on floor 2. B lives immediately above E. C lives on a floor above A. D does not live on the top floor. A does not live on floor 1. Step 1: E=2, so B=3. Step 2: floors 1, 4 and 5 remain for A, C and D. A is not on 1, so A is on 4 or 5. Step 3: C is above A, so A cannot be on 5; A=4 and C=5. Step 4: D=1, which is not the top floor, as required. Result: D1, E2, B3, A4, C5."
+        },
+        {
+          "title": "Scheduling puzzle with two dimensions",
+          "body": "P, Q, R and S each give one talk on Monday to Thursday on different topics: AI, Cloud, Data, Security. Clues: the Cloud talk is on Monday; Q speaks on Wednesday; P speaks on AI the day before the Security talk; S does not speak on Monday or Tuesday. Step 1: Q=Wed, and S cannot be Mon or Tue, so S=Thu. Step 2: P and R share Monday and Tuesday. Monday is Cloud, but P speaks on AI, so P=Tue and R=Mon (Cloud). Step 3: Security is the day after P, so Wednesday: Q speaks on Security. Step 4: S takes the remaining topic, Data."
+        },
+        {
+          "title": "Elimination grid",
+          "body": "Arun, Divya and Karthik study CSE, ECE or ME and live in Pune, Hyderabad or Chennai (all different). Arun is not in CSE and lives in Pune. The ECE student lives in Chennai. Divya studies CSE. Since Arun lives in Pune, he is not the ECE student, and he is not CSE, so Arun is ME. Karthik is ECE and lives in Chennai. Divya lives in Hyderabad."
+        }
+      ],
+      "interview": [
+        {
+          "q": "How do you start a puzzle with many clues?",
+          "a": "I draw the table first, then place every direct fact, then chain relative clues from those anchors. Negative clues go in a side list to use when a slot narrows to two options."
+        },
+        {
+          "q": "What do you do when no clue gives a direct placement?",
+          "a": "I pick the clue with the fewest possible placements and branch on it, writing each case as a separate table row. Each branch is tested against all clues and the contradictory ones are discarded."
+        },
+        {
+          "q": "How do you avoid losing time in a puzzle set during an exam?",
+          "a": "I spend the first minute reading every clue and classifying it as direct, relative or negative. If the puzzle needs more than two levels of branching I mark it and come back after easier questions."
+        }
+      ],
+      "pitfalls": [
+        "Reading \"above\" as \"immediately above\"; \"above\" allows any higher floor.",
+        "Forgetting whether floor 1 is the bottom or the top; write it on the table.",
+        "Answering questions before re-checking the final table against every clue.",
+        "Discarding a branch because of a clue that actually still allows it."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Using the floor puzzle (D1, E2, B3, A4, C5), who lives on the floor immediately above B?",
+          "options": [
+            "C",
+            "D",
+            "A",
+            "E"
+          ],
+          "answer": 2,
+          "why": "B is on floor 3, so the floor immediately above is 4, where A lives."
+        },
+        {
+          "type": "mcq",
+          "q": "In the same building, how many people live between D and A?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "0"
+          ],
+          "answer": 1,
+          "why": "D is on floor 1 and A on floor 4; floors 2 and 3 (E and B) lie between them."
+        },
+        {
+          "type": "mcq",
+          "q": "In the scheduling puzzle, which topic does S present?",
+          "options": [
+            "AI",
+            "Cloud",
+            "Security",
+            "Data"
+          ],
+          "answer": 3,
+          "why": "S speaks on Thursday. Cloud (R), AI (P) and Security (Q) are taken, so S presents Data."
+        },
+        {
+          "type": "short",
+          "q": "In the scheduling puzzle, who presents the Cloud talk?",
+          "answer": "R",
+          "why": "Cloud is on Monday. P cannot be on Monday because P speaks on AI, so R speaks on Monday."
+        },
+        {
+          "type": "mcq",
+          "q": "Asha, Bala and Chitra each own exactly one different pet: a cat, a dog or a parrot. Asha does not own the dog. Bala owns the parrot. Who owns the dog?",
+          "options": [
+            "Asha",
+            "Bala",
+            "Chitra",
+            "Cannot be determined"
+          ],
+          "answer": 2,
+          "why": "Bala has the parrot. Asha cannot have the dog, so Asha has the cat and Chitra has the dog."
+        },
+        {
+          "type": "mcq",
+          "q": "Five students are ranked by marks. Neel scored the highest. Ved scored more than Ira but less than Om. Uma scored less than Ira. Who is third?",
+          "options": [
+            "Om",
+            "Ved",
+            "Ira",
+            "Uma"
+          ],
+          "answer": 1,
+          "why": "Neel is first. The chain Om > Ved > Ira > Uma fills the remaining places, so Om is 2nd and Ved is 3rd."
+        },
+        {
+          "type": "mcq",
+          "q": "Five boxes are stacked in one pile. S is at the bottom. P is directly above S. T is directly above P. R is not on top. Which box is on top?",
+          "options": [
+            "R",
+            "T",
+            "Q",
+            "P"
+          ],
+          "answer": 2,
+          "why": "From the bottom: S, P, T. Positions 4 and 5 remain for Q and R; R is not on top, so R is 4th and Q is on top."
+        },
+        {
+          "type": "short",
+          "q": "In the elimination grid example (Arun, Divya, Karthik), in which city does Divya live?",
+          "answer": "Hyderabad",
+          "why": "Arun lives in Pune and Karthik, the ECE student, lives in Chennai, leaving Hyderabad for Divya."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "First step in any puzzle",
+          "back": "Draw the table and write which end is floor 1 or day 1."
+        },
+        {
+          "front": "\"Above\" vs \"immediately above\"",
+          "back": "\"Above\" allows any higher slot; \"immediately\" means the next one."
+        },
+        {
+          "front": "When stuck",
+          "back": "Branch on the clue with the fewest possibilities."
+        },
+        {
+          "front": "Elimination grid rule",
+          "back": "One blank left in a row or column becomes a tick."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix logical reasoning",
+          "url": "https://www.indiabix.com/logical-reasoning/questions-and-answers/"
+        },
+        {
+          "label": "Wikipedia: Zebra puzzle",
+          "url": "https://en.wikipedia.org/wiki/Zebra_Puzzle"
+        }
+      ]
+    },
+    {
+      "id": "data-sufficiency",
+      "title": "Data sufficiency",
+      "section": "Analytical puzzles",
+      "level": "intermediate",
+      "simple": "A data sufficiency question asks whether the given statements provide enough information to answer a question, not what the answer is. You test statement I alone, statement II alone and then both together. As soon as the data fixes one unique answer, it is sufficient.",
+      "deep": [
+        "Use a fixed order: (1) Is statement I alone enough? (2) Is statement II alone enough? (3) Only if both fail, are they enough together? Testing them together first is the classic trap because a statement that is sufficient alone must be marked so.",
+        "Sufficient means the data leads to exactly one answer. For yes/no questions, a definite \"no\" is just as sufficient as a definite \"yes\"; only a \"sometimes yes, sometimes no\" result is insufficient.",
+        "Do not solve to the end. Once you know an equation system has a unique solution, or a chain of relations is complete, stop. Two independent linear equations in two unknowns are sufficient; two forms of the same equation are not.",
+        "Look for hidden information in the question itself: \"x is an integer\", \"the number is a two-digit number\" or \"each person has a different age\" may make a statement sufficient that otherwise would not be.",
+        "Answer choices vary between papers. Some use five options including \"either statement alone is sufficient\"; others use four. Read the option list once at the start of the section and map your I/II/both/neither verdict onto it."
+      ],
+      "diagram": "Decision flow\n\n  I alone enough? ---- yes --+\n        |                    +--> II alone enough? yes -> EITHER\n        no                   |                     no  -> I ALONE\n        v                    |\n  II alone enough? -- yes ---+---> II ALONE\n        |\n        no\n        v\n  I + II together? -- yes -> BOTH\n        |\n        no ----------------> NEITHER",
+      "examples": [
+        {
+          "title": "Both needed",
+          "body": "What is Nitin's age? I: Nitin is 4 years older than Sara. II: Sara's age is half of Nitin's. I alone gives N = S + 4 with two unknowns; II alone gives S = N/2. Together N = N/2 + 4, so N = 8. Both statements are needed."
+        },
+        {
+          "title": "Either alone",
+          "body": "Is the integer x even? I: 3x is even. II: x + 2 is even. From I, 3 is odd, so x must be even. From II, x = (an even number) - 2, which is even. Each statement alone answers the question."
+        },
+        {
+          "title": "Neither",
+          "body": "In which direction is the school from Ravi's house? I: The school is 2 km from the temple. II: Ravi's house is north of the temple. Without the school's direction from the temple or the house's distance, the position cannot be fixed even with both statements."
+        }
+      ],
+      "interview": [
+        {
+          "q": "What does \"sufficient\" mean in data sufficiency?",
+          "a": "It means the data leads to one unique answer to the question. For a yes/no question a definite no counts as sufficient; it is insufficient only if both yes and no remain possible."
+        },
+        {
+          "q": "Why test each statement alone before combining them?",
+          "a": "Because if one statement alone is sufficient, the correct choice is that statement alone, not \"both\". Combining first hides this and is the most common error in the topic."
+        },
+        {
+          "q": "Should you compute the final answer?",
+          "a": "No. I only check whether a unique value is determined. Computing the full answer wastes time and is not what the question rewards."
+        }
+      ],
+      "pitfalls": [
+        "Combining statements before testing each alone.",
+        "Treating a definite \"no\" as insufficient.",
+        "Carrying information from statement I into the test of statement II alone.",
+        "Ignoring constraints in the question stem such as \"integer\" or \"two-digit\"."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "What is Nitin's age? I. Nitin is 4 years older than Sara. II. Sara's age is half of Nitin's age.",
+          "options": [
+            "Statement I alone is sufficient",
+            "Statement II alone is sufficient",
+            "Both statements together are needed",
+            "Even both together are not sufficient"
+          ],
+          "answer": 2,
+          "why": "I gives N = S + 4 and II gives S = N/2; neither alone fixes N. Together N = N/2 + 4, so N = 8."
+        },
+        {
+          "type": "mcq",
+          "q": "Is the integer x even? I. 3x is even. II. x + 2 is even.",
+          "options": [
+            "Statement I alone is sufficient",
+            "Statement II alone is sufficient",
+            "Either statement alone is sufficient",
+            "Both statements together are needed"
+          ],
+          "answer": 2,
+          "why": "3x even forces x even because 3 is odd. x + 2 even also forces x even. Each statement alone gives a definite answer."
+        },
+        {
+          "type": "mcq",
+          "q": "How is Mohan (a boy) related to Rita? I. Mohan's mother is Rita's sister. II. Rita is unmarried.",
+          "options": [
+            "Statement I alone is sufficient",
+            "Statement II alone is sufficient",
+            "Both statements together are needed",
+            "Even both together are not sufficient"
+          ],
+          "answer": 0,
+          "why": "I alone makes Rita Mohan's maternal aunt, so Mohan is her nephew. II says nothing about Mohan."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the area of a rectangle? I. Its perimeter is 30 cm. II. Its diagonal is 13 cm and its length is 12 cm.",
+          "options": [
+            "Statement I alone is sufficient",
+            "Statement II alone is sufficient",
+            "Both statements together are needed",
+            "Even both together are not sufficient"
+          ],
+          "answer": 1,
+          "why": "II gives the width as sqrt(169 - 144) = 5 cm, so the area is 60 sq cm. I gives only length + width = 15, which allows many areas."
+        },
+        {
+          "type": "mcq",
+          "q": "Is the integer n divisible by 6? I. n is divisible by 3. II. n is divisible by 4.",
+          "options": [
+            "Statement I alone is sufficient",
+            "Statement II alone is sufficient",
+            "Both statements together are needed",
+            "Even both together are not sufficient"
+          ],
+          "answer": 2,
+          "why": "I alone allows 9 (no) and 12 (yes); II alone allows 4 (no) and 12 (yes). Together n is divisible by 12, hence by 6."
+        },
+        {
+          "type": "mcq",
+          "q": "In which direction is the school from Ravi's house? I. The school is 2 km from the temple. II. Ravi's house is north of the temple.",
+          "options": [
+            "Statement I alone is sufficient",
+            "Statement II alone is sufficient",
+            "Both statements together are needed",
+            "Even both together are not sufficient"
+          ],
+          "answer": 3,
+          "why": "I gives no direction for the school and II gives no distance for the house, so even together the school's position relative to the house is unknown."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the code for \"run\" in a language? I. \"run fast now\" is \"pa ki lo\" and \"now go\" is \"lo mi\". II. \"run slow\" is \"pa ze\".",
+          "options": [
+            "Statement I alone is sufficient",
+            "Statement II alone is sufficient",
+            "Both statements together are needed",
+            "Even both together are not sufficient"
+          ],
+          "answer": 2,
+          "why": "I gives now = lo, leaving run as pa or ki. II gives run as pa or ze. Together the only common code is pa."
+        },
+        {
+          "type": "short",
+          "q": "How many students are in the class? I. Ankit is 12th from the top. II. Ankit is 20th from the bottom. Which statements are needed, and what is the count?",
+          "answer": "Both together; 31 students",
+          "why": "Neither rank alone fixes the total. Together the total is 12 + 20 - 1 = 31, because Ankit is counted in both ranks."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Testing order",
+          "back": "I alone, then II alone, then both together."
+        },
+        {
+          "front": "Definite \"no\" for a yes/no question",
+          "back": "Sufficient."
+        },
+        {
+          "front": "Total from ranks",
+          "back": "Rank from top + rank from bottom - 1."
+        },
+        {
+          "front": "Should you solve fully?",
+          "back": "No; only confirm a unique answer exists."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix logical reasoning",
+          "url": "https://www.indiabix.com/logical-reasoning/questions-and-answers/"
+        }
+      ]
+    },
+    {
+      "id": "cubes-dice",
+      "title": "Cubes and dice",
+      "section": "Analytical puzzles",
+      "level": "intermediate",
+      "simple": "Cube questions usually paint a big cube, cut it into small equal cubes and ask how many small cubes have a certain number of painted faces. Dice questions show a die in different positions and ask which number is on the opposite face. A few counting formulas and one adjacency rule solve almost all of them.",
+      "deep": [
+        "Painted cube cut into n x n x n small cubes (n at least 2): 8 corner cubes have 3 painted faces; each of the 12 edges has n - 2 cubes with 2 painted faces, so 12(n - 2); each of the 6 faces has (n - 2)^2 cubes with 1 painted face, so 6(n - 2)^2; and the inner (n - 2)^3 cubes are unpainted. The four counts always add up to n^3, a good self-check.",
+        "Cubes with at least one painted face = n^3 - (n - 2)^3. The minimum number of cuts to get n^3 pieces is 3(n - 1), for example 6 cuts for 27 pieces.",
+        "When faces are painted in different colours, think in terms of where faces meet. A small cube on an edge touches the two faces that form that edge; a corner cube touches three faces. Count edges or corners whose faces match the colour combination asked for.",
+        "Dice: two faces that appear together in any single view are adjacent, never opposite. Collect all faces adjacent to a number; the one face never seen with it is its opposite. On a standard die, opposite faces sum to 7.",
+        "With only two views, use the common face. Read the other visible faces clockwise around the common face in each view; because the die was only rotated, the faces keep the same cyclic order around it. Matching the two cyclic orders places the hidden faces. When three or more views are given, the adjacency list alone is enough and is the safer method."
+      ],
+      "diagram": "Painted n x n x n cube, here n = 4 (64 small cubes)\n\n  Painted faces | Where they sit        | Formula     | n = 4\n  --------------+-----------------------+-------------+------\n        3       | corners               | 8           |   8\n        2       | edges minus corners   | 12(n - 2)   |  24\n        1       | face centres          | 6(n - 2)^2  |  24\n        0       | hidden core           | (n - 2)^3   |   8\n  --------------+-----------------------+-------------+------\n                                          total n^3   |  64\n\nDie: faces seen together are adjacent; the one never seen is opposite",
+      "examples": [
+        {
+          "title": "Painted cube counts",
+          "body": "A 5 x 5 x 5 painted cube is cut into 125 small cubes. Three faces: 8. Two faces: 12 x 3 = 36. One face: 6 x 9 = 54. None: 27. Check: 8 + 36 + 54 + 27 = 125."
+        },
+        {
+          "title": "Two colours",
+          "body": "A cube has two opposite faces painted red and the other four blue; it is cut into 27 cubes. Every corner touches one red face (the red faces are opposite) and two blue faces, so all 8 corners have both colours. The 8 edges where a red face meets a blue face each contribute 1 middle cube with both colours. The 4 blue-blue edges contribute only blue. Total with both colours: 8 + 8 = 16."
+        },
+        {
+          "title": "Opposite faces from three views",
+          "body": "Three views of a die show (1, 2, 3), (1, 4, 5) and (2, 4, 6). Faces seen with 1 are 2, 3, 4, 5, so 6 is opposite 1. Faces seen with 2 are 1, 3, 4, 6, so 5 is opposite 2. That leaves 3 opposite 4."
+        }
+      ],
+      "interview": [
+        {
+          "q": "Derive the number of small cubes with exactly two painted faces.",
+          "a": "Such cubes lie on the edges of the big cube but not at the corners. Each of the 12 edges has n cubes, of which 2 are corners, leaving n - 2. So the count is 12(n - 2)."
+        },
+        {
+          "q": "How do you find the opposite face of a die from several views?",
+          "a": "I list every face that ever appears together with the given face; those are adjacent. Of the six faces, the one that is neither the face itself nor adjacent to it is the opposite face."
+        },
+        {
+          "q": "How many unpainted cubes are there if a painted cube is cut into 216 pieces?",
+          "a": "Here n = 6, so the unpainted inner block is (6 - 2)^3 = 64 cubes."
+        }
+      ],
+      "pitfalls": [
+        "Using n instead of n - 2 for edge and face counts.",
+        "Forgetting that corners also lie on edges and counting them twice.",
+        "Assuming a die is standard (opposite faces sum to 7) when the views say otherwise.",
+        "Declaring two faces opposite just because they appear in the same position in two different views."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "A 5 x 5 x 5 painted cube is cut into 125 unit cubes. How many have exactly two faces painted?",
+          "options": [
+            "54",
+            "36",
+            "27",
+            "24"
+          ],
+          "answer": 1,
+          "why": "Two-face cubes lie on edges excluding corners: 12 x (5 - 2) = 36."
+        },
+        {
+          "type": "short",
+          "q": "In the same 5 x 5 x 5 cube, how many unit cubes have no painted face?",
+          "answer": "27",
+          "why": "The unpainted core is (5 - 2)^3 = 27."
+        },
+        {
+          "type": "mcq",
+          "q": "A 3 x 3 x 3 painted cube is cut into 27 unit cubes. How many have exactly one face painted?",
+          "options": [
+            "8",
+            "12",
+            "6",
+            "1"
+          ],
+          "answer": 2,
+          "why": "One-face cubes are the face centres: 6 x (3 - 2)^2 = 6."
+        },
+        {
+          "type": "mcq",
+          "q": "On a standard die whose opposite faces sum to 7, which face is opposite 2?",
+          "options": [
+            "5",
+            "4",
+            "6",
+            "3"
+          ],
+          "answer": 0,
+          "why": "2 + 5 = 7."
+        },
+        {
+          "type": "mcq",
+          "q": "Three views of a die show (1, 2, 3), (1, 4, 5) and (2, 4, 6). Which number is opposite 1?",
+          "options": [
+            "4",
+            "5",
+            "3",
+            "6"
+          ],
+          "answer": 3,
+          "why": "The faces seen with 1 are 2, 3, 4 and 5. The only remaining face, 6, is opposite 1."
+        },
+        {
+          "type": "short",
+          "q": "Using the same three views, which number is opposite 3?",
+          "answer": "4",
+          "why": "From the views, 1 is opposite 6 and 2 is opposite 5 (5 never appears with 2). The remaining pair is 3 and 4."
+        },
+        {
+          "type": "mcq",
+          "q": "A cube is painted red on two opposite faces and blue on the other four, then cut into 27 equal cubes. How many small cubes have both red and blue paint?",
+          "options": [
+            "8",
+            "12",
+            "16",
+            "20"
+          ],
+          "answer": 2,
+          "why": "All 8 corners touch one red and two blue faces. The 8 red-blue edges contribute 1 middle cube each. 8 + 8 = 16."
+        },
+        {
+          "type": "mcq",
+          "q": "A painted cube is cut into 216 identical small cubes. How many have at least one painted face?",
+          "options": [
+            "96",
+            "152",
+            "136",
+            "160"
+          ],
+          "answer": 1,
+          "why": "n = 6. Unpainted = 4^3 = 64, so painted = 216 - 64 = 152."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "3 / 2 / 1 / 0 painted faces",
+          "back": "8, 12(n-2), 6(n-2)^2, (n-2)^3."
+        },
+        {
+          "front": "At least one face painted",
+          "back": "n^3 - (n-2)^3."
+        },
+        {
+          "front": "Minimum cuts for n^3 pieces",
+          "back": "3(n - 1)."
+        },
+        {
+          "front": "Dice adjacency rule",
+          "back": "Faces seen together are never opposite."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix logical reasoning",
+          "url": "https://www.indiabix.com/logical-reasoning/questions-and-answers/"
+        },
+        {
+          "label": "Wikipedia: Dice",
+          "url": "https://en.wikipedia.org/wiki/Dice"
+        },
+        {
+          "label": "Wikipedia: Cube",
+          "url": "https://en.wikipedia.org/wiki/Cube"
+        }
+      ]
+    },
+    {
+      "id": "visual-patterns",
+      "title": "Visual and figure patterns",
+      "section": "Analytical puzzles",
+      "level": "beginner",
+      "simple": "Figure questions show a sequence or grid of shapes that change by a rule, and you choose the figure that continues it. Look for one change at a time: rotation, a count going up or down, a shaded part moving, or a shape gaining or losing sides. Most figures follow one or two such rules at once.",
+      "deep": [
+        "Check the five common transformations in order: rotation (by 45, 90 or 180 degrees, clockwise or anticlockwise), movement (an element moves round the corners or along a path), count change (dots, lines or sides increase or decrease), shading (a shaded region moves or alternates) and replacement (one element is swapped for another).",
+        "Track each element separately. If a figure has an arrow and some dots, write the arrow's direction across all steps on one line and the dot count on another. Two simple rows of notes are easier to read than one complicated picture.",
+        "In 3 x 3 matrices, check rows first and then columns. A common design is that each row contains each shape once and each count once (a Latin square), or that the third figure combines the first two (overlay, or overlay with common parts removed).",
+        "Mirror images: in a vertical mirror left and right swap but top and bottom stay. Capital letters that look the same in a vertical mirror are A, H, I, M, O, T, U, V, W, X and Y. Water images swap top and bottom instead.",
+        "In odd-one-out figure questions, the rule is usually a count relationship (sides equal dots) or a symmetry property. Find the rule that fits three figures exactly; the fourth breaks it."
+      ],
+      "diagram": "Step:     1        2        3        4 (?)\n\n        [#...]   [.#..]   [..#.]   [...#]    shaded cell moves right\n\n        #.       .#       ..       ..        shaded corner moves\n        ..       ..       .#       #.        clockwise, dot count\n        o        oo       ooo      oooo      rises by one\n\nArrow rotating 45 deg clockwise: N -> NE -> E -> SE -> S",
+      "examples": [
+        {
+          "title": "Two rules at once",
+          "body": "A square has one shaded corner and some dots. Step 1: top-left shaded, 1 dot. Step 2: top-right, 2 dots. Step 3: bottom-right, 3 dots. The shaded corner moves clockwise and the dots increase by one, so step 4 is bottom-left shaded with 4 dots."
+        },
+        {
+          "title": "Triangular numbers",
+          "body": "Dot figures contain 1, 3, 6 and 10 dots, arranged as growing triangles. The increase is 2, 3, 4, so the fifth figure has 10 + 5 = 15 dots."
+        },
+        {
+          "title": "Mirror words",
+          "body": "In a vertical mirror the word MOM reverses to MOM and each letter is symmetric about a vertical axis, so it looks unchanged. BOB does not, because B is not symmetric about a vertical axis."
+        }
+      ],
+      "interview": [
+        {
+          "q": "How do you approach a figure series you have never seen before?",
+          "a": "I separate the figure into elements and track each across the steps: direction, position, count and shading. Usually one or two elements change by a simple rule and the rest stay fixed."
+        },
+        {
+          "q": "What changes in a vertical mirror image?",
+          "a": "Left and right are swapped while top and bottom stay the same. A water image (horizontal mirror) does the opposite."
+        },
+        {
+          "q": "How do you check a 3 x 3 figure matrix?",
+          "a": "I test whether each row or column contains every shape and every count exactly once, and then whether the third figure is a combination of the first two. One of these rules usually fits all rows."
+        }
+      ],
+      "pitfalls": [
+        "Tracking the whole figure at once instead of one element at a time.",
+        "Confusing clockwise and anticlockwise rotation for arrows.",
+        "Swapping top and bottom in a vertical-mirror question.",
+        "Accepting a rule that fits two steps but not the third."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "An arrow points north, then north-east, then east. If it keeps the same rule, where does it point next?",
+          "options": [
+            "South",
+            "South-east",
+            "North-west",
+            "West"
+          ],
+          "answer": 1,
+          "why": "It rotates 45 degrees clockwise each step: N, NE, E, SE."
+        },
+        {
+          "type": "mcq",
+          "q": "Dot figures contain 1, 3, 6 and 10 dots. How many dots are in the fifth figure?",
+          "options": [
+            "14",
+            "16",
+            "15",
+            "13"
+          ],
+          "answer": 2,
+          "why": "These are triangular numbers; increases are 2, 3, 4, so the next increase is 5: 10 + 5 = 15."
+        },
+        {
+          "type": "mcq",
+          "q": "A row of four cells changes as follows: [#...], [.#..], [..#.]. What comes next?",
+          "options": [
+            "[...#]",
+            "[#...]",
+            "[..##]",
+            "[.#.#]"
+          ],
+          "answer": 0,
+          "why": "The shaded cell moves one place to the right each step, so it reaches the last cell."
+        },
+        {
+          "type": "mcq",
+          "q": "A sequence of shapes goes hexagon, pentagon, square. What comes next?",
+          "options": [
+            "Circle",
+            "Hexagon",
+            "Pentagon",
+            "Triangle"
+          ],
+          "answer": 3,
+          "why": "Each shape has one side fewer: 6, 5, 4, so the next has 3 sides."
+        },
+        {
+          "type": "mcq",
+          "q": "Which word looks the same in a vertical mirror?",
+          "options": [
+            "BOB",
+            "MOM",
+            "DAD",
+            "POP"
+          ],
+          "answer": 1,
+          "why": "MOM is a palindrome and M and O are symmetric about a vertical axis. B, D and P are not."
+        },
+        {
+          "type": "mcq",
+          "q": "Four figures: a triangle with 3 dots, a square with 4 dots, a pentagon with 5 dots and a hexagon with 7 dots. Which is the odd one out?",
+          "options": [
+            "Triangle",
+            "Square",
+            "Hexagon",
+            "Pentagon"
+          ],
+          "answer": 2,
+          "why": "In three figures the number of dots equals the number of sides. The hexagon has 7 dots instead of 6."
+        },
+        {
+          "type": "mcq",
+          "q": "A square has one shaded corner and some dots: top-left with 1 dot, top-right with 2 dots, bottom-right with 3 dots. What is the fourth figure?",
+          "options": [
+            "Bottom-left shaded, 4 dots",
+            "Top-left shaded, 4 dots",
+            "Bottom-left shaded, 3 dots",
+            "Bottom-right shaded, 4 dots"
+          ],
+          "answer": 0,
+          "why": "The shading moves clockwise round the corners and the dot count rises by one."
+        },
+        {
+          "type": "short",
+          "q": "A 3 x 3 grid has rows: 1, 2, 3 circles; 1, 2, 3 squares; 1, 2, ? triangles. What fills the missing cell?",
+          "answer": "3 triangles",
+          "why": "Each row keeps one shape and the count increases 1, 2, 3 across the row."
+        },
+        {
+          "type": "short",
+          "q": "An arrow pointing east is rotated 90 degrees anticlockwise three times. Which way does it point?",
+          "answer": "South",
+          "why": "East to north, north to west, west to south (270 degrees anticlockwise equals 90 degrees clockwise)."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Five transformations to check",
+          "back": "Rotation, movement, count, shading, replacement."
+        },
+        {
+          "front": "Vertical mirror",
+          "back": "Swaps left and right; top and bottom stay."
+        },
+        {
+          "front": "Letters symmetric in a vertical mirror",
+          "back": "A H I M O T U V W X Y."
+        },
+        {
+          "front": "Matrix rule to try first",
+          "back": "Each row holds every shape and count once."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix logical reasoning",
+          "url": "https://www.indiabix.com/logical-reasoning/questions-and-answers/"
+        },
+        {
+          "label": "Wikipedia: Mirror image",
+          "url": "https://en.wikipedia.org/wiki/Mirror_image"
+        }
+      ]
+    },
+    {
+      "id": "grammar-essentials",
+      "title": "Grammar essentials",
+      "section": "Grammar",
+      "level": "beginner",
+      "simple": "Grammar questions in placement tests check a small set of rules again and again: parts of speech, tenses, subject-verb agreement, articles and prepositions. Learning these five areas well, with one clear example each, covers most error-spotting and fill-in-the-blank questions.",
+      "deep": [
+        "Parts of speech: a noun names (laptop, interview), a pronoun replaces a noun (she, it), a verb shows action or state (codes, is), an adjective describes a noun (quick review), an adverb describes a verb, adjective or adverb (answered quickly), a preposition shows relation (on Monday, in Python), a conjunction joins (and, although) and an interjection expresses feeling (oh). The same word can change role: \"a light laptop\" (adjective) versus \"light the lamp\" (verb).",
+        "Tenses: use the simple present for habits and facts (The office opens at nine), the present continuous for actions happening now, the present perfect for past actions with present relevance or with \"since/for\" (I have lived here since 2021), the simple past for finished actions at a stated time (I completed my degree in 2025) and the past perfect for the earlier of two past actions (I had accepted the offer before the results came out). Never use the present perfect with a finished time marker such as \"yesterday\" or \"in 2025\".",
+        "Subject-verb agreement: the verb agrees with the true subject, not the nearest noun. \"One of the students is\", \"Each of the candidates was\", \"The number of applicants has\", but \"A number of applicants have\". With \"either...or\" and \"neither...nor\", the verb agrees with the nearer subject (Neither the manager nor the interns are). Collective nouns take a singular verb when the group acts as one (The team has submitted its report).",
+        "Articles: use \"a\" before a consonant sound and \"an\" before a vowel sound, going by pronunciation, not spelling: an MNC (em), an hour, a university (yoo), a one-time password (wun). Use \"the\" for something specific or already mentioned, unique things (the sun), superlatives (the best answer) and ordinals (the first round).",
+        "Prepositions of time: at for clock times (at 10 a.m.), on for days and dates (on Monday, on 5 June), in for months, years and longer periods (in June, in 2026). Common fixed pairs: proficient in, interested in, good at, responsible for, depend on, comply with, senior to, prefer X to Y, discuss (no \"about\")."
+      ],
+      "diagram": "Tense timeline\n\n past perfect     simple past        NOW          future\n  had done   --->   did      --->     |   --->   will do\n                                      |\n  present perfect: has done  ---------+  (past action, link to now)\n  since 2021 = from a point;  for two years = a duration\n\nArticle by SOUND:  an MNC (em)  a university (yoo)  an hour (our)",
+      "examples": [
+        {
+          "title": "Agreement with the nearer subject",
+          "body": "\"Neither the manager nor the interns ___ attending.\" With neither...nor, the verb agrees with the nearer subject, \"interns\", which is plural: \"Neither the manager nor the interns are attending.\""
+        },
+        {
+          "title": "Present perfect with since",
+          "body": "\"She ___ in Hyderabad since 2021.\" \"Since\" marks a starting point continuing to now, so use the present perfect (or present perfect continuous): \"She has lived in Hyderabad since 2021.\""
+        },
+        {
+          "title": "Articles by sound",
+          "body": "\"He wants to become ___ engineer at ___ MNC.\" Engineer starts with a vowel sound and MNC is pronounced \"em-en-see\", also a vowel sound: \"an engineer at an MNC\"."
+        }
+      ],
+      "interview": [
+        {
+          "q": "When do you use \"a\" versus \"an\"?",
+          "a": "By the first sound, not the letter. \"An\" goes before vowel sounds (an hour, an MBA) and \"a\" before consonant sounds (a user, a one-day workshop)."
+        },
+        {
+          "q": "What is the difference between \"I have completed\" and \"I completed\"?",
+          "a": "\"I have completed\" links a past action to the present and cannot take a finished time marker. \"I completed my B.Tech in 2025\" uses the simple past because the time is stated and finished."
+        },
+        {
+          "q": "How do you decide the verb with \"either...or\"?",
+          "a": "The verb agrees with the subject nearer to it. \"Either the students or the teacher is responsible\", but \"Either the teacher or the students are responsible\"."
+        }
+      ],
+      "pitfalls": [
+        "Matching the verb to the nearest noun instead of the true subject (\"One of the questions are\").",
+        "Choosing articles by spelling (\"a MBA\", \"an university\").",
+        "Using the present perfect with a finished time (\"I have joined last year\").",
+        "Adding unnecessary prepositions: \"discuss about\", \"return back\", \"enter into the room\"."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Neither the manager nor the interns ___ attending the session.",
+          "options": [
+            "is",
+            "are",
+            "was",
+            "has"
+          ],
+          "answer": 1,
+          "why": "With neither...nor the verb agrees with the nearer subject, \"interns\" (plural), so \"are\"."
+        },
+        {
+          "type": "mcq",
+          "q": "She ___ in Hyderabad since 2021.",
+          "options": [
+            "lives",
+            "lived",
+            "has lived",
+            "is living"
+          ],
+          "answer": 2,
+          "why": "\"Since 2021\" marks a point from which the action continues to now, which needs the present perfect."
+        },
+        {
+          "type": "mcq",
+          "q": "He wants to become ___ engineer at ___ MNC.",
+          "options": [
+            "a, an",
+            "an, a",
+            "a, a",
+            "an, an"
+          ],
+          "answer": 3,
+          "why": "Both \"engineer\" and \"MNC\" (em-en-see) begin with vowel sounds, so both take \"an\"."
+        },
+        {
+          "type": "mcq",
+          "q": "The interview is scheduled ___ Monday ___ 10 a.m.",
+          "options": [
+            "on, at",
+            "at, on",
+            "in, at",
+            "on, in"
+          ],
+          "answer": 0,
+          "why": "Use \"on\" for days and \"at\" for clock times."
+        },
+        {
+          "type": "mcq",
+          "q": "Each of the candidates ___ given a laptop for the test.",
+          "options": [
+            "were",
+            "have been",
+            "are",
+            "was"
+          ],
+          "answer": 3,
+          "why": "\"Each\" is the subject and is singular, so the verb is \"was\"."
+        },
+        {
+          "type": "mcq",
+          "q": "By the time the results came out, I ___ the offer.",
+          "options": [
+            "have already accepted",
+            "had already accepted",
+            "already accept",
+            "was already accepting"
+          ],
+          "answer": 1,
+          "why": "Accepting happened before another past event (results came out), so the past perfect is needed."
+        },
+        {
+          "type": "mcq",
+          "q": "In \"She answered every question quickly\", what part of speech is \"quickly\"?",
+          "options": [
+            "Adjective",
+            "Adverb",
+            "Preposition",
+            "Noun"
+          ],
+          "answer": 1,
+          "why": "\"Quickly\" describes how she answered, modifying the verb, so it is an adverb."
+        },
+        {
+          "type": "short",
+          "q": "Fill in the blank: \"The team ___ submitted its report.\" (has / have)",
+          "answer": "has",
+          "why": "The team acts as one unit, which the singular pronoun \"its\" confirms, so the singular verb \"has\" is correct."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Neither...nor / either...or",
+          "back": "Verb agrees with the nearer subject."
+        },
+        {
+          "front": "The number of vs a number of",
+          "back": "The number of ... has; a number of ... have."
+        },
+        {
+          "front": "at / on / in for time",
+          "back": "at 10 a.m., on Monday, in June or in 2026."
+        },
+        {
+          "front": "Present perfect restriction",
+          "back": "Never with finished time markers like yesterday or in 2025."
+        },
+        {
+          "front": "a or an",
+          "back": "Decide by the first sound: an MBA, a university."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix verbal ability",
+          "url": "https://www.indiabix.com/verbal-ability/questions-and-answers/"
+        },
+        {
+          "label": "Wikipedia: English grammar",
+          "url": "https://en.wikipedia.org/wiki/English_grammar"
+        },
+        {
+          "label": "Wikipedia: English articles",
+          "url": "https://en.wikipedia.org/wiki/English_articles"
+        },
+        {
+          "label": "Wikipedia: Subject-verb agreement",
+          "url": "https://en.wikipedia.org/wiki/Subject%E2%80%93verb_agreement"
+        }
+      ]
+    },
+    {
+      "id": "sentence-correction",
+      "title": "Sentence correction and error spotting",
+      "section": "Grammar",
+      "level": "intermediate",
+      "simple": "Error-spotting questions split a sentence into parts and ask which part has a mistake; sentence-correction questions ask you to pick the best version. A short checklist of common error types (agreement, tense, pronoun, preposition, comparison, redundancy and word choice) finds most errors quickly.",
+      "deep": [
+        "Read the whole sentence once for meaning, then run the checklist on each part: (1) subject-verb agreement, (2) tense consistency and time markers, (3) pronoun case and reference, (4) prepositions and fixed phrases, (5) comparisons and degree, (6) redundancy and repetition, (7) word choice and uncountable nouns. Most placement errors fall into the first four.",
+        "Uncountable nouns such as information, advice, equipment, luggage, furniture, feedback and software take singular verbs and no plural -s. Say \"pieces of advice\", not \"advices\". \"Many feedbacks\" is a very common error in Indian English; write \"a lot of feedback\".",
+        "Comparatives: Latin comparatives (senior, junior, superior, inferior, prior, prefer) take \"to\", not \"than\". Do not double them (\"more better\"). When comparing, compare like with like: \"The salary in Bengaluru is higher than that in Pune\", not \"than Pune\".",
+        "Pronoun case: after prepositions use the object form: between you and me, for him and me. Use \"I\" as a subject: \"My friend and I attended.\" A quick test is to remove the other person: \"for me\" sounds right, so \"for him and me\" is right.",
+        "Fixed structures: \"Hardly had ... when\", \"No sooner had ... than\", \"Not only ... but also\", \"despite\" without \"of\" (in spite of uses \"of\"), \"since\" for a point in time and \"for\" for a duration, and \"did not + base verb\" (did not know, not did not knew)."
+      ],
+      "diagram": "Error-spotting checklist (run left to right on each part)\n\n  1 Agreement   2 Tense   3 Pronoun   4 Preposition\n  5 Comparison  6 Redundancy   7 Word choice / uncountables\n\n  \"One of my friend | have cleared | the TCS NQT.\"\n        ^ friends          ^ has        -> 1 Agreement, number",
+      "examples": [
+        {
+          "title": "Two errors in one phrase",
+          "body": "\"One of my friend have cleared the TCS NQT.\" \"One of\" must be followed by a plural noun (friends), and the subject \"one\" is singular (has). Correct: \"One of my friends has cleared the TCS NQT.\""
+        },
+        {
+          "title": "Tense with duration",
+          "body": "\"I am working here since two years.\" A duration that continues to now needs the present perfect continuous, and a duration takes \"for\". Correct: \"I have been working here for two years.\""
+        },
+        {
+          "title": "Comparative with \"to\"",
+          "body": "\"He is senior than me in college.\" Senior takes \"to\". Correct: \"He is senior to me in college.\""
+        }
+      ],
+      "interview": [
+        {
+          "q": "How do you approach an error-spotting question quickly?",
+          "a": "I read for meaning first and then check each part against a fixed list: agreement, tense, pronouns, prepositions, comparisons, redundancy and word choice. Usually the error shows up in the first three checks."
+        },
+        {
+          "q": "Why is \"many informations\" wrong?",
+          "a": "Information is uncountable, so it has no plural and takes a singular verb. The correct form is \"much information\" or \"a lot of information\"."
+        },
+        {
+          "q": "What is wrong with \"Despite of the rain\"?",
+          "a": "\"Despite\" is never followed by \"of\". Use either \"despite the rain\" or \"in spite of the rain\"."
+        }
+      ],
+      "pitfalls": [
+        "Marking \"No error\" too quickly without running the full checklist.",
+        "Pluralising uncountable nouns (advices, feedbacks, equipments).",
+        "Using \"than\" after senior, junior, superior, inferior or prefer.",
+        "Writing \"did not knew\" or \"did not went\"; after did, use the base verb."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Choose the correct sentence.",
+          "options": [
+            "One of my friend have cleared the test.",
+            "One of my friends have cleared the test.",
+            "One of my friends has cleared the test.",
+            "One of my friend has cleared the test."
+          ],
+          "answer": 2,
+          "why": "\"One of\" needs a plural noun (friends), and the subject \"one\" takes a singular verb (has)."
+        },
+        {
+          "type": "mcq",
+          "q": "Find the correct version of: \"He is senior than me in college.\"",
+          "options": [
+            "He is senior to me in college.",
+            "He is more senior than me in college.",
+            "He is senior from me in college.",
+            "He is senior over me in college."
+          ],
+          "answer": 0,
+          "why": "\"Senior\" is a Latin comparative and takes \"to\"."
+        },
+        {
+          "type": "mcq",
+          "q": "Correct: \"I am working here since two years.\"",
+          "options": [
+            "I am working here for two years.",
+            "I worked here since two years.",
+            "I have been working here since two years.",
+            "I have been working here for two years."
+          ],
+          "answer": 3,
+          "why": "An action continuing to now needs the present perfect continuous, and a duration takes \"for\"."
+        },
+        {
+          "type": "mcq",
+          "q": "Correct: \"The informations you gave were useful.\"",
+          "options": [
+            "The information you gave was useful.",
+            "The informations you gave was useful.",
+            "The information you gave were useful.",
+            "An information you gave was useful."
+          ],
+          "answer": 0,
+          "why": "\"Information\" is uncountable: no plural form and a singular verb."
+        },
+        {
+          "type": "mcq",
+          "q": "Correct: \"Despite of the rain, the placement drive went ahead.\"",
+          "options": [
+            "In spite the rain, the drive went ahead.",
+            "Despite the rain, the drive went ahead.",
+            "Despite of rain, the drive went ahead.",
+            "Inspite of the rain, the drive went ahead."
+          ],
+          "answer": 1,
+          "why": "\"Despite\" takes no \"of\"; \"in spite of\" is written as three words."
+        },
+        {
+          "type": "mcq",
+          "q": "Correct: \"She did not knew the answer.\"",
+          "options": [
+            "She did not knows the answer.",
+            "She does not knew the answer.",
+            "She did not know the answer.",
+            "She not knew the answer."
+          ],
+          "answer": 2,
+          "why": "After the auxiliary \"did\", the main verb is in its base form: know."
+        },
+        {
+          "type": "mcq",
+          "q": "Which sentence is grammatically correct?",
+          "options": [
+            "Between you and I, the test was easy.",
+            "Between you and me, the test was easy.",
+            "Between I and you, the test was easy.",
+            "Between you and myself, the test was easy."
+          ],
+          "answer": 1,
+          "why": "\"Between\" is a preposition, so it takes the object pronoun \"me\"."
+        },
+        {
+          "type": "mcq",
+          "q": "Which sentence has no error?",
+          "options": [
+            "Hardly had I reached the hall when the test started.",
+            "Hardly I had reached the hall when the test started.",
+            "Hardly had I reached the hall than the test started.",
+            "Hardly did I reached the hall when the test started."
+          ],
+          "answer": 0,
+          "why": "\"Hardly\" at the start needs inversion (had I reached) and pairs with \"when\"."
+        },
+        {
+          "type": "short",
+          "q": "Correct the error: \"The number of applicants have increased this year.\"",
+          "answer": "The number of applicants has increased this year.",
+          "why": "The subject is \"the number\", which is singular, so the verb is \"has\". (Compare \"A number of applicants have applied\".)"
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "One of + ?",
+          "back": "Plural noun, singular verb: one of the students is."
+        },
+        {
+          "front": "Uncountable nouns",
+          "back": "information, advice, equipment, feedback, luggage: no -s."
+        },
+        {
+          "front": "senior / junior / prefer",
+          "back": "Take \"to\", not \"than\"."
+        },
+        {
+          "front": "Hardly / No sooner",
+          "back": "Hardly had ... when; No sooner had ... than."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix verbal ability",
+          "url": "https://www.indiabix.com/verbal-ability/questions-and-answers/"
+        }
+      ]
+    },
+    {
+      "id": "fill-in-blanks-cloze",
+      "title": "Fill in the blanks and cloze tests",
+      "section": "Grammar",
+      "level": "beginner",
+      "simple": "Fill-in-the-blank questions remove a word from a sentence, and cloze tests remove several words from a short passage. The right answer must fit both the grammar and the meaning. Read the whole sentence, find clue words such as \"although\" or \"because\", and predict the missing word before you look at the options.",
+      "deep": [
+        "Predict first. Cover the options, read the sentence, and say in your own words what kind of word fits: positive or negative, noun or verb, contrast or continuation. Then pick the option closest to your prediction. This prevents attractive but wrong words from steering you.",
+        "Use signal words. Contrast signals (although, but, however, despite, yet) mean the blank goes against the earlier idea. Continuation signals (and, also, moreover, because, so) mean it agrees. In \"Although he had prepared well, he ___ in the discussion\", the contrast means something went wrong: faltered.",
+        "Check grammar fit: the part of speech, singular or plural, tense, and the preposition that the word needs (proficient in, capable of, interested in). An option can have the right meaning but the wrong form.",
+        "For double blanks, test the easier blank first and eliminate every option whose word for that blank fails. Then check only the survivors on the other blank.",
+        "In cloze passages, read the whole passage once before filling anything, because later sentences often explain earlier blanks. Connectors between sentences (Moreover, However, Therefore) depend on how the two sentences relate, so decide that relation first."
+      ],
+      "diagram": "Signal words\n\n  CONTRAST       although  but  however  despite  yet\n                 -> blank goes AGAINST the earlier idea\n\n  CONTINUATION   and  also  moreover  because  so\n                 -> blank AGREES with the earlier idea\n\n  Predict -> check meaning -> check grammar form -> choose",
+      "examples": [
+        {
+          "title": "Contrast signal",
+          "body": "\"Although he had prepared well, he ___ during the group discussion.\" \"Although\" signals that the result was unexpected, so a negative word fits: faltered. Words like excelled would agree with the preparation and remove the contrast."
+        },
+        {
+          "title": "Cloze passage",
+          "body": "\"Preparing for placements is a marathon, (1) a sprint. Students who study a little every day usually (2) those who cram in the final week. (3), regular revision helps ideas move into long-term memory.\" (1) not: the pattern \"X, not Y\" contrasts the two. (2) outperform: the passage praises daily study. (3) Moreover: the sentence adds a second reason in favour of daily study."
+        },
+        {
+          "title": "Double blank",
+          "body": "\"The project failed not for lack of ___ but because of poor ___.\" The team worked hard but planned badly, so \"effort\" and \"planning\" fit; reversing them breaks the meaning."
+        }
+      ],
+      "interview": [
+        {
+          "q": "Why should you predict the answer before reading the options?",
+          "a": "Because options are designed to look attractive. If I first decide the meaning and type of word needed, I compare options against my prediction instead of being pulled by a familiar word."
+        },
+        {
+          "q": "How do you handle double-blank questions?",
+          "a": "I solve the easier blank first and remove every option that fails it, then test the remaining options on the second blank."
+        },
+        {
+          "q": "Which is correct: \"affect\" or \"effect\" in \"The new policy will ___ every student\"?",
+          "a": "\"Affect\" is the verb meaning to influence, so \"will affect every student\" is correct. \"Effect\" is usually a noun meaning a result."
+        }
+      ],
+      "pitfalls": [
+        "Ignoring signal words such as although or because.",
+        "Choosing a word with the right meaning but the wrong part of speech or preposition.",
+        "Filling cloze blanks one by one without reading the full passage first.",
+        "Confusing look-alike words such as affect/effect and accept/except."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "The candidate's answers were so ___ that the panel could not tell what she meant.",
+          "options": [
+            "precise",
+            "vague",
+            "concise",
+            "lucid"
+          ],
+          "answer": 1,
+          "why": "The panel could not understand her, so the answers were unclear: vague. The other options all mean clear."
+        },
+        {
+          "type": "mcq",
+          "q": "Although he had prepared well, he ___ during the group discussion.",
+          "options": [
+            "excelled",
+            "triumphed",
+            "faltered",
+            "flourished"
+          ],
+          "answer": 2,
+          "why": "\"Although\" signals contrast with good preparation, so the blank needs a negative outcome: faltered."
+        },
+        {
+          "type": "mcq",
+          "q": "She is proficient ___ Python and SQL.",
+          "options": [
+            "at",
+            "in",
+            "on",
+            "with"
+          ],
+          "answer": 1,
+          "why": "The fixed phrase is \"proficient in\"."
+        },
+        {
+          "type": "mcq",
+          "q": "The project failed not for lack of ___ but because of poor ___.",
+          "options": [
+            "planning, effort",
+            "money, luck",
+            "effort, planning",
+            "time, effort"
+          ],
+          "answer": 2,
+          "why": "The sentence contrasts what was present (effort) with what was missing (planning)."
+        },
+        {
+          "type": "mcq",
+          "q": "Cloze, blank 1: \"Preparing for placements is a marathon, (1) a sprint.\"",
+          "options": [
+            "but",
+            "not",
+            "and",
+            "or"
+          ],
+          "answer": 1,
+          "why": "The pattern \"X, not Y\" contrasts the two ideas: a marathon, not a sprint."
+        },
+        {
+          "type": "mcq",
+          "q": "Cloze, blank 2: \"Students who study a little every day usually (2) those who cram in the final week.\"",
+          "options": [
+            "underperform",
+            "imitate",
+            "outperform",
+            "avoid"
+          ],
+          "answer": 2,
+          "why": "The passage favours daily study, so daily learners outperform those who cram."
+        },
+        {
+          "type": "mcq",
+          "q": "Cloze, blank 3: \"(3), regular revision helps ideas move into long-term memory.\"",
+          "options": [
+            "However",
+            "Otherwise",
+            "Instead",
+            "Moreover"
+          ],
+          "answer": 3,
+          "why": "The sentence adds another point in favour of daily study, so an additive connector is needed."
+        },
+        {
+          "type": "short",
+          "q": "Fill in the blank with affect or effect: \"The new attendance policy will ___ every student.\"",
+          "answer": "affect",
+          "why": "\"Affect\" is the verb meaning to influence; \"effect\" is normally a noun."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Although / despite in the sentence",
+          "back": "The blank contrasts with the earlier idea."
+        },
+        {
+          "front": "Moreover",
+          "back": "Adds a similar point; not a contrast."
+        },
+        {
+          "front": "Double blank method",
+          "back": "Solve the easier blank first, then check survivors."
+        },
+        {
+          "front": "affect vs effect",
+          "back": "affect = verb (influence); effect = noun (result)."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix verbal ability",
+          "url": "https://www.indiabix.com/verbal-ability/questions-and-answers/"
+        },
+        {
+          "label": "Wikipedia: Cloze test",
+          "url": "https://en.wikipedia.org/wiki/Cloze_test"
+        }
+      ]
+    },
+    {
+      "id": "vocabulary",
+      "title": "Vocabulary: synonyms, antonyms, one-word substitutes and idioms",
+      "section": "Vocabulary & reading",
+      "level": "beginner",
+      "simple": "Vocabulary questions test whether you know what words mean and how they are used. They come as synonyms (same meaning), antonyms (opposite meaning), one-word substitutes (one word for a phrase) and idioms (phrases whose meaning is not literal). Learning words in sentences, with their roots, is far more effective than memorising lists.",
+      "deep": [
+        "Learn words through roots and affixes. \"Bene\" means good (benefit, benevolent), \"mal\" means bad (malfunction, malicious), \"chron\" means time (chronic, synchronise), \"poly\" means many (polyglot), \"omni\" means all (omnipresent) and the prefixes un-, in-, im-, dis- and non- usually make antonyms. A root can let you guess an unfamiliar word in the exam.",
+        "For synonym and antonym questions, first decide whether the word is positive or negative in tone. \"Meticulous\" is positive and about care, so its synonym must be positive and about care (thorough), and its antonym negative (careless). Tone elimination often removes two options immediately.",
+        "One-word substitutes cover people (polyglot: speaks many languages; novice: a beginner), actions (procrastinate: delay needlessly), speech (impromptu or extempore: without preparation) and qualities (ambiguous: open to more than one meaning). Group them by theme when you revise.",
+        "Idioms must be learned as whole units with a sentence. \"Hit the books\" means study hard; \"a blessing in disguise\" is something that seems bad but proves good; \"bite the bullet\" is to face something unpleasant bravely; \"the ball is in your court\" means it is your turn to act; \"go the extra mile\" is to make more effort than expected.",
+        "Context questions ask for the word that fits a sentence. Read the whole sentence, find signal words (although, because, so, not, but) and predict the meaning before looking at options. A word can be a perfect synonym in isolation and still be wrong in context."
+      ],
+      "diagram": "Root map\n\n  bene (good)  -> benefit, benevolent, beneficiary\n  mal  (bad)   -> malfunction, malicious, malpractice\n  chron (time) -> chronic, chronology, synchronise\n  poly (many)  -> polyglot, polygon, polytechnic\n  omni (all)   -> omnipresent, omniscient, omnivore\n\nTone first:  meticulous (+ care)  syn thorough  ant careless",
+      "examples": [
+        {
+          "title": "Synonym in a sentence",
+          "body": "Meticulous: \"Priya was meticulous about naming her variables, so her code was easy to review.\" It means extremely careful about detail; synonym: thorough; antonym: careless."
+        },
+        {
+          "title": "Idiom in context",
+          "body": "A blessing in disguise: \"Missing the first drive was a blessing in disguise, because the extra month of practice helped Rahul clear a better company.\" Something that first seems unlucky turns out to be helpful."
+        },
+        {
+          "title": "One-word substitute",
+          "body": "Impromptu: \"The panel asked for an impromptu two-minute talk on electric vehicles.\" A speech or performance given without preparation; extempore is a close equivalent."
+        }
+      ],
+      "interview": [
+        {
+          "q": "How do you guess the meaning of an unfamiliar word in a test?",
+          "a": "I break it into root and affixes, check whether its tone is positive or negative, and use the sentence around it. That usually narrows four options down to one or two."
+        },
+        {
+          "q": "Use the idiom \"the ball is in your court\" in a sentence.",
+          "a": "After I sent the revised proposal, I told the client that the ball was in their court, meaning it was now their turn to respond."
+        },
+        {
+          "q": "What is the difference between \"ambiguous\" and \"ambivalent\"?",
+          "a": "Ambiguous describes words or situations that can mean more than one thing. Ambivalent describes a person who has mixed feelings about something."
+        }
+      ],
+      "pitfalls": [
+        "Picking an option with the right meaning but the wrong tone or part of speech.",
+        "Interpreting idioms literally.",
+        "Confusing look-alike words: affect/effect, complement/compliment, principal/principle.",
+        "Memorising lists without example sentences, which makes words hard to recall under time pressure."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Choose the synonym of METICULOUS.",
+          "options": [
+            "Careless",
+            "Thorough",
+            "Hasty",
+            "Generous"
+          ],
+          "answer": 1,
+          "why": "Meticulous means extremely careful about detail, which is closest to thorough."
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the antonym of TRANSPARENT.",
+          "options": [
+            "Clear",
+            "Obvious",
+            "Opaque",
+            "Visible"
+          ],
+          "answer": 2,
+          "why": "Transparent means letting light through or easy to see through; the opposite is opaque."
+        },
+        {
+          "type": "mcq",
+          "q": "One word for \"a person who can speak many languages\":",
+          "options": [
+            "Polyglot",
+            "Linguist",
+            "Orator",
+            "Bilingual"
+          ],
+          "answer": 0,
+          "why": "A polyglot speaks many languages. A linguist studies language; bilingual means two languages only."
+        },
+        {
+          "type": "mcq",
+          "q": "\"I need to hit the books this weekend.\" What does \"hit the books\" mean?",
+          "options": [
+            "Throw books away",
+            "Buy new books",
+            "Study hard",
+            "Sell old books"
+          ],
+          "answer": 2,
+          "why": "It is an idiom meaning to study seriously."
+        },
+        {
+          "type": "mcq",
+          "q": "\"Losing that internship turned out to be a blessing in disguise.\" What does the idiom mean?",
+          "options": [
+            "A hidden trap",
+            "A lucky gift from someone",
+            "Something that seems bad but proves helpful",
+            "A secret reward"
+          ],
+          "answer": 2,
+          "why": "The idiom refers to an apparent misfortune that ends up having good results."
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the synonym of CANDID.",
+          "options": [
+            "Secretive",
+            "Frank",
+            "Rude",
+            "Shy"
+          ],
+          "answer": 1,
+          "why": "Candid means open and honest, which is frank."
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the antonym of FRUGAL.",
+          "options": [
+            "Thrifty",
+            "Careful",
+            "Economical",
+            "Extravagant"
+          ],
+          "answer": 3,
+          "why": "Frugal means careful with money; extravagant means spending too much. The other options are synonyms."
+        },
+        {
+          "type": "short",
+          "q": "Give one word for \"a speech made without preparation\".",
+          "answer": "Impromptu (or extempore)",
+          "why": "Both words describe speaking without preparation."
+        },
+        {
+          "type": "mcq",
+          "q": "Her ___ instructions left no room for confusion.",
+          "options": [
+            "ambiguous",
+            "unambiguous",
+            "vague",
+            "confusing"
+          ],
+          "answer": 1,
+          "why": "\"Left no room for confusion\" signals clarity, so the instructions were unambiguous."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Meticulous",
+          "back": "Very careful about detail. Syn: thorough. Ant: careless."
+        },
+        {
+          "front": "Polyglot",
+          "back": "A person who speaks many languages."
+        },
+        {
+          "front": "Bite the bullet",
+          "back": "Face something unpleasant with courage."
+        },
+        {
+          "front": "Frugal",
+          "back": "Careful with money. Ant: extravagant."
+        },
+        {
+          "front": "Ambiguous vs ambivalent",
+          "back": "Ambiguous: two meanings. Ambivalent: mixed feelings."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix verbal ability",
+          "url": "https://www.indiabix.com/verbal-ability/questions-and-answers/"
+        },
+        {
+          "label": "Wikipedia: Idiom",
+          "url": "https://en.wikipedia.org/wiki/Idiom"
+        },
+        {
+          "label": "Wikipedia: Synonym",
+          "url": "https://en.wikipedia.org/wiki/Synonym"
+        }
+      ]
+    },
+    {
+      "id": "reading-comprehension",
+      "title": "Reading comprehension",
+      "section": "Vocabulary & reading",
+      "level": "intermediate",
+      "simple": "Reading comprehension gives a passage and questions about its main idea, details, inferences, vocabulary and tone. You do not need outside knowledge; every answer must be supported by the passage. Read actively, note what each paragraph does, and check each answer against a line in the text.",
+      "deep": [
+        "Read the passage once, actively, before the questions. After each few sentences, ask what that part is doing: introducing a situation, giving evidence, raising a contrast, concluding. Contrast words (but, yet, however, although) usually mark the author's real point.",
+        "Main-idea questions want the option that covers the whole passage, not one detail and not something broader than the text. Eliminate options that are too narrow (one example), too broad (all libraries everywhere) or extreme (always, never).",
+        "Inference questions ask what must be true given the passage, not what could be true. The correct option is a small, safe step from a specific line. If you cannot point to the line that supports an option, reject it.",
+        "Tone questions ask how the author sounds. Look at word choice: \"rarely mention that it succeeded for reasons they had not planned\" is gently ironic; \"a better design would\" signals a measured, critical recommendation. Placement-test tone words include objective, analytical, critical, ironic, optimistic, appreciative and cautionary. Extreme tones (furious, sarcastic) are rarely right for academic passages.",
+        "Vocabulary-in-context questions ask what a word or phrase means in that sentence. Replace it with each option and reread the sentence; the right option keeps the meaning of the passage, even if a different option is the dictionary's first meaning."
+      ],
+      "diagram": "Passage map (write one line per part)\n\n  Part 1  situation   : library lends laptops\n  Part 2  surprise    : used for study, not games\n  Part 3  explanation : no quiet place at home\n  Part 4  irony       : officials claim planned success\n  Part 5  lesson      : ask users first\n\nQuestion type -> where to look\n  main idea -> whole map    inference -> one specific line\n  tone      -> word choice  vocabulary -> the sentence itself",
+      "examples": [
+        {
+          "title": "Passage A (about 180 words)",
+          "body": "In the small town of Kalvapur, the district library began lending laptops for two-hour slots. The librarian had expected students to queue for films and games. Instead, the most borrowed hours went to a free typing tutor and to past papers for bank and IT recruitment tests. The pattern surprised the officials who had funded the scheme, because their survey had predicted entertainment use. The librarian, Ms. Farida, was less surprised. She had noticed that the reading room filled up every evening with graduates who had no quiet place to study at home. For them, a laptop was not a toy but a desk that came with a clock and a mock test. Within a year the library added a second evening shift and a printed list of free online courses. Officials now cite the scheme as a success, although they rarely mention that it succeeded for reasons they had not planned. The lesson, Ms. Farida says, is simple: ask the people who use a room what they need before deciding what to put in it."
+        },
+        {
+          "title": "Passage B (about 180 words)",
+          "body": "Many learning apps reward users for unbroken streaks: practise every day and a flame icon grows; miss a single day and it resets to zero. The design works well at first. Learners who might have skipped a session open the app simply to protect the number. Yet the same mechanism can quietly change what is being protected. After a few weeks, some learners complete the smallest possible lesson at midnight, not to learn but to keep the flame alive. When an illness or a family function finally breaks the streak, the loss feels far larger than one missed day, and a number of learners abandon the app altogether. A better design would reward the total amount of meaningful practice over a week and allow a planned rest day without penalty. That approach is less dramatic, and it may produce fewer stories about record-breaking streaks. But consistency is a means, not an end. The real goal is a learner who is still studying in month six, not one who was perfect for forty days and then quit."
+        },
+        {
+          "title": "Worked inference from Passage A",
+          "body": "Question: why was Ms. Farida less surprised than the officials? The passage says she had noticed the reading room filling every evening with graduates who had no quiet place to study at home. So the safe inference is that her direct observation of users prepared her for the result. An option such as \"she had designed the scheme\" has no supporting line and must be rejected."
+        }
+      ],
+      "interview": [
+        {
+          "q": "How do you answer a main-idea question?",
+          "a": "I summarise each part of the passage in a few words and pick the option that covers all of them. I reject options that describe only one example or claim more than the passage says."
+        },
+        {
+          "q": "What is the difference between an inference and an assumption in RC?",
+          "a": "An inference is something the passage supports even though it does not state it directly. An assumption is something the author takes for granted. In RC, the right inference can always be traced to a specific line."
+        },
+        {
+          "q": "How do you identify the author's tone?",
+          "a": "I look at evaluative words and contrast phrases. Mild criticism with recommendations is \"measured\" or \"critical\"; a gap between what people claim and what happened suggests irony."
+        }
+      ],
+      "pitfalls": [
+        "Choosing an option because it is true in real life rather than supported by the passage.",
+        "Picking a detail as the main idea.",
+        "Choosing extreme tones (angry, sarcastic) for a balanced passage.",
+        "Answering vocabulary questions with the dictionary meaning instead of the meaning in context."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Passage A (Kalvapur library, in the worked examples): which option best states the main idea?",
+          "options": [
+            "Laptops are mainly used for entertainment",
+            "Users' real needs can differ from planners' predictions, so planners should ask users first",
+            "Libraries should stop buying books",
+            "Government officials always plan schemes badly"
+          ],
+          "answer": 1,
+          "why": "The passage contrasts the officials' prediction with actual use and ends with the lesson to ask users. The other options are contradicted, unrelated or too extreme."
+        },
+        {
+          "type": "mcq",
+          "q": "Passage A: why was Ms. Farida less surprised than the officials?",
+          "options": [
+            "She had designed the scheme herself",
+            "She disliked films and games",
+            "She had seen graduates with no quiet place to study filling the reading room every evening",
+            "She had read the officials' survey"
+          ],
+          "answer": 2,
+          "why": "The passage directly links her lack of surprise to her observation of evening users who lacked study space at home."
+        },
+        {
+          "type": "mcq",
+          "q": "Passage A: what is the tone of the sentence about officials who \"rarely mention that it succeeded for reasons they had not planned\"?",
+          "options": [
+            "Gently ironic",
+            "Furious",
+            "Celebratory",
+            "Indifferent"
+          ],
+          "answer": 0,
+          "why": "It points out, without anger, the gap between the officials' claim of success and the unplanned reason for it."
+        },
+        {
+          "type": "mcq",
+          "q": "Passage A: \"a desk that came with a clock and a mock test\" suggests that the laptop mainly served as",
+          "options": [
+            "an expensive toy",
+            "a structured place and tool for focused study",
+            "a piece of furniture",
+            "a way to watch the time"
+          ],
+          "answer": 1,
+          "why": "The metaphor contrasts \"toy\" with \"desk\": for these graduates the laptop provided a study space with timed practice."
+        },
+        {
+          "type": "mcq",
+          "q": "Passage B (learning-app streaks): what is the author's primary purpose?",
+          "options": [
+            "To praise streak features as perfect",
+            "To describe how flame icons are drawn",
+            "To argue that streak rewards should be redesigned to support long-term learning",
+            "To explain why apps make money"
+          ],
+          "answer": 2,
+          "why": "The author describes a problem with streaks and proposes weekly practice targets with rest days, focused on long-term study."
+        },
+        {
+          "type": "mcq",
+          "q": "Passage B: which feature would the author most likely support?",
+          "options": [
+            "Resetting progress to zero after one missed day",
+            "A weekly practice target with one planned rest day",
+            "Bigger flame icons for longer streaks",
+            "Removing all progress tracking"
+          ],
+          "answer": 1,
+          "why": "The passage explicitly recommends rewarding total weekly practice and allowing a planned rest day without penalty."
+        },
+        {
+          "type": "mcq",
+          "q": "Passage B: what is the overall tone?",
+          "options": [
+            "Measured and critical",
+            "Enthusiastic",
+            "Sarcastic",
+            "Nostalgic"
+          ],
+          "answer": 0,
+          "why": "The author acknowledges that streaks work at first, then calmly explains their drawback and suggests a fix."
+        },
+        {
+          "type": "short",
+          "q": "Passage B: in \"consistency is a means, not an end\", what does the author mean?",
+          "answer": "Consistency matters only because it leads to real learning; it is not the goal itself.",
+          "why": "The next sentence says the real goal is a learner still studying in month six, so consistency is valued for what it produces."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Main-idea trap",
+          "back": "Options that are too narrow, too broad or extreme."
+        },
+        {
+          "front": "Inference rule",
+          "back": "Must be traceable to a specific line."
+        },
+        {
+          "front": "Contrast words",
+          "back": "But, yet, however, although often mark the author's point."
+        },
+        {
+          "front": "Vocabulary in context",
+          "back": "Substitute each option back into the sentence."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix verbal ability",
+          "url": "https://www.indiabix.com/verbal-ability/questions-and-answers/"
+        },
+        {
+          "label": "Wikipedia: Reading comprehension",
+          "url": "https://en.wikipedia.org/wiki/Reading_comprehension"
+        }
+      ]
+    },
+    {
+      "id": "para-jumbles",
+      "title": "Para jumbles",
+      "section": "Writing",
+      "level": "intermediate",
+      "simple": "A para jumble gives four to six sentences in a mixed-up order and asks you to arrange them into a meaningful paragraph. Find the sentence that can stand alone as an opening, then link the rest using pronouns, linking words, time order and cause-and-effect.",
+      "deep": [
+        "Find the opener first. A good opening sentence introduces a person, idea or situation in full (names, a full noun phrase, a general statement). Sentences that start with pronouns (he, this, these, it), with linkers (however, therefore, consequently, also) or with \"the\" referring back to something are almost never openers.",
+        "Find mandatory pairs. A pronoun or a \"this/these + noun\" must come after the sentence that introduces what it refers to. \"These instructions\" needs a previous sentence that mentions instructions. Locking two or three such pairs often leaves only one possible order.",
+        "Use linking words as signposts. \"However\", \"but\" and \"yet\" introduce a contrast with the previous sentence. \"Therefore\", \"consequently\" and \"as a result\" follow a cause. \"Moreover\" and \"also\" add a similar point. \"Finally\", \"next\" and \"then\" mark sequence. \"Ironically\" introduces an outcome that contradicts the expectation set up just before.",
+        "Use time and logic. Dates and phrases such as \"within a month\", \"last year\" or \"after the session\" place sentences in time order. A general statement usually comes before a specific example, and a problem before its solution.",
+        "In the exam, check the answer options. Once you know the opener and one mandatory pair, usually only one option contains both; verify that option by reading it as a paragraph."
+      ],
+      "diagram": "Jumble: P Q R S  ->  find opener, lock pairs, order the rest\n\n  Q  \"Priya began her preparation ...\"     opener (full intro)\n  |\n  S  \"As her confidence grew ...\"          builds on the start\n  |\n  P  \"Within a month ...\"                  time marker\n  |\n  R  \"Encouraged, she moved on ...\"        result -> closer\n\n  Not openers: However / This / These / Therefore / It",
+      "examples": [
+        {
+          "title": "Opener and time order",
+          "body": "P: Within a month, she could solve most medium-level array problems in under twenty minutes. Q: Priya began her preparation by solving one easy coding problem every morning. R: Encouraged, she moved on to graphs and dynamic programming. S: As her confidence grew, she raised the target to three problems a day. Q introduces Priya by name, so it opens. S builds on the daily habit, P shows the result after a month, and R (encouraged) is the reaction to that result. Order: QSPR."
+        },
+        {
+          "title": "Pronoun pair",
+          "body": "P: However, most of them ignore the instructions printed at the top of the paper. Q: Every year, thousands of students take the online aptitude test. R: As a result, many lose marks to negative marking that they never noticed. S: These instructions clearly state that each wrong answer costs one-third of a mark. Q opens. \"Most of them\" in P refers to the students in Q. \"These instructions\" in S needs P. \"As a result\" in R follows the cause in S. Order: QPSR."
+        },
+        {
+          "title": "Linker \"ironically\"",
+          "body": "R: Last year, the university stopped handing out printed study material. S: Instead, it uploaded every module as a PDF. P: The university hoped this switch to digital files would save paper. Q: Ironically, many students now print those PDFs at home, using more paper than before. \"This switch to digital files\" needs S, and \"Ironically\" contradicts the hope in P. Order: RSPQ."
+        }
+      ],
+      "interview": [
+        {
+          "q": "How do you identify the opening sentence in a para jumble?",
+          "a": "I look for a sentence that makes sense on its own: it introduces its subject fully and does not depend on a pronoun, a linker or a reference such as \"these\" or \"the same\". Sentences starting with however, therefore or this are ruled out."
+        },
+        {
+          "q": "What is a mandatory pair?",
+          "a": "Two sentences that must appear together in a fixed order, such as one that introduces an idea and the next that refers to it with a pronoun. Finding one or two pairs usually narrows the options to one."
+        },
+        {
+          "q": "What does \"consequently\" tell you about sentence order?",
+          "a": "It introduces a result, so the sentence must come right after the sentence that gives the cause."
+        }
+      ],
+      "pitfalls": [
+        "Choosing an opener that begins with a pronoun or a linker.",
+        "Ignoring \"this/these + noun\" references that fix the order of two sentences.",
+        "Ordering by your own story rather than by clues in the sentences.",
+        "Not reading the final order as a whole paragraph to check flow."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Arrange: P: Within a month, she could solve most medium-level array problems in under twenty minutes. Q: Priya began her preparation by solving one easy coding problem every morning. R: Encouraged, she moved on to graphs and dynamic programming. S: As her confidence grew, she raised the target to three problems a day.",
+          "options": [
+            "QPSR",
+            "SQPR",
+            "QSPR",
+            "QSRP"
+          ],
+          "answer": 2,
+          "why": "Q introduces Priya, S increases the habit, P gives the one-month result and R reacts to it."
+        },
+        {
+          "type": "mcq",
+          "q": "Arrange: P: However, most of them ignore the instructions printed at the top of the paper. Q: Every year, thousands of students take the online aptitude test. R: As a result, many lose marks to negative marking that they never noticed. S: These instructions clearly state that each wrong answer costs one-third of a mark.",
+          "options": [
+            "QPSR",
+            "QSPR",
+            "PQSR",
+            "QPRS"
+          ],
+          "answer": 0,
+          "why": "Q opens; \"them\" in P refers to students; \"these instructions\" in S follows P; \"as a result\" in R follows S."
+        },
+        {
+          "type": "mcq",
+          "q": "Which sentence is the best opening sentence for a paragraph?",
+          "options": [
+            "This, however, was only the beginning.",
+            "It was then that the team decided to rewrite the module.",
+            "The startup launched its first app in a crowded market in 2019.",
+            "Consequently, the downloads doubled."
+          ],
+          "answer": 2,
+          "why": "It introduces its subject fully and does not depend on a previous sentence; the others start with this, it or consequently."
+        },
+        {
+          "type": "mcq",
+          "q": "First sentence: The placement cell organised a mock interview drive. Last sentence: Many students said the feedback was more useful than the interview itself. Arrange the middle: P: Each student faced a panel of two alumni. Q: After the session, the panel shared written feedback. R: Students were first asked to submit their resumes a week in advance. S: The alumni used these resumes to prepare tailored questions.",
+          "options": [
+            "RPSQ",
+            "RSPQ",
+            "PRSQ",
+            "RSQP"
+          ],
+          "answer": 1,
+          "why": "R comes first (a week in advance), S refers to \"these resumes\", P is the interview, and Q (feedback) leads to the closing line about feedback."
+        },
+        {
+          "type": "short",
+          "q": "Arrange into a recipe: A: Then add the rice and stir for a minute. B: First, heat oil in a pan. C: Finally, pour in water and cover the pan. D: Next, fry the onions until golden.",
+          "answer": "BDAC",
+          "why": "The sequence words fix the order: First (B), Next (D), Then (A), Finally (C)."
+        },
+        {
+          "type": "mcq",
+          "q": "In a para jumble, a sentence that begins with \"Consequently\" most likely",
+          "options": [
+            "opens the paragraph",
+            "follows a sentence that states a cause",
+            "introduces a new person",
+            "contradicts the previous sentence"
+          ],
+          "answer": 1,
+          "why": "\"Consequently\" introduces a result, so it comes immediately after the cause."
+        },
+        {
+          "type": "mcq",
+          "q": "Arrange: P: The university hoped this switch to digital files would save paper. Q: Ironically, many students now print those PDFs at home, using more paper than before. R: Last year, the university stopped handing out printed study material. S: Instead, it uploaded every module as a PDF.",
+          "options": [
+            "RPSQ",
+            "SRPQ",
+            "RSQP",
+            "RSPQ"
+          ],
+          "answer": 3,
+          "why": "R sets the scene, S says what replaced printed material, P needs S for \"this switch to digital files\", and Q's irony contradicts the hope in P."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Not an opener",
+          "back": "Starts with a pronoun, \"this/these\", or a linker like however or therefore."
+        },
+        {
+          "front": "Mandatory pair",
+          "back": "An introducing sentence followed by one that refers back to it."
+        },
+        {
+          "front": "\"Ironically\"",
+          "back": "Follows a sentence that set up the expectation being contradicted."
+        },
+        {
+          "front": "Sequence markers",
+          "back": "First, next, then, finally; dates and \"within a month\"."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix verbal ability",
+          "url": "https://www.indiabix.com/verbal-ability/questions-and-answers/"
+        },
+        {
+          "label": "Wikipedia: Paragraph",
+          "url": "https://en.wikipedia.org/wiki/Paragraph"
+        }
+      ]
+    },
+    {
+      "id": "email-writing",
+      "title": "Email writing",
+      "section": "Writing",
+      "level": "beginner",
+      "simple": "Some placement tests (such as Accenture and Cognizant) include an email-writing task, and you will write many emails to recruiters. A good email has a clear subject, a polite greeting, the purpose in the first lines, the necessary details, a specific request, and a proper closing with your name and contact details.",
+      "deep": [
+        "Structure: (1) Subject line that states the purpose and identifies you. (2) Salutation: \"Dear Ms. Rao\" if you know the name, \"Dear Hiring Team\" if you do not. (3) Opening line with context and purpose. (4) Body with only the necessary details, in short paragraphs. (5) A clear request or next step. (6) Closing line and sign-off (\"Regards\" or \"Best regards\"). (7) Signature with full name, programme, year and phone number.",
+        "Tone: formal, polite and direct. Avoid slang (hey, guys), text-speak (pls, u, asap), excessive exclamation marks and emotional language. Use \"I would like to request\" or \"Could you please\" rather than commands. Keep sentences short; one idea per sentence.",
+        "Be specific. \"Please do the needful\" and \"revert back\" are vague and outdated; say exactly what you need, by when, and offer options (\"I am available on 19 or 20 March between 10 a.m. and 5 p.m.\"). Mention attachments by name and actually attach them.",
+        "In test-based email tasks, you are given a situation and several points to include. Cover every point, in a logical order, in your own words. Graders check structure, coverage of points, grammar and tone; word count limits are usually 100 to 150 words.",
+        "Proofread before sending: names and spellings, dates and times, attachment present, the correct recipient, and no \"Reply all\" unless everyone on the thread needs your reply."
+      ],
+      "diagram": "Email skeleton\n\n  Subject : purpose + identifier\n  ------------------------------------------------\n  Dear <name or Hiring Team>,\n\n  Line 1  : context + purpose\n  Body    : key details, attachment named\n  Request : specific action, dates or options\n  Close   : thanks + one polite line\n\n  Regards,\n  Full name | programme, year | phone",
+      "examples": [
+        {
+          "title": "Sample: request to reschedule an interview",
+          "body": "Subject: Request to reschedule technical interview on 18 March - Ananya Rao\n\nDear Hiring Team,\n\nThank you for shortlisting me for the Graduate Engineer Trainee role.\nMy technical interview is scheduled for 18 March at 11:00 a.m.\n\nI am writing to request a new slot, because my university has fixed\na final-semester practical examination at the same time, and\nattendance is compulsory. I have attached the examination timetable\n(Exam_Timetable_March.pdf) for your reference.\n\nI am available on 19 or 20 March at any time between 10:00 a.m. and\n5:00 p.m., and I am happy to adjust to another date that suits the\npanel. I apologise for any inconvenience and remain keen on the role.\n\nThank you for your understanding.\n\nRegards,\nAnanya Rao\nB.Tech Computer Science (2026), Registration No. 22CS1047\nPhone: +91 90000 00000"
+        },
+        {
+          "title": "Why the sample works",
+          "body": "The subject line states the purpose, the date and the sender. The first paragraph gives context, the second gives a specific and verifiable reason with an attachment named, the third offers concrete alternatives and stays flexible, and the signature lets the recruiter identify the candidate quickly. It is about 120 words and avoids vague phrases."
+        },
+        {
+          "title": "Rewriting a weak line",
+          "body": "Weak: \"Pls do the needful and revert back asap.\" Better: \"Could you please confirm a new interview slot by Friday, 14 March?\" The rewrite states the action, the deadline and a polite request."
+        }
+      ],
+      "interview": [
+        {
+          "q": "What should a good subject line contain?",
+          "a": "The purpose of the email and an identifier, for example \"Application for Data Analyst Intern - Rahul Verma, B.Tech IT 2026\". It lets the reader understand and file the email without opening it."
+        },
+        {
+          "q": "How would you greet a recruiter whose name you do not know?",
+          "a": "I would use \"Dear Hiring Team\" or \"Dear Recruitment Team\". It is formal and avoids outdated forms such as \"Respected Sir/Madam\" or casual ones such as \"Hi guys\"."
+        },
+        {
+          "q": "What are common mistakes in student emails to recruiters?",
+          "a": "Missing or vague subject lines, casual greetings, long unstructured paragraphs, phrases like \"do the needful\", forgetting the attachment and leaving out contact details in the signature."
+        }
+      ],
+      "pitfalls": [
+        "Leaving the subject line empty or writing only \"Hi\" or \"Regarding job\".",
+        "Writing \"Please find the attached\" and forgetting the attachment.",
+        "Using vague phrases such as \"do the needful\" or \"revert back asap\".",
+        "Using \"Reply all\" when only the sender needs the answer."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Which is the best subject line for asking to reschedule an interview?",
+          "options": [
+            "Hi",
+            "Interview",
+            "Request to reschedule technical interview on 18 March - Ananya Rao",
+            "URGENT!!! Please read"
+          ],
+          "answer": 2,
+          "why": "It states the purpose, the date and the sender, so the recruiter knows what the email is about before opening it."
+        },
+        {
+          "type": "mcq",
+          "q": "You do not know the recruiter's name. Which salutation is most appropriate?",
+          "options": [
+            "Hey guys,",
+            "Dear Hiring Team,",
+            "Respected Sir/Madam!!",
+            "Hi HR"
+          ],
+          "answer": 1,
+          "why": "\"Dear Hiring Team\" is formal and neutral. The others are too casual or outdated and over-punctuated."
+        },
+        {
+          "type": "mcq",
+          "q": "Which sentence has the most appropriate tone for an email to a recruiter?",
+          "options": [
+            "Send me the offer letter now.",
+            "Why haven't you replied yet?",
+            "Could you please share the expected date for the offer letter?",
+            "Pls send offer asap"
+          ],
+          "answer": 2,
+          "why": "It is polite, specific and uses a request form instead of a command or complaint."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the correct order of parts in a formal email?",
+          "options": [
+            "Salutation, subject, body, signature, closing",
+            "Subject, salutation, purpose, details, request, closing, signature",
+            "Subject, body, salutation, closing, signature",
+            "Signature, subject, salutation, body, closing"
+          ],
+          "answer": 1,
+          "why": "The subject comes first, then the greeting, the purpose, the details, the request, the closing line and the signature."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the best replacement for \"Please do the needful\"?",
+          "options": [
+            "Please do it.",
+            "Kindly revert back.",
+            "Could you please confirm my new slot by Friday, 14 March?",
+            "Do whatever is required."
+          ],
+          "answer": 2,
+          "why": "It states exactly what action is needed and by when."
+        },
+        {
+          "type": "short",
+          "q": "You attach your resume. What should the body say about it?",
+          "answer": "Mention the attachment by name, for example \"I have attached my resume (Ananya_Rao_Resume.pdf).\"",
+          "why": "Naming the file tells the reader what to expect and reminds you to actually attach it."
+        },
+        {
+          "type": "mcq",
+          "q": "Which signature is most appropriate?",
+          "options": [
+            "Thanks, A",
+            "Regards, Ananya Rao, B.Tech Computer Science (2026), Phone: +91 90000 00000",
+            "Your obedient student",
+            "Sent from my phone"
+          ],
+          "answer": 1,
+          "why": "It gives the full name, programme, year and a contact number so the recruiter can identify and reach the candidate."
+        },
+        {
+          "type": "mcq",
+          "q": "When should you use \"Reply all\" on a recruitment email thread?",
+          "options": [
+            "Always, so everyone is informed",
+            "Never under any circumstances",
+            "Only when everyone on the thread needs your response",
+            "Only when you are angry"
+          ],
+          "answer": 2,
+          "why": "Reply all is for responses that every recipient needs; otherwise reply only to the sender."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Seven parts of a formal email",
+          "back": "Subject, salutation, purpose, details, request, closing, signature."
+        },
+        {
+          "front": "Unknown recipient name",
+          "back": "Dear Hiring Team,"
+        },
+        {
+          "front": "Replace \"do the needful\"",
+          "back": "State the exact action and deadline."
+        },
+        {
+          "front": "Before sending",
+          "back": "Check names, dates, attachment, recipients."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix verbal ability",
+          "url": "https://www.indiabix.com/verbal-ability/questions-and-answers/"
+        },
+        {
+          "label": "Wikipedia: Email",
+          "url": "https://en.wikipedia.org/wiki/Email"
+        },
+        {
+          "label": "Wikipedia: Etiquette in technology",
+          "url": "https://en.wikipedia.org/wiki/Etiquette_in_technology"
+        }
+      ]
+    },
+    {
+      "id": "verbal-communication",
+      "title": "Spoken English for interviews",
+      "section": "Writing",
+      "level": "beginner",
+      "simple": "Interviews test how clearly you speak, not how fancy your vocabulary is. Prepare a 60 to 90 second self-introduction, practise answering common questions in a simple structure, and fix a handful of common spoken-English errors. Speaking slowly and clearly matters more than speaking fast.",
+      "deep": [
+        "Self-introduction framework, Present-Past-Future: Present: who you are now (name, programme, college, current focus). Past: two or three proof points (a project with a result, an internship, a skill you built). Future: what you want to do and why this role fits. Keep it to 60 to 90 seconds and end with a sentence that connects you to the company or role.",
+        "For behavioural questions, use STAR: Situation (one line of context), Task (what you had to do), Action (what you did, using \"I\"), Result (a measurable or clear outcome and what you learned). Spend most of the time on Action and Result.",
+        "Common spoken errors to fix: \"I have completed my B.Tech in 2025\" should be \"I completed my B.Tech in 2025\"; \"I am having two years of experience\" should be \"I have two years of experience\"; \"myself Rahul\" should be \"I am Rahul\"; \"discuss about\" should be \"discuss\"; \"I am knowing Java\" should be \"I know Java\". Stative verbs like know, have (possess) and understand are not used in the continuous form.",
+        "Delivery: pause instead of saying \"umm\" or \"like\"; a one-second pause sounds confident. Keep eye contact (or look at the camera online), speak at a moderate pace, and do not memorise word for word, because a recited answer breaks down when interrupted.",
+        "When you do not know an answer, say so honestly and show your reasoning: \"I have not used that tool, but I would approach it by...\" Interviewers value clear thinking and honesty over a guessed answer."
+      ],
+      "diagram": "Self-introduction: Present -> Past -> Future (60-90 s)\n\n  PRESENT  name, B.Tech CSE final year, current focus\n     |\n  PAST     project + result, internship, skill proof\n     |\n  FUTURE   what you want next and why this role fits\n\nBehavioural answers: S -> T -> A (most time) -> R (measurable)",
+      "examples": [
+        {
+          "title": "Sample self-introduction (about 75 seconds)",
+          "body": "Good morning. I am Rahul Verma, a final-year B.Tech Computer Science student at a college in Warangal, and I am currently focusing on backend development. Over the last year I built a library seat-booking web app with Node.js and PostgreSQL that about 300 students in my college use every week; while building it I learned to design database schemas and to fix slow queries, which cut page load time from four seconds to under one. I also completed a six-week internship where I wrote automated tests for an inventory API. Going forward, I want to work on systems that real users depend on every day, which is why this backend engineering role interests me."
+        },
+        {
+          "title": "STAR answer",
+          "body": "Question: tell me about a time you solved a problem under pressure. Situation: two days before our project demo, the app crashed whenever more than 20 users logged in. Task: I had to find and fix the cause. Action: I reproduced it with a load-testing script, found that each request opened a new database connection, and added a connection pool. Result: the app handled 200 simultaneous users in the demo, and I now load-test every project early."
+        },
+        {
+          "title": "Fixing spoken errors",
+          "body": "\"Myself Priya, I have completed my B.Tech in 2025 and I am having good knowledge of Python.\" Better: \"I am Priya. I completed my B.Tech in 2025, and I have a good working knowledge of Python.\""
+        }
+      ],
+      "interview": [
+        {
+          "q": "Tell me about yourself.",
+          "a": "Use Present-Past-Future in 60 to 90 seconds: who you are now, two or three proof points such as a project with a result or an internship, and what you want next and why this role fits. Avoid reciting your resume or family details."
+        },
+        {
+          "q": "What is your greatest weakness?",
+          "a": "Name a real but non-critical weakness and show what you are doing about it, for example: \"I used to spend too long perfecting small details, so I now time-box tasks and ask for early feedback, which has helped me finish projects on schedule.\""
+        },
+        {
+          "q": "How would you answer a technical question you do not know?",
+          "a": "Say honestly that you have not worked with it, then reason aloud from what you do know, or explain how you would find the answer. That shows integrity and problem-solving instead of guessing."
+        },
+        {
+          "q": "Why should we hire you?",
+          "a": "Connect two or three of your strengths, backed by evidence, to the needs of the role, then close with your motivation. Keep it specific to this company rather than generic."
+        }
+      ],
+      "pitfalls": [
+        "Reciting a memorised introduction word for word; it sounds robotic and breaks when interrupted.",
+        "Spending the introduction on family background and hobbies instead of proof of skills.",
+        "Using continuous forms of stative verbs (\"I am knowing\", \"I am having experience\").",
+        "Filling pauses with \"umm\", \"like\" or \"basically\" instead of a short silent pause."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Which is the best opening for \"Tell me about yourself\"?",
+          "options": [
+            "My father is a teacher and my mother is a homemaker.",
+            "I am Rahul, a final-year B.Tech CSE student focusing on backend development.",
+            "As you can see in my resume, everything is there.",
+            "I am a hard worker, honest and a team player."
+          ],
+          "answer": 1,
+          "why": "It follows Present-Past-Future: it states who you are and your current focus. The others are off-topic, evasive or generic claims without evidence."
+        },
+        {
+          "type": "mcq",
+          "q": "Which should you avoid in a self-introduction?",
+          "options": [
+            "Mentioning a project with a measurable result",
+            "Stating your programme and year",
+            "Reciting your entire resume line by line",
+            "Linking your goals to the role"
+          ],
+          "answer": 2,
+          "why": "A recited resume adds nothing the interviewer cannot read and wastes your 60 to 90 seconds."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the best way to answer \"What is your greatest weakness?\"",
+          "options": [
+            "Say you have no weaknesses",
+            "Name a real, non-critical weakness and the steps you take to improve it",
+            "Give a strength disguised as a weakness, such as \"I work too hard\"",
+            "Refuse to answer"
+          ],
+          "answer": 1,
+          "why": "Honest self-awareness plus evidence of improvement is credible; the other options sound evasive."
+        },
+        {
+          "type": "mcq",
+          "q": "You are asked about a tool you have never used. What should you do?",
+          "options": [
+            "Guess confidently",
+            "Change the topic",
+            "Say you have not used it, then reason from related knowledge",
+            "Stay silent until the next question"
+          ],
+          "answer": 2,
+          "why": "Honesty plus visible reasoning shows integrity and problem-solving ability."
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the correct sentence.",
+          "options": [
+            "I have completed my B.Tech in 2025.",
+            "I completed my B.Tech in 2025.",
+            "I am completed my B.Tech in 2025.",
+            "I had completing my B.Tech in 2025."
+          ],
+          "answer": 1,
+          "why": "A finished action with a stated past time takes the simple past, not the present perfect."
+        },
+        {
+          "type": "mcq",
+          "q": "Choose the correct sentence.",
+          "options": [
+            "I am having two years experience.",
+            "I am having two years of experience.",
+            "I have two years of experience.",
+            "I having two years experience."
+          ],
+          "answer": 2,
+          "why": "\"Have\" meaning possess is stative and not used in the continuous form, and \"years of experience\" needs \"of\"."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the best way to handle a moment when you need time to think?",
+          "options": [
+            "Say \"umm\" repeatedly",
+            "Pause briefly and then answer",
+            "Speak faster to fill the silence",
+            "Say \"basically\" before each point"
+          ],
+          "answer": 1,
+          "why": "A short silent pause sounds composed; filler words make you sound unsure."
+        },
+        {
+          "type": "short",
+          "q": "How long should a self-introduction in an interview usually be?",
+          "answer": "60 to 90 seconds",
+          "why": "Long enough for Present-Past-Future with real proof points, short enough to leave the interviewer room for questions."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Self-introduction framework",
+          "back": "Present, Past, Future in 60 to 90 seconds."
+        },
+        {
+          "front": "STAR",
+          "back": "Situation, Task, Action, Result; spend most time on Action and Result."
+        },
+        {
+          "front": "\"I am having experience\"",
+          "back": "Say \"I have ... years of experience\"."
+        },
+        {
+          "front": "Instead of \"umm\"",
+          "back": "A short silent pause."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix verbal ability",
+          "url": "https://www.indiabix.com/verbal-ability/questions-and-answers/"
+        },
+        {
+          "label": "Wikipedia: Public speaking",
+          "url": "https://en.wikipedia.org/wiki/Public_speaking"
+        }
+      ]
+    }
+  ]
+}

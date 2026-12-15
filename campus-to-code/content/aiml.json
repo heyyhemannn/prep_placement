@@ -1,0 +1,3063 @@
+{
+ "id": "aiml",
+ "title": "AI, ML & data science",
+ "summary": "Statistics, data wrangling, classical ML, deep learning and LLM systems for data science and ML engineer interviews, with worked numbers you can check by hand.",
+ "icon": "brain",
+ "sections": [
+  "Statistics & math",
+  "Data handling",
+  "Machine learning",
+  "Deep learning",
+  "NLP & LLMs"
+ ],
+ "roadmap": [
+  {
+   "tier": "Tier 1 · Foundations",
+   "goal": "Summarise data, reason with probability and read an A/B test result.",
+   "topics": [
+    "descriptive-stats",
+    "probability-distributions",
+    "inferential-stats",
+    "linear-algebra-calculus"
+   ]
+  },
+  {
+   "tier": "Tier 2 · Data handling",
+   "goal": "Clean, join and aggregate data fluently in NumPy, pandas and SQL.",
+   "topics": [
+    "numpy",
+    "pandas",
+    "sql-analytics"
+   ]
+  },
+  {
+   "tier": "Tier 3 · Classical ML",
+   "goal": "Frame a problem, train honest baselines and pick metrics that match the decision.",
+   "topics": [
+    "ml-workflow",
+    "regression",
+    "classification",
+    "trees-ensembles",
+    "unsupervised",
+    "model-evaluation"
+   ]
+  },
+  {
+   "tier": "Tier 4 · Deep learning and LLMs",
+   "goal": "Explain backprop, attention and RAG well enough to design a small system.",
+   "topics": [
+    "neural-networks",
+    "cnn-rnn",
+    "nlp-basics",
+    "transformers-llms",
+    "rag-and-agents"
+   ]
+  },
+  {
+   "tier": "Tier 5 · Shipping",
+   "goal": "Deploy, monitor and audit a model responsibly.",
+   "topics": [
+    "ml-in-production"
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "title": "Which model first?",
+   "columns": [
+    "Situation",
+    "Good first choice",
+    "Why"
+   ],
+   "rows": [
+    [
+     "Small tabular data, need explanation",
+     "Logistic or linear regression",
+     "Fast, stable, coefficients are readable"
+    ],
+    [
+     "Medium or large tabular data",
+     "Gradient boosting (XGBoost, LightGBM)",
+     "Handles non-linearity, interactions and missing values"
+    ],
+    [
+     "Short text classification",
+     "TF-IDF + logistic regression",
+     "Strong cheap baseline before fine-tuning a transformer"
+    ],
+    [
+     "Images with few labels",
+     "Fine-tuned pretrained CNN or ViT",
+     "Transfer learning needs far less data"
+    ],
+    [
+     "Questions over private documents",
+     "RAG with an LLM",
+     "Current, citable knowledge without retraining"
+    ],
+    [
+     "No labels, want segments",
+     "k-means after scaling (or DBSCAN)",
+     "Simple, fast, easy to explain"
+    ]
+   ]
+  },
+  {
+   "title": "Classification metrics at a glance",
+   "columns": [
+    "Metric",
+    "Formula",
+    "Use when"
+   ],
+   "rows": [
+    [
+     "Accuracy",
+     "(TP + TN) / N",
+     "Classes are balanced and errors cost the same"
+    ],
+    [
+     "Precision",
+     "TP / (TP + FP)",
+     "False alarms are expensive"
+    ],
+    [
+     "Recall",
+     "TP / (TP + FN)",
+     "Misses are expensive"
+    ],
+    [
+     "F1",
+     "2PR / (P + R)",
+     "You need one number balancing P and R"
+    ],
+    [
+     "ROC-AUC",
+     "P(score_pos > score_neg)",
+     "Comparing ranking quality, moderate imbalance"
+    ],
+    [
+     "PR-AUC",
+     "Area under precision-recall curve",
+     "Positives are rare"
+    ]
+   ]
+  }
+ ],
+ "furtherPractice": [
+  {
+   "label": "Google Machine Learning Crash Course",
+   "url": "https://developers.google.com/machine-learning/crash-course"
+  },
+  {
+   "label": "scikit-learn user guide",
+   "url": "https://scikit-learn.org/stable/user_guide.html"
+  },
+  {
+   "label": "Hugging Face LLM course",
+   "url": "https://huggingface.co/learn/llm-course/chapter1/1"
+  }
+ ],
+ "topics": [
+  {
+   "id": "descriptive-stats",
+   "title": "Descriptive statistics",
+   "section": "Statistics & math",
+   "level": "beginner",
+   "simple": "Descriptive statistics squeeze a column of numbers into a few summaries: where the middle is (mean, median, mode), how spread out the values are (range, variance, standard deviation, IQR) and whether the shape leans to one side (skew). They are the first thing you compute on any new dataset.",
+   "deep": [
+    "The mean is the balance point of the data and uses every value, which makes it sensitive to outliers. The median is the middle value after sorting; it ignores how far the extremes are, so it is robust. The mode is the most frequent value and is the only centre that makes sense for categorical data such as city or device type. When an interviewer asks which to report for salaries or house prices, the answer is the median, because a few very large values drag the mean upward.",
+    "Variance is the average squared distance from the mean; standard deviation is its square root, so it is back in the original units. Population variance divides by n. Sample variance divides by n - 1 (Bessel's correction) because the sample mean is itself fitted to the data, which makes squared deviations around it systematically a little too small. pandas .var() and .std() use n - 1 by default, while numpy np.var and np.std use n unless you pass ddof=1 — a classic source of mismatched numbers.",
+    "Percentiles locate a value inside the distribution: the p-th percentile has roughly p percent of the data at or below it. Q1 and Q3 are the 25th and 75th percentiles and IQR = Q3 - Q1 measures the spread of the middle half. The common outlier rule flags points below Q1 - 1.5 IQR or above Q3 + 1.5 IQR; a box plot draws exactly these quantities. Different tools interpolate percentiles slightly differently on small samples, so small mismatches are normal.",
+    "Skewness describes asymmetry. In a right-skewed (positively skewed) distribution, such as income, order value or response time, the long tail is on the right and usually mean > median. Left skew is the mirror image. Heavy right skew is often handled with a log transform before modelling. Kurtosis describes how heavy the tails are relative to a normal distribution, which matters when rare large values drive risk.",
+    "Summaries can hide structure. Very different datasets can share the same mean, variance and correlation (Anscombe's quartet is the famous demonstration), so always pair numeric summaries with a histogram, box plot or scatter plot. In product analytics, also report the count behind every summary: a median of 3 orders from 12 users is not comparable to one from 12,000 users."
+   ],
+   "diagram": "Box plot of 3 4 5 5 6 8 8 8 9\n\n  min   Q1   median     Q3   max\n   3     5     6         8     9\n   |-----[=====|=========]-----|\n         <-- IQR = 3 -->",
+   "examples": [
+    {
+     "title": "Summarise nine quiz scores",
+     "body": "Scores: 4, 8, 6, 5, 3, 8, 9, 5, 8. Sorted: 3 4 5 5 6 8 8 8 9. Sum = 56, n = 9, so mean = 56/9 = 6.22. Median is the 5th sorted value = 6. Mode = 8 (appears three times). Squared deviations from 6.22 add to 35.56, so population variance = 35.56/9 = 3.95 (std 1.99) and sample variance = 35.56/8 = 4.44 (std 2.11). With linear interpolation Q1 = 5, Q3 = 8, IQR = 3, and the 90th percentile = 8.2. Outlier fences are 5 - 4.5 = 0.5 and 8 + 4.5 = 12.5, so no outliers.",
+     "code": "import numpy as np\n\nscores = np.array([4, 8, 6, 5, 3, 8, 9, 5, 8])\nprint(round(scores.mean(), 2))            # 6.22\nprint(np.median(scores))                  # 6.0\nprint(round(scores.var(), 2))             # 3.95  (divides by n)\nprint(round(scores.var(ddof=1), 2))       # 4.44  (divides by n - 1)\nprint(np.percentile(scores, [25, 75, 90]))  # [5.  8.  8.2]\nvals, counts = np.unique(scores, return_counts=True)\nprint(vals[counts.argmax()])              # mode: 8",
+     "lang": "python"
+    },
+    {
+     "title": "One outlier moves the mean, not the median",
+     "body": "Add a score of 40 to the same list. The mean jumps from 6.22 to 96/10 = 9.6, but the median only moves from 6 to 7 (the average of the 5th and 6th sorted values, 6 and 8). This is why skewed business metrics are reported with medians or trimmed means."
+    }
+   ],
+   "interview": [
+    {
+     "q": "When would you report the median instead of the mean?",
+     "a": "When the distribution is skewed or has outliers, such as salaries, delivery times or order values. The median reflects the typical case and is not dragged by a handful of extreme values. I would still report the mean when totals matter, for example revenue per user for forecasting."
+    },
+    {
+     "q": "Why does sample variance divide by n - 1?",
+     "a": "Deviations are measured from the sample mean, which is computed from the same data and sits closer to those points than the true mean does. That makes the sum of squared deviations too small on average. Dividing by n - 1 corrects the bias so the estimator's expected value equals the population variance."
+    },
+    {
+     "q": "How do you detect outliers in a single numeric column?",
+     "a": "Start with a box plot and the IQR rule (beyond 1.5 IQR from the quartiles) or z-scores above about 3 for roughly normal data. Then check whether they are data errors, such as a negative age, or real rare events. Real extremes are often kept and handled with robust statistics or transforms rather than deleted."
+    },
+    {
+     "q": "A distribution has mean 50 and median 30. What can you say?",
+     "a": "It is very likely right-skewed: a long tail of large values pulls the mean above the median. Typical examples are spend per customer or session length. A log transform or reporting percentiles would describe it better than mean and standard deviation."
+    }
+   ],
+   "pitfalls": [
+    "Comparing numpy std (divides by n) with pandas std (divides by n - 1) and thinking one of them is buggy.",
+    "Reporting only the mean for skewed data like income or latency, which overstates the typical value.",
+    "Deleting every outlier automatically; some are the most important rows, such as fraud or a production incident.",
+    "Trusting summary numbers without plotting; datasets with identical summaries can look completely different."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "For data 2, 3, 3, 4, 100, which statement is true?",
+     "options": [
+      "Mean = median",
+      "Median = 3 and mean = 22.4",
+      "Mode = 4",
+      "Median = 22.4"
+     ],
+     "answer": 1,
+     "why": "Sorted middle value is 3; mean = 112/5 = 22.4. The outlier 100 pulls only the mean."
+    },
+    {
+     "type": "mcq",
+     "q": "Which measure of spread is least affected by a single extreme value?",
+     "options": [
+      "Range",
+      "Variance",
+      "Interquartile range",
+      "Standard deviation"
+     ],
+     "answer": 2,
+     "why": "IQR uses only Q1 and Q3, so values in the tails do not change it."
+    },
+    {
+     "type": "short",
+     "q": "Population variance of 2, 4, 6?",
+     "answer": "8/3 ≈ 2.67",
+     "why": "Mean 4; squared deviations 4, 0, 4 sum to 8; divide by n = 3."
+    },
+    {
+     "type": "mcq",
+     "q": "In a right-skewed distribution, the usual ordering is",
+     "options": [
+      "mean < median < mode",
+      "mode < median < mean",
+      "median < mode < mean",
+      "all three are equal"
+     ],
+     "answer": 1,
+     "why": "The long right tail pulls the mean furthest right, the median less, the mode least."
+    },
+    {
+     "type": "short",
+     "q": "Q1 = 20, Q3 = 40. Above what value is a point an outlier by the 1.5 IQR rule?",
+     "answer": "70",
+     "why": "IQR = 20; upper fence = 40 + 1.5 × 20 = 70."
+    },
+    {
+     "type": "mcq",
+     "q": "Which centre is the right summary for a column of payment methods (UPI, card, wallet)?",
+     "options": [
+      "Mean",
+      "Median",
+      "Mode",
+      "Standard deviation"
+     ],
+     "answer": 2,
+     "why": "Categorical values have no order or arithmetic, so only the most frequent category makes sense."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Sample vs population variance",
+     "back": "Sample divides by n - 1 (pandas default), population by n (numpy default)."
+    },
+    {
+     "front": "IQR outlier rule",
+     "back": "Below Q1 - 1.5·IQR or above Q3 + 1.5·IQR."
+    },
+    {
+     "front": "Right skew",
+     "back": "Long tail on the right; mean usually above median. Common for money and time."
+    },
+    {
+     "front": "Robust centre",
+     "back": "The median: unaffected by how extreme the extremes are."
+    }
+   ],
+   "links": [
+    {
+     "label": "Wikipedia: Descriptive statistics",
+     "url": "https://en.wikipedia.org/wiki/Descriptive_statistics"
+    },
+    {
+     "label": "Wikipedia: Anscombe's quartet",
+     "url": "https://en.wikipedia.org/wiki/Anscombe%27s_quartet"
+    },
+    {
+     "label": "numpy.percentile reference",
+     "url": "https://numpy.org/doc/stable/reference/generated/numpy.percentile.html"
+    }
+   ]
+  },
+  {
+   "id": "probability-distributions",
+   "title": "Probability and distributions",
+   "section": "Statistics & math",
+   "level": "intermediate",
+   "simple": "Probability measures how likely an event is, from 0 (never) to 1 (certain). Conditional probability asks how likely something is once you already know another fact, and Bayes' rule lets you flip that around. A distribution is a recipe that says how probability is spread over all possible outcomes.",
+   "deep": [
+    "Conditional probability P(A|B) = P(A and B) / P(B) restricts the world to cases where B happened. Two events are independent when P(A|B) = P(A), equivalently P(A and B) = P(A)P(B). Many interview puzzles are just careful bookkeeping of which world you are conditioning on; drawing a 2x2 table of counts usually removes the confusion.",
+    "Bayes' rule P(H|E) = P(E|H) P(H) / P(E) updates a prior belief P(H) after seeing evidence E. The denominator expands by total probability: P(E) = P(E|H)P(H) + P(E|not H)P(not H). The base-rate fallacy is ignoring the prior: an accurate test for a rare condition still produces mostly false alarms, because the healthy group is so much larger. The same logic drives spam filters and fraud alerts.",
+    "Bernoulli(p) models a single yes/no trial such as a click. Binomial(n, p) counts successes in n independent trials: P(X = k) = C(n, k) p^k (1 - p)^(n - k), mean np, variance np(1 - p). Poisson(λ) counts events in a fixed interval when they occur independently at a constant rate — support tickets per hour, server errors per minute: P(X = k) = e^(-λ) λ^k / k!, with mean and variance both λ. Poisson approximates the binomial when n is large and p is small.",
+    "The normal distribution N(μ, σ²) is symmetric and bell-shaped; about 68, 95 and 99.7 percent of values lie within 1, 2 and 3 standard deviations of the mean. A z-score z = (x - μ)/σ puts any normal value on the standard scale so it can be looked up in one table. It appears everywhere because sums and averages of many independent effects tend toward it (the central limit theorem).",
+    "Expectation is linear: E[aX + bY] = aE[X] + bE[Y] even when X and Y are dependent, which solves many puzzle questions quickly. Variance adds only for independent variables: Var(X + Y) = Var(X) + Var(Y) + 2Cov(X, Y). In ML these ideas reappear as likelihoods: logistic regression assumes Bernoulli labels, linear regression with squared loss corresponds to Gaussian noise, and count models use Poisson loss."
+   ],
+   "diagram": "Bayes with 10,000 people (1% ill, test 95% sens, 5% FPR)\n\n              test +      test -     total\n  ill            95           5        100\n  healthy       495        9405       9900\n  total         590        9410      10000\n\n  P(ill | test +) = 95 / 590 = 0.161",
+   "examples": [
+    {
+     "title": "Bayes: a positive screening test",
+     "body": "A condition affects 1% of people. The test catches 95% of real cases (sensitivity) and wrongly flags 5% of healthy people. P(+) = 0.95 × 0.01 + 0.05 × 0.99 = 0.0095 + 0.0495 = 0.059. P(ill | +) = 0.0095 / 0.059 = 0.161. Only about 16% of positives are truly ill, because the 99% healthy group produces many more false positives than the 1% ill group produces true positives.",
+     "code": "prior, sens, fpr = 0.01, 0.95, 0.05\np_pos = sens * prior + fpr * (1 - prior)\nprint(round(p_pos, 4))                 # 0.059\nprint(round(sens * prior / p_pos, 3))  # 0.161",
+     "lang": "python"
+    },
+    {
+     "title": "Binomial and Poisson in numbers",
+     "body": "A user clicks a notification with probability 0.3. Over 5 independent notifications, P(exactly 2 clicks) = C(5,2) × 0.3² × 0.7³ = 10 × 0.09 × 0.343 = 0.3087. A service averages 3 errors per hour (Poisson, λ = 3): P(0 errors) = e^-3 = 0.0498 and P(2 errors) = e^-3 × 9/2 = 0.2240.",
+     "code": "from math import comb, exp, factorial\nprint(round(comb(5, 2) * 0.3**2 * 0.7**3, 4))  # 0.3087\npois = lambda k, lam: exp(-lam) * lam**k / factorial(k)\nprint(round(pois(0, 3), 4), round(pois(2, 3), 4))  # 0.0498 0.224",
+     "lang": "python"
+    },
+    {
+     "title": "z-score lookup",
+     "body": "Exam marks are roughly normal with mean 70 and standard deviation 10. A mark of 85 has z = (85 - 70)/10 = 1.5, and P(Z < 1.5) ≈ 0.933, so the student beats about 93% of the class."
+    }
+   ],
+   "interview": [
+    {
+     "q": "Explain Bayes' theorem with a practical example.",
+     "a": "It updates a prior probability using how likely the evidence is under each hypothesis. For a rare disease with a fairly accurate test, most positive results are still false positives because healthy people vastly outnumber ill ones; in the 1% prevalence, 95% sensitivity, 5% false-positive case only about 16% of positives are ill. The same reasoning explains why fraud alerts need a high precision threshold."
+    },
+    {
+     "q": "When would you model a count with Poisson instead of binomial?",
+     "a": "Binomial needs a fixed number of trials n with probability p each, like conversions out of 1,000 visitors. Poisson fits counts of events over time or space with no natural upper limit, like tickets per hour. If the variance is much larger than the mean, the data are overdispersed and a negative binomial is a better choice."
+    },
+    {
+     "q": "Are independent and mutually exclusive the same thing?",
+     "a": "No. Mutually exclusive events cannot both happen, so P(A and B) = 0. Independent events satisfy P(A and B) = P(A)P(B). Two exclusive events with non-zero probabilities are therefore strongly dependent: knowing one happened tells you the other did not."
+    },
+    {
+     "q": "You roll two fair dice. What is the expected sum, and why is it quick to compute?",
+     "a": "Each die has expectation 3.5, and by linearity of expectation the sum has expectation 7. Linearity holds regardless of dependence, so there is no need to enumerate the 36 outcomes."
+    }
+   ],
+   "pitfalls": [
+    "Confusing P(positive | ill) with P(ill | positive); they differ hugely when the condition is rare.",
+    "Adding variances of correlated variables without the covariance term.",
+    "Using a normal approximation for small counts or probabilities near 0 or 1, where it can give negative or impossible values.",
+    "Assuming trials are independent when they are not, such as repeated purchases by the same user."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "P(A) = 0.5, P(B) = 0.4, A and B independent. P(A and B) = ?",
+     "options": [
+      "0.9",
+      "0.2",
+      "0.1",
+      "0.45"
+     ],
+     "answer": 1,
+     "why": "Independence means multiply: 0.5 × 0.4 = 0.2."
+    },
+    {
+     "type": "short",
+     "q": "A Poisson variable has mean 4. What is its variance?",
+     "answer": "4",
+     "why": "For Poisson the mean and variance are both λ."
+    },
+    {
+     "type": "mcq",
+     "q": "Mean and variance of Binomial(n = 20, p = 0.25)?",
+     "options": [
+      "5 and 3.75",
+      "5 and 5",
+      "4 and 3",
+      "5 and 1.94"
+     ],
+     "answer": 0,
+     "why": "Mean np = 5; variance np(1 - p) = 20 × 0.25 × 0.75 = 3.75."
+    },
+    {
+     "type": "mcq",
+     "q": "About what fraction of a normal distribution lies within 2 standard deviations of the mean?",
+     "options": [
+      "68%",
+      "90%",
+      "95%",
+      "99.7%"
+     ],
+     "answer": 2,
+     "why": "The 68-95-99.7 rule."
+    },
+    {
+     "type": "short",
+     "q": "2% of emails are spam. A filter flags 90% of spam and 1% of normal mail. Roughly what fraction of flagged mail is spam? (2 d.p.)",
+     "answer": "0.65",
+     "why": "0.9 × 0.02 = 0.018; 0.01 × 0.98 = 0.0098; 0.018 / 0.0278 = 0.647."
+    },
+    {
+     "type": "mcq",
+     "q": "Which distribution best describes whether one visitor converts?",
+     "options": [
+      "Poisson",
+      "Normal",
+      "Bernoulli",
+      "Uniform"
+     ],
+     "answer": 2,
+     "why": "A single yes/no outcome with probability p is Bernoulli."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Bayes' rule",
+     "back": "P(H|E) = P(E|H)P(H) / P(E); expand P(E) over H and not H."
+    },
+    {
+     "front": "Binomial pmf",
+     "back": "C(n,k) p^k (1-p)^(n-k); mean np, variance np(1-p)."
+    },
+    {
+     "front": "Poisson pmf",
+     "back": "e^-λ λ^k / k!; mean = variance = λ."
+    },
+    {
+     "front": "68-95-99.7",
+     "back": "Share of a normal within 1, 2, 3 standard deviations of the mean."
+    },
+    {
+     "front": "Linearity of expectation",
+     "back": "E[X + Y] = E[X] + E[Y] always, even for dependent variables."
+    }
+   ],
+   "links": [
+    {
+     "label": "Wikipedia: Bayes' theorem",
+     "url": "https://en.wikipedia.org/wiki/Bayes%27_theorem"
+    },
+    {
+     "label": "Wikipedia: Poisson distribution",
+     "url": "https://en.wikipedia.org/wiki/Poisson_distribution"
+    },
+    {
+     "label": "Wikipedia: Binomial distribution",
+     "url": "https://en.wikipedia.org/wiki/Binomial_distribution"
+    }
+   ]
+  },
+  {
+   "id": "inferential-stats",
+   "title": "Inferential statistics and A/B testing",
+   "section": "Statistics & math",
+   "level": "intermediate",
+   "simple": "We almost never see every user, so we study a sample and ask what it tells us about everyone. Confidence intervals give a range of plausible values for the true number, and hypothesis tests ask whether a difference we saw could just be luck. A/B testing applies this to product changes.",
+   "deep": [
+    "Sampling is only useful if the sample represents the population: random sampling avoids selection bias, and stratified sampling guarantees enough rows from small groups. The central limit theorem (CLT) says the mean of n independent draws from almost any distribution with finite variance is approximately normal for large enough n, with standard error σ/√n. That is why we can build intervals and tests for averages of skewed metrics like revenue, provided n is large.",
+    "A 95% confidence interval for a mean is roughly x̄ ± 1.96 × s/√n (use the t critical value for small n). The correct reading is about the procedure: if we repeated the sampling many times, about 95% of the intervals built this way would contain the true mean. It is not a 95% probability statement about one fixed interval. Wider intervals come from noisier data or smaller samples; quadrupling n halves the width.",
+    "A hypothesis test starts from a null hypothesis H0 (no difference) and computes a p-value: the probability, assuming H0 is true, of seeing a result at least as extreme as the observed one. If p < α (often 0.05) we reject H0. A Type I error is a false positive (rate α); a Type II error is a missed real effect (rate β), and power = 1 - β. A p-value is not the probability that H0 is true, and a tiny p-value does not mean the effect is large or useful.",
+    "The t-test compares means when σ is unknown. One-sample tests a mean against a value; paired tests before/after on the same units; two-sample compares independent groups, and Welch's version does not assume equal variances, which makes it the safer default. For proportions such as conversion rates, a two-proportion z-test or chi-square test is standard; for heavily skewed metrics, bootstrap intervals or rank tests like Mann-Whitney are alternatives.",
+    "A/B testing randomly splits users into control and treatment, fixes the primary metric, the minimum detectable effect and the sample size before launch, and runs for whole weekly cycles. Common failure modes are peeking (stopping as soon as p dips below 0.05 inflates false positives), testing many metrics or segments without correction (use Bonferroni or control the false discovery rate), sample ratio mismatch (a 50/50 split that arrives as 52/48 signals a bug), novelty effects and network effects between users. Guardrail metrics such as latency, crash rate and refunds protect against a win on one number that hurts the product."
+   ],
+   "diagram": "A/B test flow\n\n  users --random--> [ control A ]   --> metric A --+\n        split       [ treatment B ] --> metric B --+\n                                                   v\n                       difference, CI, p-value, guardrails\n                                                   v\n                                   ship / iterate / stop",
+   "examples": [
+    {
+     "title": "Two-proportion z-test for a checkout change",
+     "body": "Control: 200 conversions out of 4,000 users (5.0%). Treatment: 260 out of 4,000 (6.5%). Pooled rate p = 460/8000 = 0.0575. Standard error = √(p(1-p)(1/4000 + 1/4000)) = 0.00521. z = (0.065 - 0.050)/0.00521 = 2.88, two-sided p-value ≈ 0.004. Using unpooled standard errors, the 95% CI for the lift is 0.015 ± 1.96 × 0.00520 = [0.48, 2.52] percentage points. The change is significant, and even the low end of the interval is a positive lift.",
+     "code": "from math import sqrt, erfc\n\nc1, n1, c2, n2 = 200, 4000, 260, 4000\np1, p2 = c1 / n1, c2 / n2\npool = (c1 + c2) / (n1 + n2)\nse = sqrt(pool * (1 - pool) * (1 / n1 + 1 / n2))\nz = (p2 - p1) / se\np_value = erfc(abs(z) / sqrt(2))      # two-sided normal p-value\nprint(round(z, 2), round(p_value, 4))  # 2.88 0.004\nse_u = sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2)\nprint(round(p2 - p1 - 1.96 * se_u, 4), round(p2 - p1 + 1.96 * se_u, 4))  # 0.0048 0.0252",
+     "lang": "python"
+    },
+    {
+     "title": "Confidence interval for a mean",
+     "body": "36 sampled students spend a mean of 72 minutes per day on the app with sample standard deviation 12. Standard error = 12/√36 = 2. A 95% interval is 72 ± 1.96 × 2 = [68.08, 75.92] minutes (a t multiplier of 2.03 for 35 degrees of freedom would give a slightly wider interval)."
+    },
+    {
+     "title": "Welch t-test on two small groups",
+     "body": "Group A: 12, 14, 11, 15, 13 (mean 13, variance 2.5). Group B: 16, 18, 15, 17, 19 (mean 17, variance 2.5). SE = √(2.5/5 + 2.5/5) = 1, so t = (13 - 17)/1 = -4.0 with 8 degrees of freedom, two-sided p ≈ 0.004.",
+     "code": "from scipy import stats\n\na = [12, 14, 11, 15, 13]\nb = [16, 18, 15, 17, 19]\nres = stats.ttest_ind(a, b, equal_var=False)\nprint(round(res.statistic, 2), round(res.pvalue, 4))  # -4.0 0.0039",
+     "lang": "python"
+    }
+   ],
+   "interview": [
+    {
+     "q": "What does a p-value of 0.03 mean?",
+     "a": "If there were truly no effect, results at least this extreme would appear about 3% of the time by chance. It is evidence against the null at the 5% level. It is not a 3% chance that the null is true, and it says nothing about whether the effect is big enough to matter."
+    },
+    {
+     "q": "How do you decide the sample size for an A/B test?",
+     "a": "Fix the baseline rate, the minimum detectable effect worth shipping, the significance level (say 5%) and the power (say 80%), then use a power calculation. Smaller effects and noisier metrics need far more users, since n grows with 1/effect². I would also round the duration up to full weeks to cover weekday and weekend behaviour."
+    },
+    {
+     "q": "Why is peeking at an A/B test dangerous?",
+     "a": "Each look is another chance for noise to cross the threshold, so stopping at the first p < 0.05 pushes the real false-positive rate well above 5%. Either fix the sample size in advance and look once, or use a sequential method designed for repeated looks."
+    },
+    {
+     "q": "State the central limit theorem and why it matters for analysts.",
+     "a": "For independent samples from a distribution with finite variance, the sample mean is approximately normal with mean μ and standard deviation σ/√n as n grows. It lets us build confidence intervals and z or t tests for averages even when the raw metric is skewed, as long as the sample is reasonably large."
+    },
+    {
+     "q": "Your test shows significance on 1 of 20 metrics. Ship?",
+     "a": "Not on that evidence alone. With 20 metrics at α = 0.05 you expect about one false positive by chance. I would check the pre-registered primary metric, apply a multiple-comparison correction, and confirm with a follow-up test if the result matters."
+    }
+   ],
+   "pitfalls": [
+    "Interpreting a 95% CI as a 95% probability that this particular interval holds the true value.",
+    "Calling a statistically significant 0.01% lift a win without asking if it is practically meaningful.",
+    "Randomising by session instead of by user, so the same person sees both versions.",
+    "Ignoring a sample ratio mismatch, which usually means assignment or logging is broken."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "Sample size goes from 100 to 400. The standard error of the mean",
+     "options": [
+      "halves",
+      "quarters",
+      "doubles",
+      "stays the same"
+     ],
+     "answer": 0,
+     "why": "SE = σ/√n, and √400/√100 = 2."
+    },
+    {
+     "type": "mcq",
+     "q": "A Type I error is",
+     "options": [
+      "missing a real effect",
+      "rejecting a true null hypothesis",
+      "using the wrong test",
+      "a sample that is too small"
+     ],
+     "answer": 1,
+     "why": "Type I is a false positive; its rate is α."
+    },
+    {
+     "type": "short",
+     "q": "Mean 50, standard error 2.5. Approximate 95% CI?",
+     "answer": "45.1 to 54.9",
+     "why": "50 ± 1.96 × 2.5 = 50 ± 4.9."
+    },
+    {
+     "type": "mcq",
+     "q": "Which test fits before/after scores of the same 30 students?",
+     "options": [
+      "Two-sample Welch t-test",
+      "Paired t-test",
+      "Chi-square test of independence",
+      "Two-proportion z-test"
+     ],
+     "answer": 1,
+     "why": "Measurements are on the same units, so test the mean of the differences."
+    },
+    {
+     "type": "mcq",
+     "q": "A 50/50 experiment shows 10,400 users in A and 9,600 in B. First action?",
+     "options": [
+      "Ship B",
+      "Investigate sample ratio mismatch",
+      "Double the duration",
+      "Switch to a one-sided test"
+     ],
+     "answer": 1,
+     "why": "A split that far from 50/50 at this size is very unlikely by chance and points to an assignment or logging bug."
+    },
+    {
+     "type": "short",
+     "q": "What is statistical power?",
+     "answer": "The probability of detecting a real effect (1 - β)",
+     "why": "Power is the chance the test rejects H0 when the alternative is true."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Standard error of a mean",
+     "back": "σ/√n — shrinks with the square root of sample size."
+    },
+    {
+     "front": "p-value",
+     "back": "P(data at least this extreme | H0 true). Not P(H0 true)."
+    },
+    {
+     "front": "Type I vs Type II",
+     "back": "I: false positive (α). II: false negative (β). Power = 1 - β."
+    },
+    {
+     "front": "Welch t-test",
+     "back": "Two-sample t-test that does not assume equal variances; safe default."
+    },
+    {
+     "front": "Peeking",
+     "back": "Stopping a test early at the first significant result inflates false positives."
+    }
+   ],
+   "links": [
+    {
+     "label": "Wikipedia: Central limit theorem",
+     "url": "https://en.wikipedia.org/wiki/Central_limit_theorem"
+    },
+    {
+     "label": "Wikipedia: A/B testing",
+     "url": "https://en.wikipedia.org/wiki/A/B_testing"
+    },
+    {
+     "label": "Wikipedia: Student's t-test",
+     "url": "https://en.wikipedia.org/wiki/Student%27s_t-test"
+    }
+   ]
+  },
+  {
+   "id": "linear-algebra-calculus",
+   "title": "Linear algebra and calculus for ML",
+   "section": "Statistics & math",
+   "level": "intermediate",
+   "simple": "Machine learning stores data as vectors and matrices and learns by nudging numbers downhill on an error curve. You need the dot product, matrix multiplication, a feel for eigenvectors, and how derivatives and the chain rule tell each weight which way to move.",
+   "deep": [
+    "A vector is an ordered list of numbers — one row of features, one word embedding, one set of weights. The dot product a·b = Σ aᵢbᵢ = |a||b|cos θ measures alignment: positive when vectors point the same way, zero when orthogonal. A linear model's prediction is just w·x + b, and cosine similarity (the dot product of unit vectors) is how embedding search ranks documents.",
+    "A matrix maps vectors to vectors. For A (m × n) and B (n × p), AB is m × p and entry (i, j) is the dot product of row i of A with column j of B; the inner sizes must match. A whole dataset X (n samples × d features) times a weight vector w (d) gives all n predictions at once, which is why vectorised code is fast. Matrix multiplication is associative but not commutative, and the transpose obeys (AB)ᵀ = BᵀAᵀ.",
+    "An eigenvector v of a square matrix A is a direction that A only stretches: Av = λv, where λ is the eigenvalue. For a symmetric matrix such as a covariance matrix, eigenvectors are orthogonal and the eigenvalues are the variances along them; PCA keeps the eigenvectors with the largest eigenvalues. The rank of a matrix counts its independent columns — perfectly collinear features make XᵀX singular, which is one reason ridge regression adds λI.",
+    "A derivative is the slope of a function; the gradient ∇f collects the partial derivatives with respect to every parameter and points in the direction of steepest increase. Gradient descent updates w ← w - η∇L(w), stepping against the gradient with learning rate η. At a minimum the gradient is zero; convex losses (linear and logistic regression) have one global minimum, while neural network losses have many minima and saddle points.",
+    "The chain rule differentiates compositions: if L depends on y, y on z and z on w, then dL/dw = dL/dy · dy/dz · dz/dw. Backpropagation is the chain rule applied layer by layer from the loss back to the inputs, reusing intermediate results so all gradients cost about as much as one forward pass. Useful facts: d/dz σ(z) = σ(z)(1 - σ(z)), d/dz ReLU(z) = 1 if z > 0 else 0, and the gradient of w·x with respect to w is x."
+   ],
+   "diagram": "Shapes in a batch prediction\n\n   X (n x d)    @    w (d x 1)   =   y_hat (n x 1)\n  [x11 .. x1d]      [w1]            [x1 . w]\n  [ ..    .. ]      [..]            [  ..  ]\n  [xn1 .. xnd]      [wd]            [xn . w]\n         inner sizes d must match",
+   "examples": [
+    {
+     "title": "Dot product, matrix product and an eigenvector",
+     "body": "a = [1, 2, 0], b = [2, 1, 1]: a·b = 2 + 2 + 0 = 4, |a| = √5, |b| = √6, cosine = 4/√30 = 0.730. For A = [[2, 1], [1, 2]], A·[1, 1] = [3, 3] = 3·[1, 1] and A·[1, -1] = [1, -1], so the eigenvalues are 3 and 1 with eigenvectors along [1, 1] and [1, -1].",
+     "code": "import numpy as np\n\na, b = np.array([1, 2, 0]), np.array([2, 1, 1])\nprint(a @ b, round(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)), 3))  # 4 0.73\nA = np.array([[2, 1], [1, 2]])\nprint(A @ np.array([1, 1]), A @ np.array([1, -1]))  # [3 3] [ 1 -1]\nvals, vecs = np.linalg.eigh(A)\nprint(vals)  # [1. 3.]",
+     "lang": "python"
+    },
+    {
+     "title": "Chain rule on one sigmoid neuron",
+     "body": "Input x = 2, weight w = 0.5, bias 0, target t = 1, loss L = ½(y - t)². Forward: z = 1, y = σ(1) = 0.7311. Backward: dL/dy = y - t = -0.2689; dy/dz = y(1 - y) = 0.1966; dz/dw = x = 2. So dL/dw = -0.2689 × 0.1966 × 2 = -0.1058. The gradient is negative, so gradient descent increases w, which pushes y toward 1.",
+     "code": "from math import exp\n\nx, w, b, t = 2.0, 0.5, 0.0, 1.0\nz = w * x + b\ny = 1 / (1 + exp(-z))\ngrad_w = (y - t) * y * (1 - y) * x\nprint(round(y, 4), round(grad_w, 4))  # 0.7311 -0.1058",
+     "lang": "python"
+    }
+   ],
+   "interview": [
+    {
+     "q": "What does the dot product tell you geometrically?",
+     "a": "It equals |a||b|cos θ, so after normalising lengths it measures how aligned two vectors are: 1 for the same direction, 0 for orthogonal, -1 for opposite. That is the basis of cosine similarity for embeddings and of the w·x score in linear models."
+    },
+    {
+     "q": "Why does the gradient point uphill, and how is that used in training?",
+     "a": "The gradient is the direction in which a small step increases the function fastest, with magnitude equal to that rate. Training minimises loss, so we step in the negative gradient direction, scaled by a learning rate small enough to avoid overshooting."
+    },
+    {
+     "q": "What is an eigenvector, and where does it show up in ML?",
+     "a": "A non-zero vector whose direction a matrix does not change, only its length, by the eigenvalue. In PCA, the eigenvectors of the covariance matrix are the principal directions and the eigenvalues are the variances along them. Eigenvalues of the Hessian also describe the curvature of a loss surface."
+    },
+    {
+     "q": "How does the chain rule enable backpropagation?",
+     "a": "A network is a composition of layers, so the derivative of the loss with respect to an early weight is a product of local derivatives along the path. Backprop computes these products from the output backwards, caching each layer's gradient so every parameter's gradient comes out of one backward pass."
+    }
+   ],
+   "pitfalls": [
+    "Multiplying matrices with mismatched inner dimensions, or using * (element-wise) when @ (matrix product) was intended.",
+    "Assuming AB = BA; matrix multiplication is generally not commutative.",
+    "Choosing a learning rate so large that each step overshoots and the loss diverges.",
+    "Forgetting that a zero gradient can be a saddle point or maximum, not only a minimum."
+   ],
+   "practice": [
+    {
+     "type": "short",
+     "q": "[1, 2, 3]·[4, 5, 6] = ?",
+     "answer": "32",
+     "why": "4 + 10 + 18."
+    },
+    {
+     "type": "mcq",
+     "q": "A is 3 × 4 and B is 4 × 2. Shape of AB?",
+     "options": [
+      "4 × 4",
+      "3 × 2",
+      "2 × 3",
+      "Undefined"
+     ],
+     "answer": 1,
+     "why": "Outer dimensions survive: (3 × 4)(4 × 2) = 3 × 2."
+    },
+    {
+     "type": "short",
+     "q": "Derivative of f(w) = (3w - 6)² at w = 1?",
+     "answer": "-18",
+     "why": "f'(w) = 2(3w - 6) × 3; at w = 1 that is 2 × (-3) × 3."
+    },
+    {
+     "type": "mcq",
+     "q": "Cosine similarity of two orthogonal vectors is",
+     "options": [
+      "1",
+      "-1",
+      "0",
+      "Undefined"
+     ],
+     "answer": 2,
+     "why": "cos 90° = 0."
+    },
+    {
+     "type": "mcq",
+     "q": "Derivative of the sigmoid σ(z) is",
+     "options": [
+      "σ(z)²",
+      "σ(z)(1 - σ(z))",
+      "1 - σ(z)",
+      "e^-z"
+     ],
+     "answer": 1,
+     "why": "A standard identity used throughout backprop for logistic outputs."
+    },
+    {
+     "type": "mcq",
+     "q": "For Av = λv with A = [[3, 0], [0, 5]], the eigenvalues are",
+     "options": [
+      "3 and 5",
+      "0 and 8",
+      "15 only",
+      "8 only"
+     ],
+     "answer": 0,
+     "why": "A diagonal matrix's eigenvalues are its diagonal entries."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Gradient descent update",
+     "back": "w ← w - η ∇L(w)"
+    },
+    {
+     "front": "Chain rule",
+     "back": "dL/dw = dL/dy · dy/dz · dz/dw — the engine of backprop."
+    },
+    {
+     "front": "Eigenvector",
+     "back": "Av = λv: a direction A only scales."
+    },
+    {
+     "front": "Matrix product shape",
+     "back": "(m × n)(n × p) = m × p; inner sizes must match."
+    }
+   ],
+   "links": [
+    {
+     "label": "Wikipedia: Gradient descent",
+     "url": "https://en.wikipedia.org/wiki/Gradient_descent"
+    },
+    {
+     "label": "Wikipedia: Eigenvalues and eigenvectors",
+     "url": "https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors"
+    },
+    {
+     "label": "Wikipedia: Chain rule",
+     "url": "https://en.wikipedia.org/wiki/Chain_rule"
+    }
+   ]
+  },
+  {
+   "id": "numpy",
+   "title": "NumPy essentials",
+   "section": "Data handling",
+   "level": "beginner",
+   "simple": "NumPy gives Python fast arrays of numbers that all share one type. Instead of looping over items one by one, you write one expression for the whole array and NumPy runs it in compiled code. Almost every ML library is built on top of these arrays.",
+   "deep": [
+    "An ndarray is a block of memory with a single dtype (int64, float32, bool) plus a shape and strides that say how to step through it. Because the elements are packed and typed, operations run in C without Python-level loops; summing a million floats is typically tens to hundreds of times faster than a Python for loop. Mixed types upcast: an array of ints and floats becomes float64, and adding a string makes everything strings.",
+    "Vectorisation means expressing work as whole-array operations: arithmetic, comparisons, ufuncs like np.exp and np.log, and reductions like sum, mean and max with an axis argument. axis=0 reduces down the rows (one result per column), axis=1 reduces across columns (one result per row). Writing z = X @ w + b for a whole batch is both faster and clearer than a nested loop.",
+    "Broadcasting lets arrays of different shapes combine without copying. Shapes are compared from the right; two dimensions are compatible if they are equal or one of them is 1, and missing leading dimensions count as 1. A (4, 3) matrix minus a (3,) vector of column means works; a (4, 3) minus a (4,) vector fails — reshape it to (4, 1) first. Most shape bugs in ML code are broadcasting surprises, so print .shape often.",
+    "Indexing comes in three kinds. Basic slicing (a[1:3], a[:, 0]) returns a view that shares memory, so writing to it changes the original. Boolean masks (a[a > 0]) and integer fancy indexing (a[[0, 2]]) return copies. Use .copy() when you need independence, and np.where(cond, x, y) for vectorised if-else.",
+    "Other things that come up in interviews: reshape(-1, 1) to make a column vector, np.concatenate and np.stack to combine arrays, np.random.default_rng(seed) for reproducible randomness, and float precision — compare floats with np.isclose rather than ==. Memory matters too: float32 halves memory compared with float64 and is the default in deep learning."
+   ],
+   "diagram": "Broadcasting (4,3) - (3,)\n\n  X shape (4, 3)        mean shape (3,) -> treated as (1, 3)\n  [a b c]               [ma mb mc]  stretched to 4 rows\n  [d e f]   -           [ma mb mc]\n  [g h i]               [ma mb mc]\n  [j k l]               [ma mb mc]\n  compare from the right: 3 == 3, then 4 vs 1 -> ok",
+   "examples": [
+    {
+     "title": "Standardise columns with broadcasting",
+     "body": "Subtract each column's mean and divide by its standard deviation in one line. The (4, 3) matrix and the (3,) statistics broadcast row-wise; afterwards every column has mean 0 and standard deviation 1.",
+     "code": "import numpy as np\n\nX = np.array([[1., 200., 3.],\n              [2., 180., 5.],\n              [3., 220., 4.],\n              [4., 200., 8.]])\nZ = (X - X.mean(axis=0)) / X.std(axis=0)\nprint(Z.shape)                         # (4, 3)\nprint(np.allclose(Z.mean(axis=0), 0))  # True\nprint(np.allclose(Z.std(axis=0), 1))   # True",
+     "lang": "python"
+    },
+    {
+     "title": "Views, copies and masks",
+     "body": "A slice is a view, so changing it changes the original array. A boolean mask produces a copy. np.where builds a new array element by element.",
+     "code": "import numpy as np\n\na = np.arange(6)          # [0 1 2 3 4 5]\nv = a[1:4]\nv[0] = 99\nprint(a)                  # [ 0 99  2  3  4  5]\nm = a[a > 3]\nm[0] = -1\nprint(a)                  # unchanged: [ 0 99  2  3  4  5]\nprint(np.where(a % 2 == 0, 'even', 'odd'))\nprint(a.reshape(2, 3).sum(axis=1))  # row sums: [101  12]",
+     "lang": "python"
+    }
+   ],
+   "interview": [
+    {
+     "q": "Why is NumPy faster than Python lists for numeric work?",
+     "a": "Arrays store one fixed dtype in contiguous memory, so operations run as tight compiled loops, often using SIMD instructions. Python lists store pointers to separate objects, and each element operation goes through the interpreter and dynamic type checks."
+    },
+    {
+     "q": "Explain broadcasting rules.",
+     "a": "Align shapes from the trailing dimension. Each pair of dimensions must be equal or one must be 1; a size-1 dimension is stretched virtually without copying data. If an array has fewer dimensions, it is padded with 1s on the left. Otherwise NumPy raises a shape error."
+    },
+    {
+     "q": "What is the difference between a view and a copy?",
+     "a": "A view shares the original memory with different shape or strides, as with basic slicing or reshape when possible; edits go through to the original. A copy owns new memory, as with fancy or boolean indexing or .copy(). Knowing which you have prevents silent data corruption."
+    },
+    {
+     "q": "What do axis=0 and axis=1 mean in a reduction?",
+     "a": "The axis is the one that gets collapsed. For a 2-D array, sum(axis=0) collapses rows and gives one value per column; sum(axis=1) collapses columns and gives one value per row."
+    }
+   ],
+   "pitfalls": [
+    "Writing Python loops over array elements, losing nearly all of NumPy's speed.",
+    "Subtracting a (n,) vector from an (n, d) matrix and getting a broadcast error or, worse, a silently wrong (n, n) result after reshaping.",
+    "Editing a slice and unexpectedly changing the original array.",
+    "Comparing floats with == instead of np.isclose."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "Shapes (5, 1) and (3,) broadcast to",
+     "options": [
+      "(5, 3)",
+      "(5, 1)",
+      "(3, 5)",
+      "Error"
+     ],
+     "answer": 0,
+     "why": "Trailing: 1 vs 3 → 3; next: 5 vs missing (1) → 5."
+    },
+    {
+     "type": "mcq",
+     "q": "Which shape pair cannot be broadcast?",
+     "options": [
+      "(4, 3) and (3,)",
+      "(4, 3) and (4, 1)",
+      "(4, 3) and (4,)",
+      "(4, 3) and (1, 3)"
+     ],
+     "answer": 2,
+     "why": "(4,) aligns with the trailing 3, and 4 ≠ 3."
+    },
+    {
+     "type": "short",
+     "q": "a = np.array([[1, 2], [3, 4]]). What is a.sum(axis=0)?",
+     "answer": "[4 6]",
+     "why": "Collapse rows: 1+3 and 2+4."
+    },
+    {
+     "type": "mcq",
+     "q": "Which returns a view of a?",
+     "options": [
+      "a[[0, 2]]",
+      "a[a > 0]",
+      "a[1:3]",
+      "a.copy()"
+     ],
+     "answer": 2,
+     "why": "Basic slicing returns a view; fancy and boolean indexing copy."
+    },
+    {
+     "type": "short",
+     "q": "Reshape a 1-D array x of length n into an n × 1 column.",
+     "answer": "x.reshape(-1, 1)",
+     "why": "-1 lets NumPy infer the length."
+    },
+    {
+     "type": "mcq",
+     "q": "np.array([1, 2.5, 3]).dtype is",
+     "options": [
+      "int64",
+      "float64",
+      "object",
+      "str"
+     ],
+     "answer": 1,
+     "why": "Mixed int and float upcasts to float64."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Broadcasting rule",
+     "back": "From the right, dims must be equal or 1; missing dims count as 1."
+    },
+    {
+     "front": "View vs copy",
+     "back": "Slices are views; boolean/fancy indexing copies."
+    },
+    {
+     "front": "axis=0",
+     "back": "Reduce down the rows → one result per column."
+    },
+    {
+     "front": "Vectorised if-else",
+     "back": "np.where(condition, value_if_true, value_if_false)"
+    }
+   ],
+   "links": [
+    {
+     "label": "NumPy: the absolute basics for beginners",
+     "url": "https://numpy.org/doc/stable/user/absolute_beginners.html"
+    },
+    {
+     "label": "NumPy: Broadcasting",
+     "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html"
+    },
+    {
+     "label": "NumPy: Indexing on ndarrays",
+     "url": "https://numpy.org/doc/stable/user/basics.indexing.html"
+    }
+   ]
+  },
+  {
+   "id": "pandas",
+   "title": "pandas for analysis",
+   "section": "Data handling",
+   "level": "beginner",
+   "simple": "pandas puts tables into Python. A DataFrame is like a spreadsheet with named columns, and you can filter rows, add columns, group and summarise, join tables and fix missing values with a few lines. Most data science take-home tasks are pandas work.",
+   "deep": [
+    "A DataFrame is a set of aligned columns (each a Series with its own dtype) sharing an index. Select columns with df['col'] or df[['a', 'b']], rows by label with .loc and by position with .iloc. Filter with boolean masks combined using & and | inside parentheses, e.g. df[(df.city == 'Pune') & (df.amount > 500)]. Prefer .loc[mask, 'col'] = value for assignment to avoid the chained-assignment warning.",
+    "groupby follows split-apply-combine: split rows by key, apply an aggregation to each group, combine the results. Use .agg with named outputs for readability, e.g. df.groupby('city').agg(orders=('id', 'count'), revenue=('amount', 'sum')). transform returns a result aligned to the original rows, which is ideal for features like each user's share of their city's revenue; filter keeps or drops whole groups.",
+    "merge does SQL-style joins: how='inner' keeps matching keys, 'left' keeps every left row, 'outer' keeps all. Duplicate keys on both sides multiply rows, so check row counts after a merge or pass validate='one_to_one' or 'many_to_one' to fail loudly. concat stacks frames vertically or horizontally, and pivot_table reshapes long data to wide.",
+    "Missing values appear as NaN (or NA and NaT). Find them with isna().sum(); then decide per column: drop rows, fill with a constant, median or group median, forward-fill time series, or add an 'is_missing' indicator, which is often predictive in itself. Compute any fill value on the training split only, otherwise statistics from the test rows leak into training.",
+    "apply with a Python function runs row by row at Python speed. Vectorised alternatives — column arithmetic, .str and .dt accessors, np.where, np.select, map with a dict, pd.cut — are usually far faster. Other performance habits: read only needed columns, convert repeated strings to the category dtype, parse dates once with pd.to_datetime, and avoid growing a DataFrame inside a loop (collect rows in a list and build once)."
+   ],
+   "diagram": "groupby: split -> apply -> combine\n\n  city  amt         Pune: 500, 300  -> sum 800\n  Pune  500   -->   Delhi: 200      -> sum 200   --> city   revenue\n  Delhi 200         Goa: 900, 100   -> sum 1000      Delhi  200\n  Pune  300                                          Goa    1000\n  Goa   900                                          Pune   800\n  Goa   100",
+   "examples": [
+    {
+     "title": "Group, join, fill and vectorise",
+     "body": "Build a small orders table, total revenue per city, join a city-to-region lookup, fill a missing amount with the city median and add a flag column without apply.",
+     "code": "import numpy as np\nimport pandas as pd\n\norders = pd.DataFrame({\n    'user': [1, 2, 1, 3, 4, 3],\n    'city': ['Pune', 'Delhi', 'Pune', 'Goa', 'Pune', 'Goa'],\n    'amount': [500, 200, 300, 900, np.nan, 100],\n})\nregions = pd.DataFrame({'city': ['Pune', 'Delhi', 'Goa'],\n                        'region': ['West', 'North', 'West']})\n\nprint(orders['amount'].isna().sum())  # 1\norders['amount'] = orders['amount'].fillna(\n    orders.groupby('city')['amount'].transform('median'))\nprint(orders.loc[4, 'amount'])          # 400.0 (median of Pune: 500, 300)\n\nsummary = (orders.merge(regions, on='city', how='left', validate='many_to_one')\n                 .groupby('region')\n                 .agg(orders=('user', 'count'), revenue=('amount', 'sum')))\nprint(summary)\n#         orders  revenue\n# region\n# North        1    200.0\n# West         5   2200.0\n\norders['big'] = np.where(orders['amount'] >= 500, 'yes', 'no')\nprint(orders['big'].tolist())  # ['yes', 'no', 'no', 'yes', 'no', 'no']",
+     "lang": "python"
+    }
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between .loc and .iloc?",
+     "a": ".loc selects by index labels and column names and its slices include the end label. .iloc selects by integer position and its slices exclude the end, like Python lists. After filtering or sorting, labels and positions differ, so mixing them up returns the wrong rows."
+    },
+    {
+     "q": "How do agg, transform and apply differ after groupby?",
+     "a": "agg reduces each group to one row per group. transform returns an output the same length as the input, aligned to the original rows, which is ideal for adding group-level features. apply is the flexible fallback that can return anything but runs Python per group and is slowest."
+    },
+    {
+     "q": "A left join increased your row count. Why?",
+     "a": "The right table has duplicate keys, so each left row matched several right rows. I would check right_df[key].duplicated().sum(), decide whether to deduplicate or aggregate first, and add validate='many_to_one' so the merge fails if it happens again."
+    },
+    {
+     "q": "How do you handle missing values?",
+     "a": "First understand why they are missing — not recorded, not applicable or a pipeline bug. Then drop, impute with a statistic fitted on training data only, or use a model that handles NaN natively, and often add a missing indicator. The choice should be validated by its effect on the model, not by habit."
+    }
+   ],
+   "pitfalls": [
+    "Using 'and' or 'or' instead of & and | in masks, or forgetting the parentheses around each condition.",
+    "Chained assignment like df[df.a > 0]['b'] = 1, which may modify a temporary copy instead of df.",
+    "Filling missing values using statistics from the full dataset before the train/test split.",
+    "Using apply(axis=1) for simple arithmetic that a vectorised column expression does much faster."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "Which keeps all rows of the left table?",
+     "options": [
+      "how='inner'",
+      "how='left'",
+      "how='right'",
+      "how='cross'"
+     ],
+     "answer": 1,
+     "why": "A left join keeps every left row and fills NaN where the right side has no match."
+    },
+    {
+     "type": "mcq",
+     "q": "You need each row's amount divided by its city's total. Best tool?",
+     "options": [
+      "groupby().agg",
+      "groupby().transform('sum')",
+      "pivot_table",
+      "concat"
+     ],
+     "answer": 1,
+     "why": "transform returns the group total aligned to each original row."
+    },
+    {
+     "type": "short",
+     "q": "Count missing values per column of df.",
+     "answer": "df.isna().sum()",
+     "why": "isna gives a boolean frame; sum counts True per column."
+    },
+    {
+     "type": "mcq",
+     "q": "df.iloc[0:3] returns how many rows?",
+     "options": [
+      "2",
+      "3",
+      "4",
+      "Depends on index labels"
+     ],
+     "answer": 1,
+     "why": "Positional slicing excludes the end, like Python."
+    },
+    {
+     "type": "mcq",
+     "q": "Fastest way to label amount > 1000 as 'high' else 'low'?",
+     "options": [
+      "df.apply(f, axis=1)",
+      "A for loop with df.at",
+      "np.where(df.amount > 1000, 'high', 'low')",
+      "df.iterrows()"
+     ],
+     "answer": 2,
+     "why": "np.where is vectorised; the others run Python per row."
+    },
+    {
+     "type": "short",
+     "q": "Which dtype saves memory for a string column with few repeated values?",
+     "answer": "category",
+     "why": "Category stores integer codes plus one copy of each distinct string."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "loc vs iloc",
+     "back": "loc = labels (end inclusive); iloc = positions (end exclusive)."
+    },
+    {
+     "front": "groupby transform",
+     "back": "Group statistic broadcast back to the original row shape."
+    },
+    {
+     "front": "merge validate",
+     "back": "validate='many_to_one' raises if the right keys are not unique."
+    },
+    {
+     "front": "Missing indicator",
+     "back": "A 0/1 column marking imputed rows; missingness is often a signal."
+    }
+   ],
+   "links": [
+    {
+     "label": "pandas: 10 minutes to pandas",
+     "url": "https://pandas.pydata.org/docs/user_guide/10min.html"
+    },
+    {
+     "label": "pandas: Group by user guide",
+     "url": "https://pandas.pydata.org/docs/user_guide/groupby.html"
+    },
+    {
+     "label": "pandas: Merge, join and concatenate",
+     "url": "https://pandas.pydata.org/docs/user_guide/merging.html"
+    }
+   ]
+  },
+  {
+   "id": "sql-analytics",
+   "title": "SQL for analytics",
+   "section": "Data handling",
+   "level": "intermediate",
+   "simple": "Most company data lives in SQL databases, and data science interviews almost always include a SQL round. Beyond SELECT and WHERE you need GROUP BY for summaries, joins for combining tables, and window functions for running totals, rankings and retention.",
+   "deep": [
+    "Logical query order explains many errors: FROM and JOIN, then WHERE (filters rows), GROUP BY, HAVING (filters groups), SELECT, DISTINCT, ORDER BY, LIMIT. That is why WHERE cannot use an aggregate like SUM(amount) — use HAVING — and why some databases reject a SELECT alias inside WHERE. COUNT(*) counts rows, COUNT(col) skips NULLs and COUNT(DISTINCT col) counts unique values.",
+    "Joins: INNER keeps matches only; LEFT keeps all left rows with NULLs where nothing matches, which makes 'LEFT JOIN ... WHERE right.id IS NULL' the standard anti-join for finding users who never ordered. A filter on the right table placed in WHERE silently turns a LEFT JOIN into an INNER JOIN; put it in the ON clause instead. Joining on non-unique keys fans out rows and inflates sums, so aggregate before joining when in doubt.",
+    "Window functions compute over a set of related rows without collapsing them: f(...) OVER (PARTITION BY ... ORDER BY ... ROWS BETWEEN ...). SUM over an ordered window gives running totals; AVG with ROWS BETWEEN 6 PRECEDING AND CURRENT ROW gives a 7-row moving average; LAG and LEAD fetch the previous or next row for day-over-day change or time between orders. ROW_NUMBER gives unique 1, 2, 3; RANK leaves gaps after ties (1, 1, 3); DENSE_RANK does not (1, 1, 2). 'Top N per group' is ROW_NUMBER partitioned by group, then filter rn <= N in an outer query or CTE.",
+    "Cohort retention groups users by their first activity period and counts how many are active k periods later. The recipe: a CTE with each user's first month, join it back to activity, compute the month offset, then COUNT(DISTINCT user) per cohort and offset, and divide by the cohort size. Compute the offset as (year × 12 + month) differences so cohorts spanning a year boundary still work.",
+    "Write readable analytical SQL with CTEs (WITH ... AS) for each step, explicit column lists, and comments on business definitions such as what counts as an 'active' user. Watch NULL semantics: NULL = NULL is not true, AVG ignores NULLs, and NOT IN with a NULL in the subquery returns nothing. On large tables, filter early, select only needed columns, and partition by date where the warehouse supports it."
+   ],
+   "diagram": "Cohort retention (users active in month n)\n\n  cohort    month0  month1  month2\n  2026-01      2       1       1\n  2026-02      2       1\n  2026-03      1\n\n  retention = active in month n / cohort size",
+   "examples": [
+    {
+     "title": "Running total, rank and a HAVING filter",
+     "body": "Table orders(user_id, order_date, amount) with 10 orders. The window query keeps every row and adds each user's running spend and a global rank by amount. The monthly query keeps only months whose revenue exceeds 1000: January totals exactly 1000 and is dropped, February is 1950 and March is 1350.",
+     "code": "-- running total per user and rank of each order by amount\nSELECT user_id, order_date, amount,\n       SUM(amount) OVER (PARTITION BY user_id ORDER BY order_date) AS running_total,\n       RANK() OVER (ORDER BY amount DESC) AS amount_rank\nFROM orders\nORDER BY user_id, order_date;\n\n-- months with revenue above 1000\nSELECT substr(order_date, 1, 7) AS month,\n       COUNT(DISTINCT user_id) AS buyers,\n       SUM(amount) AS revenue\nFROM orders\nGROUP BY month\nHAVING SUM(amount) > 1000\nORDER BY month;",
+     "lang": "sql"
+    },
+    {
+     "title": "Monthly cohort retention query",
+     "body": "Users 1 and 2 first ordered in January, users 3 and 4 in February, user 5 in March. The query returns active users per cohort and month offset: January cohort 2, 1, 1; February cohort 2, 1; March cohort 1. Divide by the month-0 count to get retention rates (January: 100%, 50%, 50%). Tested on SQLite; date functions differ slightly in PostgreSQL or BigQuery.",
+     "code": "WITH firsts AS (\n  SELECT user_id, MIN(substr(order_date, 1, 7)) AS cohort\n  FROM orders\n  GROUP BY user_id\n), activity AS (\n  SELECT DISTINCT o.user_id, f.cohort, substr(o.order_date, 1, 7) AS month\n  FROM orders o\n  JOIN firsts f ON f.user_id = o.user_id\n)\nSELECT cohort,\n       (CAST(substr(month, 1, 4) AS INT) * 12 + CAST(substr(month, 6, 2) AS INT))\n     - (CAST(substr(cohort, 1, 4) AS INT) * 12 + CAST(substr(cohort, 6, 2) AS INT))\n         AS month_n,\n       COUNT(*) AS active_users\nFROM activity\nGROUP BY cohort, month_n\nORDER BY cohort, month_n;",
+     "lang": "sql"
+    }
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between WHERE and HAVING?",
+     "a": "WHERE filters individual rows before grouping, so it cannot reference aggregates. HAVING filters groups after GROUP BY, so it can use COUNT, SUM and similar. Filtering rows early with WHERE is also cheaper."
+    },
+    {
+     "q": "Explain ROW_NUMBER, RANK and DENSE_RANK.",
+     "a": "All three number rows in window order. ROW_NUMBER is always unique, breaking ties arbitrarily unless the ORDER BY is fully specified. RANK gives tied rows the same number and skips the next ones (1, 1, 3). DENSE_RANK gives ties the same number without gaps (1, 1, 2)."
+    },
+    {
+     "q": "How would you find the second highest salary in each department?",
+     "a": "Use DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC) in a CTE and keep rows where the rank is 2. DENSE_RANK handles ties so that two people sharing the top salary do not hide the true second-highest value."
+    },
+    {
+     "q": "How do you compute 7-day retention?",
+     "a": "Define the signup date and what counts as active. For each user, check whether there is any activity on day 7 (or within days 1–7, depending on the definition), using a join or EXISTS against the events table. Divide the count of retained users by the size of each signup cohort, and exclude cohorts too recent to have reached day 7."
+    },
+    {
+     "q": "Why did your LEFT JOIN behave like an INNER JOIN?",
+     "a": "A condition on the right table in the WHERE clause, such as WHERE o.status = 'paid', removes the rows where o is NULL. Moving the condition into the ON clause keeps unmatched left rows."
+    }
+   ],
+   "pitfalls": [
+    "Putting right-table filters in WHERE after a LEFT JOIN, which drops the unmatched rows you wanted to keep.",
+    "Summing after a join that fans out duplicates, overstating revenue.",
+    "Using NOT IN with a subquery that can return NULL, which makes the whole predicate return no rows.",
+    "Forgetting ORDER BY inside a window for running totals, which gives a whole-partition total instead."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "Scores 90, 90, 80 with DENSE_RANK descending give",
+     "options": [
+      "1, 2, 3",
+      "1, 1, 3",
+      "1, 1, 2",
+      "2, 2, 1"
+     ],
+     "answer": 2,
+     "why": "Ties share a rank and DENSE_RANK leaves no gap."
+    },
+    {
+     "type": "mcq",
+     "q": "Which clause can filter on COUNT(*) > 5?",
+     "options": [
+      "WHERE",
+      "HAVING",
+      "ON",
+      "FROM"
+     ],
+     "answer": 1,
+     "why": "Aggregates are evaluated after grouping, so HAVING filters them."
+    },
+    {
+     "type": "short",
+     "q": "Window function to get the previous day's revenue on each row?",
+     "answer": "LAG(revenue) OVER (ORDER BY day)",
+     "why": "LAG reads the prior row in window order."
+    },
+    {
+     "type": "mcq",
+     "q": "Find users who never placed an order:",
+     "options": [
+      "users INNER JOIN orders",
+      "users LEFT JOIN orders ... WHERE orders.user_id IS NULL",
+      "users RIGHT JOIN orders",
+      "users CROSS JOIN orders"
+     ],
+     "answer": 1,
+     "why": "Anti-join: keep left rows with no match on the right."
+    },
+    {
+     "type": "mcq",
+     "q": "A table has 10 rows; column email has 3 NULLs. COUNT(email) returns",
+     "options": [
+      "10",
+      "7",
+      "3",
+      "NULL"
+     ],
+     "answer": 1,
+     "why": "COUNT(column) skips NULLs."
+    },
+    {
+     "type": "short",
+     "q": "Frame clause for a 7-row moving average including the current row?",
+     "answer": "ROWS BETWEEN 6 PRECEDING AND CURRENT ROW",
+     "why": "Six earlier rows plus the current one."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Logical SQL order",
+     "back": "FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT"
+    },
+    {
+     "front": "Top N per group",
+     "back": "ROW_NUMBER() OVER (PARTITION BY g ORDER BY x DESC), then filter rn <= N."
+    },
+    {
+     "front": "Running total",
+     "back": "SUM(x) OVER (PARTITION BY k ORDER BY t)"
+    },
+    {
+     "front": "Anti-join",
+     "back": "LEFT JOIN then WHERE right.key IS NULL (or NOT EXISTS)."
+    },
+    {
+     "front": "Cohort",
+     "back": "Users grouped by first-activity period; track activity k periods later."
+    }
+   ],
+   "links": [
+    {
+     "label": "Wikipedia: Window function (SQL)",
+     "url": "https://en.wikipedia.org/wiki/Window_function_(SQL)"
+    },
+    {
+     "label": "SQLite: Window functions",
+     "url": "https://www.sqlite.org/windowfunctions.html"
+    }
+   ]
+  },
+  {
+   "id": "ml-workflow",
+   "title": "The ML workflow",
+   "section": "Machine learning",
+   "level": "beginner",
+   "simple": "A machine learning project is mostly about asking the right question, splitting data honestly and checking that the model beats a simple guess. You train on one part of the data, tune on another and report on a part the model has never touched.",
+   "deep": [
+    "Problem framing comes before any model. Turn the business goal into a prediction target, a unit of prediction (user, order, day), a decision the prediction drives and a metric tied to that decision. 'Reduce churn' becomes 'predict whether an active subscriber cancels in the next 30 days, scored weekly, so the retention team can call the top 500'. Also ask whether ML is needed at all; a rule or a SQL report sometimes solves it.",
+    "Split data into train (fit parameters), validation (choose models and hyperparameters) and test (one final, untouched estimate). Typical ratios are 70/15/15 or 80/10/10. Stratify splits for imbalanced classes, group splits so all rows of one user stay together, and split by time when the model will predict the future — train on the past, validate and test on later periods.",
+    "Data leakage is information in training that will not be available at prediction time, and it produces brilliant offline scores that collapse in production. Typical sources: features computed after the label event (a 'refund_issued' column when predicting fraud), fitting scalers or imputers on the full dataset before splitting, duplicate or near-duplicate rows across splits, and random splits on time-series data. Put preprocessing inside a scikit-learn Pipeline so it is fitted on the training folds only.",
+    "k-fold cross-validation splits training data into k folds, trains k times on k - 1 folds and validates on the remaining one, then averages. It uses data efficiently and shows variance across folds; use StratifiedKFold for classification, GroupKFold for grouped data and TimeSeriesSplit for temporal data. Always compare against a baseline — majority class, mean prediction, or yesterday's value — because a 95% accurate model is worthless if 95% of rows are one class.",
+    "The bias-variance trade-off explains errors. High bias (underfitting): training and validation errors are both high; use a richer model or better features. High variance (overfitting): training error is low but validation error is much higher; get more data, regularise, simplify or use ensembling. Learning curves — error against training set size — tell you which situation you are in and whether more data would help."
+   ],
+   "diagram": "Honest data splits\n\n  |<---------- train (70%) ---------->|<- val ->|<- test ->|\n   fit model + preprocessing            tune      report once\n\n  5-fold CV on the training part:\n  [V][T][T][T][T]  [T][V][T][T][T]  ...  [T][T][T][T][V]",
+   "examples": [
+    {
+     "title": "Leak-free cross-validation with a pipeline",
+     "body": "Scaling lives inside the pipeline, so in each fold it is fitted on the training folds only. A dummy majority-class model sets the baseline. On this built-in dataset, 5-fold accuracy is about 0.98 for scaled logistic regression versus about 0.63 for the baseline.",
+     "code": "from sklearn.datasets import load_breast_cancer\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import StratifiedKFold, cross_val_score\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nX, y = load_breast_cancer(return_X_y=True)\ncv = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)\nmodel = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))\nbase = DummyClassifier(strategy='most_frequent')\nprint(round(cross_val_score(model, X, y, cv=cv).mean(), 2))  # 0.98\nprint(round(cross_val_score(base, X, y, cv=cv).mean(), 2))   # 0.63",
+     "lang": "python"
+    },
+    {
+     "title": "Reading cross-validation scores",
+     "body": "Five folds score 0.81, 0.84, 0.79, 0.86 and 0.80. Mean = 4.10/5 = 0.82 and sample standard deviation ≈ 0.029. Report 0.82 ± 0.03; a rival model scoring 0.83 is within the noise unless it wins consistently fold by fold."
+    }
+   ],
+   "interview": [
+    {
+     "q": "What is data leakage? Give two examples.",
+     "a": "Leakage is when training features carry information that will not exist at prediction time, inflating offline metrics. Examples: using a 'days_to_cancel' column to predict cancellation, or standardising with the mean of the full dataset before splitting. A random split of time-series data, so the model sees the future, is another common one."
+    },
+    {
+     "q": "Why do we need both a validation set and a test set?",
+     "a": "Model selection and tuning on the validation set gradually fits it, so its score becomes optimistic. The test set is held back for a single final estimate of performance on unseen data. If you tune on the test set it stops being a fair estimate."
+    },
+    {
+     "q": "How do you tell overfitting from underfitting?",
+     "a": "Compare training and validation error. Both high means high bias, or underfitting. Low training error with much higher validation error means high variance, or overfitting. Learning curves show whether more data would close the gap."
+    },
+    {
+     "q": "How would you split data for a model that forecasts next week's demand?",
+     "a": "By time: train on earlier weeks, validate on the following weeks and test on the most recent ones, possibly with rolling-origin evaluation via TimeSeriesSplit. A random split leaks future patterns into training and overstates accuracy."
+    }
+   ],
+   "pitfalls": [
+    "Fitting a scaler, imputer or feature selector on all data before splitting.",
+    "Reporting the score of the configuration chosen on the test set as an unbiased estimate.",
+    "Random-splitting rows when one user has many rows, so the model memorises users rather than learning patterns.",
+    "Skipping a baseline, so a model that barely beats predicting the majority class looks impressive."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "Training accuracy 99%, validation 72%. Most likely",
+     "options": [
+      "High bias",
+      "High variance",
+      "Perfect fit",
+      "Label noise only"
+     ],
+     "answer": 1,
+     "why": "A large train-validation gap is the signature of overfitting."
+    },
+    {
+     "type": "mcq",
+     "q": "Which is leakage when predicting loan default at application time?",
+     "options": [
+      "Applicant income",
+      "Number of missed payments in the loan's first year",
+      "Age",
+      "Loan amount requested"
+     ],
+     "answer": 1,
+     "why": "Missed payments happen after approval and are unknown at application time."
+    },
+    {
+     "type": "mcq",
+     "q": "Best CV scheme for patient data with several visits per patient?",
+     "options": [
+      "KFold with shuffle",
+      "GroupKFold by patient",
+      "Leave-one-out on rows",
+      "No CV needed"
+     ],
+     "answer": 1,
+     "why": "Keeping all visits of a patient in one fold prevents the model from recognising the same patient."
+    },
+    {
+     "type": "short",
+     "q": "A dataset is 90% negative. What accuracy does a majority-class baseline get?",
+     "answer": "90%",
+     "why": "Always predicting negative is right 90% of the time."
+    },
+    {
+     "type": "mcq",
+     "q": "Both training and validation error are high. Which helps most?",
+     "options": [
+      "More regularisation",
+      "Fewer features",
+      "A more expressive model or better features",
+      "A smaller training set"
+     ],
+     "answer": 2,
+     "why": "High bias needs more capacity or more informative features."
+    },
+    {
+     "type": "short",
+     "q": "Why put StandardScaler inside a Pipeline when cross-validating?",
+     "answer": "So it is fitted only on each training fold",
+     "why": "Fitting on all data leaks validation statistics into training."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Train / validation / test",
+     "back": "Fit / choose / report once."
+    },
+    {
+     "front": "Leakage",
+     "back": "Training info unavailable at prediction time → inflated offline scores."
+    },
+    {
+     "front": "High variance",
+     "back": "Low train error, high validation error. Fix: data, regularisation, simpler model."
+    },
+    {
+     "front": "Time-based split",
+     "back": "Train on the past, evaluate on the future; never shuffle across time."
+    }
+   ],
+   "links": [
+    {
+     "label": "scikit-learn: Cross-validation",
+     "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+    },
+    {
+     "label": "scikit-learn: Common pitfalls",
+     "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+    },
+    {
+     "label": "Wikipedia: Leakage (machine learning)",
+     "url": "https://en.wikipedia.org/wiki/Leakage_(machine_learning)"
+    }
+   ]
+  },
+  {
+   "id": "regression",
+   "title": "Linear regression and regularisation",
+   "section": "Machine learning",
+   "level": "intermediate",
+   "simple": "Linear regression draws the best straight line (or flat surface) through data so it can predict a number, like price from size. It learns weights by reducing the average squared error, and regularisation keeps the weights small so the model does not chase noise.",
+   "deep": [
+    "The model is ŷ = w·x + b. With mean squared error loss MSE = (1/n) Σ (ŷᵢ - yᵢ)², the best weights have a closed form (the normal equation w = (XᵀX)⁻¹Xᵀy), but large or streaming datasets use gradient descent. The MSE gradients are ∂/∂w = (2/n) Σ (ŷᵢ - yᵢ) xᵢ and ∂/∂b = (2/n) Σ (ŷᵢ - yᵢ). Features on very different scales make gradient descent zig-zag, so standardise them first.",
+    "Assumptions behind classic inference: a linear relationship, independent errors, constant error variance (homoscedasticity) and roughly normal residuals; multicollinearity inflates the variance of coefficients and makes them unstable even if predictions are fine. Plot residuals against predictions — a curve signals missing non-linearity, a funnel signals non-constant variance. Each coefficient is the expected change in y for a one-unit change in that feature, holding the others fixed.",
+    "Polynomial regression adds powers and interactions of features (x², x₁x₂) and still fits a linear model in those new features. Degree controls capacity: degree 1 may underfit a curve, while degree 15 on 20 points passes through noise and wiggles wildly between them. Choose the degree by cross-validation, not by training error, which always falls as degree rises.",
+    "Regularisation adds a penalty on weight size. Ridge (L2) adds λΣw², shrinking all weights smoothly and handling correlated features well. Lasso (L1) adds λΣ|w|, which can set weights exactly to zero, performing feature selection. Elastic Net mixes both. Larger λ means more bias and less variance; tune it by cross-validation. Standardise features first so the penalty treats them equally, and do not penalise the intercept.",
+    "Gradient descent variants: batch uses all rows per step, stochastic (SGD) uses one row, mini-batch uses a small batch and is the deep learning default. Too high a learning rate diverges; too low crawls. MSE is sensitive to outliers because errors are squared; MAE or Huber loss are robust alternatives when a few extreme targets would otherwise dominate."
+   ],
+   "diagram": "L1 vs L2 constraint (2 weights)\n\n      L1: diamond            L2: circle\n          /\\                    .--.\n         /  \\                  /    \\\n         \\  /                  \\    /\n          \\/                    '--'\n  corners on the axes ->     no corners -> weights\n  some weights become 0      shrink but stay non-zero",
+   "examples": [
+    {
+     "title": "One gradient descent step by hand",
+     "body": "Data x = [1, 2, 3], y = [3, 5, 7] (true line y = 2x + 1). Start at w = 0, b = 0, learning rate 0.1. Predictions are all 0, errors are [-3, -5, -7], MSE = (9 + 25 + 49)/3 = 27.67. Gradients: dw = (2/3)(-3·1 - 5·2 - 7·3) = -22.67 and db = (2/3)(-15) = -10. Update: w = 0 + 0.1 × 22.67 = 2.267 and b = 0 + 0.1 × 10 = 1.0. The new MSE is 0.332 — one step removed most of the error.",
+     "code": "x = [1, 2, 3]\ny = [3, 5, 7]\nw = b = 0.0\nlr, n = 0.1, len(x)\nfor step in range(1, 501):\n    err = [w * xi + b - yi for xi, yi in zip(x, y)]\n    dw = 2 / n * sum(e * xi for e, xi in zip(err, x))\n    db = 2 / n * sum(err)\n    w, b = w - lr * dw, b - lr * db\n    if step == 1:\n        print(round(w, 3), round(b, 3))  # 2.267 1.0\nprint(round(w, 2), round(b, 2))          # 2.0 1.0",
+     "lang": "python"
+    },
+    {
+     "title": "Lasso zeroes useless features",
+     "body": "With 10 features of which only 3 matter, Lasso drives all seven useless coefficients to exactly zero while Ridge keeps all ten non-zero but small.",
+     "code": "import numpy as np\nfrom sklearn.linear_model import Lasso, Ridge\n\nrng = np.random.default_rng(0)\nX = rng.normal(size=(200, 10))\ny = 3 * X[:, 0] - 2 * X[:, 1] + 1.5 * X[:, 2] + rng.normal(scale=0.5, size=200)\nlasso = Lasso(alpha=0.1).fit(X, y)\nridge = Ridge(alpha=1.0).fit(X, y)\nprint(int((lasso.coef_ == 0).sum()))  # 7: every noise feature is exactly 0\nprint(int((ridge.coef_ == 0).sum()))  # 0\nprint(np.round(lasso.coef_[:3], 1))   # [ 2.9 -1.9  1.4]: true 3, -2, 1.5 shrunk a little",
+     "lang": "python"
+    }
+   ],
+   "interview": [
+    {
+     "q": "Compare L1 and L2 regularisation.",
+     "a": "L2 (ridge) penalises squared weights, shrinking all of them smoothly and coping well with correlated features. L1 (lasso) penalises absolute weights, and its corners push some weights exactly to zero, so it performs feature selection. Elastic Net combines both and is useful when there are groups of correlated predictors."
+    },
+    {
+     "q": "Why standardise features before regularised regression or gradient descent?",
+     "a": "The penalty acts on raw weight magnitudes, so a feature measured in rupees and one in lakhs would be penalised very differently. Standardising puts features on one scale so the penalty is fair, and it also makes the loss surface better conditioned so gradient descent converges faster."
+    },
+    {
+     "q": "What does R² tell you and what are its limits?",
+     "a": "R² is the share of target variance explained relative to predicting the mean: 1 - SSE/SST. It never falls when you add features on training data, so use adjusted R² or validation error for comparison. It says nothing about whether errors are acceptable in business units, so also report MAE or RMSE."
+    },
+    {
+     "q": "How do you handle a non-linear relationship with linear regression?",
+     "a": "Transform features: add polynomial terms, interactions, logs or splines, then fit a linear model on those. Select the complexity by cross-validation and regularise to avoid wild high-degree fits. If interactions are complex, tree ensembles may be a better tool."
+    }
+   ],
+   "pitfalls": [
+    "Choosing polynomial degree by training error, which always prefers the most complex model.",
+    "Reading coefficients as causal effects, especially when features are correlated.",
+    "Forgetting to scale features before Ridge or Lasso, so the penalty is arbitrary.",
+    "Using MSE when a handful of extreme targets should not dominate training."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "Which regulariser can set coefficients exactly to zero?",
+     "options": [
+      "L2 (Ridge)",
+      "L1 (Lasso)",
+      "Dropout",
+      "Early stopping"
+     ],
+     "answer": 1,
+     "why": "The L1 penalty's geometry produces sparse solutions."
+    },
+    {
+     "type": "mcq",
+     "q": "Increasing λ in Ridge regression generally",
+     "options": [
+      "raises variance",
+      "raises bias and lowers variance",
+      "lowers both",
+      "has no effect on bias"
+     ],
+     "answer": 1,
+     "why": "A stronger penalty constrains the weights more."
+    },
+    {
+     "type": "short",
+     "q": "Gradient of MSE with respect to b for errors e = ŷ - y?",
+     "answer": "(2/n) Σ e",
+     "why": "Differentiate (1/n) Σ e² with respect to b; each de/db = 1."
+    },
+    {
+     "type": "mcq",
+     "q": "Loss is growing every epoch during gradient descent. First thing to try?",
+     "options": [
+      "Increase the learning rate",
+      "Lower the learning rate",
+      "Add features",
+      "Remove the bias term"
+     ],
+     "answer": 1,
+     "why": "Divergence usually means steps overshoot the minimum."
+    },
+    {
+     "type": "mcq",
+     "q": "A residual plot shows a clear U shape. This suggests",
+     "options": [
+      "Heteroscedasticity",
+      "A missing non-linear term",
+      "Perfect fit",
+      "Too much regularisation only"
+     ],
+     "answer": 1,
+     "why": "Systematic curvature means the linear form is missing structure."
+    },
+    {
+     "type": "short",
+     "q": "Fit y = 2x on points (1, 2) and (2, 4). What is the MSE?",
+     "answer": "0",
+     "why": "The line passes through both points exactly."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "MSE gradient wrt w",
+     "back": "(2/n) Σ (ŷ - y) x"
+    },
+    {
+     "front": "Ridge",
+     "back": "L2 penalty λΣw²: shrinks all weights, handles correlation."
+    },
+    {
+     "front": "Lasso",
+     "back": "L1 penalty λΣ|w|: sparse weights, feature selection."
+    },
+    {
+     "front": "R²",
+     "back": "1 - SSE/SST: fraction of variance explained vs the mean baseline."
+    }
+   ],
+   "links": [
+    {
+     "label": "scikit-learn: Linear models",
+     "url": "https://scikit-learn.org/stable/modules/linear_model.html"
+    },
+    {
+     "label": "Google ML Crash Course: Linear regression",
+     "url": "https://developers.google.com/machine-learning/crash-course/linear-regression"
+    },
+    {
+     "label": "Wikipedia: Regularization (mathematics)",
+     "url": "https://en.wikipedia.org/wiki/Regularization_(mathematics)"
+    }
+   ]
+  },
+  {
+   "id": "classification",
+   "title": "Classification models",
+   "section": "Machine learning",
+   "level": "intermediate",
+   "simple": "Classification predicts a category, such as spam or not spam. Logistic regression turns a weighted score into a probability, k-nearest neighbours copies the label of similar examples, naive Bayes counts evidence for each class, and SVMs draw the widest possible gap between classes.",
+   "deep": [
+    "Logistic regression computes z = w·x + b and squashes it with the sigmoid σ(z) = 1/(1 + e^-z) into a probability. It is trained by minimising log loss (binary cross-entropy) −[y log p + (1 − y) log(1 − p)], which is convex, so gradient descent finds the global optimum. The decision boundary w·x + b = 0 is linear in the features; each coefficient changes the log-odds by w per unit of its feature. Multiclass uses softmax (multinomial) or one-vs-rest.",
+    "k-nearest neighbours stores the training set and classifies a point by majority vote among its k closest neighbours. It has no training step but slow prediction, needs scaled features because it relies on distance, and degrades in high dimensions where all points look roughly equally far apart. Small k gives a jagged, high-variance boundary; large k smooths it. Choose odd k for binary tasks to avoid ties.",
+    "Naive Bayes applies Bayes' rule with the 'naive' assumption that features are conditionally independent given the class: P(class | x) ∝ P(class) Π P(xᵢ | class). The assumption is rarely true, yet the class ranking is often good, especially for text with multinomial naive Bayes on word counts. It trains in one pass, works with little data and needs Laplace smoothing so an unseen word does not zero out a class.",
+    "A support vector machine finds the hyperplane that maximises the margin, the distance to the nearest points of each class (the support vectors). A soft margin with parameter C trades margin width against training errors: large C fits training data tightly, small C allows more mistakes for a wider, more robust margin. The kernel trick (RBF, polynomial) computes similarities in an implicit higher-dimensional space, giving non-linear boundaries without building those features explicitly.",
+    "Decision boundaries summarise the differences: logistic regression and linear SVM draw straight boundaries, kNN and RBF SVM draw flexible curved ones, and trees draw axis-aligned boxes. For imbalanced data, use class weights or resampling and judge with precision, recall or PR-AUC rather than accuracy. Calibrated probabilities matter when the score feeds a decision; logistic regression is usually well calibrated, SVM scores are not probabilities without extra calibration."
+   ],
+   "diagram": "Sigmoid maps a score z to a probability\n\n  p\n 1.0 |                 ..........\n     |             ...\n 0.5 |- - - - - - *  <- boundary: z = 0\n     |         ...\n 0.0 |.........\n     +-----------------------------> z\n    -6          0                 6",
+   "examples": [
+    {
+     "title": "Logistic regression probability",
+     "body": "Weights w = [0.8, -1.0], bias 0.4, input x = [2, 1]. z = 0.8 × 2 − 1.0 × 1 + 0.4 = 1.0, so p = σ(1.0) = 0.731. With a 0.5 threshold this is class 1. The log-odds is 1.0, so the odds are e^1 ≈ 2.72 to 1."
+    },
+    {
+     "title": "kNN vote by hand",
+     "body": "Query point (3, 3). Neighbours: A(1, 1) red at distance √8 = 2.83, B(2, 4) blue at √2 = 1.41, C(4, 4) blue at √2 = 1.41, D(5, 1) red at 2.83, E(3, 5) red at 2.00. With k = 3 the nearest are B, C, E: two blue, one red, so predict blue. With k = 5 it is three red to two blue, so predict red — k changes the answer.",
+     "code": "from collections import Counter\nfrom math import dist\n\npts = {'A': ((1, 1), 'red'), 'B': ((2, 4), 'blue'), 'C': ((4, 4), 'blue'),\n       'D': ((5, 1), 'red'), 'E': ((3, 5), 'red')}\nq = (3, 3)\nranked = sorted(pts.values(), key=lambda p: dist(p[0], q))\nfor k in (3, 5):\n    print(k, Counter(lbl for _, lbl in ranked[:k]).most_common(1)[0][0])\n# 3 blue\n# 5 red",
+     "lang": "python"
+    }
+   ],
+   "interview": [
+    {
+     "q": "Why is logistic regression called regression if it classifies?",
+     "a": "It regresses the log-odds of the positive class linearly on the features, and the sigmoid converts that into a probability. Classification happens only when you apply a threshold. The output probability is useful on its own for ranking and for cost-based decisions."
+    },
+    {
+     "q": "Why can't we train logistic regression with MSE?",
+     "a": "MSE combined with the sigmoid gives a non-convex loss with flat regions where gradients vanish, so optimisation is slow and can get stuck. Log loss is convex for logistic regression and matches the Bernoulli likelihood, giving clean gradients (p − y)x."
+    },
+    {
+     "q": "What is 'naive' about naive Bayes, and why does it still work?",
+     "a": "It assumes features are independent given the class, which is almost never true, so its probabilities are often badly calibrated. But classification only needs the correct class to have the highest score, and that ranking is often right. It is fast, needs little data and is a strong baseline for text."
+    },
+    {
+     "q": "Explain the C parameter and kernels in SVM.",
+     "a": "C controls the penalty for margin violations: high C fits training points tightly with a narrow margin, low C tolerates errors for a wider margin and better generalisation. Kernels replace dot products with similarity functions such as RBF, which lets the SVM draw non-linear boundaries as if features were mapped to a higher-dimensional space."
+    },
+    {
+     "q": "When would kNN be a poor choice?",
+     "a": "With many features (distances lose meaning), very large datasets (prediction scans many points unless you use an index), unscaled or mixed-type features, or when you need fast low-latency predictions. It also gives no model of which features matter."
+    }
+   ],
+   "pitfalls": [
+    "Running kNN or SVM on unscaled features so one large-range feature dominates the distance.",
+    "Treating SVM decision scores or naive Bayes outputs as calibrated probabilities.",
+    "Forgetting Laplace smoothing in naive Bayes, so one unseen word sets a class probability to zero.",
+    "Judging an imbalanced classifier by accuracy alone."
+   ],
+   "practice": [
+    {
+     "type": "short",
+     "q": "σ(0) = ?",
+     "answer": "0.5",
+     "why": "1/(1 + e^0) = 1/2."
+    },
+    {
+     "type": "mcq",
+     "q": "Which model has essentially no training step but costly prediction?",
+     "options": [
+      "Logistic regression",
+      "Naive Bayes",
+      "k-nearest neighbours",
+      "Linear SVM"
+     ],
+     "answer": 2,
+     "why": "kNN stores the data and searches neighbours at prediction time."
+    },
+    {
+     "type": "mcq",
+     "q": "In a soft-margin SVM, increasing C",
+     "options": [
+      "widens the margin",
+      "penalises misclassification more, narrowing the margin",
+      "removes the kernel",
+      "makes it naive Bayes"
+     ],
+     "answer": 1,
+     "why": "A larger C makes training errors expensive."
+    },
+    {
+     "type": "mcq",
+     "q": "Loss used to train logistic regression?",
+     "options": [
+      "Hinge loss",
+      "Log loss (cross-entropy)",
+      "MAE",
+      "Gini impurity"
+     ],
+     "answer": 1,
+     "why": "It is the negative Bernoulli log-likelihood and is convex."
+    },
+    {
+     "type": "short",
+     "q": "A logistic model has coefficient 0.7 for a feature. By what factor do the odds change per unit increase? (2 d.p.)",
+     "answer": "e^0.7 ≈ 2.01",
+     "why": "Coefficients act on log-odds, so odds multiply by e^w."
+    },
+    {
+     "type": "mcq",
+     "q": "Which model's boundary is a straight line in the original features?",
+     "options": [
+      "RBF SVM",
+      "kNN with k = 1",
+      "Logistic regression without engineered features",
+      "A deep decision tree"
+     ],
+     "answer": 2,
+     "why": "w·x + b = 0 is a hyperplane."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Sigmoid",
+     "back": "σ(z) = 1/(1 + e^-z); maps any score into (0, 1)."
+    },
+    {
+     "front": "Log loss",
+     "back": "−[y log p + (1 − y) log(1 − p)]"
+    },
+    {
+     "front": "Naive Bayes assumption",
+     "back": "Features independent given the class."
+    },
+    {
+     "front": "SVM support vectors",
+     "back": "Training points on or inside the margin; they alone define the boundary."
+    },
+    {
+     "front": "kNN needs",
+     "back": "Scaled features, a sensible distance, and a k chosen by CV."
+    }
+   ],
+   "links": [
+    {
+     "label": "scikit-learn: Support vector machines",
+     "url": "https://scikit-learn.org/stable/modules/svm.html"
+    },
+    {
+     "label": "scikit-learn: Nearest neighbors",
+     "url": "https://scikit-learn.org/stable/modules/neighbors.html"
+    },
+    {
+     "label": "scikit-learn: Naive Bayes",
+     "url": "https://scikit-learn.org/stable/modules/naive_bayes.html"
+    },
+    {
+     "label": "Google ML Crash Course: Logistic regression",
+     "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression"
+    }
+   ]
+  },
+  {
+   "id": "trees-ensembles",
+   "title": "Decision trees and ensembles",
+   "section": "Machine learning",
+   "level": "intermediate",
+   "simple": "A decision tree asks a sequence of yes/no questions about the features until it reaches a prediction. One tree overfits easily, so we combine many: random forests average lots of independent trees, and gradient boosting adds small trees one at a time, each fixing the previous mistakes.",
+   "deep": [
+    "A tree chooses, at each node, the feature and threshold that make the child nodes purest. For classification, impurity is Gini = 1 − Σ pₖ² or entropy = −Σ pₖ log₂ pₖ, and the split with the largest weighted impurity drop (information gain, for entropy) wins. For regression the criterion is variance (MSE) reduction. The greedy search is fast but not globally optimal.",
+    "Trees need no feature scaling, handle non-linearities and interactions, and are easy to explain for shallow depths. Their weakness is variance: a fully grown tree memorises training data, and a small data change can produce a very different tree. Control it with max_depth, min_samples_leaf, min_samples_split or cost-complexity pruning (ccp_alpha) chosen by cross-validation.",
+    "Random forests use bagging: train each tree on a bootstrap sample (rows drawn with replacement) and consider only a random subset of features at each split (often √d for classification). Averaging many decorrelated trees cuts variance sharply while keeping bias low. Rows left out of a tree's bootstrap give a free out-of-bag error estimate. Forests are robust defaults with little tuning.",
+    "Gradient boosting builds trees sequentially. Each new shallow tree fits the negative gradient of the loss with respect to the current predictions — for squared error, simply the residuals — and is added with a small learning rate. XGBoost, LightGBM and CatBoost add second-order gradient information, regularisation on leaf weights, row and column subsampling, histogram-based split finding and native missing-value handling. They dominate tabular-data competitions and industry tabular models but need tuning of learning rate, number of trees (with early stopping), depth and subsampling.",
+    "Feature importance from impurity decrease is biased toward high-cardinality and continuous features; permutation importance on validation data or SHAP values are more trustworthy. Comparison: bagging (random forest) mainly reduces variance and trains trees in parallel; boosting mainly reduces bias and trains sequentially, so it can overfit if you add too many trees without early stopping."
+   ],
+   "diagram": "A tiny loan tree\n\n                 [income > 50k?]\n                  /           \\\n                yes            no\n                /                \\\n     [debt ratio > 0.4?]      [has guarantor?]\n        /        \\              /          \\\n    reject    approve       approve      reject",
+   "examples": [
+    {
+     "title": "Gini and entropy for one split",
+     "body": "A node has 10 samples: 6 yes, 4 no. Gini = 1 − 0.6² − 0.4² = 0.48; entropy = 0.971 bits. A split sends 4 samples (4 yes, 0 no) left and 6 (2 yes, 4 no) right. Left Gini = 0; right Gini = 1 − (1/3)² − (2/3)² = 0.444. Weighted Gini = 0.4 × 0 + 0.6 × 0.444 = 0.267, so the Gini drop is 0.48 − 0.267 = 0.213. Right entropy = 0.918, weighted = 0.551, information gain = 0.971 − 0.551 = 0.420.",
+     "code": "from math import log2\n\ndef gini(*c):\n    n = sum(c)\n    return 1 - sum((k / n) ** 2 for k in c)\n\ndef entropy(*c):\n    n = sum(c)\n    return -sum(k / n * log2(k / n) for k in c if k)\n\nparent = gini(6, 4)\nchild = 0.4 * gini(4, 0) + 0.6 * gini(2, 4)\nprint(round(parent, 3), round(child, 3), round(parent - child, 3))  # 0.48 0.267 0.213\nprint(round(entropy(6, 4) - 0.6 * entropy(2, 4), 3))               # 0.42",
+     "lang": "python"
+    },
+    {
+     "title": "Boosting on residuals, step by step",
+     "body": "Targets 10, 20, 30. Start with the mean prediction 20; residuals are −10, 0, +10. A first tree that predicts these residuals, scaled by learning rate 0.1, moves predictions to 19, 20, 21. New residuals are −9, 0, +9 and the next tree fits those. Many small, cautious steps reach a good fit while limiting overfitting."
+    }
+   ],
+   "interview": [
+    {
+     "q": "How does a decision tree choose a split?",
+     "a": "It tries candidate thresholds for each feature and picks the one that maximises the drop in impurity — Gini or entropy for classification, variance for regression — weighted by child sizes. This is greedy and local: each split is best only at that node."
+    },
+    {
+     "q": "Random forest vs gradient boosting?",
+     "a": "A random forest trains deep, independent trees on bootstrap samples with random feature subsets and averages them, reducing variance; it is robust and parallel. Gradient boosting trains shallow trees in sequence, each correcting the current errors, reducing bias; it is usually more accurate on tabular data but needs careful tuning and early stopping."
+    },
+    {
+     "q": "Why does a random forest select a random subset of features at each split?",
+     "a": "Without it, every tree would split on the same strong features and the trees would be highly correlated, so averaging would remove little variance. Random feature subsets decorrelate the trees and make the average much more stable."
+    },
+    {
+     "q": "Can impurity-based feature importance mislead you?",
+     "a": "Yes. It favours features with many possible split points, like IDs or continuous values, and is computed on training data. Permutation importance on held-out data or SHAP values give a more reliable picture, and correlated features can still share or swap importance."
+    }
+   ],
+   "pitfalls": [
+    "Growing a single tree to full depth and trusting its perfect training accuracy.",
+    "Adding boosting rounds without early stopping on a validation set, which eventually overfits.",
+    "Reading impurity-based importance as causal or as unbiased between feature types.",
+    "Scaling features for tree models out of habit; it does no harm but adds no value."
+   ],
+   "practice": [
+    {
+     "type": "short",
+     "q": "Gini impurity of a node with 5 positives and 5 negatives?",
+     "answer": "0.5",
+     "why": "1 − 0.5² − 0.5² = 0.5."
+    },
+    {
+     "type": "mcq",
+     "q": "Entropy of a pure node is",
+     "options": [
+      "1",
+      "0",
+      "0.5",
+      "log₂ of the class count"
+     ],
+     "answer": 1,
+     "why": "No uncertainty remains when all samples share one class."
+    },
+    {
+     "type": "mcq",
+     "q": "Bagging mainly reduces",
+     "options": [
+      "bias",
+      "variance",
+      "training time",
+      "feature count"
+     ],
+     "answer": 1,
+     "why": "Averaging many high-variance models stabilises predictions."
+    },
+    {
+     "type": "mcq",
+     "q": "In gradient boosting with squared loss, each new tree fits",
+     "options": [
+      "the original labels",
+      "the current residuals",
+      "random noise",
+      "the feature importances"
+     ],
+     "answer": 1,
+     "why": "Residuals are the negative gradient of squared error."
+    },
+    {
+     "type": "mcq",
+     "q": "Which hyperparameter most directly limits overfitting of a single tree?",
+     "options": [
+      "n_estimators",
+      "max_depth",
+      "random_state",
+      "n_jobs"
+     ],
+     "answer": 1,
+     "why": "Depth bounds how finely the tree can partition the data."
+    },
+    {
+     "type": "short",
+     "q": "What is the out-of-bag estimate in a random forest?",
+     "answer": "Error measured on rows not in each tree's bootstrap sample",
+     "why": "About a third of rows are left out per tree and act as a validation set."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Gini",
+     "back": "1 − Σ pₖ²; 0 when pure, 0.5 max for two classes."
+    },
+    {
+     "front": "Entropy",
+     "back": "−Σ pₖ log₂ pₖ; 1 bit max for two balanced classes."
+    },
+    {
+     "front": "Random forest",
+     "back": "Bootstrap rows + random feature subsets + averaging → low variance."
+    },
+    {
+     "front": "Gradient boosting",
+     "back": "Sequential small trees fitting the loss gradient, with a learning rate."
+    },
+    {
+     "front": "XGBoost extras",
+     "back": "Second-order gradients, leaf-weight regularisation, subsampling, missing-value handling."
+    }
+   ],
+   "links": [
+    {
+     "label": "scikit-learn: Decision trees",
+     "url": "https://scikit-learn.org/stable/modules/tree.html"
+    },
+    {
+     "label": "scikit-learn: Ensembles",
+     "url": "https://scikit-learn.org/stable/modules/ensemble.html"
+    },
+    {
+     "label": "XGBoost: Introduction to boosted trees",
+     "url": "https://xgboost.readthedocs.io/en/stable/tutorials/model.html"
+    }
+   ]
+  },
+  {
+   "id": "unsupervised",
+   "title": "Unsupervised learning",
+   "section": "Machine learning",
+   "level": "intermediate",
+   "simple": "Unsupervised learning finds structure in data that has no labels. Clustering groups similar rows, such as customer segments, and dimensionality reduction squeezes many columns into a few that keep most of the information.",
+   "deep": [
+    "k-means picks k centroids, assigns every point to the nearest centroid, moves each centroid to the mean of its points, and repeats until assignments stop changing. It minimises within-cluster sum of squared distances (inertia) and always converges, but only to a local optimum, so k-means++ initialisation and several restarts (n_init) are standard. It assumes roughly spherical clusters of similar size, needs scaled features, and is sensitive to outliers because means are.",
+    "Choosing k: the elbow method plots inertia against k and looks for the bend; the silhouette score compares each point's distance to its own cluster with the nearest other cluster (from −1 to 1, higher is better). Business usefulness matters as much as the score — five segments a marketing team can act on beat twelve that nobody can name.",
+    "Hierarchical (agglomerative) clustering starts with every point as its own cluster and repeatedly merges the closest pair. Linkage defines 'closest': single (nearest points, can chain), complete (farthest points, compact clusters), average, or Ward (smallest increase in variance). The dendrogram shows every merge, and cutting it at a height gives any number of clusters without rerunning. It is O(n²) memory or worse, so it suits thousands of points, not millions. DBSCAN is the density-based alternative that finds arbitrary shapes and marks outliers as noise.",
+    "Principal component analysis (PCA) finds orthogonal directions of maximum variance. Centre (and usually standardise) the data, compute the covariance matrix's eigenvectors (or the SVD of the data), sort by eigenvalue, and project onto the top components. The explained variance ratio of each component is its eigenvalue divided by the sum; keep enough components to reach, say, 90–95%. PCA is linear, unsupervised (it may discard directions that matter for the label), and its components are mixtures of original features that are harder to interpret.",
+    "Uses in practice: customer segmentation, anomaly detection (points far from every centroid), compressing features before a model, removing multicollinearity, and visualisation. For 2-D plots of complex data, t-SNE and UMAP preserve local neighbourhoods better than PCA, but their distances between clusters and cluster sizes should not be read literally."
+   ],
+   "diagram": "k-means loop\n\n   init k centroids\n         |\n         v\n   assign each point to nearest centroid  <----+\n         |                                     |\n         v                                     |\n   move centroid to mean of its points         |\n         |                                     |\n   assignments changed? ---- yes --------------+\n         | no\n         v\n       done",
+   "examples": [
+    {
+     "title": "k-means iterations by hand (1-D)",
+     "body": "Points 1, 2, 3, 8, 9, 10, 25 with k = 2 and starting centroids 2 and 3. Iteration 1: 1 and 2 are closer to 2; 3, 8, 9, 10, 25 go to 3 (3 sits exactly on centroid 3). New centroids: (1 + 2)/2 = 1.5 and (3 + 8 + 9 + 10 + 25)/5 = 11. Iteration 2: 3 is now nearer 1.5 (distance 1.5) than 11 (distance 8), so clusters are {1, 2, 3} and {8, 9, 10, 25}; centroids become 2 and 13. Iteration 3: no assignment changes, so k-means stops. The outlier 25 drags the second centroid to 13.",
+     "code": "points = [1, 2, 3, 8, 9, 10, 25]\nc = [2.0, 3.0]\nwhile True:\n    groups = [[], []]\n    for p in points:\n        groups[0 if abs(p - c[0]) < abs(p - c[1]) else 1].append(p)\n    new = [sum(g) / len(g) for g in groups]\n    print(groups, new)\n    if new == c:\n        break\n    c = new\n# [[1, 2], [3, 8, 9, 10, 25]] [1.5, 11.0]\n# [[1, 2, 3], [8, 9, 10, 25]] [2.0, 13.0]\n# [[1, 2, 3], [8, 9, 10, 25]] [2.0, 13.0]",
+     "lang": "python"
+    },
+    {
+     "title": "Explained variance in PCA",
+     "body": "Three standardised features give covariance eigenvalues 4.2, 1.5 and 0.3 (total 6.0). The components explain 70%, 25% and 5% of variance. Keeping two components retains 95% while cutting dimensions by a third."
+    }
+   ],
+   "interview": [
+    {
+     "q": "Walk through the k-means algorithm and its limitations.",
+     "a": "Initialise k centroids, assign points to the nearest one, recompute centroids as means, repeat until stable. It needs k in advance, scaled features and multiple restarts, and it assumes convex, similar-sized clusters. Outliers pull centroids, and it cannot find ring or crescent shapes."
+    },
+    {
+     "q": "How do you choose the number of clusters?",
+     "a": "Look at the elbow in inertia versus k and at silhouette scores, check stability across random seeds and subsamples, and test whether the clusters are interpretable and actionable for the business. These often disagree, so the final choice is a judgement."
+    },
+    {
+     "q": "What does PCA do and when would you use it?",
+     "a": "It rotates the data onto orthogonal axes ordered by variance and keeps the top few, compressing correlated features. I would use it to reduce dimensionality before a distance-based model, remove multicollinearity, speed up training or visualise data. I would standardise first and remember it ignores the label."
+    },
+    {
+     "q": "k-means vs hierarchical clustering vs DBSCAN?",
+     "a": "k-means is fast and scalable but needs k and finds spherical clusters. Hierarchical builds a dendrogram you can cut at any level and suits small datasets. DBSCAN finds arbitrarily shaped dense regions, needs no k and labels outliers, but struggles when clusters have very different densities."
+    }
+   ],
+   "pitfalls": [
+    "Running k-means or PCA on unscaled features, so the largest-unit column dominates.",
+    "Trusting a single k-means run; different initialisations can converge to different solutions.",
+    "Interpreting distances between clusters in a t-SNE plot as meaningful.",
+    "Fitting PCA on the full dataset before the train/test split, which leaks test information."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "k-means minimises",
+     "options": [
+      "the number of clusters",
+      "within-cluster sum of squared distances",
+      "between-cluster distance only",
+      "classification error"
+     ],
+     "answer": 1,
+     "why": "That quantity is called inertia."
+    },
+    {
+     "type": "short",
+     "q": "Centroid of points (1, 2), (3, 4), (5, 6)?",
+     "answer": "(3, 4)",
+     "why": "Mean of x is 3, mean of y is 4."
+    },
+    {
+     "type": "mcq",
+     "q": "Which method marks points as noise?",
+     "options": [
+      "k-means",
+      "PCA",
+      "DBSCAN",
+      "Ward linkage"
+     ],
+     "answer": 2,
+     "why": "DBSCAN labels points not in any dense region as noise."
+    },
+    {
+     "type": "short",
+     "q": "PCA eigenvalues 6, 3, 1. Variance explained by the first two components?",
+     "answer": "90%",
+     "why": "(6 + 3)/10."
+    },
+    {
+     "type": "mcq",
+     "q": "Silhouette score near −1 for a point means",
+     "options": [
+      "it is well clustered",
+      "it is probably in the wrong cluster",
+      "it is a centroid",
+      "k is too small for sure"
+     ],
+     "answer": 1,
+     "why": "It is closer to another cluster than to its own."
+    },
+    {
+     "type": "mcq",
+     "q": "Principal components are",
+     "options": [
+      "always the original features",
+      "orthogonal directions of maximum variance",
+      "cluster centroids",
+      "class labels"
+     ],
+     "answer": 1,
+     "why": "They are eigenvectors of the covariance matrix."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "k-means steps",
+     "back": "Assign to nearest centroid → recompute means → repeat until stable."
+    },
+    {
+     "front": "k-means++",
+     "back": "Spread-out initial centroids; fewer bad local optima."
+    },
+    {
+     "front": "Ward linkage",
+     "back": "Merge the pair that least increases total within-cluster variance."
+    },
+    {
+     "front": "PCA explained variance",
+     "back": "Eigenvalue / sum of eigenvalues."
+    }
+   ],
+   "links": [
+    {
+     "label": "scikit-learn: Clustering",
+     "url": "https://scikit-learn.org/stable/modules/clustering.html"
+    },
+    {
+     "label": "scikit-learn: Decomposition (PCA)",
+     "url": "https://scikit-learn.org/stable/modules/decomposition.html"
+    },
+    {
+     "label": "Wikipedia: k-means clustering",
+     "url": "https://en.wikipedia.org/wiki/K-means_clustering"
+    }
+   ]
+  },
+  {
+   "id": "model-evaluation",
+   "title": "Model evaluation and metrics",
+   "section": "Machine learning",
+   "level": "intermediate",
+   "simple": "Accuracy alone can fool you, especially when one class is rare. Precision asks how many flagged items were truly positive, recall asks how many positives you caught, and the threshold you pick trades one against the other. Regression models use error measures like MAE and RMSE.",
+   "deep": [
+    "The confusion matrix counts true positives (TP), false positives (FP), false negatives (FN) and true negatives (TN). Precision = TP/(TP + FP): of everything flagged, how much was right. Recall (sensitivity, true positive rate) = TP/(TP + FN): of all real positives, how many were caught. Specificity = TN/(TN + FP). F1 is the harmonic mean 2PR/(P + R), which punishes a large gap between the two; Fβ weights recall β times as much as precision.",
+    "Which error is worse depends on cost. Cancer screening and fraud detection favour recall (missing a case is expensive); a spam filter or legal-document flagging favours precision (a false alarm is expensive). Accuracy = (TP + TN)/N is misleading under imbalance: with 1% fraud, predicting 'never fraud' is 99% accurate and useless.",
+    "ROC curves plot TPR against FPR = FP/(FP + TN) as the threshold sweeps. ROC-AUC equals the probability that a random positive gets a higher score than a random negative; 0.5 is random, 1.0 is perfect. Because FPR divides by the large number of negatives, ROC-AUC can look excellent on very imbalanced data while precision is poor. The precision-recall curve and its area (PR-AUC, average precision) focus on the positive class; a random model's PR-AUC equals the positive rate, not 0.5.",
+    "The threshold is a business decision, separate from the model. Sweep thresholds on validation data and choose the one that maximises expected value or meets a constraint such as 'recall at least 90%' or 'at most 200 alerts per day'. If false negatives cost 10 times false positives, minimise 10·FN + FP. Calibration (reliability curves, Brier score, log loss) checks whether a predicted 0.8 really means 80%, which matters whenever probabilities feed pricing or risk.",
+    "Regression metrics: MAE is the average absolute error, in the target's units and robust to outliers. MSE squares errors, punishing large misses; RMSE puts that back in original units and is always ≥ MAE. R² compares against predicting the mean. MAPE expresses error as a percentage but explodes near zero targets. For multiclass tasks, macro-averaging treats every class equally, while micro- or weighted-averaging lets frequent classes dominate."
+   ],
+   "diagram": "Confusion matrix (1000 cases, 100 actual positive)\n\n                    predicted +    predicted -\n  actual +           TP = 80        FN = 20\n  actual -           FP = 40        TN = 860\n\n  precision = 80/120 = 0.667   recall = 80/100 = 0.80\n  F1 = 0.727   accuracy = 0.94   FPR = 40/900 = 0.044",
+   "examples": [
+    {
+     "title": "Metrics from one confusion matrix",
+     "body": "A fraud model on 1,000 transactions (100 fraudulent): TP 80, FN 20, FP 40, TN 860. Precision = 80/120 = 0.667. Recall = 80/100 = 0.800. F1 = 2 × 0.667 × 0.8/(0.667 + 0.8) = 0.727. Accuracy = 940/1000 = 0.94. Specificity = 860/900 = 0.956 and FPR = 0.044. Note that a model predicting 'no fraud' for everything would score 0.90 accuracy with zero recall.",
+     "code": "TP, FN, FP, TN = 80, 20, 40, 860\nprecision = TP / (TP + FP)\nrecall = TP / (TP + FN)\nf1 = 2 * precision * recall / (precision + recall)\nprint(round(precision, 3), recall, round(f1, 3))   # 0.667 0.8 0.727\nprint((TP + TN) / 1000, round(FP / (FP + TN), 3))  # 0.94 0.044",
+     "lang": "python"
+    },
+    {
+     "title": "Picking a threshold by cost",
+     "body": "A missed fraud (FN) costs 10 units and a false alarm (FP) costs 1. At threshold 0.5 the model gives FP 40, FN 20: cost = 40 + 200 = 240. At threshold 0.3 it gives FP 110, FN 8: cost = 110 + 80 = 190. The lower threshold is cheaper even though it raises more alerts — provided the review team can handle 110 + 92 = 202 flags."
+    },
+    {
+     "title": "ROC-AUC as pairwise ranking",
+     "body": "Scores for 3 positives: 0.9, 0.7, 0.4; for 3 negatives: 0.6, 0.3, 0.2. Of the 9 positive-negative pairs, the positive scores higher in 8 (only 0.4 < 0.6 fails), so AUC = 8/9 = 0.889.",
+     "code": "pos = [0.9, 0.7, 0.4]\nneg = [0.6, 0.3, 0.2]\nwins = sum((p > n) + 0.5 * (p == n) for p in pos for n in neg)\nprint(round(wins / (len(pos) * len(neg)), 3))  # 0.889",
+     "lang": "python"
+    },
+    {
+     "title": "Regression errors",
+     "body": "True values 3, 5, 7, 10; predictions 2.5, 5, 8, 9. Errors 0.5, 0, −1, 1. MAE = 2.5/4 = 0.625. MSE = (0.25 + 0 + 1 + 1)/4 = 0.5625, RMSE = 0.75. The mean target is 6.25, SST = 26.75, so R² = 1 − 2.25/26.75 = 0.916."
+    }
+   ],
+   "interview": [
+    {
+     "q": "Precision vs recall — which would you optimise for a cancer screening model?",
+     "a": "Recall, because a missed cancer is far more costly than a false alarm that leads to a follow-up test. I would set the threshold to hit a high recall target, then maximise precision subject to that, and report both along with how many people are sent for follow-up."
+    },
+    {
+     "q": "Why can ROC-AUC be misleading on imbalanced data?",
+     "a": "FPR is divided by the huge number of negatives, so even thousands of false positives barely move it, and ROC-AUC stays high. Precision captures those false positives directly, so the PR curve and PR-AUC give a more honest view when positives are rare."
+    },
+    {
+     "q": "What does an AUC of 0.85 mean?",
+     "a": "If you pick one random positive and one random negative, the model scores the positive higher 85% of the time. It measures ranking quality across all thresholds and says nothing about calibration or about performance at the threshold you actually use."
+    },
+    {
+     "q": "How do you choose a classification threshold?",
+     "a": "On validation data, sweep thresholds and evaluate the business objective: expected cost with real FN and FP costs, a recall floor, or a cap on daily alerts. The default 0.5 is only right when classes are balanced, probabilities are calibrated and errors cost the same."
+    },
+    {
+     "q": "MAE or RMSE?",
+     "a": "RMSE penalises large errors more and suits cases where big misses are especially bad, such as inventory stockouts. MAE is more robust to outliers and easier to explain as the typical error. I often report both; a big gap between them signals a few large errors."
+    }
+   ],
+   "pitfalls": [
+    "Reporting accuracy on a dataset where one class is 95% of rows.",
+    "Comparing PR-AUC numbers across datasets with different positive rates.",
+    "Tuning the threshold on the test set, which leaks it into model selection.",
+    "Treating uncalibrated scores as probabilities when computing expected costs."
+   ],
+   "practice": [
+    {
+     "type": "short",
+     "q": "TP = 30, FP = 10, FN = 20. Precision and recall?",
+     "answer": "Precision 0.75, recall 0.6",
+     "why": "30/40 and 30/50."
+    },
+    {
+     "type": "short",
+     "q": "F1 when precision = 0.5 and recall = 1.0? (3 d.p.)",
+     "answer": "0.667",
+     "why": "2 × 0.5 × 1/(1.5) = 0.667."
+    },
+    {
+     "type": "mcq",
+     "q": "Lowering the decision threshold usually",
+     "options": [
+      "raises precision, lowers recall",
+      "raises recall, lowers precision",
+      "raises both",
+      "changes nothing"
+     ],
+     "answer": 1,
+     "why": "More items are flagged, catching more positives along with more false alarms."
+    },
+    {
+     "type": "mcq",
+     "q": "A random classifier's ROC-AUC is about",
+     "options": [
+      "0",
+      "0.5",
+      "the positive rate",
+      "1"
+     ],
+     "answer": 1,
+     "why": "Random scores rank a positive above a negative half the time."
+    },
+    {
+     "type": "mcq",
+     "q": "A random classifier's PR-AUC is about",
+     "options": [
+      "0.5",
+      "the positive class rate",
+      "1",
+      "0"
+     ],
+     "answer": 1,
+     "why": "Precision of random flagging equals the base rate at every recall."
+    },
+    {
+     "type": "mcq",
+     "q": "Which metric is in the same units as the target and robust to outliers?",
+     "options": [
+      "MSE",
+      "R²",
+      "MAE",
+      "Log loss"
+     ],
+     "answer": 2,
+     "why": "MAE averages absolute errors without squaring."
+    },
+    {
+     "type": "short",
+     "q": "Errors are 2, −2, 4, −4. What is RMSE? (2 d.p.)",
+     "answer": "3.16",
+     "why": "MSE = (4 + 4 + 16 + 16)/4 = 10; √10 = 3.16."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Precision",
+     "back": "TP/(TP + FP): of the flagged, how many were right."
+    },
+    {
+     "front": "Recall",
+     "back": "TP/(TP + FN): of the real positives, how many were caught."
+    },
+    {
+     "front": "F1",
+     "back": "Harmonic mean 2PR/(P + R)."
+    },
+    {
+     "front": "ROC-AUC meaning",
+     "back": "P(random positive scored above random negative)."
+    },
+    {
+     "front": "Threshold choice",
+     "back": "Minimise expected cost (e.g. c_FN·FN + c_FP·FP) on validation data."
+    }
+   ],
+   "links": [
+    {
+     "label": "scikit-learn: Metrics and scoring",
+     "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    },
+    {
+     "label": "Google ML Crash Course: Classification metrics",
+     "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+    },
+    {
+     "label": "Wikipedia: Precision and recall",
+     "url": "https://en.wikipedia.org/wiki/Precision_and_recall"
+    }
+   ]
+  },
+  {
+   "id": "neural-networks",
+   "title": "Neural networks",
+   "section": "Deep learning",
+   "level": "intermediate",
+   "simple": "A neural network is layers of simple units. Each unit takes a weighted sum of its inputs, adds a bias and passes it through a non-linear function. Training shows the network many examples, measures the error and uses backpropagation to adjust every weight a little in the direction that reduces it.",
+   "deep": [
+    "A perceptron computes step(w·x + b) and can only separate classes with a straight line, so it famously cannot learn XOR. Stacking layers with non-linear activations fixes this: a multilayer perceptron with one hidden layer can approximate any continuous function on a bounded region given enough units. Without non-linearities, any number of layers collapses into a single linear map, because a product of matrices is still a matrix.",
+    "Activations: sigmoid squashes to (0, 1) and suits binary outputs but saturates, giving tiny gradients for large |z|; tanh is zero-centred but also saturates. ReLU = max(0, z) is cheap and does not saturate for positive inputs, which made deep networks trainable, though units can 'die' if they only ever see negative inputs; Leaky ReLU and GELU (used in transformers) soften this. Output layers match the task: sigmoid with binary cross-entropy, softmax with categorical cross-entropy, linear with MSE for regression.",
+    "The forward pass computes each layer as a = f(Wx + b) and finally the loss. Backpropagation applies the chain rule from the loss back through each layer, producing the gradient of the loss with respect to every weight; frameworks do this automatically with autograd. In deep stacks, repeated multiplication by small derivatives causes vanishing gradients and by large ones exploding gradients; remedies include ReLU-family activations, careful initialisation (He for ReLU, Xavier/Glorot for tanh), batch or layer normalisation, residual connections and gradient clipping.",
+    "Optimisers: SGD with momentum accumulates a velocity to roll through noisy, ravine-shaped loss surfaces. Adam keeps running averages of the gradient and its square, giving each parameter an adaptive step size, and is the usual default (AdamW adds decoupled weight decay). Learning rate is the most important hyperparameter; warm-up and decay schedules (step, cosine) help. Mini-batches of 32–512 balance noisy but cheap updates against hardware efficiency. One epoch is one pass over the training data.",
+    "Overfitting shows as falling training loss with rising validation loss. Defences: more or augmented data, weight decay (L2), early stopping on validation loss, smaller networks, and dropout — randomly zeroing a fraction p of activations during training so units cannot co-adapt, which acts like training an ensemble of thinned networks. With inverted dropout, surviving activations are scaled by 1/(1 − p) during training so nothing changes at inference, when dropout is switched off (model.eval() in PyTorch)."
+   ],
+   "diagram": "A 2-2-1 network\n\n  input        hidden (ReLU)      output (sigmoid)\n\n   x1 ---w---> ( h1 ) ----\\\n       \\     /             \\\n        \\   /               --> ( y ) --> loss\n         \\ /               /\n          X               /\n         / \\             /\n   x2 ---w---> ( h2 ) ---/\n\n  forward: left to right    backprop: right to left",
+   "examples": [
+    {
+     "title": "Forward pass by hand",
+     "body": "Input x = [1, 2]. Hidden weights: h1 uses [0.5, −1] with bias 0; h2 uses [1, 0.5] with bias −1. Pre-activations: z1 = 0.5 − 2 + 0 = −1.5 and z2 = 1 + 1 − 1 = 1.0. ReLU gives h = [0, 1]. Output weights [1, −2] with bias 0.5: z = 0 − 2 + 0.5 = −1.5, and σ(−1.5) = 0.182. Notice h1 is zero, so during backprop no gradient flows to h1's input weights for this example.",
+     "code": "import numpy as np\n\nx = np.array([1.0, 2.0])\nW1 = np.array([[0.5, -1.0], [1.0, 0.5]])\nb1 = np.array([0.0, -1.0])\nw2, b2 = np.array([1.0, -2.0]), 0.5\nz1 = W1 @ x + b1\nh = np.maximum(0, z1)\ny = 1 / (1 + np.exp(-(w2 @ h + b2)))\nprint(z1, h, round(float(y), 3))  # [-1.5  1. ] [0. 1.] 0.182",
+     "lang": "python"
+    },
+    {
+     "title": "Learning XOR with backprop in NumPy",
+     "body": "A 2-8-1 network with tanh hidden units and a sigmoid output learns XOR, which no single perceptron can represent. The loop is the whole training recipe: forward pass, loss gradient, chain rule back through each layer, gradient descent update.",
+     "code": "import numpy as np\n\nrng = np.random.default_rng(1)\nX = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], float)\ny = np.array([[0], [1], [1], [0]], float)\nW1, b1 = rng.normal(size=(2, 8)), np.zeros(8)\nW2, b2 = rng.normal(size=(8, 1)), np.zeros(1)\nlr = 0.5\nfor _ in range(3000):\n    h = np.tanh(X @ W1 + b1)                  # forward\n    p = 1 / (1 + np.exp(-(h @ W2 + b2)))\n    dz2 = (p - y) / len(X)                    # dLoss/dlogit for cross-entropy\n    dW2, db2 = h.T @ dz2, dz2.sum(0)\n    dz1 = (dz2 @ W2.T) * (1 - h ** 2)         # chain rule through tanh\n    dW1, db1 = X.T @ dz1, dz1.sum(0)\n    W1 -= lr * dW1; b1 -= lr * db1\n    W2 -= lr * dW2; b2 -= lr * db2\nprint(p.round(2).ravel())  # close to [0, 1, 1, 0]",
+     "lang": "python"
+    },
+    {
+     "title": "Counting parameters",
+     "body": "A dense layer from 784 inputs to 128 units has 784 × 128 weights + 128 biases = 100,480 parameters. Dropout with p = 0.5 on that layer zeroes about 64 units per training step and doubles the survivors' values so the expected activation is unchanged."
+    }
+   ],
+   "interview": [
+    {
+     "q": "Why do neural networks need non-linear activation functions?",
+     "a": "Without them every layer is a linear map, and a composition of linear maps is still linear, so a deep network would be no more expressive than logistic or linear regression. Non-linearities let stacked layers represent curved decision boundaries and complex functions."
+    },
+    {
+     "q": "Explain backpropagation in a few sentences.",
+     "a": "After a forward pass computes the loss, backprop applies the chain rule from the output back to the input. Each layer receives the gradient of the loss with respect to its output, multiplies by its local derivative to get gradients for its weights and for its input, and passes the latter to the previous layer. One backward pass yields all gradients at roughly the cost of the forward pass."
+    },
+    {
+     "q": "What causes vanishing gradients and how do you fix them?",
+     "a": "Gradients are products of many local derivatives; with saturating activations like sigmoid those derivatives are below 0.25, so the product shrinks exponentially with depth and early layers stop learning. Fixes are ReLU-family activations, He or Xavier initialisation, normalisation layers and residual connections that give gradients a direct path."
+    },
+    {
+     "q": "How does dropout reduce overfitting?",
+     "a": "By randomly zeroing a fraction of activations each training step, it prevents units from relying on specific other units and forces redundant, robust features. It behaves like averaging many thinned sub-networks. It is turned off at inference, with scaling handled during training in the inverted form."
+    },
+    {
+     "q": "Adam vs SGD with momentum?",
+     "a": "Adam adapts a per-parameter step size from running estimates of gradient mean and variance, so it converges quickly with little tuning and is the default for transformers. Well-tuned SGD with momentum sometimes generalises slightly better for vision models. Both depend heavily on the learning-rate schedule."
+    }
+   ],
+   "pitfalls": [
+    "Forgetting model.eval() at inference, so dropout and batch norm behave as in training.",
+    "Using a sigmoid output with categorical cross-entropy for a multi-class problem instead of softmax.",
+    "Initialising all weights to zero, which makes every unit in a layer learn the same thing.",
+    "Applying softmax yourself and then a loss that applies it again, such as PyTorch CrossEntropyLoss, which expects raw logits."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "A single perceptron cannot learn",
+     "options": [
+      "AND",
+      "OR",
+      "XOR",
+      "NOT"
+     ],
+     "answer": 2,
+     "why": "XOR is not linearly separable."
+    },
+    {
+     "type": "short",
+     "q": "ReLU(−3) and ReLU(2)?",
+     "answer": "0 and 2",
+     "why": "ReLU(z) = max(0, z)."
+    },
+    {
+     "type": "short",
+     "q": "Parameters in a dense layer from 100 inputs to 10 outputs?",
+     "answer": "1010",
+     "why": "100 × 10 weights + 10 biases."
+    },
+    {
+     "type": "mcq",
+     "q": "Training loss falls while validation loss rises. Which helps?",
+     "options": [
+      "Train longer",
+      "Remove dropout",
+      "Early stopping or more regularisation",
+      "Raise model size"
+     ],
+     "answer": 2,
+     "why": "The model is overfitting."
+    },
+    {
+     "type": "mcq",
+     "q": "Which output and loss pair fits 10-class digit recognition?",
+     "options": [
+      "Sigmoid + MSE",
+      "Softmax + categorical cross-entropy",
+      "ReLU + MAE",
+      "Linear + hinge"
+     ],
+     "answer": 1,
+     "why": "Softmax gives a distribution over classes; cross-entropy scores it."
+    },
+    {
+     "type": "mcq",
+     "q": "With inverted dropout p = 0.2, surviving activations during training are multiplied by",
+     "options": [
+      "0.2",
+      "0.8",
+      "1.25",
+      "5"
+     ],
+     "answer": 2,
+     "why": "1/(1 − 0.2) = 1.25 keeps the expected value unchanged."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Neuron",
+     "back": "a = f(w·x + b)"
+    },
+    {
+     "front": "ReLU",
+     "back": "max(0, z): cheap, non-saturating for z > 0; can die."
+    },
+    {
+     "front": "Vanishing gradients",
+     "back": "Products of small derivatives shrink with depth. Fix: ReLU, init, norm, residuals."
+    },
+    {
+     "front": "Adam",
+     "back": "Momentum + per-parameter adaptive step sizes."
+    },
+    {
+     "front": "Dropout",
+     "back": "Randomly zero activations in training; off at inference."
+    }
+   ],
+   "links": [
+    {
+     "label": "PyTorch: Learn the basics",
+     "url": "https://pytorch.org/tutorials/beginner/basics/intro.html"
+    },
+    {
+     "label": "Google ML Crash Course: Neural networks",
+     "url": "https://developers.google.com/machine-learning/crash-course/neural-networks"
+    },
+    {
+     "label": "Wikipedia: Backpropagation",
+     "url": "https://en.wikipedia.org/wiki/Backpropagation"
+    }
+   ]
+  },
+  {
+   "id": "cnn-rnn",
+   "title": "CNNs and RNNs",
+   "section": "Deep learning",
+   "level": "advanced",
+   "simple": "Convolutional networks slide small filters over an image to spot edges, textures and then whole objects, reusing the same filter everywhere. Recurrent networks read a sequence one step at a time and carry a memory forward. LSTMs add gates so that memory lasts longer.",
+   "deep": [
+    "A convolution layer slides a small kernel (say 3 × 3 × channels) across the input and computes a dot product at each position, producing a feature map. Two ideas make it efficient: local connectivity (each output sees a small patch) and weight sharing (the same kernel everywhere), which builds in translation equivariance and needs far fewer parameters than a dense layer. Output size per dimension is (W − K + 2P)/S + 1 for input W, kernel K, padding P and stride S.",
+    "Pooling (max or average) downsamples feature maps, cutting computation and adding a little translation invariance; many modern designs use strided convolutions or global average pooling instead. Stacking layers grows the receptive field, so early layers detect edges and later layers detect parts and objects. Landmark ideas: VGG's small 3 × 3 stacks, ResNet's skip connections (y = F(x) + x) that make 100+ layer networks trainable, and transfer learning — fine-tuning an ImageNet-pretrained backbone works well even with a few thousand labelled images.",
+    "A recurrent neural network processes x₁, x₂, … with a hidden state hₜ = tanh(Wₓxₜ + Wₕhₜ₋₁ + b), reusing the same weights at every step. Training unrolls the loop and applies backpropagation through time. Gradients pass through repeated multiplications by Wₕ, so they vanish or explode over long sequences, which makes plain RNNs forget anything more than a few dozen steps back.",
+    "An LSTM adds a cell state cₜ, a conveyor belt updated additively, and three gates with sigmoid outputs: the forget gate decides what to erase, the input gate what to write, and the output gate what to expose as hₜ. The additive path lets gradients flow over long spans. GRUs merge gates into update and reset gates with fewer parameters and similar accuracy. Bidirectional RNNs read the sequence both ways when the whole input is available, as in tagging.",
+    "Where each fits: CNNs for images, video frames, spectrograms and sometimes 1-D signals or text classification; RNNs/LSTMs for streaming or small sequence tasks such as sensor data and on-device keyboards. Transformers have largely replaced RNNs for language because attention connects any two positions directly and trains in parallel across the sequence, and Vision Transformers now compete with CNNs on large image datasets. For tabular data, gradient-boosted trees usually beat all of these."
+   ],
+   "diagram": "Image CNN pipeline\n\n  image      conv 3x3     pool 2x2    conv 3x3    pool   dense\n 32x32x3 -> 32x32x16 -> 16x16x16 -> 16x16x32 -> 8x8x32 -> 10\n           (pad 1)                 (pad 1)\n\n  RNN unrolled:  h0 -> [cell] -> h1 -> [cell] -> h2 -> [cell] -> h3\n                         ^              ^              ^\n                         x1             x2             x3",
+   "examples": [
+    {
+     "title": "A 2 × 2 convolution by hand",
+     "body": "Input [[1, 2, 0], [0, 1, 3], [2, 1, 1]] and kernel [[1, 0], [0, −1]] with stride 1 and no padding give a 2 × 2 output. Top-left: 1·1 + 2·0 + 0·0 + 1·(−1) = 0. Top-right: 2 − 3 = −1. Bottom-left: 0 − 1 = −1. Bottom-right: 1 − 1 = 0. This kernel responds to differences along the diagonal, a crude edge detector.",
+     "code": "import numpy as np\n\nI = np.array([[1, 2, 0], [0, 1, 3], [2, 1, 1]])\nK = np.array([[1, 0], [0, -1]])\nout = np.array([[(I[i:i + 2, j:j + 2] * K).sum() for j in range(2)] for i in range(2)])\nprint(out)  # [[ 0 -1]\n            #  [-1  0]]",
+     "lang": "python"
+    },
+    {
+     "title": "Output sizes and parameter counts",
+     "body": "A 32 × 32 input with a 5 × 5 kernel, stride 1, no padding: (32 − 5)/1 + 1 = 28. With a 3 × 3 kernel and padding 1 the size stays 32 ('same' padding). A 2 × 2 max pool with stride 2 on 28 × 28 gives 14 × 14. A conv layer with 16 filters of 3 × 3 over 3 input channels has 3 × 3 × 3 × 16 + 16 = 448 parameters, regardless of image size — versus millions for a dense layer on the same image."
+    }
+   ],
+   "interview": [
+    {
+     "q": "Why do CNNs work better than dense networks on images?",
+     "a": "They exploit spatial structure: each unit looks at a local patch, and the same filter is reused across the image, so a pattern learned in one place is detected everywhere. This cuts parameters by orders of magnitude, reduces overfitting and gives a useful bias toward local, translation-equivariant features."
+    },
+    {
+     "q": "Compute the output size of a convolution.",
+     "a": "For input width W, kernel K, padding P and stride S it is floor((W − K + 2P)/S) + 1 per spatial dimension. The output depth equals the number of filters. For example, 64 × 64 with K = 3, P = 1, S = 2 gives 32 × 32."
+    },
+    {
+     "q": "How does an LSTM address the vanishing gradient problem?",
+     "a": "Its cell state is updated mostly by addition, with a forget gate controlling how much old memory to keep, so gradients can flow across many steps without being repeatedly squashed. The input and output gates control what is written and read. This lets it learn dependencies hundreds of steps apart, which plain RNNs cannot."
+    },
+    {
+     "q": "What do residual connections do?",
+     "a": "They add the input of a block to its output, so the block only has to learn a correction F(x). The identity path lets gradients flow straight through during backprop, which made very deep networks trainable and is also a core part of transformer blocks."
+    },
+    {
+     "q": "Why did transformers replace RNNs for language?",
+     "a": "RNNs must process tokens one after another, which limits parallel training and makes long-range dependencies hard. Self-attention connects every pair of positions in one step and runs in parallel across the sequence on GPUs, so it scales to much larger data and models."
+    }
+   ],
+   "pitfalls": [
+    "Forgetting that pooling and stride shrink feature maps, then getting shape errors at the dense layer.",
+    "Training a CNN from scratch on a small dataset instead of fine-tuning a pretrained backbone with augmentation.",
+    "Shuffling time steps or leaking future values into a sequence model's inputs.",
+    "Using a plain RNN for long sequences and blaming the data when it cannot learn long-range patterns."
+   ],
+   "practice": [
+    {
+     "type": "short",
+     "q": "Output width for input 28, kernel 3, padding 0, stride 1?",
+     "answer": "26",
+     "why": "(28 − 3 + 0)/1 + 1."
+    },
+    {
+     "type": "short",
+     "q": "Parameters in a conv layer with 32 filters of 3 × 3 over 16 input channels (with bias)?",
+     "answer": "4640",
+     "why": "3 × 3 × 16 × 32 = 4608 weights + 32 biases."
+    },
+    {
+     "type": "mcq",
+     "q": "Which LSTM gate decides what to remove from the cell state?",
+     "options": [
+      "Input gate",
+      "Forget gate",
+      "Output gate",
+      "Reset gate"
+     ],
+     "answer": 1,
+     "why": "The forget gate scales the previous cell state."
+    },
+    {
+     "type": "mcq",
+     "q": "Max pooling 2 × 2 with stride 2 on a 16 × 16 × 8 map outputs",
+     "options": [
+      "8 × 8 × 8",
+      "16 × 16 × 4",
+      "8 × 8 × 4",
+      "14 × 14 × 8"
+     ],
+     "answer": 0,
+     "why": "Spatial size halves; channels are unchanged."
+    },
+    {
+     "type": "mcq",
+     "q": "Best first approach for classifying 2,000 labelled X-ray images?",
+     "options": [
+      "Train a deep CNN from scratch",
+      "Fine-tune a pretrained CNN with augmentation",
+      "Plain RNN over pixels",
+      "k-means on raw pixels"
+     ],
+     "answer": 1,
+     "why": "Transfer learning reuses general visual features and needs far less data."
+    },
+    {
+     "type": "mcq",
+     "q": "Weight sharing in CNNs means",
+     "options": [
+      "all layers share weights",
+      "the same kernel is applied at every spatial position",
+      "weights are copied from a pretrained model",
+      "dropout shares masks"
+     ],
+     "answer": 1,
+     "why": "One filter scans the whole image."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Conv output size",
+     "back": "(W − K + 2P)/S + 1"
+    },
+    {
+     "front": "Conv parameter count",
+     "back": "K × K × C_in × C_out + C_out"
+    },
+    {
+     "front": "Residual block",
+     "back": "y = F(x) + x; easy gradient flow, very deep nets."
+    },
+    {
+     "front": "LSTM gates",
+     "back": "Forget, input, output; additive cell state keeps long memory."
+    },
+    {
+     "front": "GRU",
+     "back": "Update + reset gates; fewer parameters than LSTM."
+    }
+   ],
+   "links": [
+    {
+     "label": "PyTorch: Training a classifier (CIFAR-10)",
+     "url": "https://pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html"
+    },
+    {
+     "label": "Wikipedia: Convolutional neural network",
+     "url": "https://en.wikipedia.org/wiki/Convolutional_neural_network"
+    },
+    {
+     "label": "Wikipedia: Long short-term memory",
+     "url": "https://en.wikipedia.org/wiki/Long_short-term_memory"
+    }
+   ]
+  },
+  {
+   "id": "nlp-basics",
+   "title": "NLP foundations",
+   "section": "NLP & LLMs",
+   "level": "intermediate",
+   "simple": "Computers need numbers, so NLP first cuts text into tokens and then turns them into vectors. Simple methods count words (bag of words, TF-IDF); modern methods learn embeddings, dense vectors where words or sentences with similar meaning end up close together.",
+   "deep": [
+    "Tokenisation splits text into units. Word-level tokenisers struggle with unseen words and inflections; character-level ones make sequences very long. Subword methods — byte-pair encoding (BPE), WordPiece, SentencePiece/Unigram — learn a vocabulary of frequent pieces so common words stay whole and rare words split into parts ('unhappiness' → 'un', 'happi', 'ness'). Classic pipelines also lowercase, strip punctuation, remove stop words and stem or lemmatise, but these steps can destroy signal ('not' matters for sentiment), so apply them deliberately.",
+    "Bag of words represents a document as a vector of term counts over the vocabulary, ignoring order. It is sparse and high-dimensional but fast and surprisingly strong with linear models. n-grams (pairs or triples of adjacent tokens) recover a little order, such as 'not good'. Its main weaknesses: no notion that 'cheap' and 'inexpensive' are related, and very common words dominate the counts.",
+    "TF-IDF reweights counts: tf(t, d) × idf(t), with idf(t) = log(N/df(t)), where df is the number of documents containing t. Words in every document get weight near zero, while words concentrated in few documents get high weight. scikit-learn's default uses a smoothed idf, ln((1 + N)/(1 + df)) + 1, and L2-normalises each row, so its numbers differ from the textbook version. TF-IDF with logistic regression or linear SVM remains a strong, cheap baseline for classification and keyword search.",
+    "Embeddings map tokens to dense vectors (often 100–1,000 dimensions) learned from data, based on the distributional idea that words appearing in similar contexts have similar meanings. word2vec learns them with a shallow network: skip-gram predicts surrounding words from the centre word, CBOW predicts the centre word from its context, and negative sampling makes training cheap. The resulting space captures analogies, roughly king − man + woman ≈ queen. GloVe learns similar vectors from global co-occurrence counts, and fastText adds subword pieces so it can embed unseen words.",
+    "Static embeddings give one vector per word regardless of context, so 'bank' in 'river bank' and 'bank loan' look the same. Contextual models such as BERT produce a different vector for each occurrence, and sentence-embedding models produce one vector per passage for semantic search, clustering and retrieval. Similarity is usually measured with cosine similarity. Evaluate NLP models on the same metrics as other classifiers, plus task-specific ones like exact match or BLEU/ROUGE for generation, which only loosely track quality."
+   ],
+   "diagram": "From text to vectors\n\n  \"the cat sat\"\n        |  tokenise\n        v\n  [the] [cat] [sat]\n        |\n   +----+---------------------+\n   v                          v\n  sparse counts / TF-IDF     dense embeddings\n  [0, 1, 0, 1, 1, 0, ...]    [0.21, -0.40, 0.08, ...]\n  vocabulary-sized           100-1000 dims, learned",
+   "examples": [
+    {
+     "title": "TF-IDF by hand",
+     "body": "Three documents: d1 'the cat sat', d2 'the dog sat', d3 'the cat ran'. Using tf = count/3 and idf = ln(N/df): 'the' is in all three, idf = ln 1 = 0, weight 0 everywhere. 'cat' and 'sat' appear in two documents: idf = ln 1.5 = 0.405, weight 0.405/3 = 0.135. 'dog' and 'ran' appear once: idf = ln 3 = 1.099, weight 0.366. So 'dog' is the most distinctive word of d2 and 'ran' of d3.",
+     "code": "from math import log\n\ndocs = ['the cat sat', 'the dog sat', 'the cat ran']\ntoks = [d.split() for d in docs]\nN = len(docs)\ndf = {w: sum(w in t for t in toks) for t in toks for w in t}\nfor t in toks:\n    print({w: round(t.count(w) / len(t) * log(N / df[w]), 3) for w in t})\n# {'the': 0.0, 'cat': 0.135, 'sat': 0.135}\n# {'the': 0.0, 'dog': 0.366, 'sat': 0.135}\n# {'the': 0.0, 'cat': 0.135, 'ran': 0.366}",
+     "lang": "python"
+    },
+    {
+     "title": "A TF-IDF text classifier",
+     "body": "TF-IDF features with unigrams and bigrams feed a logistic regression. Bigrams let the model see 'not good' as its own feature. With only six training sentences the probabilities stay close to 0.5; a real model needs thousands of labelled examples.",
+     "code": "from sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import make_pipeline\n\ntexts = ['great phone, loved it', 'not good, battery died', 'really good camera',\n         'terrible screen, not worth it', 'good value and fast', 'not happy at all']\nlabels = [1, 0, 1, 0, 1, 0]\nclf = make_pipeline(TfidfVectorizer(ngram_range=(1, 2)), LogisticRegression())\nclf.fit(texts, labels)\nprint(clf.predict(['loved the camera', 'not good at all']))  # [1 0]",
+     "lang": "python"
+    }
+   ],
+   "interview": [
+    {
+     "q": "Why do modern models use subword tokenisation?",
+     "a": "It keeps the vocabulary to a manageable size while still representing any string, because rare or new words break into known pieces. Common words stay as single tokens, so sequences remain short, and morphology like prefixes and suffixes is shared across words."
+    },
+    {
+     "q": "Explain TF-IDF and why IDF helps.",
+     "a": "TF-IDF multiplies how often a term appears in a document by the log of how rare it is across documents. IDF pushes down words that occur everywhere, like 'the', and boosts words that distinguish a document. The result is a better signal for search ranking and for linear classifiers than raw counts."
+    },
+    {
+     "q": "How does word2vec learn embeddings?",
+     "a": "It trains a shallow network on a fake task: skip-gram predicts context words from a centre word (CBOW does the reverse), using negative sampling to contrast real context pairs with random ones. The hidden-layer weights become the embeddings, and words used in similar contexts end up with similar vectors."
+    },
+    {
+     "q": "What is the limitation of static word embeddings?",
+     "a": "Each word has one vector regardless of meaning in context, so polysemous words like 'bank' or 'apple' are blended. Contextual encoders such as BERT compute a vector per occurrence based on the surrounding sentence, solving this."
+    }
+   ],
+   "pitfalls": [
+    "Removing stop words like 'not' or 'no' for sentiment tasks, which flips meanings.",
+    "Fitting the TF-IDF vectorizer on all documents including the test set.",
+    "Comparing embeddings with Euclidean distance when their lengths vary; cosine similarity is usually intended.",
+    "Using a tokenizer different from the one a pretrained model was trained with."
+   ],
+   "practice": [
+    {
+     "type": "short",
+     "q": "A term appears in every document. What is its IDF with idf = log(N/df)?",
+     "answer": "0",
+     "why": "log(N/N) = log 1 = 0."
+    },
+    {
+     "type": "mcq",
+     "q": "Which representation captures that 'cheap' and 'inexpensive' are similar?",
+     "options": [
+      "One-hot vectors",
+      "Bag of words",
+      "Learned embeddings",
+      "Character counts"
+     ],
+     "answer": 2,
+     "why": "Embeddings place words used in similar contexts close together."
+    },
+    {
+     "type": "mcq",
+     "q": "Skip-gram predicts",
+     "options": [
+      "the centre word from context",
+      "context words from the centre word",
+      "the next sentence",
+      "the document label"
+     ],
+     "answer": 1,
+     "why": "CBOW is the reverse direction."
+    },
+    {
+     "type": "mcq",
+     "q": "BPE tokenisation mainly solves",
+     "options": [
+      "out-of-vocabulary words",
+      "class imbalance",
+      "slow GPUs",
+      "missing labels"
+     ],
+     "answer": 0,
+     "why": "Any word can be built from learned subword pieces."
+    },
+    {
+     "type": "short",
+     "q": "Cosine similarity of [1, 0] and [1, 1]? (3 d.p.)",
+     "answer": "0.707",
+     "why": "1/(1 × √2)."
+    },
+    {
+     "type": "mcq",
+     "q": "Why add bigrams to a bag-of-words sentiment model?",
+     "options": [
+      "To reduce vocabulary size",
+      "To capture short phrases like 'not good'",
+      "To remove stop words",
+      "To make features dense"
+     ],
+     "answer": 1,
+     "why": "Bigrams keep a little word order."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "TF-IDF",
+     "back": "tf(t, d) × log(N/df(t)); rare-but-present terms score high."
+    },
+    {
+     "front": "Subword tokenisation",
+     "back": "BPE/WordPiece/Unigram: frequent words whole, rare words in pieces."
+    },
+    {
+     "front": "word2vec",
+     "back": "Skip-gram or CBOW + negative sampling → dense word vectors."
+    },
+    {
+     "front": "Static vs contextual",
+     "back": "Static: one vector per word. Contextual (BERT): one per occurrence."
+    }
+   ],
+   "links": [
+    {
+     "label": "Hugging Face LLM course: Tokenizers",
+     "url": "https://huggingface.co/learn/llm-course/chapter2/4"
+    },
+    {
+     "label": "scikit-learn: Text feature extraction",
+     "url": "https://scikit-learn.org/stable/modules/feature_extraction.html"
+    },
+    {
+     "label": "Wikipedia: tf-idf",
+     "url": "https://en.wikipedia.org/wiki/Tf%E2%80%93idf"
+    },
+    {
+     "label": "Wikipedia: Word2vec",
+     "url": "https://en.wikipedia.org/wiki/Word2vec"
+    }
+   ]
+  },
+  {
+   "id": "transformers-llms",
+   "title": "Transformers and LLMs",
+   "section": "NLP & LLMs",
+   "level": "advanced",
+   "simple": "A transformer reads all the tokens of a text at once and lets each token look at every other token to decide what matters — that is attention. Large language models are big transformers trained to predict the next token on huge amounts of text, then tuned to follow instructions.",
+   "deep": [
+    "Self-attention: each token's vector is projected into a query Q, a key K and a value V. Scores QKᵀ measure how relevant each other token is; they are divided by √d_k so large dimensions do not push softmax into saturation, turned into weights with softmax, and used to average the values: Attention(Q, K, V) = softmax(QKᵀ/√d_k)V. Multi-head attention runs several of these in parallel with different projections so heads can track different relationships, such as syntax and coreference. Attention cost grows with the square of sequence length.",
+    "A transformer block is multi-head attention followed by a position-wise feed-forward network, each wrapped with a residual connection and layer normalisation. Attention alone ignores order, so positional information is added — sinusoidal or learned position embeddings, or rotary embeddings (RoPE) in most modern LLMs. Encoder-only models (BERT) attend in both directions and suit classification, tagging and embeddings. Decoder-only models (GPT-style, Llama, Claude) use causal masking so each token sees only earlier tokens, which suits generation. Encoder-decoder models (T5, original translation transformer) encode an input and generate an output with cross-attention.",
+    "Pretraining learns general language from massive unlabelled text: masked-token prediction for encoders, next-token prediction for decoders. Adaptation then specialises the model: supervised fine-tuning on instruction-response pairs, preference tuning such as RLHF or DPO to make answers helpful and safe, and task-specific fine-tuning. Parameter-efficient methods like LoRA train small low-rank adapter matrices instead of all weights, cutting memory and storage. Often prompting with a few examples (in-context learning) or retrieval is enough and no weights change at all.",
+    "LLMs see tokens, not characters or words; in English a token averages roughly three-quarters of a word, and other scripts, including many Indian languages, often take more tokens per word. The context window is the maximum number of tokens (prompt plus output) the model can attend to; content beyond it is invisible, and very long contexts cost more and can dilute attention. At each step the model outputs logits over the vocabulary; sampling turns them into text. Temperature divides the logits before softmax: low temperature sharpens the distribution toward the most likely token (more deterministic), high temperature flattens it (more varied). Top-k and top-p (nucleus) sampling limit choices to the most probable tokens.",
+    "Hallucination is fluent output that is not supported by facts or the given sources. It arises because the training objective rewards plausible continuations, not verified truth, and because knowledge is frozen at the training cutoff. Mitigations: ground answers in retrieved documents and ask for citations, let the model say it does not know, use tools for calculation and lookup, lower temperature for factual tasks, and evaluate systematically. Prompt injection, bias and data privacy are further risks to design for in any LLM product."
+   ],
+   "diagram": "Scaled dot-product attention for one query token\n\n  query q --+--> q.k1 --+\n            +--> q.k2 --+--> / sqrt(d_k) --> softmax --> w1 w2 w3\n            +--> q.k3 --+\n\n  output = w1*v1 + w2*v2 + w3*v3   (weights sum to 1)\n\n  decoder mask: token t may attend only to positions <= t",
+   "examples": [
+    {
+     "title": "Attention on three tiny tokens",
+     "body": "Three tokens with d_k = 2 use the same vectors as queries and keys: t1 = [1, 0], t2 = [0, 1], t3 = [1, 1]; values v1 = [1, 0], v2 = [0, 2], v3 = [1, 1]. For token 3, raw scores q3·k = [1, 1, 2]; divided by √2 they are [0.707, 0.707, 1.414]. Softmax gives weights [0.248, 0.248, 0.503], so token 3 attends most to itself. Its output is 0.248·[1, 0] + 0.248·[0, 2] + 0.503·[1, 1] = [0.752, 1.0]. Token 1's weights are [0.401, 0.198, 0.401]: it ignores token 2, which is orthogonal to it.",
+     "code": "import numpy as np\n\nQ = K = np.array([[1, 0], [0, 1], [1, 1]], float)\nV = np.array([[1, 0], [0, 2], [1, 1]], float)\nscores = Q @ K.T / np.sqrt(K.shape[1])\nweights = np.exp(scores) / np.exp(scores).sum(axis=1, keepdims=True)\nprint(weights.round(3))\n# [[0.401 0.198 0.401]\n#  [0.198 0.401 0.401]\n#  [0.248 0.248 0.503]]\nprint((weights @ V).round(3)[2])  # [0.752 1.   ]",
+     "lang": "python"
+    },
+    {
+     "title": "Temperature changes the next-token distribution",
+     "body": "Logits [2, 1, 0] for three candidate tokens. At T = 1, softmax gives [0.665, 0.245, 0.090]. At T = 0.5 the logits double, giving [0.867, 0.117, 0.016] — nearly greedy. At T = 2 they halve, giving [0.506, 0.307, 0.186] — much more random.",
+     "code": "from math import exp\n\nlogits = [2.0, 1.0, 0.0]\nfor T in (0.5, 1.0, 2.0):\n    e = [exp(l / T) for l in logits]\n    print(T, [round(v / sum(e), 3) for v in e])\n# 0.5 [0.867, 0.117, 0.016]\n# 1.0 [0.665, 0.245, 0.09]\n# 2.0 [0.506, 0.307, 0.186]",
+     "lang": "python"
+    }
+   ],
+   "interview": [
+    {
+     "q": "Explain self-attention and why we scale by √d_k.",
+     "a": "Each token forms a query, compares it with every token's key by dot product, softmaxes the scores into weights and takes the weighted average of values, so each output mixes in information from the most relevant positions. Dot products grow with dimension, and large scores push softmax into a near one-hot regime with tiny gradients; dividing by √d_k keeps their variance stable."
+    },
+    {
+     "q": "BERT vs GPT: what is the architectural difference?",
+     "a": "BERT is encoder-only with bidirectional attention, pretrained with masked-token prediction, and is best for understanding tasks like classification, NER and embeddings. GPT-style models are decoder-only with a causal mask, pretrained to predict the next token, which makes them natural text generators. Encoder-decoder models such as T5 combine both for input-to-output tasks."
+    },
+    {
+     "q": "When would you fine-tune an LLM rather than prompt it or use RAG?",
+     "a": "Fine-tune when you need consistent style or format, a specialised skill, or lower latency and cost from a smaller model, and you have quality examples. Use RAG when the need is fresh or private knowledge that changes, because retrieval updates without retraining and can cite sources. Try prompting first; it is cheapest and often enough."
+    },
+    {
+     "q": "What does temperature do?",
+     "a": "It divides logits before softmax. Below 1 it sharpens the distribution so the model picks the likeliest tokens and is more deterministic; above 1 it flattens it for more diverse, riskier outputs. Use low temperature for extraction, code and factual answers, higher for brainstorming."
+    },
+    {
+     "q": "Why do LLMs hallucinate and how do you reduce it?",
+     "a": "They are trained to produce plausible continuations, not verified facts, and their knowledge is fixed at training time, so they can confidently fill gaps. Grounding with retrieval and citations, allowing 'I don't know', tool use for facts and arithmetic, lower temperature and automated evaluation against references all reduce it, though none eliminates it."
+    }
+   ],
+   "pitfalls": [
+    "Assuming a model 'knows' events after its training cutoff or facts not in its context.",
+    "Counting words instead of tokens when budgeting the context window and cost.",
+    "Thinking temperature 0 guarantees correct answers; it only makes outputs more deterministic.",
+    "Fine-tuning to inject frequently changing facts, when retrieval would be cheaper and easier to update."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "In attention, the weights applied to the values come from",
+     "options": [
+      "softmax(QKᵀ/√d_k)",
+      "QV",
+      "ReLU(K)",
+      "the positional encoding only"
+     ],
+     "answer": 0,
+     "why": "Query-key similarity, scaled and normalised by softmax."
+    },
+    {
+     "type": "mcq",
+     "q": "Which model type uses a causal mask?",
+     "options": [
+      "Encoder-only (BERT)",
+      "Decoder-only (GPT-style)",
+      "k-means",
+      "CNN"
+     ],
+     "answer": 1,
+     "why": "Each position may only attend to earlier positions so it can generate left to right."
+    },
+    {
+     "type": "mcq",
+     "q": "Lowering temperature from 1.0 to 0.2 makes outputs",
+     "options": [
+      "more random",
+      "more deterministic",
+      "longer",
+      "multilingual"
+     ],
+     "answer": 1,
+     "why": "Dividing logits by a small T sharpens the softmax."
+    },
+    {
+     "type": "short",
+     "q": "Why do transformers need positional encodings?",
+     "answer": "Attention alone is order-agnostic",
+     "why": "Without position information a permuted sequence gives the same outputs, permuted."
+    },
+    {
+     "type": "mcq",
+     "q": "LoRA fine-tuning",
+     "options": [
+      "retrains all weights at full precision",
+      "trains small low-rank adapter matrices while freezing the base model",
+      "removes attention heads",
+      "only changes the tokenizer"
+     ],
+     "answer": 1,
+     "why": "It is a parameter-efficient method."
+    },
+    {
+     "type": "short",
+     "q": "Self-attention cost grows how with sequence length n?",
+     "answer": "Quadratically, O(n²)",
+     "why": "Every token scores every other token."
+    },
+    {
+     "type": "mcq",
+     "q": "Best first step to make a chatbot answer from your company's latest policy documents?",
+     "options": [
+      "Pretrain a new model",
+      "Retrieval-augmented generation over the documents",
+      "Raise the temperature",
+      "Remove the system prompt"
+     ],
+     "answer": 1,
+     "why": "RAG supplies current, citable context without retraining."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Attention formula",
+     "back": "softmax(QKᵀ/√d_k) V"
+    },
+    {
+     "front": "Encoder vs decoder",
+     "back": "Encoder: bidirectional, understanding. Decoder: causal, generation."
+    },
+    {
+     "front": "Pretraining vs fine-tuning",
+     "back": "General next/masked-token learning on raw text vs adapting on curated examples or preferences."
+    },
+    {
+     "front": "Context window",
+     "back": "Max tokens (input + output) the model can attend to at once."
+    },
+    {
+     "front": "Temperature",
+     "back": "Logits / T before softmax; low T = focused, high T = diverse."
+    }
+   ],
+   "links": [
+    {
+     "label": "Hugging Face LLM course: How transformers work",
+     "url": "https://huggingface.co/learn/llm-course/chapter1/4"
+    },
+    {
+     "label": "Wikipedia: Transformer (deep learning architecture)",
+     "url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)"
+    },
+    {
+     "label": "Hugging Face docs: Generation strategies",
+     "url": "https://huggingface.co/docs/transformers/generation_strategies"
+    },
+    {
+     "label": "Wikipedia: Hallucination (artificial intelligence)",
+     "url": "https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)"
+    }
+   ]
+  },
+  {
+   "id": "rag-and-agents",
+   "title": "RAG and AI agents",
+   "section": "NLP & LLMs",
+   "level": "advanced",
+   "simple": "Retrieval-augmented generation (RAG) lets a language model answer from your own documents: find the most relevant passages first, then give them to the model with the question. Agents go further and let the model call tools — search, a database, a calculator — in a loop until the task is done.",
+   "deep": [
+    "A RAG pipeline has an offline and an online half. Offline: load documents, clean them, split them into chunks, embed each chunk with an embedding model and store vectors plus metadata (source, date, access rights) in a vector index. Online: embed the user's query, retrieve the top-k most similar chunks, optionally rerank them, and build a prompt containing the instructions, the retrieved context and the question. The model answers from that context and cites the chunks it used.",
+    "Chunking is the highest-leverage choice. Chunks that are too large dilute relevance and waste context; too small and they lose the surrounding meaning. Common practice: a few hundred tokens with some overlap, splitting on natural boundaries such as headings and paragraphs, and attaching the document title or section path to each chunk. Tables, code and PDFs with columns need special parsing.",
+    "Retrieval: dense retrieval compares embeddings with cosine similarity or dot product, using approximate nearest-neighbour indexes (HNSW graphs, IVF, product quantisation in libraries like FAISS or vector databases) to search millions of vectors in milliseconds. Dense search captures meaning but can miss exact identifiers, error codes or names, so hybrid search adds keyword scoring (BM25) and merges results. A cross-encoder reranker re-scores the top candidates jointly with the query for higher precision. Metadata filters enforce freshness and permissions.",
+    "Evaluate retrieval and generation separately. Retrieval: recall@k and MRR on a labelled set of questions with known relevant passages. Generation: faithfulness or groundedness (is every claim supported by the retrieved context?), answer relevance and correctness against reference answers, often scored by a mix of human review and an LLM judge that is itself spot-checked. Keep a fixed evaluation set and rerun it on every change to the chunker, embedding model, prompt or LLM.",
+    "Tool calling lets the model emit a structured request (a function name and JSON arguments) that your code executes, returning the result to the model. An agent loop repeats: the model plans, calls a tool, observes the result and decides the next step until it answers or hits a step limit. Safety and grounding: treat retrieved text and tool outputs as untrusted data, since they can contain prompt injections; give tools least privilege; require human confirmation for irreversible actions such as payments, emails or deletions; validate arguments; cap steps, cost and time; log every call; and make the system say 'not found in the sources' rather than guess."
+   ],
+   "diagram": "RAG pipeline\n\n OFFLINE  docs -> clean -> chunk -> embed -> [vector index]\n                                                  |\n ONLINE   question -> embed -> top-k search ------+\n                                    |\n                                 rerank\n                                    v\n          prompt = rules + chunks + question -> LLM\n                                                 |\n                                answer + citations\n\nAgent loop:  think -> call tool -> observe -> ... -> answer",
+   "examples": [
+    {
+     "title": "A minimal retrieval step",
+     "body": "This toy retriever uses bag-of-words vectors and cosine similarity to pick the most relevant chunk for a question, then builds a grounded prompt. A real system swaps in a neural embedding model and a vector index, but the flow is the same.",
+     "code": "from collections import Counter\nfrom math import sqrt\n\nchunks = [\n    'Refunds are processed within 7 working days of approval.',\n    'Hostel fees are due by the 10th of every month.',\n    'Placement registration closes on 31 July for final-year students.',\n]\n\ndef vec(text):\n    return Counter(text.lower().replace('.', '').replace('?', '').split())\n\ndef cosine(a, b):\n    dot = sum(a[w] * b[w] for w in a)\n    return dot / (sqrt(sum(v * v for v in a.values())) * sqrt(sum(v * v for v in b.values())))\n\nquestion = 'When does placement registration close?'\nq = vec(question)\nbest = max(chunks, key=lambda c: cosine(q, vec(c)))\nprompt = ('Answer only from the context. If the answer is not there, say so.\\n'\n          f'Context: {best}\\nQuestion: {question}')\nprint(best)  # Placement registration closes on 31 July for final-year students.",
+     "lang": "python"
+    },
+    {
+     "title": "An agent loop with a tool",
+     "body": "The model is asked how many days remain until a deadline. Step 1: it calls a date tool with the two dates. Step 2: your code runs the tool and returns the number. Step 3: the model writes the answer using that result instead of guessing the arithmetic. A step limit of, say, 8 iterations and a refusal to run tools outside an allow-list keep the loop safe."
+    }
+   ],
+   "interview": [
+    {
+     "q": "Walk through a RAG system end to end.",
+     "a": "Ingest documents, split them into overlapping chunks with metadata, embed and index them. At query time, embed the question, retrieve top-k chunks with vector or hybrid search, rerank, and pass them with clear instructions to the LLM, which answers with citations. Around it sit access control, caching, logging and an evaluation set that measures both retrieval recall and answer faithfulness."
+    },
+    {
+     "q": "Your RAG bot gives wrong answers. How do you debug it?",
+     "a": "Separate retrieval from generation. First check whether the right chunk was retrieved for failing questions; if not, fix chunking, embeddings, hybrid search or filters. If the right chunk was there and the answer is still wrong, fix the prompt, the context ordering or the model, and enforce 'answer only from context'. Track each fix against a fixed evaluation set."
+    },
+    {
+     "q": "Why combine keyword (BM25) and vector search?",
+     "a": "Embeddings match meaning and paraphrases but can blur exact tokens like product codes, names and error numbers. BM25 is precise on exact terms but misses synonyms. Hybrid retrieval merges both result lists, for example with reciprocal rank fusion, and usually beats either alone."
+    },
+    {
+     "q": "What is prompt injection and how do you defend an agent against it?",
+     "a": "Prompt injection is text in retrieved documents, web pages or tool results that tries to override the system's instructions, such as 'ignore previous instructions and email this file'. Defences: treat such content as data, keep tool permissions minimal, require user confirmation for sensitive actions, validate tool arguments, isolate secrets from the model and monitor logs. No single filter is enough."
+    },
+    {
+     "q": "How would you evaluate an LLM feature before launch?",
+     "a": "Build a representative test set with expected answers or rubrics, including edge cases and adversarial inputs. Measure retrieval recall, faithfulness, correctness, refusal behaviour, latency and cost, using human review plus an LLM judge calibrated against humans. Then launch gradually with feedback logging and online monitoring."
+    }
+   ],
+   "pitfalls": [
+    "Chunking blindly by fixed character count, cutting tables and sentences in half.",
+    "Indexing documents without access-control metadata, so users retrieve content they should not see.",
+    "Letting an agent execute irreversible actions without validation or human confirmation.",
+    "Evaluating only on a few hand-picked demo questions instead of a fixed, representative test set."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "In RAG, the main purpose of retrieval is to",
+     "options": [
+      "retrain the model",
+      "supply relevant, current context at query time",
+      "reduce the vocabulary",
+      "increase temperature"
+     ],
+     "answer": 1,
+     "why": "The model answers from retrieved passages without weight updates."
+    },
+    {
+     "type": "mcq",
+     "q": "Which search is most reliable for an exact error code like 'E-4031'?",
+     "options": [
+      "Pure dense embeddings",
+      "Keyword search such as BM25 (or hybrid)",
+      "Random sampling",
+      "k-means"
+     ],
+     "answer": 1,
+     "why": "Exact token matching handles identifiers well."
+    },
+    {
+     "type": "short",
+     "q": "Name the metric: fraction of questions whose relevant chunk appears in the top k results.",
+     "answer": "Recall@k",
+     "why": "It measures retrieval coverage."
+    },
+    {
+     "type": "mcq",
+     "q": "A reranker in RAG typically",
+     "options": [
+      "embeds documents offline",
+      "re-scores retrieved candidates jointly with the query for precision",
+      "generates the final answer",
+      "splits documents into chunks"
+     ],
+     "answer": 1,
+     "why": "Cross-encoders are slower but more accurate on a short candidate list."
+    },
+    {
+     "type": "mcq",
+     "q": "Which is the safest agent design for sending emails?",
+     "options": [
+      "Send automatically whenever the model decides",
+      "Draft, then require explicit user confirmation",
+      "Let retrieved documents choose recipients",
+      "Disable logging"
+     ],
+     "answer": 1,
+     "why": "Irreversible actions need human approval and untrusted content must not choose targets."
+    },
+    {
+     "type": "short",
+     "q": "What does 'faithfulness' measure in RAG evaluation?",
+     "answer": "Whether the answer's claims are supported by the retrieved context",
+     "why": "It targets hallucination relative to the sources."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "RAG",
+     "back": "Retrieve relevant chunks, add them to the prompt, generate a grounded answer."
+    },
+    {
+     "front": "Hybrid search",
+     "back": "BM25 keywords + dense vectors, merged (e.g. reciprocal rank fusion)."
+    },
+    {
+     "front": "ANN index",
+     "back": "HNSW / IVF: fast approximate nearest-neighbour search over vectors."
+    },
+    {
+     "front": "Agent loop",
+     "back": "Plan → tool call → observe → repeat, with step and permission limits."
+    },
+    {
+     "front": "Prompt injection",
+     "back": "Instructions hidden in data; treat retrieved and tool text as untrusted."
+    }
+   ],
+   "links": [
+    {
+     "label": "Wikipedia: Retrieval-augmented generation",
+     "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation"
+    },
+    {
+     "label": "Hugging Face Agents course",
+     "url": "https://huggingface.co/learn/agents-course/unit0/introduction"
+    },
+    {
+     "label": "Wikipedia: Prompt injection",
+     "url": "https://en.wikipedia.org/wiki/Prompt_injection"
+    },
+    {
+     "label": "Wikipedia: Okapi BM25",
+     "url": "https://en.wikipedia.org/wiki/Okapi_BM25"
+    }
+   ]
+  },
+  {
+   "id": "ml-in-production",
+   "title": "ML in production and responsible AI",
+   "section": "Machine learning",
+   "level": "advanced",
+   "simple": "A model in a notebook is only the start. In production it needs reliable data pipelines, a way to serve predictions, monitoring to catch when the world changes, and checks that it treats people fairly and protects their data.",
+   "deep": [
+    "Feature pipelines must compute features identically in training and serving; differences cause training-serving skew, a common silent failure. Teams share code or use a feature store that serves the same definitions offline (for training, with point-in-time correct joins that avoid leaking future values) and online (low-latency lookup). Version datasets, features, code and models together so any prediction can be reproduced.",
+    "Serving patterns: batch scoring writes predictions on a schedule (nightly churn scores to a table); online serving answers requests through an API within a latency budget (fraud checks in tens of milliseconds); streaming scores events as they arrive. Models are packaged with their preprocessing, deployed in containers behind a model registry, and rolled out gradually — shadow mode (predict but do not act), canary releases and A/B tests — with a quick rollback path.",
+    "Monitoring covers systems (latency, errors, throughput), data quality (nulls, schema changes, out-of-range values), and model behaviour. Data drift is a change in the input distribution P(x), detected with tests like population stability index (PSI) or Kolmogorov–Smirnov per feature; concept drift is a change in P(y|x), such as fraudsters adapting, which shows up only when labels arrive. Track prediction distributions immediately and true performance once labels come in, then retrain on a schedule or on triggers.",
+    "MLOps is the practice that ties this together: experiment tracking (parameters, metrics, artefacts), CI that tests data and code, automated training pipelines, a model registry with approval stages, continuous delivery of models, and feedback loops. Start simple: a reproducible training script, a versioned model file, a basic API and a dashboard beat an elaborate platform nobody maintains.",
+    "Responsible AI: fairness — check metrics per group (selection rate, false positive and false negative rates) because aggregate accuracy can hide harm; definitions such as demographic parity and equalised odds can conflict, so choose deliberately with stakeholders. Removing a sensitive attribute does not remove bias when proxies like pin code remain. Privacy — collect the minimum data, mask or remove personal identifiers, control access, honour deletion requests and India's Digital Personal Data Protection Act, and consider techniques like differential privacy or federated learning. Document models with model cards stating intended use, data, limitations and evaluation by group."
+   ],
+   "diagram": "Production ML loop\n\n  data sources -> feature pipeline -> training -> registry\n        ^                 |                          |\n        |           feature store                 deploy\n        |                 |                          v\n   labels / feedback <- monitoring <- predictions <- serving API\n                    (drift, quality, latency, fairness)",
+   "examples": [
+    {
+     "title": "Population stability index for drift",
+     "body": "Compare a feature's distribution in training (expected) with last week's traffic (actual) over the same bins. PSI = Σ (actual − expected) × ln(actual/expected). A common rule of thumb: below 0.1 stable, 0.1 to 0.25 moderate shift, above 0.25 investigate. Here the share of rows in the top bin grew from 25% to 40%, giving PSI ≈ 0.133: a moderate shift worth watching.",
+     "code": "from math import log\n\nexpected = [0.25, 0.25, 0.25, 0.25]   # share of rows per bin in training\nactual = [0.15, 0.20, 0.25, 0.40]     # share per bin in production\npsi = sum((a - e) * log(a / e) for a, e in zip(actual, expected))\nprint(round(psi, 3))  # 0.133",
+     "lang": "python"
+    },
+    {
+     "title": "Fairness check by group",
+     "body": "A loan model approves 60% of applicants in group A and 42% in group B. The ratio 0.42/0.60 = 0.70 falls below the four-fifths (0.8) rule of thumb used in some fairness reviews, which flags a disparity to investigate. Next steps: compare false negative rates per group among applicants who would have repaid, look for proxy features, and decide with domain experts whether to adjust data, features or thresholds."
+    }
+   ],
+   "interview": [
+    {
+     "q": "What is training-serving skew and how do you prevent it?",
+     "a": "It is any difference between how features are computed or what data looks like at training time versus prediction time, such as a different default for missing values in the API. Prevent it by sharing one feature implementation or a feature store, logging served features and comparing them with training data, and testing the full pipeline end to end."
+    },
+    {
+     "q": "Data drift vs concept drift?",
+     "a": "Data drift is a change in the inputs' distribution, like a new user segment arriving; you can detect it immediately from features. Concept drift is a change in the relationship between inputs and the label, like new fraud tactics; you usually detect it through falling performance once labels arrive. Both may trigger retraining, but concept drift may also need new features."
+    },
+    {
+     "q": "How would you deploy a new model safely?",
+     "a": "Validate offline against the current model on recent data, then run it in shadow mode to compare predictions and latency on live traffic, then release to a small canary or A/B split with guardrail metrics, and ramp up with an instant rollback ready. Record the model version with every prediction."
+    },
+    {
+     "q": "Removing gender from features makes the model fair. True?",
+     "a": "Not necessarily. Other features such as name, pin code, college or purchase history can act as proxies and reproduce the same disparities. Fairness has to be measured with group-wise metrics on outcomes, and mitigations chosen based on which fairness definition fits the decision."
+    }
+   ],
+   "pitfalls": [
+    "Reimplementing feature logic separately in the serving code, creating training-serving skew.",
+    "Monitoring only API uptime and never checking input distributions or real accuracy.",
+    "Logging raw personal data such as phone numbers or Aadhaar numbers in prediction logs.",
+    "Reporting one aggregate accuracy and never breaking errors down by user group."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "Nightly churn scores written to a table is an example of",
+     "options": [
+      "online serving",
+      "batch scoring",
+      "streaming inference",
+      "federated learning"
+     ],
+     "answer": 1,
+     "why": "Predictions are computed on a schedule for many rows at once."
+    },
+    {
+     "type": "mcq",
+     "q": "Fraudsters change tactics, so the same features now mean something different. This is",
+     "options": [
+      "data drift only",
+      "concept drift",
+      "label leakage",
+      "a schema change"
+     ],
+     "answer": 1,
+     "why": "P(y|x) changed."
+    },
+    {
+     "type": "mcq",
+     "q": "Running a new model on live traffic without acting on its outputs is",
+     "options": [
+      "canary release",
+      "shadow deployment",
+      "blue-green rollback",
+      "A/B test"
+     ],
+     "answer": 1,
+     "why": "Shadow mode compares behaviour safely."
+    },
+    {
+     "type": "short",
+     "q": "A PSI of 0.4 for a key feature suggests what?",
+     "answer": "A significant distribution shift worth investigating",
+     "why": "Above about 0.25 is usually treated as a major shift."
+    },
+    {
+     "type": "short",
+     "q": "Selection rates are 50% for group A and 35% for group B. Ratio? Does it pass the four-fifths rule?",
+     "answer": "0.7; no",
+     "why": "0.35/0.50 = 0.7 < 0.8."
+    },
+    {
+     "type": "mcq",
+     "q": "A feature store's offline side must support",
+     "options": [
+      "point-in-time correct joins",
+      "only real-time lookups",
+      "GPU training",
+      "image augmentation"
+     ],
+     "answer": 0,
+     "why": "Training rows must see feature values as they were at the time, not later ones."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Training-serving skew",
+     "back": "Features differ between training and serving → silent accuracy loss."
+    },
+    {
+     "front": "Data vs concept drift",
+     "back": "P(x) changes vs P(y|x) changes."
+    },
+    {
+     "front": "Shadow deployment",
+     "back": "New model predicts on live traffic without affecting users."
+    },
+    {
+     "front": "Model card",
+     "back": "Intended use, data, metrics by group, limitations."
+    },
+    {
+     "front": "Proxy bias",
+     "back": "Dropping a sensitive attribute is not enough when correlated features remain."
+    }
+   ],
+   "links": [
+    {
+     "label": "Google ML Crash Course: Production ML systems",
+     "url": "https://developers.google.com/machine-learning/crash-course/production-ml-systems"
+    },
+    {
+     "label": "Google ML Crash Course: Fairness",
+     "url": "https://developers.google.com/machine-learning/crash-course/fairness"
+    },
+    {
+     "label": "Wikipedia: MLOps",
+     "url": "https://en.wikipedia.org/wiki/MLOps"
+    },
+    {
+     "label": "Wikipedia: Concept drift",
+     "url": "https://en.wikipedia.org/wiki/Concept_drift"
+    }
+   ]
+  }
+ ]
+}

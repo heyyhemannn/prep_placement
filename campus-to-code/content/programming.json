@@ -1,0 +1,1940 @@
+{
+  "id": "programming",
+  "title": "Programming fundamentals",
+  "summary": "How code runs, the core constructs every language shares, and what happens underneath with pointers, memory and errors. Examples are in C and Python side by side.",
+  "icon": "code",
+  "sections": [
+    "Getting started",
+    "Core constructs",
+    "Under the hood",
+    "Robust programs"
+  ],
+  "roadmap": [
+    {
+      "tier": "Tier 1 · First programs",
+      "goal": "Write, compile and run programs that read input and print correct output.",
+      "topics": [
+        "intro",
+        "io",
+        "data-types",
+        "operators"
+      ]
+    },
+    {
+      "tier": "Tier 2 · Structuring logic",
+      "goal": "Break problems into loops, functions and recursive steps you can explain.",
+      "topics": [
+        "control-flow",
+        "functions",
+        "recursion"
+      ]
+    },
+    {
+      "tier": "Tier 3 · Under the hood",
+      "goal": "Explain pointers, stack and heap well enough to debug a crash.",
+      "topics": [
+        "pointers-references",
+        "memory-model"
+      ]
+    },
+    {
+      "tier": "Tier 4 · Robust programs",
+      "goal": "Handle bad input, failures and files without losing data.",
+      "topics": [
+        "error-handling",
+        "file-handling"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "title": "C vs Python at a glance",
+      "columns": [
+        "Aspect",
+        "C",
+        "Python"
+      ],
+      "rows": [
+        [
+          "Execution",
+          "Compiled ahead of time to machine code",
+          "Compiled to bytecode, run by an interpreter"
+        ],
+        [
+          "Typing",
+          "Static, declared by the programmer",
+          "Dynamic and strong, carried by objects"
+        ],
+        [
+          "Integer size",
+          "Fixed (int is usually 32 bits)",
+          "Arbitrary precision"
+        ],
+        [
+          "Integer division",
+          "/ truncates toward zero",
+          "// floors; / gives a float"
+        ],
+        [
+          "Argument passing",
+          "By value; pointers for modification",
+          "Object references passed by value"
+        ],
+        [
+          "Memory",
+          "Manual malloc and free",
+          "Reference counting plus cycle collector"
+        ],
+        [
+          "Errors",
+          "Return codes and errno",
+          "Exceptions with try/except"
+        ],
+        [
+          "Strings",
+          "char arrays ending in '\\0'",
+          "Immutable str objects"
+        ]
+      ]
+    }
+  ],
+  "furtherPractice": [
+    {
+      "label": "Python official tutorial",
+      "url": "https://docs.python.org/3/tutorial/"
+    },
+    {
+      "label": "C reference (cppreference)",
+      "url": "https://en.cppreference.com/w/c/io"
+    },
+    {
+      "label": "C programming questions on IndiaBix",
+      "url": "https://www.indiabix.com/c-programming/questions-and-answers/"
+    },
+    {
+      "label": "Python topics on GeeksforGeeks",
+      "url": "https://www.geeksforgeeks.org/python/python-programming-language-tutorial/"
+    }
+  ],
+  "topics": [
+    {
+      "id": "intro",
+      "title": "Intro to programming & how code runs",
+      "section": "Getting started",
+      "level": "beginner",
+      "simple": "A program is a precise list of instructions for a computer. You write it in a human-friendly language such as C or Python, and a tool translates it into something the processor can execute. C is translated ahead of time by a compiler into a machine-code file; Python is run by an interpreter that reads your file and executes it step by step.",
+      "deep": [
+        "A CPU only understands machine instructions: tiny operations such as load a value from memory, add two registers, compare, and jump. High-level languages exist so that people can express ideas (loops, functions, objects) without writing those instructions by hand. Every language therefore needs a translation step, and the main difference between languages is when and how that step happens.",
+        "C follows the classic compiled pipeline. The preprocessor expands #include and #define lines, the compiler turns each .c file into assembly and then an object file (.o), and the linker joins object files with library code such as printf into one executable. Errors can appear at each stage: a missing semicolon is a compile error, while calling a function that was declared but never defined shows up as an undefined reference at link time.",
+        "CPython, the standard Python implementation, compiles your .py file into bytecode (a compact instruction set for a virtual machine) and then a loop inside the interpreter executes that bytecode one instruction at a time. Cached bytecode is stored in __pycache__ as .pyc files. Because the work of figuring out types happens while the program runs, Python is flexible and quick to write but usually slower than C for tight numeric loops.",
+        "Errors fall into three families that interviewers like to separate. Syntax or compile-time errors stop the program from being built at all. Runtime errors happen while it runs, such as division by zero or reading outside an array. Logical errors produce wrong output without crashing, for example using < where <= was needed. Good programmers reduce the third family with small test cases and by tracing code by hand.",
+        "When a compiled program starts, the operating system loads the executable into memory, sets up a stack for function calls, and jumps to the entry point, which eventually calls main. The value returned from main (or passed to exit) becomes the exit status: 0 conventionally means success, and shells and build scripts use that number to decide whether the next step should run."
+      ],
+      "diagram": "C (compiled ahead of time)\nhello.c -> [preprocessor] -> [compiler] -> hello.o\nhello.o + libc -> [linker] -> hello (machine code) -> CPU\n\nPython (CPython)\nhello.py -> [compile to bytecode] -> hello.pyc\nhello.pyc -> [Python virtual machine loop] -> CPU",
+      "examples": [
+        {
+          "title": "The same first program in C and Python",
+          "body": "The C version must be compiled first (gcc hello.c -o hello, then ./hello). The Python version is run directly with python3 hello.py. Notice that C needs an explicit entry point and return status; Python simply executes the file top to bottom.",
+          "code": "/* hello.c */\n#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, campus!\\n\");\n    return 0;   /* exit status 0 = success */\n}\n\n# hello.py\nprint(\"Hello, campus!\")",
+          "lang": "c"
+        },
+        {
+          "title": "Spotting the stage where an error occurs",
+          "body": "In C, writing int x = 5 without a semicolon fails during compilation. Declaring void helper(void); and calling it without ever writing its body compiles fine but fails at link time with an undefined reference. Dividing by a variable that turns out to be zero compiles and links but misbehaves at run time. Python reports a SyntaxError before running any line, but a NameError only when the faulty line is actually reached."
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is the difference between a compiler and an interpreter?",
+          "a": "A compiler translates the whole program into a lower-level form before it runs, producing a separate executable, so translation cost is paid once and execution is fast. An interpreter executes the program directly, translating as it goes, which gives quicker edit-run cycles and more runtime flexibility but slower execution. Real systems mix both: CPython compiles to bytecode and then interprets it, and Java compiles to bytecode that a JIT later turns into machine code."
+        },
+        {
+          "q": "Is Python compiled or interpreted?",
+          "a": "Both, in the CPython implementation. Source is compiled to bytecode, which is then executed by the Python virtual machine. It is called interpreted because there is no separate ahead-of-time machine-code build step and type checks happen at run time."
+        },
+        {
+          "q": "What does the linker do?",
+          "a": "The linker combines object files produced by the compiler with library code and resolves symbol references, so a call to printf in your file points at the real printf implementation. Errors such as undefined reference or multiple definition come from this stage, not from the compiler."
+        },
+        {
+          "q": "What is the significance of the return value of main in C?",
+          "a": "It becomes the process exit status that the operating system hands back to whoever started the program. By convention 0 means success and non-zero signals an error, which scripts and CI pipelines check to decide whether to continue."
+        }
+      ],
+      "pitfalls": [
+        "Calling Python purely interpreted and C purely compiled; interviewers expect you to mention bytecode and that the implementation, not the language, decides the strategy.",
+        "Confusing a link error (undefined reference) with a compile error and then searching the wrong file for a syntax problem.",
+        "Assuming a program that compiles is correct; compilation only proves the syntax and types are acceptable, not that the logic is right.",
+        "Forgetting that Python finds some errors such as NameError only when that line runs, so untested branches can hide bugs for a long time."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Which stage of the C toolchain reports 'undefined reference to foo'?",
+          "options": [
+            "Preprocessor",
+            "Compiler",
+            "Linker",
+            "Loader"
+          ],
+          "answer": 2,
+          "why": "The compiler accepts a declared function; only the linker discovers that no object file actually defines it."
+        },
+        {
+          "type": "mcq",
+          "q": "What does CPython execute directly?",
+          "options": [
+            "Machine code produced by gcc",
+            "Bytecode for its virtual machine",
+            "Assembly text",
+            "The raw .py text line by line without any translation"
+          ],
+          "answer": 1,
+          "why": "CPython compiles source to bytecode and its interpreter loop executes that bytecode."
+        },
+        {
+          "type": "mcq",
+          "q": "A program prints the average of marks but uses integer division and shows 72 instead of 72.5. What kind of error is this?",
+          "options": [
+            "Syntax error",
+            "Link error",
+            "Runtime error",
+            "Logical error"
+          ],
+          "answer": 3,
+          "why": "It runs to completion without crashing but gives the wrong answer, which is the definition of a logical error."
+        },
+        {
+          "type": "mcq",
+          "q": "What exit status conventionally means success?",
+          "options": [
+            "1",
+            "0",
+            "-1",
+            "255"
+          ],
+          "answer": 1,
+          "why": "Shells treat 0 as success and any non-zero status as failure."
+        },
+        {
+          "type": "short",
+          "q": "What directive does the preprocessor expand to paste a header file into your C source?",
+          "answer": "#include",
+          "why": "#include copies the header text in before compilation, which is how printf's declaration becomes visible."
+        },
+        {
+          "type": "mcq",
+          "q": "Which statement about Python is true?",
+          "options": [
+            "It cannot report any error before running",
+            "A SyntaxError stops the whole file before the first line runs",
+            "NameError is reported at compile time",
+            "Python has no bytecode"
+          ],
+          "answer": 1,
+          "why": "The whole file is parsed and compiled before execution, so syntax errors are found up front, while NameError waits until the line runs."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Four stages of building a C program",
+          "back": "Preprocess, compile, assemble, link."
+        },
+        {
+          "front": "Where does CPython cache bytecode?",
+          "back": "In .pyc files inside the __pycache__ folder."
+        },
+        {
+          "front": "Three families of errors",
+          "back": "Syntax/compile-time, runtime, logical."
+        },
+        {
+          "front": "Exit status 0",
+          "back": "Success by convention; non-zero signals failure."
+        }
+      ],
+      "links": [
+        {
+          "label": "Python tutorial: using the interpreter (python.org)",
+          "url": "https://docs.python.org/3/tutorial/"
+        },
+        {
+          "label": "Python execution model (python.org)",
+          "url": "https://docs.python.org/3/reference/executionmodel.html"
+        },
+        {
+          "label": "Further practice: C programming topics on GeeksforGeeks",
+          "url": "https://www.geeksforgeeks.org/c/c-programming-language/"
+        }
+      ]
+    },
+    {
+      "id": "io",
+      "title": "Input and output",
+      "section": "Getting started",
+      "level": "beginner",
+      "simple": "Input is how a program receives data and output is how it reports results. Most coding rounds give input on standard input (the keyboard or a piped file) and read your answer from standard output. In C you use scanf and printf; in Python you use input() and print().",
+      "deep": [
+        "Every process starts with three standard streams: stdin (0) for input, stdout (1) for normal output and stderr (2) for diagnostics. An online judge feeds the test case into stdin and compares stdout with the expected answer, so anything extra printed to stdout, such as 'Enter n:', makes a correct solution fail. Debug messages belong on stderr.",
+        "C's printf and scanf use format specifiers that must match the variable types: %d for int, %ld for long, %lld for long long, %f for float in printf, %lf for double in scanf, %c for char and %s for a word. scanf needs the address of each variable (&x) because it must write into it; strings are already arrays, so their name is passed without &. scanf returns how many items it successfully read, which lets you detect end of input with while (scanf(\"%d\", &x) == 1).",
+        "Python's input() reads one line as a string without the trailing newline, so you convert explicitly: int(input()), or list(map(int, input().split())) for a line of numbers. For large inputs, calling input() a hundred thousand times is slow; reading everything at once with sys.stdin.buffer.read().split() or using sys.stdin.readline is far faster and is the usual competitive-programming idiom.",
+        "Output is buffered. stdout is typically line-buffered on a terminal and fully buffered when redirected to a file or judge, which means text may sit in memory until the buffer fills or the program exits. That is why a program that crashes can lose its last lines, and why interactive problems require fflush(stdout) in C or print(..., flush=True) in Python. Building one big string and printing once ('\\n'.join(parts)) is much faster than thousands of print calls.",
+        "Mixing scanf(\"%d\") with fgets or getchar in C is a classic trap: %d leaves the newline in the buffer, so the next line read returns an empty string. Similarly %s stops at whitespace, so reading a full name needs fgets, and fgets keeps the newline, which you usually strip."
+      ],
+      "diagram": "            +-----------+\n stdin (0) |           | stdout (1) -> judge compares this\n --------> |  program  | ---------->\n            |           | stderr (2) -> debug, ignored\n            +-----------+ ---------->",
+      "examples": [
+        {
+          "title": "Read n, then n numbers, print their sum",
+          "body": "Input arrives as '5' on the first line and '3 1 4 1 5' on the next. Both programs print exactly 14 and nothing else. The C version uses long long so a sum of large numbers does not overflow.",
+          "code": "/* C */\n#include <stdio.h>\nint main(void) {\n    int n; long long sum = 0, x;\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) { scanf(\"%lld\", &x); sum += x; }\n    printf(\"%lld\\n\", sum);\n    return 0;\n}\n\n# Python\nimport sys\ndata = sys.stdin.buffer.read().split()\nn = int(data[0])\nprint(sum(map(int, data[1:1 + n])))",
+          "lang": "c"
+        },
+        {
+          "title": "Formatting decimals",
+          "body": "To print 3.14159 to two decimal places use printf(\"%.2f\\n\", x) in C and print(f\"{x:.2f}\") in Python. Both round to 3.14. Padding works too: %5d and f\"{n:5d}\" right-align an integer in five columns."
+        }
+      ],
+      "interview": [
+        {
+          "q": "Why does scanf need & but printf does not?",
+          "a": "printf only needs the values to display, so it receives copies. scanf must store the converted value into your variable, so it needs the variable's address. Array names such as a char buffer already decay to an address, so they are passed without &."
+        },
+        {
+          "q": "How do you read input quickly in Python for large test cases?",
+          "a": "Avoid calling input() per number. Read the whole of stdin once with sys.stdin.buffer.read().split() and convert tokens with int, or use sys.stdin.readline in a loop. Similarly, collect output in a list and print it with one join, since each print call has overhead."
+        },
+        {
+          "q": "What is output buffering and when does it matter?",
+          "a": "Output is stored in memory and written in chunks for efficiency. It matters when a program crashes before the buffer is flushed, when you mix stdout and stderr and see lines out of order, and in interactive problems where the judge waits for your answer, which requires an explicit flush."
+        },
+        {
+          "q": "What is the difference between stdout and stderr?",
+          "a": "Both are output streams, but stdout carries the program's real result and stderr carries errors and diagnostics. They can be redirected separately, so a judge or a shell pipeline reads only stdout, and your debug prints on stderr do not corrupt the answer."
+        }
+      ],
+      "pitfalls": [
+        "Printing prompts like 'Enter a number' in an online judge; the extra text is compared against the expected output and causes wrong answer.",
+        "Using %d to read into a long long or a double in C, which reads the wrong number of bytes and produces garbage.",
+        "Leaving the newline from scanf(\"%d\") in the buffer and then reading an empty line with fgets.",
+        "Calling input() inside a loop for 10^5 numbers in Python, causing time limit exceeded although the algorithm is fine.",
+        "Forgetting to convert input() to int and then getting '2' + '3' = '23' through string concatenation."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Which C call correctly reads a double into variable d?",
+          "options": [
+            "scanf(\"%f\", &d);",
+            "scanf(\"%lf\", &d);",
+            "scanf(\"%d\", &d);",
+            "scanf(\"%lf\", d);"
+          ],
+          "answer": 1,
+          "why": "%lf is the scanf specifier for double, and scanf needs the address &d."
+        },
+        {
+          "type": "mcq",
+          "q": "In Python, input() returns",
+          "options": [
+            "An int if the user typed digits",
+            "A string without the trailing newline",
+            "A list of tokens",
+            "Bytes"
+          ],
+          "answer": 1,
+          "why": "input() always returns str with the newline stripped; conversion is your job."
+        },
+        {
+          "type": "short",
+          "q": "Write the Python expression that turns the line '4 8 15' into the list [4, 8, 15].",
+          "answer": "list(map(int, input().split()))",
+          "why": "split breaks on whitespace and map applies int to each token."
+        },
+        {
+          "type": "mcq",
+          "q": "A correct solution prints 'Answer: 42' instead of '42'. What will the judge report?",
+          "options": [
+            "Accepted",
+            "Runtime error",
+            "Wrong answer",
+            "Time limit exceeded"
+          ],
+          "answer": 2,
+          "why": "Judges compare output exactly (usually ignoring trailing spaces), so the extra label is a mismatch."
+        },
+        {
+          "type": "mcq",
+          "q": "What does scanf return?",
+          "options": [
+            "The value read",
+            "The number of items successfully assigned",
+            "Always 0",
+            "The number of characters consumed"
+          ],
+          "answer": 1,
+          "why": "The count of successful conversions, or EOF at end of input, which is useful for loops."
+        },
+        {
+          "type": "mcq",
+          "q": "Which file descriptor is stderr?",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": 2,
+          "why": "0 is stdin, 1 is stdout, 2 is stderr."
+        },
+        {
+          "type": "short",
+          "q": "In an interactive judge problem, what must you do after printing each query in C?",
+          "answer": "fflush(stdout)",
+          "why": "Without flushing, the query may stay in the buffer and the judge waits forever."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "scanf specifier for long long",
+          "back": "%lld"
+        },
+        {
+          "front": "Fast whole-input read in Python",
+          "back": "sys.stdin.buffer.read().split()"
+        },
+        {
+          "front": "Why print to stderr when debugging?",
+          "back": "Judges read only stdout, so stderr output does not affect the verdict."
+        },
+        {
+          "front": "Print x with two decimals",
+          "back": "C: printf(\"%.2f\", x); Python: f\"{x:.2f}\""
+        }
+      ],
+      "links": [
+        {
+          "label": "Python: input and output (python.org)",
+          "url": "https://docs.python.org/3/tutorial/inputoutput.html"
+        },
+        {
+          "label": "C input/output library (cppreference)",
+          "url": "https://en.cppreference.com/w/c/io"
+        },
+        {
+          "label": "Standard streams (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Standard_streams"
+        }
+      ]
+    },
+    {
+      "id": "data-types",
+      "title": "Data types and variables",
+      "section": "Core constructs",
+      "level": "beginner",
+      "simple": "A variable is a named box that holds a value, and its type says what kind of value it is and what you can do with it: whole numbers, decimals, characters, text or true/false. C makes you declare the type up front and fixes it; Python works out the type from the value and lets a name point to a different type later.",
+      "deep": [
+        "In C a type decides how many bytes a variable occupies and how those bits are interpreted. On typical 64-bit Linux and Windows machines char is 1 byte, short 2, int 4, long long 8, float 4 and double 8; long is 8 on Linux but 4 on Windows. The standard only guarantees minimum ranges, which is why sizeof exists and why portable code uses int32_t and int64_t from stdint.h when exact width matters.",
+        "Signed integers are stored in two's complement, so a 32-bit int ranges from -2,147,483,648 to 2,147,483,647. Overflowing a signed int is undefined behaviour in C, meaning the compiler may assume it never happens; unsigned arithmetic instead wraps around modulo 2^n. A common placement bug is multiplying two ints whose product exceeds about 2.1 x 10^9: the fix is to cast one operand to long long before multiplying, not after.",
+        "Floating-point numbers follow IEEE 754 and store a binary fraction and exponent, so values like 0.1 cannot be represented exactly. That is why 0.1 + 0.2 == 0.3 is false in both C and Python. Compare floats with a tolerance (fabs(a - b) < 1e-9, or math.isclose in Python), and use integers, for example paise instead of rupees, when exactness matters.",
+        "Python is dynamically and strongly typed. Names are labels bound to objects, and each object carries its own type; x = 5 then x = 'five' simply rebinds the label. Python int has arbitrary precision, so 2**100 is exact and integer overflow never happens, though big numbers cost more time. Python will not silently mix incompatible types: '3' + 4 raises TypeError, unlike languages that coerce.",
+        "Type conversion comes in two flavours. Implicit conversion (promotion) happens automatically, as when an int is converted to double in 5 / 2.0. Explicit conversion is a cast in C, (double)a / b, or a constructor call in Python, float(a), int('42'). Note that int(3.9) and a C cast (int)3.9 both truncate toward zero, giving 3, while Python's round uses banker's rounding: round(2.5) is 2."
+      ],
+      "diagram": "C sizes on a typical 64-bit machine (bytes)\nchar  [1]\nshort [1][1]\nint   [1][1][1][1]\nlong long / double [1][1][1][1][1][1][1][1]\n\nPython: name ---> object(type=int, value=5)\n        x = 'hi' rebinds: x ---> object(type=str)",
+      "examples": [
+        {
+          "title": "Overflow and the correct cast",
+          "body": "With a = b = 100000, a * b is 10^10, which does not fit in a 32-bit int. Casting after the multiplication is too late because the overflow already happened. Python has no such issue because its int grows as needed.",
+          "code": "/* C */\nint a = 100000, b = 100000;\nlong long wrong = a * b;              /* overflow: undefined */\nlong long right = (long long)a * b;   /* 10000000000 */\n\n# Python\na = b = 100000\nprint(a * b)   # 10000000000, exact",
+          "lang": "c"
+        },
+        {
+          "title": "Floating-point surprise",
+          "body": "print(0.1 + 0.2) shows 0.30000000000000004 in Python and printf(\"%.17f\", 0.1 + 0.2) shows the same tail in C. Use math.isclose(x, 0.3) or an epsilon comparison instead of ==."
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is the size of int in C?",
+          "a": "The standard only requires int to be at least 16 bits; on virtually all modern desktop and server platforms it is 32 bits. Use sizeof(int) to check, and use fixed-width types like int32_t when an exact size matters."
+        },
+        {
+          "q": "What happens when a signed int overflows in C, and in Python?",
+          "a": "In C, signed overflow is undefined behaviour, so the result is unpredictable and the optimiser may produce surprising code. Unsigned types wrap modulo 2^n. Python integers have arbitrary precision, so they never overflow; they just use more memory."
+        },
+        {
+          "q": "Is Python statically or dynamically typed? Strong or weak?",
+          "a": "Dynamically typed, because types belong to objects and are checked at run time, so a name can refer to values of different types. Strongly typed, because it does not silently convert between unrelated types; adding a str and an int raises TypeError."
+        },
+        {
+          "q": "Why should you not compare floating-point numbers with ==?",
+          "a": "Most decimal fractions cannot be stored exactly in binary, so small rounding errors accumulate and two values that should be equal differ in the last bits. Compare the absolute difference with a small tolerance, or use integers or a decimal type for money."
+        },
+        {
+          "q": "What is the difference between declaration and definition of a variable in C?",
+          "a": "A declaration tells the compiler a name and its type, for example extern int count; it allocates no storage. A definition also allocates storage, as in int count = 0;. A variable may be declared many times but defined exactly once across the program."
+        }
+      ],
+      "pitfalls": [
+        "Assuming long is always 8 bytes; it is 4 bytes on 64-bit Windows, so use long long or int64_t for big values.",
+        "Casting the result of an overflowing multiplication instead of casting an operand before it.",
+        "Testing money or averages with == on floats and getting intermittent wrong answers.",
+        "Using an uninitialised local variable in C; it holds whatever bytes were left in that memory, not zero.",
+        "Expecting int('3.5') to work in Python; it raises ValueError, you need int(float('3.5'))."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "On a typical 64-bit Linux system, sizeof(long long) is",
+          "options": [
+            "2",
+            "4",
+            "8",
+            "16"
+          ],
+          "answer": 2,
+          "why": "long long is guaranteed at least 64 bits and is 8 bytes on mainstream platforms."
+        },
+        {
+          "type": "mcq",
+          "q": "What does 7 / 2 evaluate to in C when both are int?",
+          "options": [
+            "3.5",
+            "3",
+            "4",
+            "3.0"
+          ],
+          "answer": 1,
+          "why": "Integer division truncates toward zero."
+        },
+        {
+          "type": "mcq",
+          "q": "What does 7 / 2 evaluate to in Python 3?",
+          "options": [
+            "3",
+            "3.5",
+            "4",
+            "TypeError"
+          ],
+          "answer": 1,
+          "why": "In Python 3, / is true division and always returns a float; // is floor division."
+        },
+        {
+          "type": "mcq",
+          "q": "Which expression is True in Python?",
+          "options": [
+            "0.1 + 0.2 == 0.3",
+            "int(3.99) == 4",
+            "round(2.5) == 2",
+            "'3' + 4 == 7"
+          ],
+          "answer": 2,
+          "why": "Python rounds halves to the nearest even number, so round(2.5) is 2; the others are False or raise errors."
+        },
+        {
+          "type": "short",
+          "q": "What is the range of a 32-bit signed int?",
+          "answer": "-2147483648 to 2147483647",
+          "why": "Two's complement with 32 bits gives -2^31 to 2^31 - 1."
+        },
+        {
+          "type": "mcq",
+          "q": "x = 10; x = 'ten' in Python. What happened?",
+          "options": [
+            "TypeError at the second line",
+            "The int object was converted to a string",
+            "The name x was rebound to a new str object",
+            "x now holds both values"
+          ],
+          "answer": 2,
+          "why": "Assignment binds a name to an object; it does not change the old object."
+        },
+        {
+          "type": "short",
+          "q": "Which header provides int64_t in C?",
+          "answer": "stdint.h",
+          "why": "stdint.h defines fixed-width integer types."
+        },
+        {
+          "type": "mcq",
+          "q": "Unsigned int arithmetic in C on overflow",
+          "options": [
+            "Is undefined behaviour",
+            "Wraps around modulo 2^n",
+            "Saturates at the maximum",
+            "Raises an exception"
+          ],
+          "answer": 1,
+          "why": "Unsigned overflow is well defined as modular arithmetic."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Signed overflow in C",
+          "back": "Undefined behaviour; unsigned wraps around."
+        },
+        {
+          "front": "Python int size limit",
+          "back": "None; arbitrary precision, limited only by memory."
+        },
+        {
+          "front": "Safe float comparison",
+          "back": "abs(a - b) < eps, or math.isclose(a, b)."
+        },
+        {
+          "front": "Declaration vs definition",
+          "back": "Declaration names a type; definition also allocates storage, only once."
+        },
+        {
+          "front": "7 // 2 and -7 // 2 in Python",
+          "back": "3 and -4 (floor division rounds down)."
+        }
+      ],
+      "links": [
+        {
+          "label": "C arithmetic types (cppreference)",
+          "url": "https://en.cppreference.com/w/c/language/arithmetic_types"
+        },
+        {
+          "label": "Python built-in types (python.org)",
+          "url": "https://docs.python.org/3/library/stdtypes.html"
+        },
+        {
+          "label": "Two's complement (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Two%27s_complement"
+        }
+      ]
+    },
+    {
+      "id": "operators",
+      "title": "Operators and expressions",
+      "section": "Core constructs",
+      "level": "beginner",
+      "simple": "Operators combine values into expressions: + and * for arithmetic, == and < for comparisons, && and || (and/or in Python) for logic, and &, |, ^, << for working with individual bits. Precedence decides which operator applies first, just like multiplication before addition in maths. When in doubt, add brackets.",
+      "deep": [
+        "Arithmetic operators behave differently across languages for negative numbers. In C, integer division truncates toward zero and % takes the sign of the dividend, so -7 / 2 is -3 and -7 % 2 is -1. In Python, // floors toward minus infinity and % takes the sign of the divisor, so -7 // 2 is -4 and -7 % 2 is 1. This matters when you compute (i - 1) % n for circular indices: Python gives a valid index, C may give a negative one, so write ((x % n) + n) % n in C.",
+        "Logical operators short-circuit: in a && b, b is evaluated only if a is true, and in a || b only if a is false. This is a tool, not just an optimisation; i < n && arr[i] > 0 is safe precisely because the bounds check runs first. Python's and/or also short-circuit and return one of the operands rather than a strict boolean, so name or 'Guest' yields 'Guest' when name is empty.",
+        "Bitwise operators act on the binary representation. x & 1 tests whether x is odd, x >> 1 halves a non-negative number, 1 << k is 2^k, x & (x - 1) clears the lowest set bit (so x > 0 and x & (x - 1) == 0 tests for a power of two), and a ^ a is 0, which is why XOR of all elements finds the single unpaired number. Bit tricks appear often in online assessments.",
+        "Precedence and associativity decide grouping, not evaluation order. In C, * binds tighter than +, comparison tighter than &&, and && tighter than ||; a frequent bug is that == binds tighter than &, so x & 1 == 0 means x & (1 == 0). Assignment is right-associative, so a = b = 0 works. The order in which operands are evaluated is mostly unspecified in C, and modifying a variable twice without a sequence point, as in i = i++ + 1, is undefined behaviour.",
+        "Pre-increment ++i increments then yields the new value; post-increment i++ yields the old value then increments. Python has no ++ at all: ++i parses as two unary plus signs and leaves i unchanged. Python also chains comparisons, so 0 <= x < 10 means 0 <= x and x < 10, while in C the same text compares a boolean 0 or 1 with 10 and is almost always true."
+      ],
+      "diagram": "C precedence, high to low (partial)\n()  []  ->  .  postfix ++ --\n!  ~  prefix ++ --  unary -  *ptr  &var  sizeof\n*  /  %\n+  -\n<<  >>\n<  <=  >  >=\n==  !=\n&   then  ^   then  |\n&&  then  ||\n?:  then  =  +=  -=   (right to left)",
+      "examples": [
+        {
+          "title": "Negative division and modulo",
+          "body": "The same expression gives different answers. For a safe circular index in C, normalise the remainder.",
+          "code": "/* C */\nprintf(\"%d %d\\n\", -7 / 2, -7 % 2);    /* -3 -1 */\nint idx = ((i - 1) % n + n) % n;       /* always 0..n-1 */\n\n# Python\nprint(-7 // 2, -7 % 2)                # -4 1\nidx = (i - 1) % n                     # already 0..n-1",
+          "lang": "c"
+        },
+        {
+          "title": "Find the element that appears once",
+          "body": "In [4, 1, 2, 1, 2] every value except one appears twice. XOR-ing everything cancels the pairs because a ^ a = 0 and a ^ 0 = a, leaving 4. This runs in O(n) time and O(1) extra space.",
+          "code": "res = 0\nfor v in [4, 1, 2, 1, 2]:\n    res ^= v\nprint(res)  # 4",
+          "lang": "python"
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is short-circuit evaluation? Give a practical use.",
+          "a": "The right operand of && or || is evaluated only if the left one does not already decide the result. It lets you guard a risky operation, such as ptr != NULL && ptr->val > 0 or i < n && a[i] == key, so the dereference or index happens only when it is safe."
+        },
+        {
+          "q": "How do you check whether a number is a power of two?",
+          "a": "A positive power of two has exactly one set bit, so n > 0 and (n & (n - 1)) == 0. Subtracting 1 flips the lowest set bit and every bit below it, so the AND is zero only when there was a single set bit."
+        },
+        {
+          "q": "What is the difference between i++ and ++i?",
+          "a": "Both add 1 to i. As an expression, ++i evaluates to the incremented value and i++ evaluates to the original value. In a standalone statement they behave the same, and for plain integers modern compilers generate identical code."
+        },
+        {
+          "q": "Why is i = i++ + 1 a problem in C?",
+          "a": "It modifies i twice without an intervening sequence point, which is undefined behaviour. Different compilers or optimisation levels can produce different results, so such code must be rewritten as separate statements."
+        },
+        {
+          "q": "How does % differ between C and Python for negative numbers?",
+          "a": "C truncates division toward zero, so the remainder has the sign of the dividend: -7 % 3 is -1. Python floors division, so the remainder has the sign of the divisor: -7 % 3 is 2. Python's result is always a valid index for a positive modulus."
+        }
+      ],
+      "pitfalls": [
+        "Writing if (x = 5) in C instead of if (x == 5); the assignment is always true and silently overwrites x.",
+        "Writing x & 1 == 0 without brackets; == binds tighter than & in C, so it becomes x & 0.",
+        "Expecting ++i to work in Python; it is two unary plus operators and does nothing.",
+        "Using 0 < x < 10 in C; it compares the 0/1 result of 0 < x with 10, which is always true.",
+        "Shifting by a negative count or by at least the width of the type in C, which is undefined behaviour."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "In C, what is the value of 5 + 3 * 2 > 10 && 4?",
+          "options": [
+            "0",
+            "1",
+            "16",
+            "Compile error"
+          ],
+          "answer": 1,
+          "why": "3*2 = 6, 5+6 = 11, 11 > 10 is 1, and 1 && 4 is 1."
+        },
+        {
+          "type": "mcq",
+          "q": "What does -7 // 2 give in Python?",
+          "options": [
+            "-3",
+            "-4",
+            "-3.5",
+            "3"
+          ],
+          "answer": 1,
+          "why": "Floor division rounds toward minus infinity."
+        },
+        {
+          "type": "mcq",
+          "q": "Which expression clears the lowest set bit of x?",
+          "options": [
+            "x | (x - 1)",
+            "x & (x - 1)",
+            "x ^ 1",
+            "x >> 1"
+          ],
+          "answer": 1,
+          "why": "x - 1 flips the lowest set bit and the zeros below it, so AND-ing removes that bit."
+        },
+        {
+          "type": "short",
+          "q": "What is the value of 1 << 10?",
+          "answer": "1024",
+          "why": "Shifting 1 left by k positions gives 2^k."
+        },
+        {
+          "type": "mcq",
+          "q": "int i = 5; int j = i++ * 2; What are i and j?",
+          "options": [
+            "i=6, j=12",
+            "i=6, j=10",
+            "i=5, j=10",
+            "i=5, j=12"
+          ],
+          "answer": 1,
+          "why": "Post-increment yields the old value 5 for the multiplication, then i becomes 6."
+        },
+        {
+          "type": "mcq",
+          "q": "What does '' or 'default' evaluate to in Python?",
+          "options": [
+            "True",
+            "False",
+            "'default'",
+            "''"
+          ],
+          "answer": 2,
+          "why": "An empty string is falsy, so or returns its right operand."
+        },
+        {
+          "type": "short",
+          "q": "In C, what does -7 % 3 evaluate to?",
+          "answer": "-1",
+          "why": "C truncates toward zero, so the remainder takes the sign of the dividend."
+        },
+        {
+          "type": "mcq",
+          "q": "Which is a valid odd-number test in both C and Python for non-negative integers?",
+          "options": [
+            "x & 1 == 1 in C without brackets",
+            "(x & 1) == 1",
+            "x | 1 == x",
+            "x ^ 1 == 0"
+          ],
+          "answer": 1,
+          "why": "Bracketing makes the AND happen before the comparison; the low bit is 1 for odd numbers."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "a ^ a and a ^ 0",
+          "back": "0 and a; XOR cancels pairs."
+        },
+        {
+          "front": "Power-of-two test",
+          "back": "n > 0 && (n & (n - 1)) == 0"
+        },
+        {
+          "front": "Python chained comparison 0 <= x < n",
+          "back": "Means 0 <= x and x < n."
+        },
+        {
+          "front": "Short-circuit",
+          "back": "&&/and skips the right side if left is false; ||/or skips it if left is true."
+        },
+        {
+          "front": "i = i++ in C",
+          "back": "Undefined behaviour: two unsequenced modifications."
+        }
+      ],
+      "links": [
+        {
+          "label": "C operator precedence (cppreference)",
+          "url": "https://en.cppreference.com/w/c/language/operator_precedence"
+        },
+        {
+          "label": "Python expressions and precedence (python.org)",
+          "url": "https://docs.python.org/3/reference/expressions.html"
+        },
+        {
+          "label": "Further practice: C questions on IndiaBix",
+          "url": "https://www.indiabix.com/c-programming/questions-and-answers/"
+        }
+      ]
+    },
+    {
+      "id": "control-flow",
+      "title": "Control flow: decisions and loops",
+      "section": "Core constructs",
+      "level": "beginner",
+      "simple": "Control flow decides which line runs next. if/else picks between paths, loops (for, while) repeat work, and break, continue and return jump out early. Almost every coding problem is some combination of these three ideas.",
+      "deep": [
+        "Conditions in C are numbers: zero is false and anything else is true. Python uses truthiness: 0, 0.0, '', [], {}, set() and None are false and most other values are true, so if items: is the idiomatic empty check. else-if chains are evaluated top to bottom and stop at the first true branch, so order your conditions from most specific to most general, as in grading where >= 90 must be tested before >= 75.",
+        "C's for (init; condition; update) is a compact while loop and is best when the number of steps is known. while suits loops that run until something happens, such as reading until end of input, and do-while runs the body at least once, useful for menus. Python's for iterates over any iterable; range(a, b, step) excludes b, and enumerate(seq) gives index and value together, removing a whole class of off-by-one errors.",
+        "C's switch jumps to the matching case label and falls through into the next case unless you write break. Fall-through is sometimes intended (grouping cases), but a forgotten break is a classic bug. switch only works on integer-like values. Python 3.10 added match-case for structural pattern matching, which has no fall-through; for simple dispatch a dictionary of functions is still common.",
+        "break exits the innermost loop only, and continue skips to the next iteration. To leave nested loops, use a flag, put the loops in a function and return, or in C use goto to a cleanup label, which is acceptable for that narrow case. Python has an unusual for-else and while-else: the else block runs only when the loop finished without break, which neatly expresses 'search, and if not found do this'.",
+        "Reasoning about loops is easier with an invariant, a statement that is true before and after each iteration. For a running maximum the invariant is 'best holds the largest of the elements seen so far'. Checking the invariant at entry, during the loop and at exit is how you convince an interviewer the loop is correct, and it is the foundation of binary search and two-pointer techniques."
+      ],
+      "diagram": "       +-----------+\n       |  init i=0 |\n       +-----+-----+\n             v\n      +-------------+  false\n +--> |   i < n ?   | -------> after loop\n |    +------+------+\n |           | true\n |           v\n |      body (break leaves, continue skips)\n |           v\n +------  i = i + 1",
+      "examples": [
+        {
+          "title": "Linear search with not-found handling",
+          "body": "Both versions report the index of the first match or -1. The Python version shows for-else, where else runs only if the loop did not break.",
+          "code": "/* C */\nint find(int a[], int n, int key) {\n    for (int i = 0; i < n; i++)\n        if (a[i] == key) return i;\n    return -1;\n}\n\n# Python\nfor i, v in enumerate(a):\n    if v == key:\n        print(i)\n        break\nelse:\n    print(-1)",
+          "lang": "c"
+        },
+        {
+          "title": "Switch fall-through on purpose",
+          "body": "Grouping cases is the legitimate use of fall-through: case 'a': case 'e': case 'i': case 'o': case 'u': vowels++; break;. Every other case should end with break so that control does not slide into the next label."
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is the difference between while and do-while?",
+          "a": "while checks the condition before each iteration, so the body may run zero times. do-while checks after the body, so it always runs at least once, which suits input validation or menus."
+        },
+        {
+          "q": "What happens if you forget break in a switch case?",
+          "a": "Execution falls through into the next case's statements and keeps going until a break or the end of the switch. This is legal C, so the compiler will not stop you, but it is usually a bug; compilers can warn with -Wimplicit-fallthrough."
+        },
+        {
+          "q": "How do you break out of nested loops?",
+          "a": "break only leaves the innermost loop. Options are a boolean flag checked by the outer loop, moving the loops into a function and using return, or in C a goto to a label just after the loops. In Python, returning from a helper function is the cleanest."
+        },
+        {
+          "q": "What is a loop invariant and why is it useful?",
+          "a": "A loop invariant is a condition that holds before the loop starts and after every iteration. If it holds at exit together with the stopping condition, it proves the result is correct. Stating one is a strong way to explain binary search or a sliding window in an interview."
+        }
+      ],
+      "pitfalls": [
+        "Off-by-one bounds such as i <= n on an array of size n, which reads one element past the end.",
+        "Modifying a Python list while iterating over it, which skips elements; iterate over a copy or build a new list.",
+        "Putting a semicolon right after if (cond); or for (...); in C, which makes the body an empty statement.",
+        "Testing broad conditions before narrow ones in an else-if chain, so the specific branch is never reached.",
+        "Writing a while loop whose variable is never updated on some path, causing an infinite loop."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "How many times does for (int i = 0; i < 10; i += 3) run its body?",
+          "options": [
+            "3",
+            "4",
+            "10",
+            "Infinite"
+          ],
+          "answer": 1,
+          "why": "i takes 0, 3, 6, 9, then 12 fails the test: four iterations."
+        },
+        {
+          "type": "mcq",
+          "q": "What does list(range(10, 0, -3)) produce?",
+          "options": [
+            "[10, 7, 4, 1]",
+            "[10, 7, 4]",
+            "[9, 6, 3]",
+            "[10, 7, 4, 1, -2]"
+          ],
+          "answer": 0,
+          "why": "Start at 10 and step by -3 while greater than 0."
+        },
+        {
+          "type": "mcq",
+          "q": "When does the else of a Python for-else run?",
+          "options": [
+            "Always after the loop",
+            "Only if the loop ran zero times",
+            "Only if the loop finished without break",
+            "Only if an exception occurred"
+          ],
+          "answer": 2,
+          "why": "A break skips the else block; normal completion runs it."
+        },
+        {
+          "type": "short",
+          "q": "Which loop in C guarantees the body runs at least once?",
+          "answer": "do-while",
+          "why": "Its condition is checked after the body."
+        },
+        {
+          "type": "mcq",
+          "q": "Which Python value is truthy?",
+          "options": [
+            "[]",
+            "0.0",
+            "'0'",
+            "None"
+          ],
+          "answer": 2,
+          "why": "A non-empty string is truthy even if it contains the character 0."
+        },
+        {
+          "type": "mcq",
+          "q": "switch (2) { case 1: x++; case 2: x++; case 3: x++; } with x = 0. Final x?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "0"
+          ],
+          "answer": 1,
+          "why": "It jumps to case 2 and falls through to case 3, incrementing twice."
+        },
+        {
+          "type": "short",
+          "q": "What keyword skips the rest of the current iteration and moves to the next one?",
+          "answer": "continue",
+          "why": "continue jumps to the loop's next check or update."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Falsy values in Python",
+          "back": "0, 0.0, '', [], {}, set(), None, False"
+        },
+        {
+          "front": "for-else in Python",
+          "back": "else runs only when the loop was not exited by break."
+        },
+        {
+          "front": "switch fall-through",
+          "back": "Without break, control continues into the next case."
+        },
+        {
+          "front": "Loop invariant",
+          "back": "A condition true before and after every iteration, used to prove correctness."
+        }
+      ],
+      "links": [
+        {
+          "label": "Python: more control flow tools (python.org)",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html"
+        },
+        {
+          "label": "C statements (cppreference)",
+          "url": "https://en.cppreference.com/w/c/language/statements"
+        },
+        {
+          "label": "Control flow (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Control_flow"
+        }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Functions and scope",
+      "section": "Core constructs",
+      "level": "intermediate",
+      "simple": "A function is a named, reusable block of code that takes inputs (parameters) and gives back a result. Scope is the region of code where a name is visible: a variable created inside a function exists only inside it. Small functions with clear inputs and outputs make programs easier to test and explain.",
+      "deep": [
+        "C passes every argument by value: the function receives a copy, so changing a parameter does not change the caller's variable. To let a function modify the caller's data you pass a pointer, which is still a copy, but a copy of an address. Arrays look like an exception because an array argument decays to a pointer to its first element, so the function can change the caller's elements, and sizeof inside the function gives the pointer size, not the array size.",
+        "Python passes object references by value, often called call by sharing. The function gets a new name bound to the same object. Mutating that object (lst.append(4)) is visible to the caller; rebinding the name (lst = [9]) is not. This explains why integers and strings appear to be passed by value: they are immutable, so the only thing you can do is rebind.",
+        "Python resolves names with the LEGB rule: Local, Enclosing function, Global, then Built-in. Assigning to a name anywhere in a function makes it local for the whole function, so reading it before the assignment raises UnboundLocalError; global and nonlocal declarations change that. In C, scope is lexical and block-based: a variable declared inside braces is visible only within them, a static local keeps its value between calls, and a static global is visible only in its own file.",
+        "A function call creates a stack frame holding parameters, local variables and the return address. When the function returns, the frame is discarded, which is why returning the address of a local variable in C gives a dangling pointer. Python frames hold references to objects on the heap, so returning a local list is perfectly safe; the object lives as long as something refers to it.",
+        "Python default argument values are evaluated once, when the def statement runs, not on every call. A mutable default such as def add(x, items=[]) therefore shares one list across calls and accumulates values. The idiom is items=None and then items = [] inside. Python also supports keyword arguments, *args and **kwargs, and first-class functions, which makes closures, callbacks and decorators possible; C approximates callbacks with function pointers, as qsort does with its comparator."
+      ],
+      "diagram": "Call stack during main() -> area(3, 4)\n\n  +----------------------+  <- top (grows down)\n  | area: w=3, h=4       |\n  |       return address |\n  +----------------------+\n  | main: a=3, b=4, r=?  |\n  +----------------------+\nOn return, area's frame is popped and r = 12",
+      "examples": [
+        {
+          "title": "Swap: why C needs pointers",
+          "body": "The first C swap exchanges copies and the caller sees no change. The pointer version writes through the addresses. Python simply returns a tuple, because rebinding parameters inside a function cannot affect the caller.",
+          "code": "/* C */\nvoid swap_bad(int a, int b) { int t = a; a = b; b = t; }\nvoid swap(int *a, int *b) { int t = *a; *a = *b; *b = t; }\n/* call: swap(&x, &y); */\n\n# Python\nx, y = y, x            # tuple packing and unpacking",
+          "lang": "c"
+        },
+        {
+          "title": "Mutable default argument",
+          "body": "Calling add(1) then add(2) with def add(x, items=[]) returns [1] and then [1, 2], because both calls share the list created at definition time.",
+          "code": "def add(x, items=None):\n    if items is None:\n        items = []\n    items.append(x)\n    return items\n\nprint(add(1), add(2))   # [1] [2]",
+          "lang": "python"
+        }
+      ],
+      "interview": [
+        {
+          "q": "Is Python pass by value or pass by reference?",
+          "a": "Neither exactly. Python passes references to objects by value, sometimes called call by sharing. A function can mutate a mutable object it receives and the caller will see it, but rebinding the parameter to a new object does not affect the caller's variable."
+        },
+        {
+          "q": "What does static mean for a local variable and for a global in C?",
+          "a": "A static local variable is initialised once and keeps its value between calls because it lives in the data segment instead of the stack. A static global or static function has internal linkage: it is visible only within its own source file, which is how C hides helpers."
+        },
+        {
+          "q": "What is the LEGB rule?",
+          "a": "It is the order in which Python looks up a name: Local scope of the current function, Enclosing function scopes for nested functions, the module's Global scope, and finally Built-ins such as len and print. The first match wins."
+        },
+        {
+          "q": "Why is a mutable default argument a bug in Python?",
+          "a": "Default values are evaluated once when the function is defined, so every call that omits the argument shares the same object. Modifying it in one call leaks into later calls. Use None as the default and create a fresh object inside."
+        },
+        {
+          "q": "What is a function prototype in C and why is it needed?",
+          "a": "A prototype declares a function's return type and parameter types before it is used, for example int area(int w, int h);. It lets the compiler check calls and convert arguments correctly when the definition appears later or in another file, usually via a header."
+        }
+      ],
+      "pitfalls": [
+        "Returning a pointer to a local array in C; the frame is gone after return and the pointer dangles.",
+        "Using sizeof(arr) inside a function that received an array parameter; it gives the pointer size.",
+        "Assigning to a global name inside a Python function without the global keyword, which raises UnboundLocalError when the name is read first.",
+        "Using a list or dict as a default argument value in Python.",
+        "Writing one long function that reads input, computes and prints; it is hard to test and hard to explain in an interview."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "void f(int x) { x = 10; } int a = 5; f(a); What is a after the call?",
+          "options": [
+            "10",
+            "5",
+            "0",
+            "Undefined"
+          ],
+          "answer": 1,
+          "why": "C passes a copy; changing x does not touch a."
+        },
+        {
+          "type": "mcq",
+          "q": "def f(l): l.append(1); l = [9]. After a = []; f(a), what is a?",
+          "options": [
+            "[]",
+            "[1]",
+            "[9]",
+            "[1, 9]"
+          ],
+          "answer": 1,
+          "why": "append mutates the shared list; the rebinding only changes the local name."
+        },
+        {
+          "type": "short",
+          "q": "In Python, which keyword lets a nested function rebind a variable of its enclosing function?",
+          "answer": "nonlocal",
+          "why": "global targets module scope; nonlocal targets the nearest enclosing function scope."
+        },
+        {
+          "type": "mcq",
+          "q": "A static local variable in C is stored",
+          "options": [
+            "On the stack",
+            "On the heap",
+            "In the data/BSS segment",
+            "In a CPU register"
+          ],
+          "answer": 2,
+          "why": "It lives for the whole program, so it cannot be in a stack frame."
+        },
+        {
+          "type": "mcq",
+          "q": "What does the L in LEGB stand for?",
+          "options": [
+            "Library",
+            "Local",
+            "Linked",
+            "Lambda"
+          ],
+          "answer": 1,
+          "why": "Local, Enclosing, Global, Built-in."
+        },
+        {
+          "type": "mcq",
+          "q": "Inside void g(int a[]) on a 64-bit machine, sizeof(a) is typically",
+          "options": [
+            "The array length",
+            "The array length times 4",
+            "8",
+            "0"
+          ],
+          "answer": 2,
+          "why": "The parameter is really an int pointer, which is 8 bytes on 64-bit systems."
+        },
+        {
+          "type": "short",
+          "q": "What value should a Python function use as default instead of a mutable list?",
+          "answer": "None",
+          "why": "Check for None and create a fresh list inside the function."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "C argument passing",
+          "back": "Always by value; pass a pointer to let the callee modify the caller's variable."
+        },
+        {
+          "front": "Python argument passing",
+          "back": "Call by sharing: reference passed by value; mutation visible, rebinding not."
+        },
+        {
+          "front": "static global in C",
+          "back": "Internal linkage: visible only in its own file."
+        },
+        {
+          "front": "Mutable default fix",
+          "back": "def f(x, items=None): if items is None: items = []"
+        }
+      ],
+      "links": [
+        {
+          "label": "Python: defining functions (python.org)",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html"
+        },
+        {
+          "label": "C scope rules (cppreference)",
+          "url": "https://en.cppreference.com/w/c/language/scope"
+        },
+        {
+          "label": "Scope in programming (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Scope_(computer_science)"
+        }
+      ]
+    },
+    {
+      "id": "recursion",
+      "title": "Recursion",
+      "section": "Core constructs",
+      "level": "intermediate",
+      "simple": "Recursion is when a function solves a problem by calling itself on a smaller version of the same problem. Every recursive function needs a base case that stops the calls and a recursive step that moves closer to it. Factorial, tree traversal and generating subsets are natural examples.",
+      "deep": [
+        "Think of recursion as trusting a smaller answer. To compute sum(1..n), assume sum(1..n-1) is already correct and add n. This leap of faith is the same reasoning as mathematical induction: prove the base case, prove that the step works if the smaller case works, and the whole thing is correct. Writing the recurrence in words first, then translating it, avoids most bugs.",
+        "Each call gets its own stack frame with its own copy of parameters and locals. Calls pile up until the base case returns, then the frames unwind in reverse order. The maximum depth determines the extra space used, so a recursion of depth n costs O(n) stack even if it allocates nothing. C's stack is typically a few megabytes, so depth in the hundreds of thousands can crash with a stack overflow; Python stops much earlier with RecursionError because its default limit is about 1000 frames.",
+        "Time complexity comes from the recursion tree. A single call that reduces n by one (factorial) does O(n) work. Two calls that each reduce n by one (naive Fibonacci) produce about 2^n calls, mostly repeated work. Halving the input with one call (binary search) gives O(log n), and two halves plus linear merging (merge sort) gives O(n log n). Drawing the first two levels of the tree is the fastest way to estimate cost in an interview.",
+        "Overlapping subproblems are the bridge to dynamic programming. Caching results by argument (memoisation, functools.lru_cache in Python or an array in C) turns naive Fibonacci from exponential to O(n). Converting the recurrence into a loop that fills a table bottom-up removes the deep call stack altogether.",
+        "Backtracking is recursion that builds a partial solution, explores further, and then undoes its last choice. The pattern choose, explore, un-choose generates subsets, permutations and N-Queens placements. Tail recursion, where the recursive call is the last action, can be turned into a loop by some C compilers at higher optimisation levels, but neither the C standard nor CPython guarantees it, so do not rely on it to save stack."
+      ],
+      "diagram": "fact(4)\n = 4 * fact(3)\n       = 3 * fact(2)\n             = 2 * fact(1)\n                   = 1          <- base case\n             = 2 * 1 = 2        <- unwinding\n       = 3 * 2 = 6\n = 4 * 6 = 24",
+      "examples": [
+        {
+          "title": "Factorial in C and Python",
+          "body": "The base case handles 0 and 1. The C version uses unsigned long long, which still overflows after 20!; Python's int stays exact.",
+          "code": "/* C */\nunsigned long long fact(int n) {\n    if (n <= 1) return 1;          /* base case */\n    return n * fact(n - 1);        /* smaller problem */\n}\n\n# Python\ndef fact(n):\n    return 1 if n <= 1 else n * fact(n - 1)",
+          "lang": "c"
+        },
+        {
+          "title": "Subsets by backtracking",
+          "body": "At each index, choose to include or skip the element. For [1, 2, 3] this prints all 8 subsets. The pop after the recursive call is the un-choose step that restores state.",
+          "code": "def subsets(nums):\n    out, cur = [], []\n    def go(i):\n        if i == len(nums):\n            out.append(cur[:])\n            return\n        cur.append(nums[i]); go(i + 1); cur.pop()   # include\n        go(i + 1)                                   # skip\n    go(0)\n    return out",
+          "lang": "python"
+        }
+      ],
+      "interview": [
+        {
+          "q": "What are the two essential parts of a recursive function?",
+          "a": "A base case that returns an answer directly without further recursion, and a recursive case that calls the function on a strictly smaller input so it eventually reaches the base case. Missing or unreachable base cases cause infinite recursion and a stack overflow."
+        },
+        {
+          "q": "Recursion versus iteration: which would you use?",
+          "a": "Recursion is clearer for naturally recursive structures such as trees, divide and conquer and backtracking. Iteration avoids call overhead and stack-depth limits, so it is preferred for simple linear repetition or very deep inputs. Any recursion can be rewritten iteratively with an explicit stack."
+        },
+        {
+          "q": "Why is naive recursive Fibonacci slow and how do you fix it?",
+          "a": "fib(n) calls fib(n-1) and fib(n-2), which recompute the same values repeatedly, giving roughly O(2^n) calls. Memoising results or building them bottom-up in a loop reduces it to O(n) time, and keeping only the last two values brings space to O(1)."
+        },
+        {
+          "q": "What is the space complexity of a recursive function?",
+          "a": "At least the maximum recursion depth times the frame size, because that many frames are alive at once. Factorial uses O(n) stack, binary search O(log n), and a DFS on a skewed tree O(n)."
+        },
+        {
+          "q": "What is tail recursion?",
+          "a": "A recursive call is a tail call when nothing remains to be done after it returns, so the current frame could be reused. Some compilers optimise this into a loop, but C does not require it and CPython never does it."
+        }
+      ],
+      "pitfalls": [
+        "Forgetting the base case or writing one that some inputs never reach, such as n == 0 when n can be negative.",
+        "Recursing on a deep linked list or a 10^5-depth input in Python and hitting RecursionError.",
+        "Appending cur instead of a copy cur[:] in backtracking, so every saved subset later reflects the same mutated list.",
+        "Assuming two recursive calls cost twice as much as one; they can cost exponentially more.",
+        "Raising sys.setrecursionlimit very high without also understanding that the real C stack can still overflow and crash the interpreter."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "What is the time complexity of naive recursive Fibonacci?",
+          "options": [
+            "O(n)",
+            "O(n log n)",
+            "Exponential, about O(2^n)",
+            "O(log n)"
+          ],
+          "answer": 2,
+          "why": "Each call branches twice and subproblems are recomputed."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the extra space used by recursive binary search on n elements?",
+          "options": [
+            "O(1)",
+            "O(log n)",
+            "O(n)",
+            "O(n log n)"
+          ],
+          "answer": 1,
+          "why": "The depth halves the range each call, so about log2 n frames are live."
+        },
+        {
+          "type": "short",
+          "q": "What error does Python raise when recursion is too deep?",
+          "answer": "RecursionError",
+          "why": "CPython enforces a recursion limit, about 1000 by default."
+        },
+        {
+          "type": "mcq",
+          "q": "def f(n): return 0 if n == 0 else n + f(n - 1). What is f(4)?",
+          "options": [
+            "4",
+            "6",
+            "10",
+            "24"
+          ],
+          "answer": 2,
+          "why": "4 + 3 + 2 + 1 + 0 = 10."
+        },
+        {
+          "type": "mcq",
+          "q": "In backtracking, what is the purpose of undoing the last choice after the recursive call?",
+          "options": [
+            "To speed up the base case",
+            "To restore state so sibling branches start clean",
+            "To free memory",
+            "To enable tail-call optimisation"
+          ],
+          "answer": 1,
+          "why": "Choose, explore, un-choose keeps the shared partial solution correct for the next branch."
+        },
+        {
+          "type": "short",
+          "q": "Name the technique of caching results of recursive calls by their arguments.",
+          "answer": "Memoisation",
+          "why": "It removes repeated work on overlapping subproblems."
+        },
+        {
+          "type": "mcq",
+          "q": "How many subsets does a set of n elements have?",
+          "options": [
+            "n",
+            "n^2",
+            "2^n",
+            "n!"
+          ],
+          "answer": 2,
+          "why": "Each element is either in or out, giving 2^n combinations."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Two parts of recursion",
+          "back": "Base case and recursive step toward it."
+        },
+        {
+          "front": "Python default recursion limit",
+          "back": "About 1000; exceeding it raises RecursionError."
+        },
+        {
+          "front": "Backtracking pattern",
+          "back": "Choose, explore, un-choose."
+        },
+        {
+          "front": "Recursion space cost",
+          "back": "O(maximum depth) stack frames."
+        }
+      ],
+      "links": [
+        {
+          "label": "Recursion in computer science (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Recursion_(computer_science)"
+        },
+        {
+          "label": "Further practice: recursion problems on GeeksforGeeks",
+          "url": "https://www.geeksforgeeks.org/dsa/recursion-algorithms/"
+        }
+      ]
+    },
+    {
+      "id": "pointers-references",
+      "title": "Pointers and references",
+      "section": "Under the hood",
+      "level": "intermediate",
+      "simple": "Every variable lives at a memory address. A pointer is a variable that stores such an address, so it can reach and change the original data. C uses pointers explicitly with & (address of) and * (value at). Python has no pointer syntax, but every variable is effectively a reference to an object.",
+      "deep": [
+        "Declaring int *p says p holds the address of an int. p = &x stores x's address, and *p reads or writes x through it. The pointer's type tells the compiler how many bytes to read and how far to move in pointer arithmetic: if p is an int pointer, p + 1 advances by sizeof(int) bytes, not by one byte. That is why a[i] is defined as *(a + i), and why i[a] is technically legal C.",
+        "An array name in most expressions decays to a pointer to its first element, but arrays and pointers are not the same thing. sizeof on a real array gives the whole array's size, you cannot assign to an array name, and &arr has type pointer-to-whole-array. Strings in C are char arrays ending in '\\0'; a string literal such as \"hi\" is stored in read-only memory, so writing through char *s = \"hi\" is undefined behaviour, while char s[] = \"hi\" creates a writable copy.",
+        "Several pointer states cause bugs. A NULL pointer deliberately points nowhere, and dereferencing it usually crashes. A wild pointer is uninitialised and holds a random address. A dangling pointer once pointed to valid memory that has since been freed or gone out of scope. Good habits are to initialise pointers, check malloc's result against NULL, and set a pointer to NULL after free so a double free becomes harmless.",
+        "Pointers to pointers (int **pp) let a function change where the caller's pointer points, for example to insert at the head of a linked list. void * is a generic pointer that can hold any object address but must be cast before dereferencing; malloc returns void * and qsort uses it to sort any type. Function pointers such as int (*cmp)(const void *, const void *) store the address of code and enable callbacks. const placement matters: const int *p protects the data, int *const p protects the pointer.",
+        "C++ references and Python names are the safer cousins. A C++ reference is an alias that must be bound at creation and cannot be reseated or be null. In Python every name is a reference to an object; a = b makes both names point to the same object, which is why modifying a list through one name shows up through the other. is compares identity (same object) while == compares value, and copy.copy or copy.deepcopy creates independent objects."
+      ],
+      "diagram": " int x = 42;  int *p = &x;  int **pp = &p;\n\n   pp               p                x\n +--------+      +--------+      +------+\n | 0x7f10 | ---> | 0x7f08 | ---> |  42  |\n +--------+      +--------+      +------+\n  @0x7f18         @0x7f10         @0x7f08\n\n *p == 42    **pp == 42    *p = 7 changes x",
+      "examples": [
+        {
+          "title": "Pointer arithmetic over an array",
+          "body": "p + i moves i elements forward, so both loops print 10 20 30. The second loop walks the pointer itself and stops at one past the last element, which is allowed to point at but not to dereference.",
+          "code": "int a[3] = {10, 20, 30};\nint *p = a;                       /* same as &a[0] */\nfor (int i = 0; i < 3; i++) printf(\"%d \", *(p + i));\nfor (int *q = a; q < a + 3; q++) printf(\"%d \", *q);",
+          "lang": "c"
+        },
+        {
+          "title": "Aliasing in Python",
+          "body": "b = a does not copy the list; both names refer to one object. Use a[:] or list(a) for a shallow copy and copy.deepcopy for nested lists. A common grid bug is [[0] * 3] * 3, which creates three references to the same inner row.",
+          "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a, a is b)          # [1, 2, 3, 4] True\n\ngrid = [[0] * 3 for _ in range(3)]   # three separate rows",
+          "lang": "python"
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is the difference between a NULL pointer, a wild pointer and a dangling pointer?",
+          "a": "A NULL pointer is intentionally set to point nowhere and can be tested. A wild pointer was never initialised, so it holds an arbitrary address. A dangling pointer used to point at valid memory that has been freed or whose scope ended. Dereferencing any of them is undefined behaviour."
+        },
+        {
+          "q": "What happens with p + 1 when p is an int pointer?",
+          "a": "The address increases by sizeof(int), typically 4 bytes, so p + 1 points at the next int. Pointer arithmetic is scaled by the size of the pointed-to type, which is why a[i] is equivalent to *(a + i)."
+        },
+        {
+          "q": "Are arrays and pointers the same in C?",
+          "a": "No. An array name decays to a pointer to its first element in most expressions, but an array is a block of storage while a pointer is a variable holding an address. sizeof differs, an array cannot be reassigned, and the decay does not happen with sizeof or the & operator."
+        },
+        {
+          "q": "What is the difference between const int *p and int *const p?",
+          "a": "const int *p is a pointer to constant data: you can move p but cannot change *p. int *const p is a constant pointer: it must stay pointing at the same place, but the data can change. Reading the declaration right to left helps."
+        },
+        {
+          "q": "How does a C++ reference differ from a pointer?",
+          "a": "A reference is an alias that must be initialised, cannot be null and cannot be reseated to another object, and it is used without * or &. A pointer is a separate object that can be null, can change what it points to and supports arithmetic."
+        }
+      ],
+      "pitfalls": [
+        "Declaring int* a, b; and thinking both are pointers; only a is, b is a plain int.",
+        "Modifying a string literal through char *s = \"text\", which is undefined behaviour and often crashes.",
+        "Returning the address of a local variable from a function.",
+        "Using == on two C strings, which compares addresses; use strcmp.",
+        "Creating a 2D list in Python with [[0] * m] * n, which aliases every row."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "int x = 5, *p = &x; *p = *p + 2; What is x?",
+          "options": [
+            "5",
+            "7",
+            "An address",
+            "Compile error"
+          ],
+          "answer": 1,
+          "why": "*p refers to x, so x becomes 7."
+        },
+        {
+          "type": "mcq",
+          "q": "int a[] = {1, 2, 3, 4}; int *p = a + 1; What is p[2]?",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "Out of bounds"
+          ],
+          "answer": 2,
+          "why": "p points at a[1], so p[2] is a[3] = 4."
+        },
+        {
+          "type": "short",
+          "q": "What C function should you use to compare the contents of two strings?",
+          "answer": "strcmp",
+          "why": "== on char pointers compares addresses, not characters."
+        },
+        {
+          "type": "mcq",
+          "q": "Which pointer cannot be reseated but allows modifying the data it points to?",
+          "options": [
+            "const int *p",
+            "int const *p",
+            "int *const p",
+            "const int *const p"
+          ],
+          "answer": 2,
+          "why": "const after the star makes the pointer itself constant."
+        },
+        {
+          "type": "mcq",
+          "q": "In Python, a = [1]; b = a; b += [2]. What is a?",
+          "options": [
+            "[1]",
+            "[1, 2]",
+            "[2]",
+            "Error"
+          ],
+          "answer": 1,
+          "why": "+= on a list mutates it in place, and a and b refer to the same object."
+        },
+        {
+          "type": "mcq",
+          "q": "Which operator checks whether two Python names refer to the same object?",
+          "options": [
+            "==",
+            "is",
+            "in",
+            "="
+          ],
+          "answer": 1,
+          "why": "is compares identity; == compares values."
+        },
+        {
+          "type": "short",
+          "q": "What does malloc return, type-wise?",
+          "answer": "void *",
+          "why": "A generic pointer that converts to any object pointer type in C."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "& and * in C",
+          "back": "&x gives the address of x; *p gives the value at address p."
+        },
+        {
+          "front": "a[i] equivalence",
+          "back": "a[i] is *(a + i)."
+        },
+        {
+          "front": "Dangling pointer",
+          "back": "Points to memory that was freed or went out of scope."
+        },
+        {
+          "front": "is vs ==",
+          "back": "is: same object. ==: equal values."
+        },
+        {
+          "front": "Safe habit after free",
+          "back": "Set the pointer to NULL."
+        }
+      ],
+      "links": [
+        {
+          "label": "Pointers (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Pointer_(computer_programming)"
+        },
+        {
+          "label": "Python data model: objects, values and types (python.org)",
+          "url": "https://docs.python.org/3/reference/datamodel.html"
+        },
+        {
+          "label": "Further practice: C pointer questions on IndiaBix",
+          "url": "https://www.indiabix.com/c-programming/questions-and-answers/"
+        }
+      ]
+    },
+    {
+      "id": "memory-model",
+      "title": "Memory model: stack, heap and lifetime",
+      "section": "Under the hood",
+      "level": "advanced",
+      "simple": "A running program divides its memory into regions. The stack holds function call frames and local variables and is cleaned up automatically when a function returns. The heap holds data you ask for at run time and lives until it is freed. C makes you free heap memory yourself; Python frees it automatically when nothing refers to it.",
+      "deep": [
+        "A typical process layout, from low to high addresses, is: the text segment with machine code, read-only data such as string literals, initialised globals (data), zero-initialised globals (BSS), then the heap growing upward and, far above it, the stack growing downward. Globals and static variables exist for the whole run; locals exist for one call; heap blocks exist from allocation until release. Matching each variable to its region explains most C bugs.",
+        "Stack allocation is very fast because it just moves the stack pointer, and cleanup is automatic, but the stack is small (often 1 to 8 MB) and sizes must be reasonable. Declaring int big[10000000] inside main can crash with a segmentation fault, while the same array as a global or on the heap is fine. Infinite recursion fails the same way. The heap is large and flexible but allocation costs more, can fragment, and needs explicit management in C.",
+        "In C, malloc(n) returns n uninitialised bytes or NULL, calloc(count, size) returns zeroed memory, realloc resizes a block and may move it, and free releases it. The rules: free exactly once what you allocated, never use memory after freeing it, never free stack memory, and keep the pointer realloc returns rather than the old one. Breaking them causes memory leaks, use-after-free, double free and heap corruption, the bugs that tools like Valgrind and AddressSanitizer detect.",
+        "Python allocates every object on a private heap managed by the interpreter. CPython uses reference counting: each object counts the references to it, and when the count drops to zero the object is freed immediately. A separate cyclic garbage collector periodically finds groups of objects that only reference each other, such as two nodes pointing at each other, which reference counting alone cannot free. You can still leak memory in Python by keeping references in a growing global list or cache.",
+        "Lifetime and scope are different ideas. Scope is where a name is visible in the source; lifetime is how long the storage exists at run time. A static local has function scope but program-long lifetime. A heap block has no name at all and lives until freed, even after the pointer variable that held its address has gone out of scope, which is exactly how a leak happens."
+      ],
+      "diagram": " high addresses\n +--------------------------+\n | stack  (frames, locals)  |  grows down\n |            |             |\n |            v             |\n |                          |\n |            ^             |\n |            |             |\n | heap   (malloc / objects)|  grows up\n +--------------------------+\n | BSS    (zeroed globals)  |\n | data   (init globals)    |\n | rodata (string literals) |\n | text   (machine code)    |\n +--------------------------+\n low addresses",
+      "examples": [
+        {
+          "title": "Heap allocation done right in C",
+          "body": "The block outlives make_array because it is on the heap; the caller owns it and must free it once. Python's list does the same job, with the interpreter releasing it when the last reference disappears.",
+          "code": "/* C */\nint *make_array(int n) {\n    int *a = malloc(n * sizeof *a);\n    if (a == NULL) return NULL;      /* allocation can fail */\n    for (int i = 0; i < n; i++) a[i] = i * i;\n    return a;                        /* caller must free */\n}\n/* int *a = make_array(5); ... free(a); a = NULL; */\n\n# Python\ndef make_array(n):\n    return [i * i for i in range(n)]",
+          "lang": "c"
+        },
+        {
+          "title": "Diagnosing a segmentation fault",
+          "body": "A solution declares int dp[5000][5000] inside main and crashes on submission. That is 25 million ints, about 100 MB, far beyond the stack. Moving the declaration outside main puts it in BSS, and if the limit is still too high the algorithm needs less memory, such as keeping only two rows of the table."
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is the difference between stack and heap memory?",
+          "a": "The stack stores function frames and local variables; allocation is automatic and very fast, but it is small and data dies when the function returns. The heap stores dynamically allocated data with a lifetime you control; it is larger and flexible but slower to allocate and, in C, must be freed explicitly."
+        },
+        {
+          "q": "What is a memory leak and how do you find one?",
+          "a": "A leak happens when heap memory is no longer reachable by the program but was never freed, so usage keeps growing. In C, tools such as Valgrind or AddressSanitizer report blocks still allocated at exit. In Python, leaks are usually references held unintentionally, found with tracemalloc or by inspecting long-lived containers and caches."
+        },
+        {
+          "q": "How does Python manage memory?",
+          "a": "CPython keeps all objects on a private heap and uses reference counting, freeing an object as soon as its count hits zero. A cyclic garbage collector in the gc module periodically detects reference cycles that counting cannot free. Small objects are served from internal pools for speed."
+        },
+        {
+          "q": "What is the difference between malloc and calloc?",
+          "a": "malloc takes a byte count and returns uninitialised memory. calloc takes an element count and element size, returns memory set to zero, and checks the multiplication for overflow. Both return NULL on failure and both are released with free."
+        },
+        {
+          "q": "Where are global, static, local and dynamically allocated variables stored?",
+          "a": "Initialised globals and statics live in the data segment, zero or uninitialised ones in BSS, locals in the current stack frame, and malloc'd memory on the heap. String literals are typically in a read-only data section."
+        }
+      ],
+      "pitfalls": [
+        "Declaring huge arrays as local variables in C and getting a segmentation fault from stack overflow.",
+        "Writing p = realloc(p, n) without a temporary, which leaks the original block if realloc returns NULL.",
+        "Using memory after free because another pointer still refers to the same block.",
+        "Believing Python cannot leak memory; an ever-growing global list or cache holds references forever.",
+        "Mixing up scope and lifetime, for example assuming a static local resets on every call."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Where is a local int variable normally stored?",
+          "options": [
+            "Heap",
+            "Stack",
+            "Text segment",
+            "BSS"
+          ],
+          "answer": 1,
+          "why": "Locals live in the function's stack frame."
+        },
+        {
+          "type": "mcq",
+          "q": "Which C function returns zero-initialised memory?",
+          "options": [
+            "malloc",
+            "calloc",
+            "realloc",
+            "alloca"
+          ],
+          "answer": 1,
+          "why": "calloc zeroes the block it returns."
+        },
+        {
+          "type": "mcq",
+          "q": "A global int declared without an initialiser lives in",
+          "options": [
+            "The stack",
+            "The heap",
+            "BSS",
+            "Read-only data"
+          ],
+          "answer": 2,
+          "why": "Zero-initialised static storage goes in the BSS segment."
+        },
+        {
+          "type": "short",
+          "q": "What primary mechanism does CPython use to free objects?",
+          "answer": "Reference counting",
+          "why": "Objects are freed when their reference count drops to zero, with a cycle collector as backup."
+        },
+        {
+          "type": "mcq",
+          "q": "What is wrong with int *p = malloc(4 * sizeof(int)); free(p); p[0] = 1;?",
+          "options": [
+            "Nothing",
+            "Memory leak",
+            "Use after free",
+            "Stack overflow"
+          ],
+          "answer": 2,
+          "why": "The block was released before being written to."
+        },
+        {
+          "type": "mcq",
+          "q": "Which problem can reference counting alone not solve?",
+          "options": [
+            "Freeing a temporary string",
+            "Freeing objects that reference each other in a cycle",
+            "Freeing large lists",
+            "Freeing integers"
+          ],
+          "answer": 1,
+          "why": "In a cycle each object keeps the other's count above zero."
+        },
+        {
+          "type": "short",
+          "q": "Name a tool that detects memory leaks and invalid accesses in C programs.",
+          "answer": "Valgrind",
+          "why": "AddressSanitizer is another correct answer."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is int big[10000000]; risky inside main but fine as a global?",
+          "options": [
+            "Globals are compressed",
+            "Locals go on the limited stack; globals go in static storage",
+            "The compiler rejects large locals",
+            "Globals are on the GPU"
+          ],
+          "answer": 1,
+          "why": "A 40 MB local overflows a typical stack of a few MB."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Process memory regions",
+          "back": "text, rodata, data, BSS, heap (up), stack (down)."
+        },
+        {
+          "front": "Scope vs lifetime",
+          "back": "Scope: where the name is visible. Lifetime: how long storage exists."
+        },
+        {
+          "front": "Four heap rules in C",
+          "back": "Check NULL, free once, no use after free, never free stack memory."
+        },
+        {
+          "front": "CPython memory management",
+          "back": "Reference counting plus a cyclic garbage collector."
+        }
+      ],
+      "links": [
+        {
+          "label": "malloc (cppreference)",
+          "url": "https://en.cppreference.com/w/c/memory/malloc"
+        },
+        {
+          "label": "Memory management (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Memory_management"
+        },
+        {
+          "label": "Garbage collection (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)"
+        }
+      ]
+    },
+    {
+      "id": "error-handling",
+      "title": "Error handling and exceptions",
+      "section": "Robust programs",
+      "level": "intermediate",
+      "simple": "Real programs meet bad input, missing files and failed network calls. Error handling is how a program notices these problems and responds sensibly instead of crashing or giving wrong results. C reports errors through return values and errno; Python raises exceptions that you catch with try and except.",
+      "deep": [
+        "C has no exceptions. Functions signal failure through a special return value, such as NULL from malloc or fopen, EOF from getchar, or -1 from many system calls, and often set the global errno to say why. perror or strerror(errno) turn that code into a readable message. The discipline is to check every return value that can fail, and to use a single cleanup path, often a goto to a label at the end of the function, so resources are released on every exit.",
+        "In Python, an error raises an exception object that travels up the call stack until a matching except clause handles it; if nothing does, the program prints a traceback and exits. A full statement has four parts: try holds the risky code, except handles specific exception types, else runs only if no exception occurred, and finally always runs, which makes it the place for cleanup. The with statement is the preferred way to guarantee cleanup for files and locks.",
+        "Catch narrowly. except ValueError says exactly what you expected; a bare except: or except Exception: also swallows typos (NameError), programming bugs and, for a bare except, even KeyboardInterrupt. Keep the try block small so you do not accidentally catch errors from unrelated lines. If you cannot actually handle an error at this level, let it propagate, or log and re-raise with a plain raise.",
+        "Python favours EAFP (easier to ask forgiveness than permission): try the operation and handle the exception, as in try: value = d[key] except KeyError. C and many other languages favour LBYL (look before you leap): check first, if key in d. EAFP avoids race conditions such as a file being deleted between the existence check and the open. Both styles are fine when used consistently.",
+        "Define custom exceptions by subclassing Exception when callers need to react to a specific failure, for example class InsufficientBalance(Exception). raise NewError(...) from err keeps the original cause in the traceback. Assertions (assert in both C and Python) are for catching programmer mistakes during development, not for validating user input, because Python's -O flag and C's NDEBUG macro remove them."
+      ],
+      "diagram": " try:\n    risky()  --- error? ---+\n    |                      v\n    | no error        except SomeError:\n    v                      handle\n else:                     |\n    success path           |\n    |                      |\n    +---------+------------+\n              v\n          finally: cleanup (always runs)",
+      "examples": [
+        {
+          "title": "Safe integer parsing",
+          "body": "C's strtol reports problems through the end pointer and errno; Python raises ValueError. Both reject '12abc' instead of silently returning 12 as atoi would.",
+          "code": "/* C */\n#include <errno.h>\n#include <stdlib.h>\nint parse(const char *s, long *out) {\n    char *end; errno = 0;\n    long v = strtol(s, &end, 10);\n    if (errno || end == s || *end != '\\0') return -1;  /* failure */\n    *out = v; return 0;\n}\n\n# Python\ndef parse(s):\n    try:\n        return int(s)\n    except ValueError:\n        return None",
+          "lang": "c"
+        },
+        {
+          "title": "Custom exception with context",
+          "body": "A banking helper raises a specific error that callers can catch by name, and keeps the original cause visible with from.",
+          "code": "class InsufficientBalance(Exception):\n    pass\n\ndef withdraw(balance, amount):\n    if amount > balance:\n        raise InsufficientBalance(f\"need {amount}, have {balance}\")\n    return balance - amount",
+          "lang": "python"
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is the difference between except and finally?",
+          "a": "except runs only when a matching exception is raised in the try block, and its job is to handle that error. finally runs whether or not an exception occurred, even if the block returns, so it is used for cleanup such as closing files or releasing locks."
+        },
+        {
+          "q": "How does C handle errors without exceptions?",
+          "a": "Functions return a sentinel value such as NULL, -1 or EOF and often set errno to an error code. The caller must check the return value, can print a message with perror or strerror, and usually funnels cleanup through one exit path so resources are released."
+        },
+        {
+          "q": "Why is a bare except clause discouraged?",
+          "a": "It catches everything, including KeyboardInterrupt, SystemExit and bugs like NameError from a typo, so real problems are hidden and the program becomes hard to stop or debug. Catch the specific exception types you expect and let the rest propagate."
+        },
+        {
+          "q": "What is EAFP versus LBYL?",
+          "a": "EAFP means attempt the operation and handle the exception if it fails, which is idiomatic Python and avoids check-then-use race conditions. LBYL means check preconditions before acting, which is common in C. The choice depends on how common failure is and on language conventions."
+        },
+        {
+          "q": "When should you use assert?",
+          "a": "To document and check assumptions that must be true if the code is correct, such as an index being in range inside an internal function. Do not use it to validate user input or external data, because assertions can be disabled with python -O or by defining NDEBUG in C."
+        }
+      ],
+      "pitfalls": [
+        "Ignoring the return value of fopen or malloc in C and dereferencing NULL later.",
+        "Wrapping a whole function in try/except Exception: pass, which hides every bug.",
+        "Using atoi in C, which returns 0 for invalid input and gives no way to tell it from a real 0.",
+        "Validating user input with assert, which disappears in optimised builds.",
+        "Returning from inside finally, which silently discards an exception that was propagating."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Which block runs only when the try block raised no exception?",
+          "options": [
+            "except",
+            "else",
+            "finally",
+            "with"
+          ],
+          "answer": 1,
+          "why": "else runs on success; finally runs always."
+        },
+        {
+          "type": "mcq",
+          "q": "What does int('abc') raise in Python?",
+          "options": [
+            "TypeError",
+            "ValueError",
+            "KeyError",
+            "SyntaxError"
+          ],
+          "answer": 1,
+          "why": "The type is right (str) but the value cannot be converted."
+        },
+        {
+          "type": "short",
+          "q": "Which global variable do many C library functions set to describe the last error?",
+          "answer": "errno",
+          "why": "It is declared in errno.h; perror prints a message for it."
+        },
+        {
+          "type": "mcq",
+          "q": "Accessing d['missing'] on a dict raises",
+          "options": [
+            "IndexError",
+            "KeyError",
+            "ValueError",
+            "AttributeError"
+          ],
+          "answer": 1,
+          "why": "Missing dictionary keys raise KeyError; use d.get(key) for a default."
+        },
+        {
+          "type": "mcq",
+          "q": "Which is the best practice?",
+          "options": [
+            "except: pass",
+            "except Exception: pass",
+            "except FileNotFoundError: handle it",
+            "Wrap main in a bare except"
+          ],
+          "answer": 2,
+          "why": "Catching a specific, expected exception keeps other errors visible."
+        },
+        {
+          "type": "mcq",
+          "q": "What does raise ... from err do?",
+          "options": [
+            "Suppresses err",
+            "Chains the new exception to err as its cause",
+            "Retries the operation",
+            "Converts err to a warning"
+          ],
+          "answer": 1,
+          "why": "The traceback shows both, which helps debugging."
+        },
+        {
+          "type": "short",
+          "q": "What does fopen return in C when it cannot open a file?",
+          "answer": "NULL",
+          "why": "Always check for NULL before reading or writing."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "try / except / else / finally",
+          "back": "Risky code / handle errors / success path / always cleanup."
+        },
+        {
+          "front": "C error signalling",
+          "back": "Sentinel return value plus errno; print with perror."
+        },
+        {
+          "front": "EAFP",
+          "back": "Easier to ask forgiveness than permission: try, then handle the exception."
+        },
+        {
+          "front": "assert is for",
+          "back": "Programmer assumptions, not user input; can be disabled."
+        }
+      ],
+      "links": [
+        {
+          "label": "Python: errors and exceptions (python.org)",
+          "url": "https://docs.python.org/3/tutorial/errors.html"
+        },
+        {
+          "label": "Python built-in exceptions (python.org)",
+          "url": "https://docs.python.org/3/library/exceptions.html"
+        },
+        {
+          "label": "Exception handling (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Exception_handling"
+        }
+      ]
+    },
+    {
+      "id": "file-handling",
+      "title": "File handling",
+      "section": "Robust programs",
+      "level": "intermediate",
+      "simple": "Files let a program keep data after it exits. You open a file in a mode such as read, write or append, read or write data, and then close it so changes are saved and resources are released. C uses fopen, fprintf, fgets and fclose; Python uses open inside a with block, which closes the file for you.",
+      "deep": [
+        "Modes decide what is allowed and what happens to existing content. r opens for reading and fails if the file is missing. w creates the file or truncates it to zero length, so opening a file in w mode erases it immediately. a appends at the end. Adding + allows both reading and writing, and b selects binary mode, which matters on Windows where text mode translates line endings. Python adds x, which creates a file and fails if it already exists.",
+        "Text files store characters in an encoding; binary files store raw bytes. Python text mode decodes bytes to str and should be given an explicit encoding, open(path, encoding='utf-8'), because the default depends on the operating system. Binary mode returns bytes and is used for images, PDFs and any structured format such as a fixed-size record file. C makes no distinction on Linux, but fread and fwrite are the tools for binary data while fprintf and fgets are for text.",
+        "Reading patterns differ in memory use. f.read() loads the whole file at once, which is fine for small files but not for a multi-gigabyte log. Iterating with for line in f reads one line at a time with constant memory. In C, while (fgets(buf, sizeof buf, fp) != NULL) is the safe line loop; avoid gets, which has no length limit and was removed from the language, and avoid while (!feof(fp)) because feof becomes true only after a read has already failed, causing the last line to be processed twice.",
+        "Writes are buffered, so data may not reach the disk until the buffer is flushed or the file is closed. Forgetting fclose can lose data, and every open file consumes a limited operating-system file descriptor. Python's with open(...) as f guarantees closing even if an exception is raised. For important files, a robust pattern is to write to a temporary file and then rename it over the original, so a crash never leaves a half-written file.",
+        "Files have a current position. fseek and ftell in C, and f.seek and f.tell in Python, move and report it, which enables random access to fixed-size records: record k starts at byte k * record_size. Paths are another source of bugs: relative paths are resolved against the current working directory, not the script's folder, so robust Python code builds paths with pathlib relative to Path(__file__).parent."
+      ],
+      "diagram": " mode   file missing   file exists      position\n r      error          read only        start\n w      create         truncate to 0    start\n a      create         keep content     end\n r+     error          read and write   start\n x      create         error (Python)   start\n\n program -> buffer -> (flush / close) -> disk",
+      "examples": [
+        {
+          "title": "Count lines and words in a text file",
+          "body": "Both versions read line by line, so memory use stays constant for large files, and both handle the file-not-found case.",
+          "code": "/* C */\nFILE *fp = fopen(\"notes.txt\", \"r\");\nif (fp == NULL) { perror(\"notes.txt\"); return 1; }\nchar buf[1024]; int lines = 0;\nwhile (fgets(buf, sizeof buf, fp) != NULL) lines++;\nfclose(fp);\nprintf(\"%d\\n\", lines);\n\n# Python\ntry:\n    with open(\"notes.txt\", encoding=\"utf-8\") as f:\n        lines = words = 0\n        for line in f:\n            lines += 1\n            words += len(line.split())\n    print(lines, words)\nexcept FileNotFoundError:\n    print(\"notes.txt not found\")",
+          "lang": "c"
+        },
+        {
+          "title": "Appending a log entry",
+          "body": "Opening with 'a' keeps old entries and adds the new one at the end. Opening with 'w' by mistake would wipe the log every run.",
+          "code": "from datetime import date\nwith open(\"study_log.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(f\"{date.today()} finished recursion\\n\")",
+          "lang": "python"
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is the difference between w and a modes?",
+          "a": "Both create the file if it does not exist. w truncates an existing file to zero length before writing, so old content is lost, while a keeps the content and positions every write at the end of the file."
+        },
+        {
+          "q": "Why use with open(...) in Python?",
+          "a": "The with statement uses the file object as a context manager, so the file is closed automatically when the block exits, whether normally or because of an exception. That flushes buffered data and frees the file descriptor without needing a manual finally block."
+        },
+        {
+          "q": "Why is while (!feof(fp)) a bug in C?",
+          "a": "feof only becomes true after a read operation has tried and failed to read past the end. The loop therefore runs one extra time and processes stale data from the last successful read. Loop on the return value of the read function instead, such as fgets returning NULL."
+        },
+        {
+          "q": "What is the difference between text and binary mode?",
+          "a": "Text mode treats content as characters: Python decodes using an encoding and both languages may translate line endings on Windows. Binary mode reads and writes raw bytes unchanged, which is required for images, archives and fixed-layout record files."
+        },
+        {
+          "q": "How would you process a 10 GB log file?",
+          "a": "Stream it rather than loading it into memory: iterate line by line, or read fixed-size chunks in binary mode, keep only the aggregates you need, and write results incrementally. If records are fixed-size, seek directly to the needed offset."
+        }
+      ],
+      "pitfalls": [
+        "Opening an existing file with w when you meant a, which erases it instantly.",
+        "Not checking fopen for NULL and crashing on the first fprintf.",
+        "Reading a huge file with f.read() or readlines() and running out of memory.",
+        "Relying on the default text encoding, which differs between Windows and Linux and breaks on non-ASCII names.",
+        "Forgetting to close or flush a file, losing the last buffered writes when the program exits abnormally."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Which mode opens a file for appending without erasing it?",
+          "options": [
+            "r",
+            "w",
+            "a",
+            "x"
+          ],
+          "answer": 2,
+          "why": "a keeps existing content and writes at the end."
+        },
+        {
+          "type": "mcq",
+          "q": "What does fgets return at end of file?",
+          "options": [
+            "0",
+            "EOF",
+            "NULL",
+            "An empty string"
+          ],
+          "answer": 2,
+          "why": "fgets returns NULL when no characters could be read."
+        },
+        {
+          "type": "short",
+          "q": "Which Python mode creates a file and fails if it already exists?",
+          "answer": "x",
+          "why": "Exclusive creation mode raises FileExistsError if the file exists."
+        },
+        {
+          "type": "mcq",
+          "q": "Which Python idiom reads a large file with constant memory?",
+          "options": [
+            "data = f.read()",
+            "lines = f.readlines()",
+            "for line in f:",
+            "f.read().split('\\n')"
+          ],
+          "answer": 2,
+          "why": "Iterating the file object yields one line at a time."
+        },
+        {
+          "type": "mcq",
+          "q": "Which C functions move and report the file position?",
+          "options": [
+            "fopen and fclose",
+            "fseek and ftell",
+            "fread and fwrite",
+            "fgets and fputs"
+          ],
+          "answer": 1,
+          "why": "fseek sets the position and ftell returns it."
+        },
+        {
+          "type": "mcq",
+          "q": "Opening a missing file with mode 'r' in Python raises",
+          "options": [
+            "FileNotFoundError",
+            "KeyError",
+            "EOFError",
+            "Nothing, it creates the file"
+          ],
+          "answer": 0,
+          "why": "r requires the file to exist."
+        },
+        {
+          "type": "short",
+          "q": "In which mode should a PNG image be read in Python?",
+          "answer": "rb",
+          "why": "Binary mode returns bytes without decoding or newline translation."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "w vs a",
+          "back": "w truncates; a appends. Both create if missing."
+        },
+        {
+          "front": "Safe line loop in C",
+          "back": "while (fgets(buf, sizeof buf, fp) != NULL)"
+        },
+        {
+          "front": "Why with open()",
+          "back": "Closes the file automatically, even on exceptions."
+        },
+        {
+          "front": "Atomic save pattern",
+          "back": "Write to a temp file, then rename over the original."
+        }
+      ],
+      "links": [
+        {
+          "label": "Python: reading and writing files (python.org)",
+          "url": "https://docs.python.org/3/tutorial/inputoutput.html"
+        },
+        {
+          "label": "fopen modes (cppreference)",
+          "url": "https://en.cppreference.com/w/c/io/fopen"
+        },
+        {
+          "label": "Python io module (python.org)",
+          "url": "https://docs.python.org/3/library/io.html"
+        }
+      ]
+    }
+  ]
+}

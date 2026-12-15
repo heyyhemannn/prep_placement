@@ -1,0 +1,1522 @@
+{
+  "id": "interview",
+  "title": "Interview preparation",
+  "summary": "Build your story, resume and project pitch, learn how service and product companies run their rounds, and prepare for group discussions and offer conversations.",
+  "icon": "briefcase",
+  "sections": [
+    "Your story",
+    "Company rounds",
+    "Final rounds"
+  ],
+  "roadmap": [
+    {
+      "tier": "Tier 1 · Your story",
+      "goal": "Have a one-page resume, a two-minute pitch and six to eight STAR stories ready.",
+      "topics": [
+        "resume",
+        "hr-questions",
+        "star-stories",
+        "project-explanation",
+        "behavioural"
+      ]
+    },
+    {
+      "tier": "Tier 2 · Company rounds",
+      "goal": "Know the typical round structures and practise timed assessments.",
+      "topics": [
+        "online-assessments",
+        "service-companies",
+        "product-companies"
+      ]
+    },
+    {
+      "tier": "Tier 3 · Final rounds",
+      "goal": "Handle group discussions and offer conversations with confidence.",
+      "topics": [
+        "group-discussion",
+        "offers"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "title": "Service vs product company hiring (typical, verify per company)",
+      "columns": [
+        "Aspect",
+        "Service companies",
+        "Product companies"
+      ],
+      "rows": [
+        [
+          "Volume",
+          "Large batches, often thousands",
+          "Smaller, role-specific hiring"
+        ],
+        [
+          "First filter",
+          "Aptitude, reasoning, verbal and coding test",
+          "Coding-focused online assessment"
+        ],
+        [
+          "Technical focus",
+          "Fundamentals, OOP, DBMS, SQL, project",
+          "Data structures, algorithms, problem-solving"
+        ],
+        [
+          "Behavioural focus",
+          "Communication, flexibility, commitment",
+          "Company values and ownership (e.g. Amazon principles)"
+        ],
+        [
+          "Offer structure",
+          "Standard packages, tiered roles",
+          "Higher variance, may include stock units"
+        ],
+        [
+          "Where to verify",
+          "Official careers page each year",
+          "Official careers and interview-prep pages"
+        ]
+      ]
+    }
+  ],
+  "furtherPractice": [
+    {
+      "label": "HR interview questions on IndiaBix",
+      "url": "https://www.indiabix.com/hr-interview/questions-and-answers/"
+    },
+    {
+      "label": "Aptitude practice on IndiaBix",
+      "url": "https://www.indiabix.com/aptitude/questions-and-answers/"
+    },
+    {
+      "label": "Amazon Leadership Principles (official)",
+      "url": "https://www.amazon.jobs/content/en/our-workplace/leadership-principles"
+    },
+    {
+      "label": "How Google hires (official)",
+      "url": "https://www.google.com/about/careers/applications/how-we-hire/"
+    }
+  ],
+  "topics": [
+    {
+      "id": "hr-questions",
+      "title": "HR questions with model answers",
+      "section": "Your story",
+      "level": "beginner",
+      "simple": "The HR round checks whether you communicate clearly, understand the role and will stay and grow with the company. The same ten or so questions come up again and again, so prepare a short, honest answer for each and practise saying it aloud. Good answers are specific, positive and connected to the job.",
+      "deep": [
+        "Every HR question has a hidden question behind it. 'Tell me about yourself' asks whether you can summarise what matters. 'Why should we hire you?' asks whether you understand the role. 'Where do you see yourself in five years?' asks whether you will stay and grow. 'What are your weaknesses?' asks whether you are self-aware and improving. Answer the hidden question and your reply will sound mature rather than rehearsed.",
+        "For 'Tell me about yourself', use a present, past, future structure in about 60 to 90 seconds. Present: who you are now (final-year B.Tech CSE with a focus on data science). Past: two or three proof points (a project with a measurable result, an internship, a ranking in a contest). Future: why this role is the logical next step. Skip family details, hometown and school marks unless asked; they use time without showing fit.",
+        "For weaknesses, choose a real but non-critical weakness, show the evidence that you noticed it, and describe what you are doing about it with a result. 'I used to underestimate how long integration takes, so on my last project I started adding a buffer day and a checklist, and we demoed on time' is credible. Clichés such as 'I am a perfectionist' or 'I work too hard' are recognised instantly and cost trust.",
+        "Research makes 'Why this company?' easy. Mention something specific: a product you have used, the domain, the training programme, the tech stack mentioned in the job description. For service companies, learning programmes and the variety of client projects are honest reasons; for product companies, ownership of a product and the scale of users are. Never answer with salary or brand name alone.",
+        "Some answers must stay consistent with the rest of your application. Relocation and shift flexibility, willingness to sign a service agreement, higher-studies plans and backlogs should be answered truthfully because they are checked against forms and documents. If you plan an MS in three years, say you want to grow deep skills in the role first; do not claim you will stay forever and then contradict your resume."
+      ],
+      "diagram": " Tell me about yourself (60-90 seconds)\n +-----------+   +----------------+   +----------------+\n |  PRESENT  |-->|      PAST      |-->|     FUTURE     |\n | who I am  |   | 2-3 proofs     |   | why this role  |\n | now       |   | with numbers   |   | is next        |\n +-----------+   +----------------+   +----------------+",
+      "examples": [
+        {
+          "title": "Model answer: Tell me about yourself",
+          "body": "I am a final-year B.Tech student in Computer Science with a specialisation in data science. Over the last year I have focused on backend development and machine learning: I built a resume-screening tool in Python and Flask that cut manual shortlisting time for our placement cell by about half, and I solved around 300 problems on coding platforms to strengthen my data structures. During a summer internship I wrote data-cleaning pipelines in pandas for a sales dashboard. I am looking for a role where I can work on real products with experienced engineers, and this position fits because it combines backend work with data."
+        },
+        {
+          "title": "Model answer: Why should we hire you?",
+          "body": "Connect three things the role needs with three proofs. 'The role needs strong fundamentals, the ability to learn a new stack quickly and clear communication with a team. I have solid DSA practice, I picked up React in two weeks for my final-year project, and as team lead I ran our weekly reviews and kept a shared task board. I also genuinely enjoy debugging, which I expect is a big part of the first year.'"
+        }
+      ],
+      "interview": [
+        {
+          "q": "What are your strengths?",
+          "a": "Name one or two strengths that matter for the role and prove each with a short example. For instance: 'I learn new tools quickly; I had to use Docker for a hackathon and had our service containerised within a day.' A strength without evidence sounds like a claim, not a fact."
+        },
+        {
+          "q": "Where do you see yourself in five years?",
+          "a": "Show ambition that fits inside the company. A good shape is: become strong in the core technology in the first two years, then own a module or mentor juniors, and grow toward a senior engineer or tech lead role. Avoid naming a different company, a startup of your own or a sudden switch of field."
+        },
+        {
+          "q": "Are you willing to relocate or work in shifts?",
+          "a": "Answer honestly because it affects posting decisions. If yes, say so simply and add that you are comfortable adapting. If you have a genuine constraint, state it calmly with the reason and show what flexibility you do have."
+        },
+        {
+          "q": "Why do you want to join a service company when you are a CSE student who could target product firms?",
+          "a": "Focus on what the company genuinely offers: structured training, exposure to several domains and clients, and the chance to work with large enterprise systems early. Show that you see it as a place to build depth, not as a fallback."
+        },
+        {
+          "q": "Do you have any questions for us?",
+          "a": "Always ask one or two thoughtful questions, such as what the first six months look like for a new graduate, how teams are allocated, or what technologies the team you might join uses. Avoid asking about leave or salary at this stage unless the interviewer brings it up."
+        }
+      ],
+      "pitfalls": [
+        "Reciting the resume line by line for 'Tell me about yourself' instead of selecting the three most relevant points.",
+        "Giving a fake weakness like perfectionism; interviewers hear it daily and read it as evasive.",
+        "Answering 'Why this company?' with generic praise that could apply to any employer.",
+        "Saying anything that contradicts your forms, such as denying higher-study plans you mentioned elsewhere.",
+        "Memorising answers word for word; they sound robotic and break when the interviewer rephrases the question."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Which structure works best for 'Tell me about yourself'?",
+          "options": [
+            "Family, school, college, hobbies",
+            "Present, past, future",
+            "Weaknesses first, then strengths",
+            "A list of every project"
+          ],
+          "answer": 1,
+          "why": "Present, past, future keeps it short, relevant and ends on why you fit the role."
+        },
+        {
+          "type": "mcq",
+          "q": "Which weakness answer is most credible?",
+          "options": [
+            "I am a perfectionist",
+            "I have no weaknesses",
+            "I used to avoid asking for help early; now I time-box being stuck to 30 minutes and then ask, which got my last feature merged faster",
+            "I am bad at coding"
+          ],
+          "answer": 2,
+          "why": "It is real, non-critical for the role and shows a concrete improvement with a result."
+        },
+        {
+          "type": "short",
+          "q": "What is the hidden question behind 'Where do you see yourself in five years?'",
+          "answer": "Will you stay and grow with us",
+          "why": "The interviewer is checking ambition and fit with a long-term path in the company."
+        },
+        {
+          "type": "mcq",
+          "q": "How long should 'Tell me about yourself' usually take?",
+          "options": [
+            "10 seconds",
+            "About 60 to 90 seconds",
+            "5 minutes",
+            "As long as needed to cover the whole resume"
+          ],
+          "answer": 1,
+          "why": "Long enough for three proof points, short enough to invite follow-up questions."
+        },
+        {
+          "type": "mcq",
+          "q": "Which is the weakest reason for 'Why this company?'",
+          "options": [
+            "A product of theirs you have used and liked",
+            "Their graduate training programme",
+            "The domain of the role matches your project",
+            "It is a big brand and pays well"
+          ],
+          "answer": 3,
+          "why": "It is generic and about you, not about the work."
+        },
+        {
+          "type": "short",
+          "q": "At the end of the interview you are asked 'Any questions for us?'. Should you say no?",
+          "answer": "No, ask one or two thoughtful questions",
+          "why": "Asking shows interest; good topics are the first months in the role and the team's work."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Tell me about yourself",
+          "back": "Present, past (2-3 proofs with numbers), future (why this role). 60-90 s."
+        },
+        {
+          "front": "Weakness formula",
+          "back": "Real but non-critical weakness, evidence you noticed, action, result."
+        },
+        {
+          "front": "Why should we hire you?",
+          "back": "Match three needs of the role to three proofs from your experience."
+        },
+        {
+          "front": "Golden rule for HR answers",
+          "back": "Answer the hidden question, be specific, stay consistent with your documents."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: HR interview questions on IndiaBix",
+          "url": "https://www.indiabix.com/hr-interview/questions-and-answers/"
+        }
+      ]
+    },
+    {
+      "id": "star-stories",
+      "title": "STAR method and your story bank",
+      "section": "Your story",
+      "level": "beginner",
+      "simple": "STAR is a simple way to tell a work story: Situation (the context), Task (your responsibility), Action (what you did) and Result (what changed, ideally with a number). A story bank is a set of six to eight such stories from your projects, internships and college life that you can adapt to almost any behavioural question.",
+      "deep": [
+        "Interviewers use behavioural questions because past behaviour is a good predictor of future behaviour. STAR helps them extract evidence quickly. Spend roughly 10 to 15 percent of the time on Situation and Task combined, about 60 percent on Action and the rest on Result. Most freshers invert this: long background, vague actions, no result.",
+        "Action is where you earn the marks, so speak in the first person singular. 'We built a dashboard' hides your contribution; 'I wrote the API that aggregated attendance data and set up caching so the page loaded in under a second' shows it. Include your reasoning: what options you considered and why you chose one. Interviewers probe with 'why' and 'what else did you consider'.",
+        "Results should be measurable or at least observable: time saved, users served, accuracy improved, a grade, a rank, a decision someone made because of your work. If you lack a number, describe the before and after. Then add a one-line learning, sometimes called STAR-L: what you would do differently. This shows reflection and is especially important for failure stories.",
+        "Build the bank once, reuse it everywhere. List your experiences (final-year project, internship, hackathon, club role, a tough semester, a team conflict) and map each to themes: leadership, conflict, failure, learning something fast, a tight deadline, going beyond the brief, helping a teammate, and a decision with incomplete data. Aim for every theme to be covered by at least two stories so you are not repeating one example all day.",
+        "Write each story as five bullet points, not a script, and rehearse it aloud in about two minutes. Prepare for follow-ups by knowing the details: team size, your exact role, tools, numbers and what went wrong. If a question does not match any prepared story, choose the closest one and explicitly connect it: 'The closest example I have is…'. Honest adaptation beats an invented story that collapses under probing."
+      ],
+      "diagram": " S  Situation  | context in 1-2 lines        | ~10%\n T  Task       | your responsibility, goal   | ~5%\n A  Action     | what YOU did and why        | ~60%\n R  Result     | numbers, outcome, learning  | ~25%\n\n Story bank grid: rows = experiences, columns = themes\n              lead  conflict  failure  deadline  learn\n FYP           x               x                  x\n Internship              x              x         x\n Hackathon     x                        x",
+      "examples": [
+        {
+          "title": "A full STAR answer: tight deadline",
+          "body": "Situation: two days before our final-year project review, the model API we depended on started returning errors after a library update. Task: as the person responsible for the backend, I had to get a working demo ready without changing the agreed features. Action: I pinned the library versions in requirements.txt, reproduced the failure in a clean virtual environment, found that a tokenizer method had been renamed, patched our wrapper and added a smoke test that called the endpoint on every commit. I also told the team lead the risk early so the slides could show the cached results if needed. Result: the demo ran live without issues and we scored in the top three of the batch. Learning: I now pin dependencies from day one and run a smoke test before every review."
+        },
+        {
+          "title": "Turning 'we' into 'I'",
+          "body": "Weak: 'We improved the website's speed.' Strong: 'I profiled the homepage, found three uncompressed images making up most of the 4 MB load, converted them to WebP and lazy-loaded the gallery, which brought load time from about 6 seconds to under 2 on a college Wi-Fi connection.'"
+        }
+      ],
+      "interview": [
+        {
+          "q": "Tell me about a time you learned something quickly.",
+          "a": "Pick a story where the learning was needed for a real outcome. Situation and Task: the deadline and what you did not know. Action: how you learned (official docs, a minimal prototype, asking a senior specific questions). Result: what you delivered and how long it took. End with how you approach new tools now."
+        },
+        {
+          "q": "Describe a time you went beyond what was asked.",
+          "a": "Choose an example where you noticed an unmet need and acted on your own initiative, such as writing documentation or automating a manual step. Make clear what was expected, what extra you did, why you thought it mattered, and the measurable benefit to others."
+        },
+        {
+          "q": "Tell me about a decision you made with incomplete information.",
+          "a": "Describe the decision and the missing information, then how you reduced risk: a quick experiment, a reversible choice, or setting a checkpoint to revisit. Show the result and what you would change, which demonstrates judgement rather than luck."
+        },
+        {
+          "q": "Why do interviewers prefer STAR answers?",
+          "a": "Because they give concrete evidence of behaviour instead of opinions about yourself. The structure makes it easy to see your personal contribution and the outcome, and it gives the interviewer clear points to probe further."
+        }
+      ],
+      "pitfalls": [
+        "Spending most of the answer on background and running out of time before the Action.",
+        "Saying 'we' throughout so the interviewer cannot tell what you personally did.",
+        "Ending without a Result, or with a vague one like 'it went well'.",
+        "Reusing the same single project for every question in a loop of interviews.",
+        "Inventing or exaggerating a story; follow-up questions about details expose it quickly."
+      ],
+      "practice": [
+        {
+          "type": "short",
+          "q": "A candidate says: 'In my internship the dashboard was slow. I added caching and pagination to the API.' Which STAR part is missing?",
+          "answer": "Result (and the Task)",
+          "why": "We do not hear what changed, such as the new load time, nor exactly what they were responsible for."
+        },
+        {
+          "type": "mcq",
+          "q": "Which STAR part should usually take the most time?",
+          "options": [
+            "Situation",
+            "Task",
+            "Action",
+            "Result"
+          ],
+          "answer": 2,
+          "why": "Action is where your personal contribution and reasoning show."
+        },
+        {
+          "type": "short",
+          "q": "'Our team of four had to build an app for the college fest in two weeks. The app was used by 1,200 students.' Which STAR part is missing?",
+          "answer": "Action",
+          "why": "There is context, a goal and a result, but nothing about what the speaker did."
+        },
+        {
+          "type": "mcq",
+          "q": "Which result statement is strongest?",
+          "options": [
+            "It was a success",
+            "Everyone liked it",
+            "Query time dropped from 3 s to 400 ms and the faculty adopted it for all labs",
+            "We learned a lot"
+          ],
+          "answer": 2,
+          "why": "It is measurable and shows real-world impact."
+        },
+        {
+          "type": "mcq",
+          "q": "How many stories should a fresher's story bank roughly contain?",
+          "options": [
+            "One very good story",
+            "Six to eight stories covering several themes",
+            "Thirty stories",
+            "None, answers should be improvised"
+          ],
+          "answer": 1,
+          "why": "Enough to cover common themes with at least two options each, without being impossible to rehearse."
+        },
+        {
+          "type": "short",
+          "q": "What does the extra L in STAR-L stand for?",
+          "answer": "Learning",
+          "why": "A short reflection on what you would do differently, valued especially in failure stories."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "STAR",
+          "back": "Situation, Task, Action, Result."
+        },
+        {
+          "front": "Time split",
+          "back": "S+T about 15%, Action about 60%, Result about 25%."
+        },
+        {
+          "front": "Story bank themes",
+          "back": "Leadership, conflict, failure, deadline, fast learning, initiative, ambiguity, helping others."
+        },
+        {
+          "front": "I vs we",
+          "back": "Use 'I' for your actions; mention the team for context only."
+        }
+      ],
+      "links": [
+        {
+          "label": "STAR method (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Situation,_task,_action,_result"
+        },
+        {
+          "label": "Amazon's guide to interviewing, including STAR (amazon.jobs)",
+          "url": "https://www.amazon.jobs/en/landing_pages/interviewing-at-amazon"
+        }
+      ]
+    },
+    {
+      "id": "resume",
+      "title": "Resume writing for freshers",
+      "section": "Your story",
+      "level": "beginner",
+      "simple": "A fresher's resume is a one-page summary that should convince a recruiter in under a minute that you can do the job. Put the strongest evidence first, usually projects and skills, write every bullet as an action with a result, and keep it clean enough for both humans and automated screening software.",
+      "deep": [
+        "Order sections by strength for the target role. A typical CSE fresher layout is: header (name, phone, professional email, LinkedIn, GitHub, portfolio), education (degree, college, CGPA, graduation year), technical skills, projects, internships or experience, achievements (contest ranks, hackathons, certifications that required real work) and positions of responsibility. Drop the objective statement, declaration, photo and personal details such as father's name; they use space and add nothing.",
+        "Write bullets with a strong verb, what you built, the tools, and the impact: 'Built a Flask REST API for hostel complaints with JWT auth and PostgreSQL; handled 800+ complaints in the first semester.' Numbers make claims believable: users, latency, accuracy, dataset size, rank. Two to four bullets per project are enough. If you cannot explain a line in depth during an interview, remove it.",
+        "Many companies use an applicant tracking system (ATS) that parses your resume into fields and lets recruiters search for keywords. Help it by using a single-column layout, standard headings, real text rather than images, a common font and PDF export from a word processor or LaTeX. Mirror genuine keywords from the job description (for example REST, SQL, React, pandas) where they truthfully apply; keyword stuffing in white text is detected and looks dishonest.",
+        "Skills should be grouped and honest: Languages (C++, Python, Java), Web (React, Node.js), Data (SQL, pandas, scikit-learn), Tools (Git, Linux, Docker). Avoid rating bars like '4/5 in Python', which mean nothing to a reader, and avoid listing every technology you touched once. Coursework is worth a line only if it fills a gap, such as Operating Systems, DBMS and Computer Networks for roles that test core subjects.",
+        "Tailor the resume for each category of company. For service companies, highlight fundamentals, breadth and communication; for product companies, emphasise projects with depth, problem-solving profiles and impact; for AI roles, put ML projects with datasets, metrics and baselines first. Keep the file name professional (Firstname_Lastname_Resume.pdf), check links open, and ask a senior to read it for 30 seconds and tell you what they remember."
+      ],
+      "diagram": " +-----------------------------------------------+\n | Name | phone | email | LinkedIn | GitHub       |\n +-----------------------------------------------+\n | Education   B.Tech CSE (DS), CGPA, 2027        |\n | Skills      Languages | Web | Data | Tools     |\n | Projects    2-3 projects, 2-4 impact bullets   |\n | Experience  internships, freelance, research   |\n | Achievements ranks, hackathons, real certs     |\n | Leadership  club roles with outcomes           |\n +-----------------------------------------------+\n   one page, one column, PDF, no photo",
+      "examples": [
+        {
+          "title": "Rewriting weak bullets",
+          "body": "Weak: 'Worked on a machine learning project on house prices.' Strong: 'Trained gradient-boosted regression on 20k listings with feature engineering on location and area; reduced RMSE by 18% over a linear baseline and deployed it with Streamlit.' Weak: 'Member of coding club.' Strong: 'Organised 6 weekly contests for 150+ juniors as coding club coordinator; set problems and wrote editorials.'"
+        },
+        {
+          "title": "Self-check before sending",
+          "body": "Can every bullet survive a 'tell me more' question? Is there at least one number per project? Does it fit on one page at 10 to 11 point font? Do GitHub and portfolio links work and show readable READMEs? Did you remove spelling errors and inconsistent date formats? Would the top third alone make a recruiter keep reading?"
+        }
+      ],
+      "interview": [
+        {
+          "q": "Walk me through your resume.",
+          "a": "Do not read it aloud. Give a two-minute guided tour: education in one line, then the two most relevant projects or internship with what you built and the result, then one achievement that shows drive. Finish by linking it to the role, and let the interviewer pick what to explore."
+        },
+        {
+          "q": "I see you have listed Docker. How have you used it?",
+          "a": "Answer with the specific project, what you containerised, the problem it solved and any detail such as a multi-stage build or docker-compose for the database. If your use was basic, say so honestly and describe what you understood; overclaiming on a listed skill is the fastest way to lose credibility."
+        },
+        {
+          "q": "Why is your CGPA lower than our cut-off in some semesters?",
+          "a": "Be factual and brief, without excuses: give the reason if it is genuine, then point to evidence of improvement such as later semesters, projects or contest results. Show what you learned about managing time or priorities."
+        },
+        {
+          "q": "Which project on your resume are you most proud of and why?",
+          "a": "Pick the one with the most personal ownership and technical depth, not necessarily the most fashionable. Explain the problem, your key design decision and the trade-off, the result, and what you would improve now."
+        }
+      ],
+      "pitfalls": [
+        "Listing skills you cannot defend in an interview; every keyword is a potential question.",
+        "Using two-column templates with icons and skill bars that ATS software parses badly.",
+        "Writing duty statements ('responsible for frontend') instead of achievements with results.",
+        "Going beyond one page as a fresher, which dilutes the strongest points.",
+        "Linking to a GitHub profile full of empty repositories or forks with no README."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Which bullet is strongest?",
+          "options": [
+            "Responsible for backend development",
+            "Worked with Python and SQL",
+            "Built a Django API for library issue tracking; cut average checkout time from 5 to 2 minutes for 600 students",
+            "Did a project on library management"
+          ],
+          "answer": 2,
+          "why": "Action verb, specific technology and a measurable outcome."
+        },
+        {
+          "type": "mcq",
+          "q": "Which is a sensible ATS-friendly choice?",
+          "options": [
+            "Resume as a scanned image",
+            "Single-column PDF with standard headings",
+            "Skills hidden in white text",
+            "A creative infographic layout"
+          ],
+          "answer": 1,
+          "why": "ATS parsers read plain text in simple layouts most reliably."
+        },
+        {
+          "type": "mcq",
+          "q": "Which section should a fresher usually remove?",
+          "options": [
+            "Projects",
+            "Skills",
+            "Declaration and personal details like father's name",
+            "Education"
+          ],
+          "answer": 2,
+          "why": "They add nothing to the hiring decision and take space."
+        },
+        {
+          "type": "short",
+          "q": "How many pages should a fresher's resume normally be?",
+          "answer": "One",
+          "why": "A single page forces you to keep only the strongest evidence."
+        },
+        {
+          "type": "mcq",
+          "q": "A skill bar showing 'Java 80%' is a problem because",
+          "options": [
+            "It is too colourful",
+            "The number means nothing measurable and invites doubt",
+            "ATS rejects the letter J",
+            "Java is outdated"
+          ],
+          "answer": 1,
+          "why": "Recruiters cannot interpret it, and interviewers may test the claim."
+        },
+        {
+          "type": "short",
+          "q": "Name the type of software that parses resumes and lets recruiters search them by keyword.",
+          "answer": "Applicant tracking system (ATS)",
+          "why": "Simple formatting and honest, relevant keywords help it read your resume."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Bullet formula",
+          "back": "Action verb + what you built + tools + measurable impact."
+        },
+        {
+          "front": "Fresher resume length",
+          "back": "One page."
+        },
+        {
+          "front": "ATS-friendly format",
+          "back": "One column, standard headings, real text, PDF."
+        },
+        {
+          "front": "Remove",
+          "back": "Objective, declaration, photo, skill bars, personal details."
+        }
+      ],
+      "links": [
+        {
+          "label": "Applicant tracking system (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Applicant_tracking_system"
+        },
+        {
+          "label": "Résumé (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/R%C3%A9sum%C3%A9"
+        }
+      ]
+    },
+    {
+      "id": "project-explanation",
+      "title": "Explaining your project",
+      "section": "Your story",
+      "level": "intermediate",
+      "simple": "In almost every technical interview you will be asked to explain a project. A strong explanation covers the problem, who it was for, how it works, what you personally built, one hard decision you made and the result. Practise a two-minute version and be ready to go deep on any part.",
+      "deep": [
+        "Use a fixed template so you never ramble: (1) problem and user in one sentence, (2) solution in one sentence, (3) architecture: the main components and how data flows, (4) your role and the parts you wrote, (5) one technical challenge and how you solved it, (6) results with numbers, (7) what you would improve. Practise this in two minutes, then stop and let the interviewer choose where to dig.",
+        "Be ready to draw the architecture. For a typical web or ML project that means client, API layer, database, any background job or model service, and external APIs. Know why each piece is there. 'Why PostgreSQL instead of MongoDB?' should have an answer based on the data, such as relational data with joins and the need for transactions, not 'my senior told me'.",
+        "Interviewers test depth with predictable follow-ups: How does authentication work end to end? What happens if two users update the same record? How would this behave with 100 times the users? What did you test and how? What was the hardest bug? For ML projects: what was the baseline, how did you split data, what metric and why, how did you avoid leakage, and how would you monitor the model after deployment.",
+        "Ownership must be clear and honest. If it was a team project, say the team size and exactly which modules you wrote. If you used a tutorial or template, say so and highlight what you changed or added. Interviewers can usually tell in two follow-up questions whether someone built a system or only presented it; admitting limits earns more trust than bluffing.",
+        "Prepare a scaling and improvement answer even for small college projects. Typical improvements: add caching for frequent reads, move slow work to a queue, add indexes for the slow queries, paginate large responses, containerise and add CI, add rate limiting, and add tests for the core logic. Naming the specific bottleneck you would hit first shows engineering judgement."
+      ],
+      "diagram": " Two-minute project template\n 1 Problem + user    -> one sentence\n 2 Solution          -> one sentence\n 3 Architecture      -> draw the boxes\n     [client] -> [API] -> [DB]\n                   |\n                   +-> [model / worker]\n 4 My role           -> modules I wrote\n 5 Hard problem      -> options, choice, why\n 6 Result            -> numbers\n 7 Next              -> what I would improve",
+      "examples": [
+        {
+          "title": "Template filled in for a placement tracker app",
+          "body": "Problem: students in our department tracked placement drives on scattered WhatsApp messages and missed deadlines. Solution: a web app that collects drives, eligibility and deadlines and sends reminders. Architecture: React frontend, Node.js and Express API, PostgreSQL, and a daily cron job that emails reminders. My role: in a team of three I designed the database schema and wrote the API and reminder job. Challenge: eligibility rules differed per company (CGPA, branch, backlogs), so instead of hard-coding them I stored rules as rows and evaluated them with one parameterised query, which let the coordinator add a company without code changes. Result: about 400 students used it in one season and the coordinator reported far fewer missed registrations. Next: add an index on deadline and push notifications."
+        },
+        {
+          "title": "Handling a follow-up you cannot fully answer",
+          "body": "Q: 'How would you handle a million users?' A: 'We never tested beyond a few hundred, so I would first measure. I expect the first bottleneck to be the eligibility query on every page load, so I would cache each student's eligible drives and invalidate on change, add read replicas for the database and move the email job to a queue. I would load-test with a tool like k6 to confirm.'"
+        }
+      ],
+      "interview": [
+        {
+          "q": "What was the most challenging part of your project?",
+          "a": "Describe one specific technical problem, not 'time management'. Explain what made it hard, the options you considered, the one you chose and why, and the measurable result. Mention what you would do differently with hindsight."
+        },
+        {
+          "q": "If you rebuilt this project today, what would you change?",
+          "a": "Show growth with concrete changes: a better schema or indexing, tests and CI from day one, a cleaner separation between modules, or a different tool chosen for a stated reason. Avoid 'nothing' and avoid trashing the whole project."
+        },
+        {
+          "q": "How did you test your project?",
+          "a": "Be specific about levels: unit tests for core logic, API tests with a tool like Postman or pytest, and manual end-to-end checks with real users. If testing was thin, admit it and describe what you would add and why."
+        },
+        {
+          "q": "What was your exact contribution in the team?",
+          "a": "State the team size and list the modules or features you personally built, the decisions you owned and how you coordinated with others, for example through Git branches and code reviews. Credit teammates for their parts."
+        },
+        {
+          "q": "How does your ML model avoid overfitting, and how do you know it works?",
+          "a": "Explain the train, validation and test split, cross-validation if used, regularisation or early stopping, and the metric chosen for the problem, such as F1 for imbalanced classes. Compare against a simple baseline so the improvement is meaningful."
+        }
+      ],
+      "pitfalls": [
+        "Starting with the tech stack list instead of the problem the project solves.",
+        "Claiming the whole team's work as your own; follow-ups expose it.",
+        "Having no numbers at all, not even users, dataset size or response time.",
+        "Being unable to justify technology choices beyond 'it is popular'.",
+        "Talking for five minutes without pausing, so the interviewer cannot steer toward what they want to test."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "What should the first sentence of a project explanation cover?",
+          "options": [
+            "The tech stack",
+            "The problem and who it was for",
+            "The GitHub stars",
+            "The team members' names"
+          ],
+          "answer": 1,
+          "why": "Context first makes every technical choice understandable."
+        },
+        {
+          "type": "short",
+          "q": "A candidate explains problem, architecture, their role and results, but never mentions any difficulty. Which template part is missing?",
+          "answer": "The hard problem or challenge and how they solved it",
+          "why": "The challenge is where interviewers judge problem-solving depth."
+        },
+        {
+          "type": "mcq",
+          "q": "Asked 'Why MongoDB?', which answer is strongest?",
+          "options": [
+            "It is popular",
+            "The tutorial used it",
+            "Our documents had varying fields per form type and few joins, so a flexible schema fit; we accepted weaker multi-document transactions",
+            "SQL is outdated"
+          ],
+          "answer": 2,
+          "why": "It ties the choice to data characteristics and names the trade-off."
+        },
+        {
+          "type": "mcq",
+          "q": "For an imbalanced fraud-detection dataset, which metric is usually more informative than accuracy?",
+          "options": [
+            "Accuracy",
+            "F1 or precision-recall",
+            "Training loss",
+            "Number of epochs"
+          ],
+          "answer": 1,
+          "why": "Accuracy can be high by predicting the majority class; precision, recall and F1 show minority-class performance."
+        },
+        {
+          "type": "short",
+          "q": "Name one common first improvement when an API's reads become slow under load.",
+          "answer": "Caching (or adding a database index)",
+          "why": "Caching frequent reads or indexing the slow query is usually the cheapest big win."
+        },
+        {
+          "type": "mcq",
+          "q": "How long should the first, uninterrupted project explanation be?",
+          "options": [
+            "15 seconds",
+            "About two minutes",
+            "Ten minutes",
+            "Until the interviewer interrupts"
+          ],
+          "answer": 1,
+          "why": "Long enough to cover the template, short enough to let the interviewer choose the deep dive."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Project template",
+          "back": "Problem, solution, architecture, my role, challenge, result, next."
+        },
+        {
+          "front": "Common follow-ups",
+          "back": "Auth flow, concurrency, scaling, testing, hardest bug, why this tech."
+        },
+        {
+          "front": "ML project follow-ups",
+          "back": "Baseline, split, metric, leakage, overfitting, monitoring."
+        },
+        {
+          "front": "Team project rule",
+          "back": "State team size and exactly what you built."
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "behavioural",
+      "title": "Behavioural questions: failure, conflict, leadership",
+      "section": "Your story",
+      "level": "intermediate",
+      "simple": "Behavioural questions ask how you acted in real situations: when you failed, disagreed with someone, or led a group. The interviewer wants honest examples that show ownership, respect for others and learning. Use STAR stories from your bank and make sure the lesson is clear.",
+      "deep": [
+        "Failure questions test ownership and learning, not perfection. Pick a real failure with modest stakes where you were responsible, such as missing a deadline or shipping a bug, not a disaster and not something caused entirely by others. Spend little time on the failure and more on what you did next and the concrete change in your habits. 'I learned to communicate better' is weak; 'I now share a written status every Friday' is strong.",
+        "Conflict questions test respect and problem-solving. A good conflict story is about a disagreement over work (approach, priorities, quality), not personalities. Show that you listened first, understood the other person's reasoning, used data or a small experiment to settle the disagreement, and preserved the relationship. Avoid stories where you simply won the argument or where the teammate is painted as lazy or foolish.",
+        "Leadership for a fresher does not require a title. Organising a study group, coordinating a hackathon team, mentoring juniors, or taking charge when a project stalled all count. Interviewers look for setting direction, dividing work by strengths, unblocking others, and taking responsibility for the outcome. Mention how you handled a teammate who was not contributing, because follow-ups often go there.",
+        "Other common themes include handling pressure, receiving critical feedback, persuading someone without authority, an ethical dilemma, and prioritising when everything is urgent. For feedback stories, show that you did not get defensive and that the change you made is visible in a later result. For ethics, show that you raised the concern through the right channel.",
+        "Interviewers probe with follow-ups: What exactly did you say? What would you do differently? How did the other person react? What happened afterwards? Prepare these details in advance. Keep the tone fair to everyone involved; how you talk about past teammates is itself evidence of how you will talk about future ones."
+      ],
+      "diagram": " Theme        What they test        Must show\n ----------   -------------------   -------------------------\n Failure      ownership, learning   your part + habit change\n Conflict     respect, judgement    listen, data, relationship\n Leadership   initiative, impact    direction, unblock, result\n Feedback     coachability          no defensiveness, change\n Pressure     prioritisation        triage, communicate early",
+      "examples": [
+        {
+          "title": "Failure story with a real lesson",
+          "body": "Situation: in a mobile-app course project I owned the login and data sync. Task: deliver a working build for the mid-term demo. Action: I tested only on my own phone and assumed the API worked the same everywhere; on the demo day the app crashed on two other phones because I had not handled a slow network timeout. I apologised to the team, stayed back to reproduce it on an emulator with throttled network, added proper timeout handling and a retry with a clear error message. Result: the fix shipped the next day and the final demo worked on all five test phones. Learning: I now test on at least two devices and a slow network profile before any demo, and I ask a teammate to try my build first."
+        },
+        {
+          "title": "Conflict story over approach",
+          "body": "A teammate wanted to train a deep model from scratch for our crop-disease classifier; I thought fine-tuning a pretrained model would be faster with our small dataset. Instead of arguing, I suggested we each run a one-day experiment on the same split. Fine-tuning reached higher validation accuracy in far less training time, and the teammate's augmentation ideas improved it further when we combined them. We used the combined approach and both our contributions were in the final report."
+        }
+      ],
+      "interview": [
+        {
+          "q": "Tell me about a time you failed.",
+          "a": "Choose a real, moderate failure you owned. Briefly set the context, state clearly what you did wrong without blaming others, then focus on how you recovered and the specific habit you changed. Close with evidence that the change worked later."
+        },
+        {
+          "q": "Describe a conflict with a teammate and how you resolved it.",
+          "a": "Pick a disagreement about the work, not personalities. Show that you listened to understand their reasoning, found an objective way to decide such as data, a prototype or a mentor's input, and kept the working relationship good. Share the outcome and what you learned about collaboration."
+        },
+        {
+          "q": "Tell me about a time you led a team.",
+          "a": "Describe the goal, what made it hard, and your specific leadership actions: setting a plan, assigning work by strengths, tracking progress, unblocking people and making a tough call. Give the result and acknowledge the team's contribution."
+        },
+        {
+          "q": "How did you handle a teammate who was not contributing?",
+          "a": "Start with a private conversation to understand the reason, which is often confusion or personal pressure rather than laziness. Offer a smaller, clear task with a deadline and check in. If nothing changes, escalate fairly to the mentor with facts, while making sure the project still gets delivered."
+        },
+        {
+          "q": "Tell me about a time you received critical feedback.",
+          "a": "Describe the feedback honestly, your initial reaction, and how you acted on it. The key is a visible change with a later result, for example code review comments that led you to write tests, and a subsequent review with far fewer issues."
+        }
+      ],
+      "pitfalls": [
+        "Choosing a fake failure that is secretly a success, which reads as evasive.",
+        "Blaming teammates, professors or circumstances in a conflict or failure story.",
+        "Telling a conflict story about personal dislike instead of a work disagreement.",
+        "Describing leadership as 'I told everyone what to do' without showing how you helped them succeed.",
+        "Giving a hypothetical ('I would…') when asked for a real example ('Tell me about a time…')."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Which failure story is best for an interview?",
+          "options": [
+            "One where a teammate caused everything",
+            "One you owned, with a concrete habit you changed afterwards",
+            "One where nothing actually went wrong",
+            "A catastrophic failure with no recovery"
+          ],
+          "answer": 1,
+          "why": "Ownership plus a specific change shows maturity."
+        },
+        {
+          "type": "mcq",
+          "q": "In a conflict story the interviewer most wants to see",
+          "options": [
+            "That you were right",
+            "How you resolved a work disagreement while keeping the relationship",
+            "How the other person was wrong",
+            "That you avoided the issue"
+          ],
+          "answer": 1,
+          "why": "Resolution and respect matter more than who won."
+        },
+        {
+          "type": "short",
+          "q": "A candidate says: 'I failed my DBMS mid-term. I learned I should study more.' What is weak about this answer?",
+          "answer": "No specific action or habit change and no result",
+          "why": "A strong answer shows what was done next and evidence it worked."
+        },
+        {
+          "type": "mcq",
+          "q": "A question starts with 'Tell me about a time…'. What kind of answer is expected?",
+          "options": [
+            "A hypothetical plan",
+            "A real past example",
+            "A definition",
+            "A list of strengths"
+          ],
+          "answer": 1,
+          "why": "Behavioural questions require evidence from real experience."
+        },
+        {
+          "type": "mcq",
+          "q": "Which counts as leadership for a fresher?",
+          "options": [
+            "Only being class representative",
+            "Organising and coordinating a hackathon team to deliver",
+            "Being the most senior member",
+            "Holding a club title without activities"
+          ],
+          "answer": 1,
+          "why": "Leadership is shown by actions and outcomes, not titles."
+        },
+        {
+          "type": "short",
+          "q": "What should the first step usually be when a teammate is not contributing?",
+          "answer": "Talk to them privately to understand why",
+          "why": "The cause is often confusion or pressure; understanding comes before escalation."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Failure answer",
+          "back": "Own it, recover, specific habit change, evidence it worked."
+        },
+        {
+          "front": "Conflict answer",
+          "back": "Work disagreement, listen, decide with data, keep relationship."
+        },
+        {
+          "front": "Leadership without a title",
+          "back": "Set direction, divide work, unblock others, own the result."
+        },
+        {
+          "front": "Golden tone rule",
+          "back": "Never blame or belittle past teammates."
+        }
+      ],
+      "links": [
+        {
+          "label": "Amazon interview guidance on behavioural questions (amazon.jobs)",
+          "url": "https://www.amazon.jobs/en/landing_pages/interviewing-at-amazon"
+        }
+      ]
+    },
+    {
+      "id": "service-companies",
+      "title": "Service-company patterns: TCS, Infosys, Wipro, Accenture, Cognizant",
+      "section": "Company rounds",
+      "level": "beginner",
+      "simple": "Large IT service companies hire freshers in big batches through a fairly standard pipeline: an online test (aptitude, reasoning, verbal and coding), followed by a technical interview and an HR interview, sometimes merged. Higher-paying tracks often have a harder coding section or an extra round. Patterns change every year, so always check the official careers page for the current one.",
+      "deep": [
+        "The general shape is publicly well known. An online assessment screens most candidates and usually covers quantitative aptitude (percentages, ratios, time and work, probability), logical reasoning (series, arrangements, coding-decoding), verbal ability (reading comprehension, grammar, sentence completion) and one or more programming questions. Some tests also include pseudocode output questions or basic computer science MCQs. Many tests use sectional timing, which means you cannot return to an earlier section.",
+        "Companies often run tiered offers from the same test. Publicly, TCS has used the National Qualifier Test (NQT) with roles such as Ninja, Digital and Prime; Infosys has run tracks such as Systems Engineer and higher Specialist Programmer or Digital Specialist roles; Wipro has used Elite and Turbo style hiring; Accenture has used separate cognitive, technical and coding assessments; Cognizant has run GenC, GenC Next and GenC Elevate style tracks. Names, rules and the number of rounds change, so treat these as examples and confirm on the company's official site before preparing.",
+        "Technical interviews for these roles stress fundamentals over advanced algorithms: your project, one programming language in depth, OOP concepts, DBMS and SQL queries, basic operating system and networking ideas, and writing or explaining simple code such as string reversal, palindromes, Fibonacci or sorting. Higher tracks add data structures and medium-level coding. Interviewers often ask you to write SQL on paper and explain your final-year project in detail.",
+        "HR rounds check communication, flexibility and commitment: relocation, shift work, bond or service agreement terms, backlogs, gaps and higher-study plans. Answer honestly and consistently with what you filled in the application. Document verification is strict; mismatched marks or dates between your forms and certificates can cancel an offer.",
+        "Preparation strategy: practise aptitude daily with timed sets, because speed matters more than difficulty; solve easy and medium coding problems in the language you will use, paying attention to input format and edge cases; revise OOP, DBMS, SQL and OS basics; and prepare your HR answers. Take at least two full-length timed mocks in the week before the test. Register only through official portals, since fake recruitment offers asking for fees are common."
+      ],
+      "diagram": " Typical service-company pipeline (varies by year)\n\n [Registration on official portal]\n            |\n            v\n [Online test: aptitude | reasoning | verbal | coding]\n            |\n            v  (score may decide track / role)\n [Technical interview] -> [HR interview]\n   (often merged into one panel for some roles)\n            |\n            v\n [Offer -> document verification -> joining/training]",
+      "examples": [
+        {
+          "title": "A one-week preparation plan before an online test",
+          "body": "Day 1: confirm the current pattern on the official careers page and note sectional timings. Days 2 to 4: one timed aptitude set and one reasoning set daily, review every wrong answer, and solve two coding problems with strict input formats. Day 5: verbal practice and an OOP, DBMS and SQL revision. Day 6: full-length mock under exam conditions. Day 7: light revision of formulas and your HR answers, check your system, ID and test link."
+        },
+        {
+          "title": "Typical technical round questions",
+          "body": "Explain your project. What are the four pillars of OOP with an example? Difference between an abstract class and an interface. Write a SQL query for the second-highest salary. What is normalisation? Difference between a process and a thread. Reverse a string without a library function. What happens when you type a URL in a browser? These test clarity and fundamentals more than tricky algorithms."
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is the usual structure of a mass-recruitment drive at a service company?",
+          "a": "Usually an online test covering aptitude, reasoning, verbal ability and coding, followed by technical and HR interviews, sometimes in a single panel. Performance in the test or an extra round can decide the role or salary band. The exact pattern changes, so I verify it on the company's official careers page before preparing."
+        },
+        {
+          "q": "Are you comfortable signing a service agreement and working in any location or shift?",
+          "a": "Answer honestly and calmly. If yes, say you understand the reasons, such as training investment and client needs, and are comfortable with them. If you have a genuine constraint, explain it and the flexibility you can offer."
+        },
+        {
+          "q": "Why do you want to join our company?",
+          "a": "Mention specific, true reasons: the training programme, the range of domains and clients, the technologies the company works with, and growth paths for engineers. Connecting one of them to your own project or interest makes it believable."
+        },
+        {
+          "q": "Write a SQL query to find the second-highest salary from an Employee table.",
+          "a": "One correct approach is SELECT MAX(salary) FROM Employee WHERE salary < (SELECT MAX(salary) FROM Employee). Another uses DENSE_RANK() over salary in descending order and filters rank 2, which generalises to the nth highest and handles duplicates cleanly."
+        }
+      ],
+      "pitfalls": [
+        "Preparing from an old pattern found on a forum instead of checking the official careers page for the current year.",
+        "Spending too long on one hard aptitude question when sections are timed and cannot be revisited.",
+        "Ignoring the exact input and output format in coding questions, so correct logic fails test cases.",
+        "Giving answers in HR that contradict the application form, such as about gaps or backlogs.",
+        "Paying a fee to anyone promising a job or an interview slot; genuine drives do not charge candidates."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Which section is almost always part of a service-company online test?",
+          "options": [
+            "System design",
+            "Quantitative aptitude",
+            "Hardware lab",
+            "Group project"
+          ],
+          "answer": 1,
+          "why": "Aptitude is a standard screening component."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the most reliable source for the current test pattern?",
+          "options": [
+            "A two-year-old forum post",
+            "The company's official careers or hiring page",
+            "A friend's memory",
+            "A paid Telegram group"
+          ],
+          "answer": 1,
+          "why": "Patterns change; official pages are authoritative."
+        },
+        {
+          "type": "mcq",
+          "q": "Sectional timing means",
+          "options": [
+            "You can spend unused time anywhere",
+            "Each section has its own timer and usually cannot be revisited",
+            "There is no time limit",
+            "Only the coding section is timed"
+          ],
+          "answer": 1,
+          "why": "Plan time per section; skipping ahead may lock you out of earlier questions."
+        },
+        {
+          "type": "short",
+          "q": "Name two core CS subjects most often asked in service-company technical rounds besides your programming language.",
+          "answer": "DBMS/SQL and OOP (also OS basics)",
+          "why": "Fundamentals dominate these rounds."
+        },
+        {
+          "type": "mcq",
+          "q": "A message offers a guaranteed offer letter in return for a registration fee. What should you do?",
+          "options": [
+            "Pay quickly before slots run out",
+            "Ignore it and apply only through the official portal",
+            "Share your Aadhaar to verify",
+            "Forward it to friends"
+          ],
+          "answer": 1,
+          "why": "Genuine campus or off-campus drives do not charge candidates."
+        },
+        {
+          "type": "short",
+          "q": "Which SQL window function handles duplicates cleanly when finding the nth highest salary?",
+          "answer": "DENSE_RANK()",
+          "why": "DENSE_RANK assigns the same rank to equal salaries without gaps."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Standard pipeline",
+          "back": "Online test, technical interview, HR interview, offer, document verification."
+        },
+        {
+          "front": "Online test sections",
+          "back": "Quant, reasoning, verbal, coding; sometimes pseudocode or CS MCQs."
+        },
+        {
+          "front": "Tiered roles",
+          "back": "Same drive can lead to different roles and pay based on test and extra rounds."
+        },
+        {
+          "front": "Golden rule",
+          "back": "Verify the current pattern on the official careers page."
+        }
+      ],
+      "links": [
+        {
+          "label": "Wipro careers (official)",
+          "url": "https://careers.wipro.com/"
+        },
+        {
+          "label": "Accenture India careers (official)",
+          "url": "https://www.accenture.com/in-en/careers"
+        },
+        {
+          "label": "Further practice: aptitude questions on IndiaBix",
+          "url": "https://www.indiabix.com/aptitude/questions-and-answers/"
+        }
+      ]
+    },
+    {
+      "id": "product-companies",
+      "title": "Product-company patterns: Amazon, Microsoft, Google",
+      "section": "Company rounds",
+      "level": "advanced",
+      "simple": "Product companies usually start with an online coding assessment and then run several interviews focused on data structures and algorithms, problem-solving, and behaviour. Amazon puts unusual weight on its published Leadership Principles, Microsoft and Google focus heavily on coding and reasoning. Exact rounds vary by role, location and year, so read each company's official hiring page.",
+      "deep": [
+        "The broad, publicly described shape for new-graduate software roles is: resume screen, an online assessment with one to three coding problems and sometimes debugging or work-style questions, then a loop of interviews, often three to five, mostly coding with one or more behavioural or hiring-manager conversations. Some campus drives compress this into one day. Interviews are typically 45 to 60 minutes, and you code in a shared editor or on a whiteboard without running the code.",
+        "Amazon publishes its Leadership Principles, such as Customer Obsession, Ownership, Dive Deep, Bias for Action and Deliver Results, and states that its interviews assess them through behavioural questions. Expect most rounds to include one or two 'Tell me about a time…' questions alongside a coding problem. Prepare two STAR stories per principle that is likely for a new graduate, with data in the results, because interviewers dig into details.",
+        "Microsoft and Google interviews for new graduates emphasise data structures, algorithms and clear communication. Google publishes guidance on its hiring process that stresses general cognitive ability, role-related knowledge and how you approach problems. Microsoft rounds commonly mix coding with discussion of your projects and sometimes basic design or object-oriented modelling. The precise number and names of rounds change, so the official careers pages are the source of truth.",
+        "What interviewers grade in a coding round is the process, not only the final code: clarifying the problem and edge cases, proposing a brute-force approach, improving it with the right data structure, stating time and space complexity, writing clean correct code, and testing it by dry-running examples. Thinking aloud lets the interviewer give hints and gives them evidence even if you do not finish.",
+        "Preparation that matches this: cover core patterns (arrays and hashing, two pointers, sliding window, stacks, binary search, trees, graphs with BFS and DFS, heaps, dynamic programming, intervals), practise under a timer, do mock interviews where you speak while coding, and revise CS fundamentals (OS, DBMS, networks, OOP) for the occasional theory question. Avoid trusting anonymous claims about exact cut-offs or secret question lists; they are unreliable."
+      ],
+      "diagram": " Typical new-grad loop (varies by company and year)\n\n [Resume] -> [Online assessment: 1-3 coding problems]\n                     |\n                     v\n +-----------+  +-----------+  +--------------------+\n | Coding 1  |  | Coding 2  |  | Behavioural / HM   |\n | DSA + talk|  | DSA + talk|  | values, projects   |\n +-----------+  +-----------+  +--------------------+\n    (Amazon: behavioural questions in most rounds)\n                     |\n                     v\n            [Hiring decision]",
+      "examples": [
+        {
+          "title": "How a strong coding interview sounds",
+          "body": "Problem: find the length of the longest substring without repeating characters. Candidate: 'Let me confirm: the input can be empty and contains ASCII characters? A brute force checks every substring, O(n^3) or O(n^2) with a set. Better: a sliding window with a map from character to its last index; when I see a repeat inside the window I move the left edge past it. Each character enters and leaves once, so O(n) time and O(k) space for k distinct characters.' Then they code, and dry-run 'abba' to check the left pointer never moves backward."
+        },
+        {
+          "title": "Mapping a story to a leadership principle",
+          "body": "Ownership: 'Our college attendance app crashed during exams and the original developer had graduated. Nobody owned it, so I volunteered, read the code over a weekend, found an unclosed database connection pool, fixed it and wrote a README so the next batch could maintain it. Since then it has run through two exam seasons without downtime.' The story shows taking responsibility beyond your assigned role and long-term thinking."
+        }
+      ],
+      "interview": [
+        {
+          "q": "Tell me about a time you went deep into a problem to find the root cause.",
+          "a": "This maps to Amazon's Dive Deep principle. Describe a bug or data anomaly, the surface explanation that was not enough, the steps you took to investigate (logs, reproducing, bisecting commits, checking data), the root cause you found and the permanent fix, with a measurable result."
+        },
+        {
+          "q": "You are stuck on a coding problem in an interview. What do you do?",
+          "a": "Say what you are thinking, return to small examples, and solve a brute-force version first. Look for the repeated work in the brute force and ask which data structure removes it. Accept hints gracefully; interviewers grade how you collaborate and recover, not only whether you knew the answer immediately."
+        },
+        {
+          "q": "Why do you want to work at a product company?",
+          "a": "Connect it to ownership and impact: building something used by many people, working end to end on features, and learning engineering practices at scale. Mention a specific product of the company you use and something about it you find technically interesting."
+        },
+        {
+          "q": "How do you prepare for a company's interview when you do not know the exact rounds?",
+          "a": "Read the official careers and interview-preparation pages, which most large companies publish, then prepare for the general shape: coding in core data structures and algorithms, communicating your approach, behavioural stories mapped to the company's stated values, and your projects in depth."
+        },
+        {
+          "q": "How do you test your code without running it?",
+          "a": "Dry-run a normal case, then edge cases such as empty input, a single element, duplicates, negative numbers and the largest sizes. Track variables step by step, check loop boundaries and off-by-one errors, and confirm the complexity matches the constraints."
+        }
+      ],
+      "pitfalls": [
+        "Coding immediately without clarifying the input, constraints and edge cases.",
+        "Staying silent while thinking, which gives the interviewer nothing to evaluate or hint on.",
+        "Preparing only coding for Amazon and having no stories for the Leadership Principles.",
+        "Memorising solutions to specific problems instead of learning patterns that transfer.",
+        "Believing posts claiming exact cut-off scores or guaranteed question lists."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Which is the best first step after hearing a coding problem?",
+          "options": [
+            "Start typing the optimal solution",
+            "Clarify inputs, constraints and edge cases",
+            "Ask for the answer",
+            "Discuss salary"
+          ],
+          "answer": 1,
+          "why": "Clarifying avoids solving the wrong problem and shows structured thinking."
+        },
+        {
+          "type": "mcq",
+          "q": "Amazon's behavioural questions are designed to assess",
+          "options": [
+            "Its published Leadership Principles",
+            "Your CGPA",
+            "Your typing speed",
+            "Your knowledge of AWS pricing"
+          ],
+          "answer": 0,
+          "why": "Amazon states that its interviews evaluate the Leadership Principles."
+        },
+        {
+          "type": "short",
+          "q": "Which Amazon Leadership Principle best fits a story about fixing an unowned broken tool beyond your assigned role?",
+          "answer": "Ownership",
+          "why": "Ownership is about acting on behalf of the whole team and not saying 'that is not my job'."
+        },
+        {
+          "type": "mcq",
+          "q": "What do coding interviewers grade besides correct code?",
+          "options": [
+            "Only speed of typing",
+            "Problem clarification, approach, complexity analysis, communication and testing",
+            "The programming language chosen",
+            "The length of the code"
+          ],
+          "answer": 1,
+          "why": "The process is evaluated as much as the outcome."
+        },
+        {
+          "type": "mcq",
+          "q": "Where should you confirm the current interview structure for a company?",
+          "options": [
+            "Its official careers or hiring page",
+            "An anonymous comment",
+            "A coaching centre advertisement",
+            "Guesswork from last year"
+          ],
+          "answer": 0,
+          "why": "Official pages are authoritative and updated."
+        },
+        {
+          "type": "short",
+          "q": "Name the technique that solves 'longest substring without repeating characters' in O(n).",
+          "answer": "Sliding window (with a hash map or set)",
+          "why": "Move the left edge past the previous occurrence of a repeated character."
+        },
+        {
+          "type": "mcq",
+          "q": "You realise your approach is O(n^2) and constraints are n up to 10^5. What should you do?",
+          "options": [
+            "Code it anyway and hope",
+            "Say so and look for an O(n log n) or O(n) approach using a better data structure",
+            "Ask to skip the problem",
+            "Reduce n yourself"
+          ],
+          "answer": 1,
+          "why": "About 10^10 operations is too slow; acknowledging it and improving is what interviewers want."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Typical new-grad loop",
+          "back": "Online assessment, then several DSA rounds plus behavioural/hiring-manager round."
+        },
+        {
+          "front": "Coding round grading",
+          "back": "Clarify, brute force, optimise, complexity, clean code, test."
+        },
+        {
+          "front": "Amazon prep",
+          "back": "Two STAR stories per likely Leadership Principle, with data."
+        },
+        {
+          "front": "Unknown pattern?",
+          "back": "Read the official careers and interview-prep pages."
+        }
+      ],
+      "links": [
+        {
+          "label": "Amazon Leadership Principles (official)",
+          "url": "https://www.amazon.jobs/content/en/our-workplace/leadership-principles"
+        },
+        {
+          "label": "Interviewing at Amazon (official)",
+          "url": "https://www.amazon.jobs/en/landing_pages/interviewing-at-amazon"
+        },
+        {
+          "label": "How Google hires (official)",
+          "url": "https://www.google.com/about/careers/applications/how-we-hire/"
+        },
+        {
+          "label": "Microsoft careers (official)",
+          "url": "https://careers.microsoft.com/"
+        }
+      ]
+    },
+    {
+      "id": "online-assessments",
+      "title": "Online assessments and coding round strategy",
+      "section": "Company rounds",
+      "level": "intermediate",
+      "simple": "An online assessment (OA) is a timed test on a platform, usually with two or three coding problems and sometimes MCQs. Your code is run against hidden test cases, so correctness on edge cases and speed both matter. A good strategy is to read every problem first, solve the easiest one fully, and collect partial marks on the rest.",
+      "deep": [
+        "Start by spending two or three minutes reading all problems and their constraints, then order them by how quickly you can solve them, not by their position. Constraints tell you the intended complexity: n up to about 10^3 allows O(n^2), up to 10^5 or 10^6 needs O(n log n) or O(n), and n up to 20 suggests exponential search over subsets. Roughly 10^8 simple operations per second is a safe mental budget.",
+        "Many platforms award marks per passed test case. If the optimal solution is not coming, submit a correct brute force first; it often passes the small tests and secures partial credit. Then optimise. Handle edge cases explicitly: empty input, n = 1, all equal values, negative numbers, very large values needing 64-bit integers, and duplicates. Re-read the output format; an extra space or missing newline can fail every test.",
+        "Know your language's fast paths. In Python use sys.stdin for input, avoid recursion for deep inputs, prefer built-ins (sort, collections.Counter, heapq, bisect) and avoid repeated string concatenation in loops. In C++ use ios::sync_with_stdio(false) with cin.tie(nullptr), long long for large sums, and the STL containers. In Java use a fast reader and StringBuilder for output.",
+        "Debug systematically when tests fail. Re-run the sample, then craft small tricky inputs: boundaries, duplicates, sorted and reverse-sorted data. Compare your optimised solution against the brute force on random small inputs if time allows. 'Wrong answer' usually means a logic or edge-case issue, 'time limit exceeded' means wrong complexity or slow input, and 'runtime error' usually means out-of-bounds access, division by zero or stack overflow.",
+        "OAs are proctored: webcam monitoring, tab-switch detection and plagiarism checks across submissions are common. Use only what the rules allow, keep the environment quiet, and test your camera, browser and internet beforehand. Solutions that match other candidates' code closely are often flagged automatically, so write your own code in your own style."
+      ],
+      "diagram": " Constraint -> target complexity (rough guide)\n n <= 20         O(2^n), O(n!) for tiny n\n n <= 500        O(n^3)\n n <= 5000       O(n^2)\n n <= 10^6       O(n log n) or O(n)\n n <= 10^18      O(log n) or O(1) math\n\n Time plan for 90 min, 3 problems\n [read all 5m][easiest 20m][next 30m][hardest 30m][check 5m]",
+      "examples": [
+        {
+          "title": "Choosing complexity from constraints",
+          "body": "Problem: count pairs with sum equal to k in an array of up to 2 x 10^5 numbers. A double loop is about 2 x 10^10 pair checks, far too slow. A hash map storing counts of seen values gives O(n): for each x, add count[k - x] to the answer, then increment count[x]. Use a 64-bit counter because the number of pairs can exceed 2^31.",
+          "code": "import sys\nfrom collections import defaultdict\n\ndata = sys.stdin.buffer.read().split()\nn, k = int(data[0]), int(data[1])\nseen, pairs = defaultdict(int), 0\nfor tok in data[2:2 + n]:\n    x = int(tok)\n    pairs += seen[k - x]\n    seen[x] += 1\nprint(pairs)",
+          "lang": "python"
+        },
+        {
+          "title": "Reading a verdict",
+          "body": "Your solution passes samples but fails 4 of 15 hidden tests with wrong answer. Likely causes: integer overflow on large inputs, an unhandled empty or single-element case, or misreading the output format. If instead the last 4 tests show time limit exceeded, the algorithm is too slow or input reading is slow."
+        }
+      ],
+      "interview": [
+        {
+          "q": "How do you decide which problem to attempt first in an OA?",
+          "a": "I read all problems and constraints first, estimate how quickly I can solve each, and start with the one I am most confident of so I secure full marks early. Then I move to the next easiest, and I make sure every problem has at least a brute-force submission for partial credit."
+        },
+        {
+          "q": "Your solution gets time limit exceeded. What do you check?",
+          "a": "First whether the algorithm's complexity fits the constraints; if not, I look for a better approach with hashing, sorting, binary search or prefix sums. If the complexity is fine, I check slow input and output handling, unnecessary copying, and recursion overhead, and switch to faster I/O."
+        },
+        {
+          "q": "What edge cases do you always test?",
+          "a": "Empty or minimum-size input, a single element, all elements equal, already sorted and reverse sorted data, negative numbers and zero, maximum values that could overflow 32-bit integers, and duplicates. I also double-check the exact output format."
+        },
+        {
+          "q": "How do you use constraints to guess the intended solution?",
+          "a": "With about 10^8 simple operations per second as a guide, n up to 10^5 rules out O(n^2), so I look for O(n log n) or O(n). Very small n such as 20 hints at bitmask or backtracking, and huge values like 10^18 hint at a mathematical or logarithmic approach."
+        }
+      ],
+      "pitfalls": [
+        "Spending the whole test on the first problem in the list because it appears first.",
+        "Never submitting anything for a hard problem when a brute force would have earned partial marks.",
+        "Using 32-bit int for sums or counts that can exceed about 2.1 x 10^9.",
+        "Printing debug output to stdout and failing every test case.",
+        "Switching tabs or using disallowed resources in a proctored test, which can disqualify you."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "n is up to 10^5. Which complexity is too slow?",
+          "options": [
+            "O(n)",
+            "O(n log n)",
+            "O(n^2)",
+            "O(log n)"
+          ],
+          "answer": 2,
+          "why": "About 10^10 operations is far beyond typical time limits."
+        },
+        {
+          "type": "mcq",
+          "q": "n is at most 18. Which approach becomes feasible?",
+          "options": [
+            "Only O(1) formulas",
+            "Trying all 2^n subsets",
+            "Nothing beyond O(n)",
+            "Only binary search"
+          ],
+          "answer": 1,
+          "why": "2^18 is about 2.6 x 10^5, which is cheap."
+        },
+        {
+          "type": "short",
+          "q": "Which verdict usually indicates an array index out of range or stack overflow?",
+          "answer": "Runtime error",
+          "why": "The program crashed rather than producing wrong output or running too long."
+        },
+        {
+          "type": "mcq",
+          "q": "You cannot find the optimal approach with 15 minutes left. Best action?",
+          "options": [
+            "Leave it blank",
+            "Submit a correct brute force for partial marks",
+            "Copy code from another tab",
+            "Restart the test"
+          ],
+          "answer": 1,
+          "why": "Partial scoring rewards passing the small test cases."
+        },
+        {
+          "type": "mcq",
+          "q": "Sum of up to 10^5 values each up to 10^9 should be stored in",
+          "options": [
+            "int",
+            "short",
+            "64-bit integer such as long long",
+            "char"
+          ],
+          "answer": 2,
+          "why": "The sum can reach 10^14, which overflows 32 bits."
+        },
+        {
+          "type": "short",
+          "q": "Roughly how many simple operations per second is a safe planning budget?",
+          "answer": "About 10^8",
+          "why": "It varies by language and judge, but this is a useful rule of thumb."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "OA opening move",
+          "back": "Read all problems and constraints; start with the easiest."
+        },
+        {
+          "front": "n <= 10^5",
+          "back": "Aim for O(n log n) or O(n)."
+        },
+        {
+          "front": "TLE checklist",
+          "back": "Complexity, fast I/O, avoid recursion and repeated copying."
+        },
+        {
+          "front": "Partial credit",
+          "back": "Submit a correct brute force before optimising."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: competitive programming guide on GeeksforGeeks",
+          "url": "https://www.geeksforgeeks.org/competitive-programming/competitive-programming-a-complete-guide/"
+        },
+        {
+          "label": "Further practice: DSA topics on GeeksforGeeks",
+          "url": "https://www.geeksforgeeks.org/dsa/dsa-tutorial-learn-data-structures-and-algorithms/"
+        }
+      ]
+    },
+    {
+      "id": "group-discussion",
+      "title": "Group discussions",
+      "section": "Final rounds",
+      "level": "beginner",
+      "simple": "In a group discussion (GD), about 8 to 12 candidates discuss a topic for 10 to 20 minutes while evaluators watch. They assess what you say, how clearly you say it, and how you work with others. You do not need to speak the most; you need to add useful points, listen and help the group move forward.",
+      "deep": [
+        "Evaluators usually look at four things: content (relevant facts and arguments), communication (clarity, structure, audibility), group behaviour (listening, building on others, letting quieter members speak) and leadership (initiating, steering back to the topic, summarising). Shouting over others, repeating points already made and speaking off-topic hurt you more than speaking slightly less.",
+        "Topics fall into a few types: current affairs and economy (digital payments, electric vehicles), technology and society (AI and jobs, data privacy), abstract topics ('Red', 'Zero', 'A bridge'), and case-based problems where the group must agree on a solution. For abstract topics, offer a clear interpretation early; for case topics, structure the discussion around criteria, options and a decision.",
+        "A simple structure helps you contribute on any topic: define or frame the issue, give two or three points from different angles (economic, social, technological, ethical), support each with an example or a fact you are sure of, and acknowledge the other side. Using frameworks such as stakeholders, short term versus long term, or pros, cons and way forward shows structured thinking.",
+        "Opening the GD can earn credit if you open well: define the topic, suggest a direction and make one strong point in under a minute. A poor opening is worse than none. Summarising at the end, neutrally capturing the main views of the group, is another high-value role and needs active listening throughout. In between, enter by connecting to the previous speaker: 'Building on what Riya said about cost…'.",
+        "Stay factual. Quoting a number you are unsure of can be challenged; say 'a large share' rather than inventing a percentage. Disagree with ideas, not people, using phrases like 'I see it differently because…'. If the discussion becomes a shouting match, a calm voice that proposes order ('Shall we hear from those who have not spoken yet?') stands out positively."
+      ],
+      "diagram": " Your GD toolkit\n +-----------+   +-----------------+   +--------------+\n | Frame     |-->| 2-3 points from |-->| Way forward  |\n | the topic |   | different angles|   | or summary   |\n +-----------+   +-----------------+   +--------------+\n Angles: economic | social | tech | ethical | legal\n Roles that score: opener, connector, moderator, summariser",
+      "examples": [
+        {
+          "title": "Opening for 'Should AI tools be allowed in college exams?'",
+          "body": "'I would like to start by separating two kinds of exams: those that test recall and those that test applying knowledge. AI tools clearly defeat the first, but in the real workplace engineers use such tools daily, so the second kind could allow them while grading the reasoning and verification the student shows. The key question for us may be how to redesign assessment, rather than a simple yes or no.' It frames the topic, offers a position and invites discussion."
+        },
+        {
+          "title": "Summary at the close",
+          "body": "'To summarise, the group agreed that a blanket ban is hard to enforce. Some of us felt AI use should be limited to open-book, project-style assessments with oral defence, while others stressed the need for fundamentals tested without tools in early semesters. A middle path that emerged was staged use: no tools in foundation courses, permitted and declared use in advanced projects.' It is neutral and includes views other than your own."
+        }
+      ],
+      "interview": [
+        {
+          "q": "What do evaluators look for in a group discussion?",
+          "a": "Relevant content, clear communication, positive group behaviour such as listening and building on others, and leadership shown by initiating, structuring or summarising. They judge quality and impact of contributions, not the number of minutes spoken."
+        },
+        {
+          "q": "How do you enter a discussion when others keep talking?",
+          "a": "Wait for a brief pause, then enter with a bridge such as 'Adding to that point…' and speak concisely. Raising your voice slightly and using the speaker's name helps. If the group is chaotic, proposing a turn for those who have not spoken is itself a leadership contribution."
+        },
+        {
+          "q": "What should you do if you know little about the topic?",
+          "a": "Listen carefully for the first few minutes, pick up the facts others mention, and contribute through structure: classify the points into angles, raise a stakeholder no one has considered, or ask a clarifying question that moves the discussion forward. Never invent facts."
+        },
+        {
+          "q": "How do you handle a dominating participant?",
+          "a": "Do not fight them. Acknowledge their point briefly, then redirect: 'That is a fair point on cost; I would like to hear what others think about the impact on rural users.' This shows maturity and moderation, which evaluators value."
+        }
+      ],
+      "pitfalls": [
+        "Speaking continuously and interrupting others to maximise talk time.",
+        "Quoting statistics you are not sure of, which others may challenge.",
+        "Staying silent for the whole discussion, leaving evaluators nothing to assess.",
+        "Attacking people rather than ideas, or becoming emotional when contradicted.",
+        "Giving a biased summary that only repeats your own points."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Which behaviour is most likely to score well in a GD?",
+          "options": [
+            "Speaking the most",
+            "Building on others' points with a new angle and an example",
+            "Repeating your first point louder",
+            "Staying silent to avoid mistakes"
+          ],
+          "answer": 1,
+          "why": "Quality contributions that move the discussion forward are rewarded."
+        },
+        {
+          "type": "mcq",
+          "q": "A good summary at the end of a GD should be",
+          "options": [
+            "Only your own views",
+            "A neutral capture of the main views and any consensus",
+            "A new argument",
+            "A personal opinion of other participants"
+          ],
+          "answer": 1,
+          "why": "Summaries reward listening and fairness."
+        },
+        {
+          "type": "short",
+          "q": "Name two angles you can use to generate points on any GD topic.",
+          "answer": "Economic and social (also technological, ethical, legal)",
+          "why": "Looking at a topic from several angles makes contributions richer."
+        },
+        {
+          "type": "mcq",
+          "q": "When you disagree with another participant, the best phrasing is",
+          "options": [
+            "You are wrong",
+            "That is nonsense",
+            "I see it differently because of this example",
+            "Let me stop you there"
+          ],
+          "answer": 2,
+          "why": "It disagrees with the idea while respecting the person."
+        },
+        {
+          "type": "mcq",
+          "q": "Topic: 'Zero'. What type of GD topic is this?",
+          "options": [
+            "Case-based",
+            "Abstract",
+            "Current affairs",
+            "Technical"
+          ],
+          "answer": 1,
+          "why": "Abstract topics need an interpretation, such as zero waste, zero in mathematics or zero tolerance."
+        },
+        {
+          "type": "short",
+          "q": "What is a respectful way to handle a participant who dominates the discussion?",
+          "answer": "Acknowledge their point and invite others to speak",
+          "why": "Moderating without confrontation shows leadership."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Four GD criteria",
+          "back": "Content, communication, group behaviour, leadership."
+        },
+        {
+          "front": "Topic types",
+          "back": "Current affairs, technology and society, abstract, case-based."
+        },
+        {
+          "front": "Scoring roles",
+          "back": "Opener, connector, moderator, summariser."
+        },
+        {
+          "front": "Golden rule",
+          "back": "Disagree with ideas, not people; never invent facts."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: GD topics on IndiaBix",
+          "url": "https://www.indiabix.com/group-discussion/topics-with-answers/"
+        },
+        {
+          "label": "Group dynamics (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Group_dynamics"
+        }
+      ]
+    },
+    {
+      "id": "offers",
+      "title": "Salary, offer and joining questions",
+      "section": "Final rounds",
+      "level": "intermediate",
+      "simple": "Near the end of the process you may be asked about salary expectations, notice periods, other offers and joining dates. Understand what the offer letter actually says before you accept: the fixed pay, the variable and one-time parts, the bond or service agreement, and the location. Answer honestly and politely, and get every promise in writing.",
+      "deep": [
+        "Indian offers usually state CTC (cost to company), which is the total the employer spends on you per year, not what reaches your bank account. CTC can include fixed basic pay and allowances, employer provident fund contribution, gratuity, insurance, performance-linked variable pay, joining or relocation bonuses and sometimes stock units that vest over several years. Monthly in-hand pay is the fixed part minus employee PF, professional tax and income tax, so it can be noticeably lower than CTC divided by twelve.",
+        "Read every clause before accepting: the role and grade, base location and whether relocation is possible, the joining date and how it may change, probation length, the service agreement or bond with its amount and duration, the notice period, conditions on variable pay, clawback terms on the joining bonus if you leave early, and background verification requirements. Ask HR in writing about anything unclear; a polite question never costs an offer.",
+        "Campus offers for freshers are usually fixed packages, so there is little room to negotiate base pay; asking is acceptable if done respectfully, but do not expect changes. Off-campus or lateral offers have more flexibility. If asked your expectation, give a researched range based on the role and market, or say you are comfortable with the company's standard package for the role. Never invent a competing offer; companies can and do verify.",
+        "Campus placement cells often have policies such as one offer per student, or rules about which tiers you can still sit for after accepting. Learn your college's rules early, since breaking them can block you from further drives. If you hold an offer and receive a better one, follow your college policy and communicate with the first company professionally and promptly rather than simply not showing up.",
+        "Between offer and joining, delays in onboarding are common in mass hiring. Keep documents ready (mark sheets, degree or provisional certificate, ID proofs, PAN, bank details), respond to verification requests quickly, keep learning skills relevant to the role, and stay in touch through official HR channels. Be wary of messages asking for payment to confirm your joining; genuine employers do not charge new hires."
+      ],
+      "diagram": " CTC is not in-hand pay\n +------------------------------------------------+\n | Fixed: basic + HRA + allowances                |\n | Employer PF + gratuity + insurance             |\n | Variable / performance pay (conditional)       |\n | One-time: joining / relocation bonus           |\n | Stock units vesting over years (if any)        |\n +------------------------------------------------+\n In-hand/month = (fixed - employee PF - tax - PT)/12",
+      "examples": [
+        {
+          "title": "Answering 'What are your salary expectations?' as a fresher",
+          "body": "'I understand this is a campus role with a standard package for freshers, and I am comfortable with that. For me the bigger factors are the learning opportunities and the team. If there is flexibility, I would appreciate understanding how the package is structured between fixed and variable components.' It is polite, realistic and asks a useful question."
+        },
+        {
+          "title": "Reading a sample offer",
+          "body": "An offer states a CTC of 12 lakh per annum. Inside the annexure: 8.4 lakh fixed, 1.2 lakh performance bonus paid yearly based on rating, 1 lakh one-time joining bonus repayable if you leave within 12 months, and employer PF and gratuity making up the rest. The guaranteed recurring cash is therefore the 8.4 lakh fixed pay before employee deductions and tax, which is the number to compare across offers."
+        }
+      ],
+      "interview": [
+        {
+          "q": "Do you have any other offers?",
+          "a": "Be honest and brief. If you do, you can say so without details unless asked and confirm your strong interest in this role. If you do not, say you are focusing on this opportunity. Never make up an offer to gain leverage."
+        },
+        {
+          "q": "When can you join?",
+          "a": "Give a realistic date based on your final exams, project submission and any notice period. If you are a fresher, mention the expected date of your final results, and show flexibility within those constraints."
+        },
+        {
+          "q": "What is the difference between CTC and in-hand salary?",
+          "a": "CTC is the total annual cost to the employer, including fixed pay, employer PF, gratuity, insurance, variable pay and one-time bonuses. In-hand salary is what is credited monthly after deducting employee PF, professional tax and income tax from the fixed component, so it is noticeably lower than CTC divided by twelve."
+        },
+        {
+          "q": "Are you comfortable with a service agreement?",
+          "a": "Show that you understand it: what the duration and amount are and why the company has it, such as training costs. Answer honestly about your comfort; if you have concerns, ask clarifying questions rather than refusing outright."
+        },
+        {
+          "q": "Why are you leaving or declining another offer?",
+          "a": "Focus on positive reasons tied to the new role, such as the type of work, learning opportunities or domain. Avoid criticising the other company, and keep the explanation short and professional."
+        }
+      ],
+      "pitfalls": [
+        "Comparing offers only by headline CTC, ignoring variable pay, one-time bonuses and vesting schedules.",
+        "Accepting without reading the bond, clawback and relocation clauses.",
+        "Inventing a competing offer to negotiate, which can be verified and cost you the offer.",
+        "Breaking your college's placement policy and getting blocked from later drives.",
+        "Paying any 'joining fee' or 'document verification fee' requested by message; genuine companies do not charge candidates."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Which part of an offer is guaranteed recurring cash?",
+          "options": [
+            "One-time joining bonus",
+            "Performance variable pay",
+            "Fixed pay",
+            "Stock units"
+          ],
+          "answer": 2,
+          "why": "Fixed pay is paid regularly regardless of ratings; the others are conditional or one-time."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is monthly in-hand pay lower than CTC divided by 12?",
+          "options": [
+            "Companies hide money",
+            "CTC includes employer contributions, variable and one-time parts, and employee deductions and tax are subtracted",
+            "In-hand pay is always half of CTC",
+            "CTC excludes basic pay"
+          ],
+          "answer": 1,
+          "why": "CTC is total cost to the employer, not take-home pay."
+        },
+        {
+          "type": "short",
+          "q": "What is the clause called that requires you to repay a joining bonus if you leave early?",
+          "answer": "Clawback",
+          "why": "Check the period and amount before accepting."
+        },
+        {
+          "type": "mcq",
+          "q": "A fresher with a campus offer wants a higher package. What is reasonable?",
+          "options": [
+            "Demand double or refuse",
+            "Politely ask whether there is any flexibility and accept the standard if not",
+            "Invent a competing offer",
+            "Ignore the offer deadline"
+          ],
+          "answer": 1,
+          "why": "Campus packages are usually standardised; polite questions are fine."
+        },
+        {
+          "type": "mcq",
+          "q": "You receive a message asking for a fee to confirm your joining date. What should you do?",
+          "options": [
+            "Pay to secure the seat",
+            "Verify through official HR channels and do not pay",
+            "Share your bank OTP",
+            "Ignore your offer letter"
+          ],
+          "answer": 1,
+          "why": "Genuine employers do not charge new hires; this is a common scam pattern."
+        },
+        {
+          "type": "short",
+          "q": "Name two documents commonly needed for joining verification.",
+          "answer": "Mark sheets and ID proof (also degree certificate, PAN, bank details)",
+          "why": "Keep originals and copies ready to avoid delays."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "CTC",
+          "back": "Total annual cost to the employer, not take-home pay."
+        },
+        {
+          "front": "Compare offers by",
+          "back": "Fixed pay first, then variable conditions, bonuses, vesting, location, growth."
+        },
+        {
+          "front": "Clauses to read",
+          "back": "Bond/service agreement, clawback, location, probation, notice period."
+        },
+        {
+          "front": "Salary expectation answer (fresher)",
+          "back": "Comfortable with the standard package; ask about structure politely."
+        }
+      ],
+      "links": [
+        {
+          "label": "Salary negotiation (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Salary_negotiation"
+        }
+      ]
+    }
+  ]
+}

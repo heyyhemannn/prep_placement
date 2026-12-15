@@ -1,0 +1,2771 @@
+{
+ "id": "networks-coa",
+ "title": "Networks, computer organization & compilers",
+ "summary": "Core CS theory asked in product and AI company interviews: how packets move from your laptop to a server, how a CPU, its pipeline and caches really work, and how a compiler turns source into machine code, with fully worked numeric examples.",
+ "icon": "phone",
+ "sections": [
+  "Network models",
+  "Network & transport",
+  "Application layer",
+  "Computer organization",
+  "Compilers"
+ ],
+ "roadmap": [
+  {
+   "tier": "Tier 1 · Foundations",
+   "goal": "Speak the layer vocabulary and do addressing maths quickly.",
+   "topics": [
+    "network-models",
+    "physical-datalink",
+    "ip-addressing",
+    "subnetting",
+    "number-representation"
+   ]
+  },
+  {
+   "tier": "Tier 2 · How the internet works",
+   "goal": "Explain a URL load end to end, including TCP, DNS, HTTP and TLS.",
+   "topics": [
+    "routing",
+    "tcp-udp",
+    "dns",
+    "http-https",
+    "network-security"
+   ]
+  },
+  {
+   "tier": "Tier 3 · Inside the machine",
+   "goal": "Solve pipeline, cache and I/O numericals and explain the trade-offs.",
+   "topics": [
+    "cpu-architecture",
+    "pipelining",
+    "memory-hierarchy",
+    "io-interrupts"
+   ]
+  },
+  {
+   "tier": "Tier 4 · Depth",
+   "goal": "Handle follow-up questions on congestion control and compilers.",
+   "topics": [
+    "flow-congestion-control",
+    "compiler-phases",
+    "parsing-basics"
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "title": "TCP vs UDP",
+   "columns": [
+    "Aspect",
+    "TCP",
+    "UDP"
+   ],
+   "rows": [
+    [
+     "Connection",
+     "Three-way handshake before data",
+     "None; send immediately"
+    ],
+    [
+     "Reliability",
+     "Retransmits lost data, ordered byte stream",
+     "Best effort, may lose or reorder"
+    ],
+    [
+     "Boundaries",
+     "Byte stream, no message boundaries",
+     "Each datagram is one message"
+    ],
+    [
+     "Control",
+     "Flow and congestion control",
+     "None built in"
+    ],
+    [
+     "Header",
+     "20-60 bytes",
+     "8 bytes"
+    ],
+    [
+     "Typical use",
+     "Web, email, file transfer, databases",
+     "DNS, VoIP, gaming, streaming, QUIC"
+    ]
+   ]
+  },
+  {
+   "title": "Polling vs interrupts vs DMA",
+   "columns": [
+    "Aspect",
+    "Polling",
+    "Interrupts",
+    "DMA"
+   ],
+   "rows": [
+    [
+     "Who checks readiness",
+     "CPU loops on status",
+     "Device signals CPU",
+     "Controller handles transfer"
+    ],
+    [
+     "CPU cost",
+     "High when events are rare",
+     "Per event overhead",
+     "Setup plus one completion interrupt"
+    ],
+    [
+     "Best for",
+     "Very frequent events, simple devices",
+     "Keyboards, timers, moderate traffic",
+     "Disks, network cards, bulk data"
+    ]
+   ]
+  },
+  {
+   "title": "Cache mapping",
+   "columns": [
+    "Aspect",
+    "Direct mapped",
+    "Set associative",
+    "Fully associative"
+   ],
+   "rows": [
+    [
+     "Places a block can go",
+     "Exactly one line",
+     "Any of k lines in one set",
+     "Any line"
+    ],
+    [
+     "Index bits",
+     "log2(lines)",
+     "log2(sets)",
+     "None"
+    ],
+    [
+     "Conflict misses",
+     "Highest",
+     "Lower",
+     "None"
+    ],
+    [
+     "Hardware cost",
+     "One comparator",
+     "k comparators",
+     "One comparator per line"
+    ]
+   ]
+  }
+ ],
+ "furtherPractice": [
+  {
+   "label": "Computer networks practice (GeeksforGeeks)",
+   "url": "https://www.geeksforgeeks.org/computer-networks/computer-network-tutorials/"
+  },
+  {
+   "label": "MDN HTTP reference",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+  }
+ ],
+ "topics": [
+  {
+   "id": "network-models",
+   "title": "OSI and TCP/IP models",
+   "section": "Network models",
+   "level": "beginner",
+   "simple": "Networking is split into layers so that each layer solves one problem and trusts the layer below it. The OSI model has seven layers and is used for teaching and troubleshooting; the TCP/IP model has four or five layers and is what the internet actually runs. Each layer wraps the data from the layer above with its own header, like putting a letter in an envelope and then in a courier bag.",
+   "deep": [
+    "The OSI reference model lists seven layers: physical, data link, network, transport, session, presentation and application. TCP/IP collapses this into link (sometimes split into physical and data link), internet, transport and application. Session and presentation concerns such as keeping a conversation alive, encryption and character encoding live inside applications or libraries like TLS in the TCP/IP world, which is why interviewers often ask where TLS 'fits' — the honest answer is that it sits between transport and application and does not map cleanly to a single OSI layer.",
+    "Encapsulation is the process of adding a header (and sometimes a trailer) at each layer on the way down. The unit of data has a different name at each layer, called its protocol data unit (PDU): application data or message at the top, segment for TCP (datagram for UDP) at transport, packet at network, frame at data link and bits on the wire. The receiver performs decapsulation, with each layer reading and stripping only its own header before passing the payload upward.",
+    "Layering gives peer communication: the transport layer on your laptop logically talks to the transport layer on the server, even though bytes physically travel through every lower layer and through intermediate devices. Routers only process up to layer 3, switches up to layer 2, and hubs and repeaters only regenerate layer 1 signals. Firewalls, load balancers and proxies may inspect layers 4 to 7, which is why you hear terms like 'L4 load balancer' versus 'L7 load balancer'.",
+    "Device mapping is a favourite question. Hub: layer 1, one collision domain and one broadcast domain for all ports. Switch: layer 2, each port is its own collision domain but all ports share one broadcast domain unless VLANs are used. Router: layer 3, each interface is a separate broadcast domain. A 'layer 3 switch' is a switch with routing hardware, and a gateway is a general term for a device that translates between different protocols or networks.",
+    "The models are a vocabulary for debugging. If you cannot ping an IP address, the problem is at layer 3 or below; if ping works but the web page does not load, look at layer 4 (is the port open?) or layer 7 (is the server returning errors?). Thinking from the bottom up — cable, link light, IP configuration, route, port, application — is the standard structured troubleshooting approach."
+   ],
+   "diagram": "  OSI (7)             TCP/IP (4)        PDU        Device\n +----------------+  +--------------+\n | 7 Application  |  |              |\n | 6 Presentation |  | Application  |  message\n | 5 Session      |  |              |\n +----------------+  +--------------+\n | 4 Transport    |  | Transport    |  segment    L4 firewall\n +----------------+  +--------------+\n | 3 Network      |  | Internet     |  packet     router\n +----------------+  +--------------+\n | 2 Data link    |  | Link         |  frame      switch, bridge\n | 1 Physical     |  |              |  bits       hub, repeater\n +----------------+  +--------------+\n\n Encapsulation going down:\n [ data ]\n [TCP hdr| data ]                         segment\n [IP hdr |TCP hdr| data ]                 packet\n [Eth hdr|IP hdr |TCP hdr| data |FCS]     frame",
+   "examples": [
+    {
+     "title": "Following one HTTP request down the stack",
+     "body": "Your browser writes 'GET /index.html'. TCP adds source port 51514 and destination port 80, forming a segment. IP adds source 192.168.1.20 and destination 93.184.216.34, forming a packet. Ethernet adds the MAC of your laptop and the MAC of your home router (not the web server, because the server is not on your LAN) plus a CRC trailer, forming a frame. The NIC turns it into electrical or radio signals. At every router the Ethernet header is replaced, but the IP header stays the same apart from TTL and checksum (and NAT changes)."
+    },
+    {
+     "title": "Mnemonic",
+     "body": "Bottom to top: 'Please Do Not Throw Sausage Pizza Away' — Physical, Data link, Network, Transport, Session, Presentation, Application. Make up your own if it helps; what matters is knowing which job each layer does."
+    }
+   ],
+   "interview": [
+    {
+     "q": "Why do we use layered models?",
+     "a": "Layering separates concerns so that each layer can change independently: Wi-Fi can replace Ethernet without touching TCP, and HTTP/3 can replace TCP with QUIC without touching IP. It also gives a shared vocabulary for troubleshooting and lets vendors build interoperable products for one layer at a time."
+    },
+    {
+     "q": "What is the difference between OSI and TCP/IP?",
+     "a": "OSI is a seven-layer reference model designed before the protocols, mostly used for teaching. TCP/IP is a four-layer model that was derived from working protocols and powers the internet. TCP/IP merges session and presentation into the application layer and merges physical and data link into the link layer."
+    },
+    {
+     "q": "Which layer does a switch work at, and a router?",
+     "a": "A classic switch works at layer 2 and forwards frames using MAC addresses. A router works at layer 3 and forwards packets using IP addresses and a routing table. Each router interface separates broadcast domains, while each switch port separates collision domains."
+    },
+    {
+     "q": "What changes in a packet as it crosses routers?",
+     "a": "The layer 2 header is rebuilt at every hop with new source and destination MAC addresses. The IP addresses stay the same end to end unless NAT rewrites them, but TTL is decremented and the IPv4 header checksum is recomputed."
+    }
+   ],
+   "pitfalls": [
+    "Saying a switch separates broadcast domains: without VLANs, a broadcast frame floods every port of a switch.",
+    "Assuming the destination MAC in a frame is always the final server's MAC; off-LAN traffic is addressed to the default gateway's MAC.",
+    "Calling every unit of data a 'packet'; interviewers notice when you use segment, packet and frame correctly.",
+    "Placing TCP and IP at the same layer; TCP is transport (layer 4), IP is network (layer 3)."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "Which PDU name belongs to the data link layer?",
+     "options": [
+      "Segment",
+      "Packet",
+      "Frame",
+      "Message"
+     ],
+     "answer": 2,
+     "why": "Layer 2 adds a header and trailer (FCS) around a packet, producing a frame."
+    },
+    {
+     "type": "mcq",
+     "q": "A router primarily operates at which OSI layer?",
+     "options": [
+      "Layer 1",
+      "Layer 2",
+      "Layer 3",
+      "Layer 7"
+     ],
+     "answer": 2,
+     "why": "Routers forward based on IP addresses, which are layer 3 information."
+    },
+    {
+     "type": "mcq",
+     "q": "Which OSI layers are merged into the TCP/IP application layer?",
+     "options": [
+      "Transport and network",
+      "Session, presentation and application",
+      "Data link and physical",
+      "Network and session"
+     ],
+     "answer": 1,
+     "why": "TCP/IP treats session and presentation duties as part of the application."
+    },
+    {
+     "type": "mcq",
+     "q": "A 24-port switch with no VLANs has how many broadcast domains?",
+     "options": [
+      "1",
+      "2",
+      "12",
+      "24"
+     ],
+     "answer": 0,
+     "why": "All ports of a switch share one broadcast domain unless VLANs split it; there are 24 collision domains."
+    },
+    {
+     "type": "short",
+     "q": "What is the process of adding headers layer by layer on the sender called?",
+     "answer": "Encapsulation",
+     "why": "Each layer wraps the PDU from above with its own control information; the receiver reverses it with decapsulation."
+    },
+    {
+     "type": "mcq",
+     "q": "Which field of an IPv4 header changes at every router hop?",
+     "options": [
+      "Source IP",
+      "Destination IP",
+      "TTL",
+      "Version"
+     ],
+     "answer": 2,
+     "why": "TTL is decremented at each hop to prevent loops, and the header checksum is recomputed as a result."
+    },
+    {
+     "type": "short",
+     "q": "Name one device that works only at layer 1.",
+     "answer": "Hub (or repeater)",
+     "why": "Hubs and repeaters regenerate electrical signals without reading any addresses."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "OSI layers from bottom",
+     "back": "Physical, Data link, Network, Transport, Session, Presentation, Application"
+    },
+    {
+     "front": "PDU per layer",
+     "back": "Bits (L1), frame (L2), packet (L3), segment/datagram (L4), data/message (L5-7)"
+    },
+    {
+     "front": "Hub vs switch vs router",
+     "back": "Hub L1 one collision domain; switch L2 one collision domain per port; router L3 one broadcast domain per interface"
+    },
+    {
+     "front": "Header that changes every hop",
+     "back": "Ethernet (L2) header is rebuilt; IP TTL decremented"
+    }
+   ],
+   "links": [
+    {
+     "label": "OSI model (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/OSI_model"
+    },
+    {
+     "label": "Internet protocol suite (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Internet_protocol_suite"
+    }
+   ]
+  },
+  {
+   "id": "physical-datalink",
+   "title": "Physical and data link layers",
+   "section": "Network models",
+   "level": "beginner",
+   "simple": "The physical layer moves raw bits over copper, fibre or radio. The data link layer groups those bits into frames, adds MAC addresses so the right machine on the local network picks them up, and adds a checksum so the receiver can detect damaged frames. Switches use MAC addresses to send each frame only where it needs to go.",
+   "deep": [
+    "Framing tells the receiver where a frame begins and ends. Ethernet uses a preamble and start frame delimiter for synchronisation, then destination MAC, source MAC, EtherType (which says whether the payload is IPv4, IPv6, ARP and so on), payload of 46 to 1500 bytes, and a 4-byte frame check sequence. Other techniques you may be asked about are byte stuffing with flag bytes (used by PPP) and bit stuffing, where a 0 is inserted after five consecutive 1s so the flag pattern 01111110 never appears inside data.",
+    "A MAC address is 48 bits written as six hex pairs, for example 3C:22:FB:1A:09:7E. The first 24 bits identify the vendor (OUI). The least significant bit of the first byte marks multicast, and FF:FF:FF:FF:FF:FF is broadcast. MAC addresses are only meaningful inside one LAN segment; IP addresses identify hosts across networks. Modern phones randomise their MAC on Wi-Fi for privacy, so MAC is not a reliable identity.",
+    "A switch learns by reading the source MAC of every incoming frame and recording which port it arrived on in its MAC table (CAM table). To forward, it looks up the destination MAC: if known, the frame goes out of only that port; if unknown or broadcast, it floods all ports except the incoming one. Loops between switches would make broadcasts circulate forever, so Spanning Tree Protocol blocks redundant links. VLANs split one physical switch into several logical broadcast domains.",
+    "ARP maps an IPv4 address to a MAC address on the local network. A host that wants to reach 192.168.1.1 broadcasts 'who has 192.168.1.1?'; the owner replies with its MAC in a unicast. Results are cached in the ARP table for a short time. Because ARP has no authentication, an attacker can send forged replies (ARP spoofing) to become a man in the middle. IPv6 replaces ARP with Neighbor Discovery using ICMPv6.",
+    "Error detection lets the receiver discard corrupted frames. Single parity adds one bit so the count of 1s is even (or odd); it catches any odd number of flipped bits but misses two. Checksums add words together, as in the IP and TCP headers. CRC treats bits as a polynomial and divides by a generator polynomial using XOR; the remainder is appended so the whole frame divides evenly. Ethernet uses CRC-32, which detects all burst errors up to 32 bits long. Detection is not correction: Ethernet simply drops bad frames and leaves recovery to higher layers such as TCP."
+   ],
+   "diagram": "Ethernet II frame (bytes)\n+--------+---+--------+--------+------+------------+-----+\n|Preamble|SFD| Dst MAC| Src MAC| Type |  Payload   | FCS |\n|   7    | 1 |   6    |   6    |  2   |  46-1500   |  4  |\n+--------+---+--------+--------+------+------------+-----+\n                                0x0800 = IPv4, 0x0806 = ARP\n\nARP on a LAN\nHost A                    Switch                   Host B\n  | ARP request (broadcast) ---> floods all ports -->  |\n  |   \"Who has 10.0.0.5? Tell 10.0.0.2\"                |\n  | <--------- ARP reply (unicast) \"10.0.0.5 is at     |\n  |             AA:BB:CC:00:11:22\"                     |",
+   "examples": [
+    {
+     "title": "CRC by hand",
+     "body": "Data bits 101110, generator 1001 (x^3 + 1, degree 3). Append three zeros: 101110000. XOR the generator under each leading 1, left to right:\n101110000 -> XOR 1001 at bit 0 -> 001010000\n001010000 -> XOR 1001 at bit 2 -> 000011000\n000011000 -> XOR 1001 at bit 4 -> 000001010\n000001010 -> XOR 1001 at bit 5 -> 000000011\nThe remainder (last three bits) is 011, so the transmitted frame is 101110011. The receiver divides 101110011 by 1001 and gets remainder 000, so no error is detected. If any single bit flips, the remainder becomes non-zero."
+    },
+    {
+     "title": "Even parity",
+     "body": "Data 1011001 has four 1s, so the even-parity bit is 0 and the sent word is 10110010. If the receiver gets 10110110 (one bit flipped), it counts five 1s and flags an error. If two bits flip, the count is even again and the error goes unnoticed, which is why parity is weak."
+    },
+    {
+     "title": "Switch learning",
+     "body": "A sends to B on a fresh switch. The switch records 'A is on port 1', does not know B, so it floods. B replies; the switch records 'B is on port 3' and forwards the reply only to port 1 because it already knows A. From then on, A-B traffic uses only ports 1 and 3."
+    }
+   ],
+   "interview": [
+    {
+     "q": "How does a switch decide where to send a frame?",
+     "a": "It looks up the destination MAC in its MAC address table, which it builds by learning source MACs from incoming frames. A known unicast goes out of one port; unknown unicast, broadcast and (by default) multicast frames are flooded to every port in the VLAN except the one they arrived on."
+    },
+    {
+     "q": "What is ARP and why is it needed?",
+     "a": "ARP resolves an IPv4 address to a MAC address on the same LAN, because Ethernet frames need a destination MAC. The sender broadcasts a request and the owner replies; answers are cached. For destinations outside the subnet, the host ARPs for its default gateway instead of the remote host."
+    },
+    {
+     "q": "Why does Ethernet use CRC instead of a simple checksum?",
+     "a": "CRC is much stronger against the burst errors common on physical links: CRC-32 detects all bursts up to 32 bits, all odd numbers of bit errors and almost all longer bursts. It is also cheap to compute in hardware with shift registers."
+    },
+    {
+     "q": "What is the difference between a collision domain and a broadcast domain?",
+     "a": "A collision domain is the set of devices whose transmissions can collide on shared media; each switch port is its own collision domain. A broadcast domain is the set of devices that receive a layer 2 broadcast; it is bounded by routers or VLANs."
+    }
+   ],
+   "pitfalls": [
+    "Thinking error detection fixes errors: CRC only detects; Ethernet drops the frame and TCP retransmits.",
+    "Forgetting to append (degree of generator) zeros before CRC division, which gives the wrong remainder.",
+    "Assuming ARP works across routers; ARP is limited to one broadcast domain.",
+    "Believing parity detects every error; an even number of flipped bits passes undetected."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "How many bits are in a MAC address?",
+     "options": [
+      "32",
+      "48",
+      "64",
+      "128"
+     ],
+     "answer": 1,
+     "why": "MAC addresses are 6 bytes, written as six hex pairs."
+    },
+    {
+     "type": "mcq",
+     "q": "A switch receives a frame whose destination MAC is not in its table. It",
+     "options": [
+      "drops it",
+      "sends it back to the sender",
+      "floods it out all other ports",
+      "asks a router"
+     ],
+     "answer": 2,
+     "why": "Unknown unicast frames are flooded so the destination can receive and reply, letting the switch learn its port."
+    },
+    {
+     "type": "short",
+     "q": "Data 110101 with generator 1011. What 3-bit CRC remainder is appended?",
+     "answer": "111",
+     "why": "Append 000 to get 110101000, XOR-divide by 1011; the remainder is 111, so 110101111 is sent."
+    },
+    {
+     "type": "mcq",
+     "q": "Which protocol maps an IPv4 address to a MAC address?",
+     "options": [
+      "DNS",
+      "DHCP",
+      "ARP",
+      "ICMP"
+     ],
+     "answer": 2,
+     "why": "ARP resolves layer 3 IPv4 addresses into layer 2 MAC addresses on the local link."
+    },
+    {
+     "type": "mcq",
+     "q": "Single even parity can detect",
+     "options": [
+      "any error",
+      "any odd number of bit errors",
+      "any burst up to 8 bits",
+      "any two-bit error"
+     ],
+     "answer": 1,
+     "why": "Flipping an odd number of bits changes the parity; an even number leaves it unchanged."
+    },
+    {
+     "type": "mcq",
+     "q": "Which protocol prevents broadcast storms caused by loops between switches?",
+     "options": [
+      "OSPF",
+      "Spanning Tree Protocol",
+      "ARP",
+      "BGP"
+     ],
+     "answer": 1,
+     "why": "STP blocks redundant ports to form a loop-free tree."
+    },
+    {
+     "type": "short",
+     "q": "What is the destination MAC of an Ethernet broadcast?",
+     "answer": "FF:FF:FF:FF:FF:FF",
+     "why": "All 48 bits set to 1 means every NIC on the segment accepts the frame."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Ethernet payload size",
+     "back": "46 to 1500 bytes (MTU 1500); FCS is 4 bytes of CRC-32"
+    },
+    {
+     "front": "Switch forwarding rule",
+     "back": "Learn source MAC to port; known destination: forward; unknown or broadcast: flood"
+    },
+    {
+     "front": "ARP",
+     "back": "Broadcast request 'who has IP X', unicast reply with MAC, cached; IPv6 uses Neighbor Discovery"
+    },
+    {
+     "front": "CRC procedure",
+     "back": "Append r zeros (r = generator degree), XOR divide, remainder is the CRC"
+    }
+   ],
+   "links": [
+    {
+     "label": "Cyclic redundancy check (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Cyclic_redundancy_check"
+    },
+    {
+     "label": "Address Resolution Protocol (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Address_Resolution_Protocol"
+    }
+   ]
+  },
+  {
+   "id": "ip-addressing",
+   "title": "IP addressing, CIDR and NAT",
+   "section": "Network & transport",
+   "level": "beginner",
+   "simple": "An IPv4 address is a 32-bit number written as four decimal bytes, like 192.168.1.20. Part of it names the network and the rest names the host; a prefix such as /24 says how many leading bits are the network part. Home devices use private addresses, and the router translates them to one public address with NAT. IPv6 uses 128-bit addresses so that NAT is no longer needed for address shortage.",
+   "deep": [
+    "Classful addressing split the space by the first bits: class A (0xxx, 1-126, default /8), class B (10xx, 128-191, /16), class C (110x, 192-223, /24), class D (1110, 224-239, multicast) and class E (1111, 240-255, reserved). 127.0.0.0/8 is loopback. Classes wasted addresses — an organisation needing 2,000 hosts had to take a class B with 65,534 — so they were replaced in 1993 by CIDR, which allows any prefix length. Interviews still ask about classes, but real routing ignores them.",
+    "CIDR notation a.b.c.d/n means the first n bits are the network prefix. The subnet mask has n ones followed by zeros: /24 is 255.255.255.0, /20 is 255.255.240.0. A network of prefix n has 2^(32-n) addresses, of which two are reserved in normal subnets: the all-zeros host part (network address) and the all-ones host part (directed broadcast). CIDR also enables route aggregation (supernetting): 10.1.0.0/24 through 10.1.3.0/24 can be advertised as one route 10.1.0.0/22.",
+    "RFC 1918 reserves private ranges that are never routed on the public internet: 10.0.0.0/8, 172.16.0.0/12 (172.16.0.0 to 172.31.255.255) and 192.168.0.0/16. Other special blocks: 169.254.0.0/16 is link-local (seen when DHCP fails), 100.64.0.0/10 is carrier-grade NAT space, and 0.0.0.0 means 'this host' or 'any address' depending on context.",
+    "NAT lets many private hosts share a public address. The common form, PAT or NAT overload, rewrites the source IP and source port of outgoing packets and records the mapping in a translation table so replies can be sent back to the right inside host. NAT saves addresses and hides internal structure, but it breaks end-to-end connectivity: inbound connections need port forwarding, and peer-to-peer apps need tricks such as STUN and hole punching. NAT is not a firewall, although the stateful table has a similar side effect.",
+    "IPv6 addresses are 128 bits written as eight groups of four hex digits. Leading zeros in a group can be dropped and one run of all-zero groups can be replaced by '::'. Common types: global unicast (2000::/3), link-local (fe80::/10), unique local (fc00::/7), multicast (ff00::/8) and loopback ::1. There is no broadcast; multicast replaces it. Hosts often configure themselves with SLAAC, using the router-advertised /64 prefix. The IPv6 header is a fixed 40 bytes with no checksum, and routers never fragment — only the source does."
+   ],
+   "diagram": "IPv4 address 192.168.10.77/26\n 192      .168      .10       .77\n 11000000 10101000 00001010 01|001101\n |<------- network: 26 bits ----->|<host 6>|\n Mask:   255.255.255.192  (26 ones, 6 zeros)\n\nPAT table on a home router (public IP 49.36.10.5)\n Inside            Outside             Remote\n 192.168.1.20:5123 49.36.10.5:40001    142.250.1.1:443\n 192.168.1.31:5123 49.36.10.5:40002    142.250.1.1:443",
+   "examples": [
+    {
+     "title": "Is it private?",
+     "body": "172.20.4.1 is private because 172.16.0.0/12 covers second octet 16 to 31. 172.32.0.1 is public. 192.169.1.1 is public because only 192.168.x.x is private. 10.255.255.254 is private."
+    },
+    {
+     "title": "Compressing an IPv6 address",
+     "body": "2001:0db8:0000:0000:0000:ff00:0042:8329 -> drop leading zeros in each group -> 2001:db8:0:0:0:ff00:42:8329 -> replace the longest zero run once -> 2001:db8::ff00:42:8329. You may use '::' only once, otherwise the address would be ambiguous."
+    },
+    {
+     "title": "Route aggregation",
+     "body": "Four networks 10.1.0.0/24, 10.1.1.0/24, 10.1.2.0/24, 10.1.3.0/24 share their first 22 bits (third octet 000000xx). They can be summarised as 10.1.0.0/22, which covers 10.1.0.0 to 10.1.3.255."
+    }
+   ],
+   "interview": [
+    {
+     "q": "Why was classful addressing replaced by CIDR?",
+     "a": "Classes gave only three fixed network sizes, so organisations received far more addresses than needed and routing tables grew with every class C network. CIDR allows any prefix length, matching allocation to need, and lets providers aggregate many prefixes into one route."
+    },
+    {
+     "q": "How does NAT work?",
+     "a": "A NAT router rewrites the private source address (and in PAT, the source port) of outgoing packets to its public address and a unique port, storing the mapping. Replies arrive at the public address and port, the router looks up the mapping and rewrites the destination back to the inside host."
+    },
+    {
+     "q": "Name the private IPv4 ranges.",
+     "a": "10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16, defined in RFC 1918. They can be reused in any private network but must be translated before reaching the internet."
+    },
+    {
+     "q": "What are the key differences between IPv4 and IPv6?",
+     "a": "IPv6 has 128-bit addresses versus 32-bit, a simpler fixed 40-byte header with extension headers, no header checksum, no broadcast, no fragmentation by routers, and built-in support for autoconfiguration. NAT is not needed for address shortage in IPv6."
+    }
+   ],
+   "pitfalls": [
+    "Treating 172.0.0.0/8 as private: only 172.16.0.0 to 172.31.255.255 is.",
+    "Forgetting the two reserved addresses when counting usable hosts in a subnet.",
+    "Using '::' twice in one IPv6 address; it is ambiguous and invalid.",
+    "Calling NAT a security feature: it hides addresses but is not a substitute for a firewall policy."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "Which address is private?",
+     "options": [
+      "172.32.1.1",
+      "192.169.0.1",
+      "172.31.200.4",
+      "11.0.0.1"
+     ],
+     "answer": 2,
+     "why": "172.16.0.0/12 spans 172.16.0.0 to 172.31.255.255."
+    },
+    {
+     "type": "mcq",
+     "q": "What is the subnet mask for /20?",
+     "options": [
+      "255.255.255.0",
+      "255.255.240.0",
+      "255.255.248.0",
+      "255.240.0.0"
+     ],
+     "answer": 1,
+     "why": "20 ones: 8 + 8 + 4, and 11110000 is 240."
+    },
+    {
+     "type": "short",
+     "q": "How many total addresses does a /22 block contain?",
+     "answer": "1024",
+     "why": "2^(32-22) = 2^10 = 1024 addresses (1022 usable hosts)."
+    },
+    {
+     "type": "mcq",
+     "q": "A host shows 169.254.33.7. What most likely happened?",
+     "options": [
+      "It is behind NAT",
+      "It failed to get a DHCP lease",
+      "It is a multicast member",
+      "It uses IPv6"
+     ],
+     "answer": 1,
+     "why": "169.254.0.0/16 is link-local, self-assigned when DHCP does not answer."
+    },
+    {
+     "type": "short",
+     "q": "Compress 2001:0db8:0000:0000:0001:0000:0000:0001.",
+     "answer": "2001:db8::1:0:0:1",
+     "why": "Drop leading zeros, then replace one run of zero groups with '::'. Both zero runs have length 2, and by convention (RFC 5952) the first is compressed."
+    },
+    {
+     "type": "mcq",
+     "q": "Which IPv4 class range starts with binary 110?",
+     "options": [
+      "Class A",
+      "Class B",
+      "Class C",
+      "Class D"
+     ],
+     "answer": 2,
+     "why": "Class C addresses run from 192 to 223, whose first bits are 110."
+    },
+    {
+     "type": "mcq",
+     "q": "Which summary covers 10.1.0.0/24 to 10.1.3.0/24 exactly?",
+     "options": [
+      "10.1.0.0/16",
+      "10.1.0.0/23",
+      "10.1.0.0/22",
+      "10.1.0.0/21"
+     ],
+     "answer": 2,
+     "why": "Four /24s need two extra bits, giving /22."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "RFC 1918 ranges",
+     "back": "10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16"
+    },
+    {
+     "front": "Usable hosts in /n",
+     "back": "2^(32-n) - 2 (except /31 point-to-point and /32 host routes)"
+    },
+    {
+     "front": "IPv6 shorthand rules",
+     "back": "Drop leading zeros per group; one '::' for the longest zero run"
+    },
+    {
+     "front": "PAT",
+     "back": "Port address translation: many inside hosts share one public IP, distinguished by source port"
+    }
+   ],
+   "links": [
+    {
+     "label": "RFC 1918 Address allocation for private internets",
+     "url": "https://www.rfc-editor.org/rfc/rfc1918"
+    },
+    {
+     "label": "Classless Inter-Domain Routing (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing"
+    }
+   ]
+  },
+  {
+   "id": "subnetting",
+   "title": "Subnetting and VLSM",
+   "section": "Network & transport",
+   "level": "intermediate",
+   "simple": "Subnetting borrows host bits to cut one network into smaller networks. You decide how many hosts each piece needs, pick the smallest power of two that fits, and the prefix length follows. Every subnet has a network address at the start, a broadcast address at the end, and usable hosts in between.",
+   "deep": [
+    "The method has four steps. One: find the host bits h needed so that 2^h - 2 is at least the host count. Two: the new prefix is 32 - h and the block size is 2^h. Three: subnets start at multiples of the block size inside the octet where the mask stops being 255. Four: for each subnet, network address = start, broadcast = next start - 1, usable hosts = network + 1 through broadcast - 1.",
+    "To find which subnet an address belongs to, use the 'magic number'. Find the interesting octet (the first one where the mask is not 255), compute block = 256 - mask value in that octet, and round the address's octet down to a multiple of the block. For 10.20.37.141/21 the mask is 255.255.248.0, the interesting octet is the third, block = 256 - 248 = 8, and 37 rounds down to 32. So the network is 10.20.32.0 and the broadcast is 10.20.39.255 (next network 10.20.40.0 minus one).",
+    "Counting subnets: borrowing s bits from the original host part gives 2^s subnets. Old textbooks subtracted two (no 'subnet zero' or all-ones subnet), but modern equipment and most exams since the 2000s allow both, so state your assumption if the question is ambiguous. Usable hosts per subnet are always 2^h - 2, except /31 links (RFC 3021 allows two hosts and no broadcast) and /32 host routes.",
+    "VLSM (variable length subnet masking) gives each subnet a different prefix so you waste fewer addresses. The rule is to sort requirements from largest to smallest and allocate in that order, always starting each block at a multiple of its own size. Allocating large blocks first guarantees alignment; doing it smallest-first can leave gaps that no larger block can fit into.",
+    "Speed tips for aptitude rounds: memorise the octet values 128, 192, 224, 240, 248, 252, 254, 255 and the powers of two up to 2^16. Hosts per prefix: /30 = 2, /29 = 6, /28 = 14, /27 = 30, /26 = 62, /25 = 126, /24 = 254, /23 = 510, /22 = 1022. Two hosts are in the same subnet exactly when (IP AND mask) is equal for both."
+   ],
+   "diagram": "192.168.10.0/24 split into four /26 subnets (block 64)\n+-------------+-------------+--------------+--------------+\n| .0  - .63   | .64 - .127  | .128 - .191  | .192 - .255  |\n| net  .0     | net  .64    | net  .128    | net  .192    |\n| bcast .63   | bcast .127  | bcast .191   | bcast .255   |\n| hosts .1-62 | hosts 65-126| hosts 129-190| hosts 193-254|\n+-------------+-------------+--------------+--------------+\n\nVLSM plan for 192.168.50.0/24\n /25 .0  ----------------------------- .127   LAN A (100)\n /26 .128 ------------- .191                  LAN B (50)\n /27 .192 ----- .223                          LAN C (25)\n /30 .224 .227                                WAN link (2)",
+   "examples": [
+    {
+     "title": "Worked example 1: equal subnets",
+     "body": "Split 192.168.10.0/24 into subnets of at least 50 hosts.\n1. 2^6 - 2 = 62 >= 50 and 2^5 - 2 = 30 < 50, so h = 6.\n2. Prefix = 32 - 6 = /26, mask 255.255.255.192, block 64.\n3. Borrowed bits s = 26 - 24 = 2, so 2^2 = 4 subnets.\n4. Subnets: 192.168.10.0/26 (hosts .1-.62, broadcast .63), 192.168.10.64/26 (.65-.126, bcast .127), 192.168.10.128/26 (.129-.190, bcast .191), 192.168.10.192/26 (.193-.254, bcast .255). Each has 62 usable hosts."
+    },
+    {
+     "title": "Worked example 2: which subnet is this host in?",
+     "body": "Host 10.20.37.141/21.\n1. /21 = 8 + 8 + 5 ones, mask 255.255.248.0.\n2. Interesting octet is the third; block = 256 - 248 = 8.\n3. 37 rounded down to a multiple of 8 = 32.\n4. Network 10.20.32.0, broadcast 10.20.39.255, first host 10.20.32.1, last host 10.20.39.254.\n5. Usable hosts = 2^11 - 2 = 2046."
+    },
+    {
+     "title": "Worked example 3: VLSM",
+     "body": "From 192.168.50.0/24 build LAN A (100 hosts), LAN B (50), LAN C (25) and a router link (2).\nSort descending.\nLAN A: 2^7 - 2 = 126 >= 100 -> /25 -> 192.168.50.0/25, hosts .1-.126, bcast .127.\nLAN B: 2^6 - 2 = 62 >= 50 -> /26 -> 192.168.50.128/26, hosts .129-.190, bcast .191.\nLAN C: 2^5 - 2 = 30 >= 25 -> /27 -> 192.168.50.192/27, hosts .193-.222, bcast .223.\nLink: 2^2 - 2 = 2 -> /30 -> 192.168.50.224/30, hosts .225-.226, bcast .227.\nAddresses .228-.255 remain free for growth."
+    }
+   ],
+   "interview": [
+    {
+     "q": "How do you find the network address of 172.16.45.200/20?",
+     "a": "Mask /20 is 255.255.240.0, so the third octet is interesting with block 16. 45 rounded down to a multiple of 16 is 32, so the network is 172.16.32.0 and the broadcast is 172.16.47.255. Equivalently, AND the address with the mask."
+    },
+    {
+     "q": "Why allocate the largest subnets first in VLSM?",
+     "a": "Every block must start on a multiple of its own size. Allocating big blocks first keeps all later, smaller blocks aligned without gaps; going smallest-first can fragment the space so a large block no longer fits."
+    },
+    {
+     "q": "How many usable hosts are in a /27 and why?",
+     "a": "There are 5 host bits, giving 32 addresses. The all-zeros address identifies the network and the all-ones address is the broadcast, leaving 30 usable hosts."
+    },
+    {
+     "q": "Are 192.168.1.70/26 and 192.168.1.130/26 on the same subnet?",
+     "a": "No. With block 64, .70 belongs to 192.168.1.64/26 and .130 belongs to 192.168.1.128/26, so they need a router to communicate."
+    }
+   ],
+   "pitfalls": [
+    "Computing the block size from the prefix instead of from the mask octet: block = 256 - mask octet, not 32 - prefix.",
+    "Forgetting that /21 or /20 subnets cross into the third octet, so the broadcast is x.y.(next block - 1).255.",
+    "Using 2^h instead of 2^h - 2 for usable hosts, or subtracting 2 from the subnet count without being asked.",
+    "Starting a VLSM block on an address that is not a multiple of its block size, which creates an invalid subnet."
+   ],
+   "practice": [
+    {
+     "type": "short",
+     "q": "What is the broadcast address of 192.168.5.77/27?",
+     "answer": "192.168.5.95",
+     "why": "Block 32: 77 lies in 64-95, so the network is .64 and broadcast .95."
+    },
+    {
+     "type": "mcq",
+     "q": "Smallest prefix length that gives at least 500 usable hosts?",
+     "options": [
+      "/24",
+      "/23",
+      "/22",
+      "/25"
+     ],
+     "answer": 1,
+     "why": "/23 has 9 host bits: 512 - 2 = 510 >= 500; /24 gives only 254."
+    },
+    {
+     "type": "short",
+     "q": "Network address of 10.20.37.141/21?",
+     "answer": "10.20.32.0",
+     "why": "Mask 255.255.248.0, block 8 in the third octet; 37 rounds down to 32."
+    },
+    {
+     "type": "mcq",
+     "q": "How many /28 subnets fit in a /24?",
+     "options": [
+      "8",
+      "14",
+      "16",
+      "32"
+     ],
+     "answer": 2,
+     "why": "Borrowing 4 bits gives 2^4 = 16 subnets of 16 addresses each."
+    },
+    {
+     "type": "mcq",
+     "q": "Which pair is in the same /26?",
+     "options": [
+      "192.168.1.60 and .70",
+      "192.168.1.65 and .120",
+      "192.168.1.126 and .130",
+      "192.168.1.190 and .200"
+     ],
+     "answer": 1,
+     "why": "Both .65 and .120 fall in 192.168.1.64/26 (.64-.127)."
+    },
+    {
+     "type": "short",
+     "q": "Usable hosts in 172.16.0.0/20?",
+     "answer": "4094",
+     "why": "12 host bits: 4096 - 2 = 4094."
+    },
+    {
+     "type": "mcq",
+     "q": "In a VLSM plan, a /27 can start at which address?",
+     "options": [
+      "192.168.50.200",
+      "192.168.50.208",
+      "192.168.50.224",
+      "192.168.50.240"
+     ],
+     "answer": 2,
+     "why": "A /27 must start on a multiple of 32: .224 works; the others are not multiples of 32."
+    },
+    {
+     "type": "short",
+     "q": "Mask in dotted decimal for /29?",
+     "answer": "255.255.255.248",
+     "why": "29 ones: last octet 11111000 = 248."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Magic number",
+     "back": "Block = 256 - mask value in the interesting octet; network = address rounded down to a block multiple"
+    },
+    {
+     "front": "Hosts by prefix",
+     "back": "/30 2, /29 6, /28 14, /27 30, /26 62, /25 126, /24 254"
+    },
+    {
+     "front": "VLSM rule",
+     "back": "Sort needs largest first; each block starts at a multiple of its size"
+    },
+    {
+     "front": "Same subnet test",
+     "back": "IP1 AND mask equals IP2 AND mask"
+    }
+   ],
+   "links": [
+    {
+     "label": "Subnetwork (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Subnetwork"
+    },
+    {
+     "label": "Further practice on subnetting (GeeksforGeeks)",
+     "url": "https://www.geeksforgeeks.org/computer-networks/introduction-to-subnetting/"
+    }
+   ]
+  },
+  {
+   "id": "routing",
+   "title": "Routing",
+   "section": "Network & transport",
+   "level": "intermediate",
+   "simple": "Routing is how a packet finds its way across many networks. Each router keeps a table of destination networks and the next hop to use, and it forwards each packet one step closer. Tables can be typed in by hand (static) or learned automatically from neighbouring routers (dynamic).",
+   "deep": [
+    "Forwarding and routing are different jobs. Forwarding is the per-packet, fast-path decision: look up the destination IP in the forwarding table and send it out of an interface. Routing is the slower control-plane process that builds that table by running algorithms and exchanging information with other routers. Interviewers like this distinction because it maps to data plane versus control plane in software-defined networking.",
+    "When several entries match a destination, the router uses longest prefix match: the entry with the most specific (longest) prefix wins. A default route 0.0.0.0/0 matches everything and is used only if nothing more specific does. Ties between routes of equal length from different sources are broken by administrative distance (trust in the source: connected 0, static 1, OSPF 110, RIP 120 on Cisco) and then by the protocol's metric.",
+    "Static routes are configured manually; they are predictable, use no bandwidth and suit small or stub networks, but they do not adapt to failures. Dynamic protocols discover topology and reroute automatically. Inside one organisation (an autonomous system) we use interior gateway protocols such as RIP and OSPF; between organisations the internet uses BGP, an exterior gateway protocol.",
+    "Distance vector protocols (RIP) have each router share its whole table with neighbours periodically; each router runs Bellman-Ford using neighbours' distances, so it knows only 'distance and direction'. They are simple but converge slowly and suffer from count-to-infinity, mitigated by split horizon, poison reverse and RIP's maximum of 15 hops. Link state protocols (OSPF, IS-IS) flood link state advertisements so every router builds the full topology map and runs Dijkstra's shortest path algorithm. They converge fast and scale with areas, at the cost of more memory and CPU.",
+    "BGP is a path vector protocol: each route carries the list of autonomous systems it passed through, which prevents loops and lets operators apply policy (prefer a cheaper provider, avoid a competitor). BGP chooses paths by policy and attributes such as local preference and AS path length, not by pure shortest distance. Because BGP trusts announcements, mistakes or hijacks can redirect traffic for large parts of the internet; RPKI route origin validation is the current defence."
+   ],
+   "diagram": "Routing table of router R1\n Destination       Next hop       Interface\n 10.0.0.0/8        192.0.2.1      eth1\n 10.1.0.0/16       192.0.2.5      eth2\n 10.1.4.0/24       192.0.2.9      eth3\n 0.0.0.0/0         203.0.113.1    eth0\n\n Packet to 10.1.4.77 matches /8, /16, /24, /0 -> /24 wins (eth3)\n Packet to 10.9.9.9  matches /8 and /0        -> /8 wins  (eth1)\n Packet to 8.8.8.8   matches only /0          -> default  (eth0)",
+   "examples": [
+    {
+     "title": "Longest prefix match",
+     "body": "With the table above, 10.1.200.3 matches 10.0.0.0/8 and 10.1.0.0/16 but not 10.1.4.0/24 (third octet 200, not 4). The /16 is longer, so the packet leaves on eth2. In hardware, routers store prefixes in tries or TCAM to do this lookup in nanoseconds."
+    },
+    {
+     "title": "Count to infinity",
+     "body": "A-B-C in a line, RIP. C's network fails. B removes its route, but before it tells A, A advertises 'I reach C in 2 hops'. B believes A and sets 3 hops via A, then A updates to 4 via B, and so on until the 16-hop limit marks it unreachable. Split horizon stops this two-node loop by forbidding A from advertising a route back to the neighbour it learned it from."
+    },
+    {
+     "title": "Dijkstra in OSPF",
+     "body": "Every router has the same link state database. Router A runs Dijkstra from itself: start with cost 0 at A, repeatedly finalise the closest unvisited router and relax its links. The resulting shortest path tree gives the next hop for every destination. Costs are usually derived from bandwidth, for example reference 100 Mbps divided by link speed."
+    }
+   ],
+   "interview": [
+    {
+     "q": "What is longest prefix match?",
+     "a": "When multiple routing entries contain the destination address, the router chooses the one with the longest prefix because it is the most specific. This lets a network have a general route and specific exceptions, with the default route 0.0.0.0/0 as the last resort."
+    },
+    {
+     "q": "Compare distance vector and link state routing.",
+     "a": "Distance vector routers share their distance tables only with neighbours and compute routes with Bellman-Ford; they are simple but converge slowly and can count to infinity. Link state routers flood their link information to all routers in the area, each builds the full map and runs Dijkstra; they converge faster and avoid loops at the cost of more memory and CPU."
+    },
+    {
+     "q": "Why is BGP called a path vector protocol?",
+     "a": "Each BGP advertisement carries the full sequence of autonomous systems the route passed through. A router rejects routes that already contain its own AS number, preventing loops, and operators can apply policies based on the path rather than only on hop count."
+    },
+    {
+     "q": "When would you use static routing?",
+     "a": "For small networks, stub networks with a single exit, default routes toward an ISP, or as a backup with higher administrative distance. Static routes are simple and predictable but must be updated by hand when the topology changes."
+    }
+   ],
+   "pitfalls": [
+    "Choosing the route with the lowest metric before checking prefix length; longest prefix always wins first.",
+    "Saying RIP uses Dijkstra or OSPF uses Bellman-Ford; it is the reverse.",
+    "Thinking BGP picks the shortest path; it applies policy first and AS path length is only one tie-breaker.",
+    "Confusing the routing table (control plane result) with per-packet forwarding speed concerns."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "A router has routes 172.16.0.0/16, 172.16.8.0/21 and 0.0.0.0/0. A packet for 172.16.12.5 uses",
+     "options": [
+      "172.16.0.0/16",
+      "172.16.8.0/21",
+      "0.0.0.0/0",
+      "it is dropped"
+     ],
+     "answer": 1,
+     "why": "172.16.8.0/21 covers 172.16.8.0 to 172.16.15.255, and /21 is longer than /16."
+    },
+    {
+     "type": "mcq",
+     "q": "Which algorithm does OSPF use?",
+     "options": [
+      "Bellman-Ford",
+      "Dijkstra",
+      "Floyd-Warshall",
+      "Prim"
+     ],
+     "answer": 1,
+     "why": "OSPF is link state: each router runs Dijkstra on the shared topology."
+    },
+    {
+     "type": "mcq",
+     "q": "RIP considers a route unreachable at hop count",
+     "options": [
+      "15",
+      "16",
+      "255",
+      "30"
+     ],
+     "answer": 1,
+     "why": "RIP's maximum valid metric is 15; 16 means infinity."
+    },
+    {
+     "type": "mcq",
+     "q": "Which protocol routes between autonomous systems on the internet?",
+     "options": [
+      "OSPF",
+      "RIP",
+      "BGP",
+      "EIGRP"
+     ],
+     "answer": 2,
+     "why": "BGP is the exterior gateway protocol of the internet."
+    },
+    {
+     "type": "short",
+     "q": "What technique stops a router from advertising a route back on the interface it was learned from?",
+     "answer": "Split horizon",
+     "why": "It prevents simple two-router loops in distance vector protocols."
+    },
+    {
+     "type": "mcq",
+     "q": "Which is a disadvantage of static routing?",
+     "options": [
+      "Uses routing protocol bandwidth",
+      "Does not adapt automatically to link failures",
+      "Needs Dijkstra on every router",
+      "Cannot express a default route"
+     ],
+     "answer": 1,
+     "why": "Static routes stay until an administrator changes them."
+    },
+    {
+     "type": "short",
+     "q": "What destination prefix represents the default route in IPv4?",
+     "answer": "0.0.0.0/0",
+     "why": "A zero-length prefix matches every address and loses to any more specific route."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Route selection order",
+     "back": "Longest prefix, then administrative distance, then metric"
+    },
+    {
+     "front": "RIP",
+     "back": "Distance vector, Bellman-Ford, hop count, max 15, periodic updates"
+    },
+    {
+     "front": "OSPF",
+     "back": "Link state, Dijkstra, cost based on bandwidth, areas, fast convergence"
+    },
+    {
+     "front": "BGP",
+     "back": "Path vector between autonomous systems, policy driven, runs over TCP port 179"
+    }
+   ],
+   "links": [
+    {
+     "label": "Longest prefix match (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Longest_prefix_match"
+    },
+    {
+     "label": "Border Gateway Protocol (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Border_Gateway_Protocol"
+    }
+   ]
+  },
+  {
+   "id": "tcp-udp",
+   "title": "TCP and UDP",
+   "section": "Network & transport",
+   "level": "intermediate",
+   "simple": "The transport layer delivers data between programs, identified by port numbers. TCP sets up a connection and guarantees that bytes arrive complete and in order, retransmitting anything lost. UDP just sends independent messages with no setup and no guarantees, which makes it faster and simpler for things like DNS lookups, games and video calls.",
+   "deep": [
+    "A TCP segment header is at least 20 bytes: source and destination ports (16 bits each), a 32-bit sequence number counting bytes, a 32-bit acknowledgement number naming the next byte expected, header length, flags (SYN, ACK, FIN, RST, PSH, URG, plus ECE and CWR for congestion signalling), a 16-bit receive window, checksum and urgent pointer, followed by options such as MSS, window scaling, SACK and timestamps. A UDP header is only 8 bytes: source port, destination port, length and checksum.",
+    "The three-way handshake opens a connection. The client sends SYN with a random initial sequence number x. The server replies SYN-ACK with its own initial sequence y and acknowledgement x+1. The client sends ACK y+1. Random initial sequence numbers stop stale segments from an old connection being accepted and make blind spoofing harder. Three messages are the minimum for both sides to confirm they can send and receive and to agree on both starting numbers.",
+    "Teardown is a four-step exchange because each direction closes independently (half-close): FIN from the side that is done, ACK, then FIN from the other side when it is done, and a final ACK. The side that closes first enters TIME_WAIT for twice the maximum segment lifetime so a lost final ACK can be resent and delayed duplicates die out. A server with many short connections can pile up TIME_WAIT sockets; RST aborts a connection immediately without the graceful exchange.",
+    "TCP reliability comes from sequence numbers, cumulative acknowledgements, retransmission timers computed from measured RTT, duplicate ACK detection, and checksums. It also provides flow control (do not overrun the receiver) and congestion control (do not overrun the network). TCP is a byte stream with no message boundaries, so applications must frame their own messages, for example with a length prefix or delimiter.",
+    "Ports identify processes: 0-1023 are well-known (HTTP 80, HTTPS 443, SSH 22, DNS 53, SMTP 25, FTP 20/21), 1024-49151 registered, and 49152-65535 ephemeral for clients. A connection is identified by the 5-tuple: protocol, source IP, source port, destination IP, destination port, which is why one server port 443 can serve thousands of clients at once. UDP suits DNS, DHCP, VoIP, live video and gaming where a late packet is useless anyway, and it is the base for QUIC, which rebuilds reliability in user space."
+   ],
+   "diagram": "TCP three-way handshake and teardown\n Client                                   Server\n   | ---- SYN  seq=x ----------------------> |  LISTEN\n   | <--- SYN+ACK seq=y ack=x+1 ------------ |  SYN_RCVD\n   | ---- ACK  seq=x+1 ack=y+1 ------------> |  ESTABLISHED\n   |          ... data both ways ...         |\n   | ---- FIN --------------------------->   |  CLOSE_WAIT\n   | <--- ACK -----------------------------  |\n   | <--- FIN -----------------------------  |  LAST_ACK\n   | ---- ACK ---------------------------->  |  CLOSED\n TIME_WAIT (2 x MSL) then CLOSED\n\nTCP header (32 bits per row)\n+----------------------+----------------------+\n|   Source port (16)   |  Dest port (16)      |\n+----------------------+----------------------+\n|           Sequence number (32)              |\n+---------------------------------------------+\n|        Acknowledgement number (32)          |\n+-----+-----+----------+----------------------+\n| Len | Rsv |  Flags   |    Window (16)       |\n+-----+-----+----------+----------------------+\n|   Checksum (16)      |  Urgent ptr (16)     |\n+----------------------+----------------------+\n|          Options (0-40 bytes)               |\n+---------------------------------------------+",
+   "examples": [
+    {
+     "title": "Sequence and ACK numbers",
+     "body": "After the handshake the client's next sequence number is 1001. It sends 500 bytes (seq 1001 to 1500). The server replies ACK 1501, meaning 'I have everything up to 1500, send 1501 next'. If the next 500-byte segment (1501-2000) is lost but 2001-2500 arrives, the server keeps sending ACK 1501 because acknowledgements are cumulative."
+    },
+    {
+     "title": "Choosing TCP or UDP",
+     "body": "File download, web pages, database queries and email need every byte, so they use TCP. A multiplayer game sends player positions 30 times a second; a lost update is replaced by the next one, so UDP avoids head-of-line blocking. DNS uses UDP for small queries and falls back to TCP for large responses and zone transfers."
+    }
+   ],
+   "interview": [
+    {
+     "q": "Why does TCP use a three-way handshake and not two?",
+     "a": "Both sides need to choose and confirm an initial sequence number and both need to know the other can receive. With two messages the server could not know whether the client received its SYN-ACK, and an old duplicate SYN could open a stale connection. The third message confirms the server's sequence number."
+    },
+    {
+     "q": "What is TIME_WAIT and why does it exist?",
+     "a": "The side that closes first waits for 2 x MSL after sending the last ACK. If that ACK is lost, the peer resends its FIN and it can be acknowledged again; the wait also ensures delayed segments from the old connection expire before the same 4-tuple is reused."
+    },
+    {
+     "q": "TCP vs UDP?",
+     "a": "TCP is connection-oriented and provides reliable, ordered byte-stream delivery with flow and congestion control, at the cost of setup latency and head-of-line blocking. UDP is connectionless, message-oriented and best effort, with an 8-byte header and no retransmission, suited to real-time or request-response traffic where the application handles loss."
+    },
+    {
+     "q": "What is a SYN flood and how is it mitigated?",
+     "a": "An attacker sends many SYNs without completing the handshake, filling the server's half-open connection queue. SYN cookies let the server encode connection state into its initial sequence number so it allocates memory only after the final ACK; rate limiting and upstream scrubbing also help."
+    }
+   ],
+   "pitfalls": [
+    "Saying the ACK number is the last byte received; it is the next byte expected.",
+    "Thinking TCP preserves message boundaries; two send() calls may arrive in one recv().",
+    "Calling UDP 'unreliable so never use it': many critical protocols (DNS, QUIC) build on it deliberately.",
+    "Forgetting that SYN and FIN each consume one sequence number even though they carry no data."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "What is the minimum size of a TCP header?",
+     "options": [
+      "8 bytes",
+      "16 bytes",
+      "20 bytes",
+      "40 bytes"
+     ],
+     "answer": 2,
+     "why": "Five 32-bit words without options = 20 bytes; UDP is 8."
+    },
+    {
+     "type": "mcq",
+     "q": "A client sends SYN with seq = 300. The server's SYN-ACK carries ack =",
+     "options": [
+      "300",
+      "301",
+      "0",
+      "random"
+     ],
+     "answer": 1,
+     "why": "SYN consumes one sequence number, so the server expects 301 next."
+    },
+    {
+     "type": "mcq",
+     "q": "Which state does the side that closes first enter after sending the final ACK?",
+     "options": [
+      "CLOSE_WAIT",
+      "LAST_ACK",
+      "TIME_WAIT",
+      "SYN_SENT"
+     ],
+     "answer": 2,
+     "why": "TIME_WAIT lasts 2 x MSL."
+    },
+    {
+     "type": "short",
+     "q": "Which port does HTTPS use by default?",
+     "answer": "443",
+     "why": "HTTP is 80, HTTPS 443, SSH 22, DNS 53."
+    },
+    {
+     "type": "mcq",
+     "q": "Which application typically prefers UDP?",
+     "options": [
+      "Bank transfer API",
+      "Live voice call",
+      "File upload",
+      "Email delivery"
+     ],
+     "answer": 1,
+     "why": "Real-time audio cannot wait for retransmissions; late packets are discarded."
+    },
+    {
+     "type": "mcq",
+     "q": "Which field lets TCP perform flow control?",
+     "options": [
+      "Sequence number",
+      "Receive window",
+      "Urgent pointer",
+      "Checksum"
+     ],
+     "answer": 1,
+     "why": "The receiver advertises how many bytes it can buffer."
+    },
+    {
+     "type": "short",
+     "q": "Segment carries seq 5001 and 400 bytes of data. What ACK confirms it fully?",
+     "answer": "5401",
+     "why": "Bytes 5001-5400 were received; the next expected is 5401."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Handshake",
+     "back": "SYN(x) -> SYN-ACK(y, ack x+1) -> ACK(y+1)"
+    },
+    {
+     "front": "UDP header",
+     "back": "8 bytes: src port, dst port, length, checksum"
+    },
+    {
+     "front": "Connection identity",
+     "back": "5-tuple: protocol, src IP, src port, dst IP, dst port"
+    },
+    {
+     "front": "Well-known ports",
+     "back": "22 SSH, 25 SMTP, 53 DNS, 80 HTTP, 443 HTTPS, 3306 MySQL"
+    }
+   ],
+   "links": [
+    {
+     "label": "RFC 9293 Transmission Control Protocol",
+     "url": "https://www.rfc-editor.org/rfc/rfc9293"
+    },
+    {
+     "label": "Transmission Control Protocol (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Transmission_Control_Protocol"
+    }
+   ]
+  },
+  {
+   "id": "flow-congestion-control",
+   "title": "Flow and congestion control",
+   "section": "Network & transport",
+   "level": "advanced",
+   "simple": "Flow control stops a fast sender from overwhelming a slow receiver; the receiver tells the sender how much room it has. Congestion control stops all senders together from overloading the routers in between; TCP starts slowly, speeds up while things go well, and backs off when packets are lost.",
+   "deep": [
+    "Sliding window protocols let a sender have several unacknowledged segments in flight. Stop-and-wait (window 1) wastes the link on long paths. Go-Back-N uses a sender window of up to 2^m - 1 and a receiver that only accepts in order; a loss forces retransmission of everything from the lost frame. Selective Repeat buffers out-of-order frames and resends only the missing ones, with window size at most 2^(m-1) so old and new sequence numbers cannot be confused. TCP behaves like a hybrid: cumulative ACKs plus optional SACK.",
+    "To fill a pipe, the window must cover the bandwidth-delay product (BDP) = bandwidth x RTT. Throughput is bounded by window / RTT. The original 16-bit TCP window caps at 65,535 bytes, which is why the window scale option exists. TCP's effective sending window is min(rwnd, cwnd): rwnd is the receiver's advertised space (flow control) and cwnd is the sender's congestion estimate.",
+    "Slow start begins with a small cwnd (historically 1 MSS, now often 10 MSS) and adds one MSS per ACK, which doubles cwnd every RTT — exponential growth despite the name. When cwnd reaches the slow start threshold (ssthresh), TCP switches to congestion avoidance and adds about one MSS per RTT (additive increase). This AIMD behaviour (additive increase, multiplicative decrease) is what makes competing flows converge to a fair share.",
+    "Loss signals congestion. On a retransmission timeout TCP assumes severe congestion: ssthresh = cwnd / 2 and cwnd = 1 MSS, back into slow start. On three duplicate ACKs, fast retransmit resends the missing segment immediately without waiting for the timer. TCP Reno then does fast recovery: ssthresh = cwnd / 2, cwnd = ssthresh + 3, inflate per extra duplicate ACK, and deflate to ssthresh when new data is acknowledged, continuing in congestion avoidance. TCP Tahoe, the older variant, always drops to 1 MSS.",
+    "Modern stacks use other algorithms: CUBIC (Linux default) grows cwnd as a cubic function of time since the last loss, which works better on high-BDP links, and BBR models the bottleneck bandwidth and minimum RTT instead of reacting only to loss. Explicit Congestion Notification lets routers mark packets instead of dropping them. Interviews usually stay with Reno-style behaviour, so be fluent in drawing the sawtooth."
+   ],
+   "diagram": "TCP Reno cwnd trace (MSS), ssthresh = 16 at start\n Round  1  2  3  4  5  6  7  8  9 | 10 11 12 13 14 15 16\n cwnd   1  2  4  8 16 17 18 19 20 |  1  2  4  8 10 11 12\n        slow start--> avoidance-->|  slow start--> avoid->\n                      timeout at 20: ssthresh = 10, cwnd = 1\n\n Sawtooth after triple duplicate ACKs (Reno)\n cwnd  /|  /|  /|\n      / | / | / |     linear climb, halve on loss\n     /  |/  |/  |\n\nSliding window (sender, window = 4)\n | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |\n acked |<- sent, unacked ->| usable later",
+   "examples": [
+    {
+     "title": "Slow start and timeout trace",
+     "body": "MSS-based cwnd starts at 1, ssthresh 16. Rounds: 1, 2, 4, 8, 16 (reach ssthresh), then 17, 18, 19, 20 in congestion avoidance. A timeout at cwnd 20 sets ssthresh = 10 and cwnd = 1. Next rounds: 1, 2, 4, 8, 10 (capped at ssthresh), 11, 12. If instead three duplicate ACKs arrived at cwnd 20, Reno would set ssthresh = 10 and continue from about 10 in congestion avoidance, skipping slow start."
+    },
+    {
+     "title": "Bandwidth-delay product",
+     "body": "A 100 Mbps path with 40 ms RTT has BDP = 100,000,000 x 0.04 = 4,000,000 bits = 500,000 bytes. With a 65,535-byte window, maximum throughput = 65,535 x 8 / 0.04 = about 13.1 Mbps, so the window scale option is needed to use the full 100 Mbps."
+    },
+    {
+     "title": "Go-Back-N vs Selective Repeat",
+     "body": "Window 4, frames 0-3 sent, frame 1 lost. Go-Back-N: receiver discards 2 and 3; sender times out and resends 1, 2, 3. Selective Repeat: receiver buffers 2 and 3, sends ACKs for them; sender resends only 1. With 3-bit sequence numbers, Go-Back-N allows window 7 but Selective Repeat only 4."
+    }
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between flow control and congestion control?",
+     "a": "Flow control protects the receiver: the receiver advertises a window (rwnd) of free buffer space. Congestion control protects the network: the sender maintains cwnd based on loss or delay signals. TCP sends at most min(rwnd, cwnd) bytes unacknowledged."
+    },
+    {
+     "q": "Why is it called slow start if growth is exponential?",
+     "a": "Compared with the original TCP behaviour of sending a whole receiver window at once, starting from one or a few segments is slow. Growth is exponential per RTT because each ACK increases cwnd by one MSS, so cwnd doubles each round trip until ssthresh or loss."
+    },
+    {
+     "q": "Explain fast retransmit and fast recovery.",
+     "a": "Three duplicate ACKs suggest a single segment was lost while later ones arrived, so the sender retransmits it immediately instead of waiting for a timeout. Fast recovery then halves ssthresh and keeps cwnd around that value instead of collapsing to one MSS, since the network is still delivering packets."
+    },
+    {
+     "q": "What limits throughput on a long-distance link?",
+     "a": "Throughput is at most window / RTT, so a small window on a high-latency path cannot fill the bandwidth. The window must be at least the bandwidth-delay product; window scaling and modern congestion algorithms like CUBIC or BBR address this."
+    }
+   ],
+   "pitfalls": [
+    "Mixing up rwnd and cwnd: the receiver sets rwnd, the sender computes cwnd.",
+    "Treating timeout and triple duplicate ACK the same way; Reno restarts slow start only after a timeout.",
+    "Using 2^m as the Go-Back-N window; it is at most 2^m - 1, and Selective Repeat at most 2^(m-1).",
+    "Forgetting to cap slow start at ssthresh when tracing cwnd round by round."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "In slow start, cwnd grows",
+     "options": [
+      "by 1 MSS per RTT",
+      "exponentially, doubling per RTT",
+      "linearly with time since loss",
+      "only after timeouts"
+     ],
+     "answer": 1,
+     "why": "Each ACK adds one MSS, doubling cwnd every round trip."
+    },
+    {
+     "type": "mcq",
+     "q": "After a timeout at cwnd = 24 MSS, Reno sets",
+     "options": [
+      "ssthresh 12, cwnd 1",
+      "ssthresh 12, cwnd 12",
+      "ssthresh 24, cwnd 1",
+      "ssthresh 6, cwnd 6"
+     ],
+     "answer": 0,
+     "why": "Timeout halves ssthresh and restarts slow start at 1 MSS."
+    },
+    {
+     "type": "short",
+     "q": "Link 50 Mbps, RTT 80 ms. Bandwidth-delay product in bytes?",
+     "answer": "500000",
+     "why": "50,000,000 x 0.08 = 4,000,000 bits = 500,000 bytes."
+    },
+    {
+     "type": "mcq",
+     "q": "With 3-bit sequence numbers, the maximum Selective Repeat window is",
+     "options": [
+      "3",
+      "4",
+      "7",
+      "8"
+     ],
+     "answer": 1,
+     "why": "2^(3-1) = 4, so new and old sequence numbers cannot overlap."
+    },
+    {
+     "type": "mcq",
+     "q": "What triggers fast retransmit?",
+     "options": [
+      "One duplicate ACK",
+      "Three duplicate ACKs",
+      "A RST",
+      "Window size zero"
+     ],
+     "answer": 1,
+     "why": "Three duplicates are a strong hint of a single lost segment."
+    },
+    {
+     "type": "short",
+     "q": "TCP sends at most how many unacknowledged bytes, in terms of rwnd and cwnd?",
+     "answer": "min(rwnd, cwnd)",
+     "why": "The sender respects both the receiver's buffer and the network estimate."
+    },
+    {
+     "type": "mcq",
+     "q": "ssthresh 8, cwnd starts at 1, no loss. What is cwnd in round 6 (Reno, per-RTT view)?",
+     "options": [
+      "16",
+      "10",
+      "9",
+      "32"
+     ],
+     "answer": 1,
+     "why": "Rounds: 1, 2, 4, 8, then +1 per RTT: 9, 10."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "AIMD",
+     "back": "Additive increase (+1 MSS per RTT), multiplicative decrease (halve on loss)"
+    },
+    {
+     "front": "Timeout reaction",
+     "back": "ssthresh = cwnd/2, cwnd = 1 MSS, slow start"
+    },
+    {
+     "front": "Triple dup ACK (Reno)",
+     "back": "Fast retransmit; ssthresh = cwnd/2; cwnd = ssthresh (+3); congestion avoidance"
+    },
+    {
+     "front": "BDP",
+     "back": "Bandwidth x RTT: the window needed to keep the pipe full"
+    }
+   ],
+   "links": [
+    {
+     "label": "TCP congestion control (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/TCP_congestion_control"
+    },
+    {
+     "label": "RFC 5681 TCP Congestion Control",
+     "url": "https://www.rfc-editor.org/rfc/rfc5681"
+    }
+   ]
+  },
+  {
+   "id": "dns",
+   "title": "DNS",
+   "section": "Application layer",
+   "level": "beginner",
+   "simple": "DNS is the internet's phone book: it turns names like example.com into IP addresses. Your computer asks a resolver, which asks a chain of servers from the root downward until it finds the answer, and then remembers the answer for a while so the next lookup is instant.",
+   "deep": [
+    "The namespace is a tree read right to left: the root (an implicit dot), top-level domains (com, in, org), second-level domains (example) and subdomains (www). Responsibility is delegated: root servers know who runs each TLD, TLD servers know the authoritative name servers for each domain, and authoritative servers hold the actual records. There are 13 root server identities (a.root-servers.net to m.root-servers.net), each served by hundreds of anycast instances worldwide.",
+    "Resolution involves a stub resolver on your device that sends one recursive query to a recursive resolver (your ISP's, or a public one like 1.1.1.1 or 8.8.8.8). The recursive resolver performs iterative queries: root -> referral to the .com servers -> referral to example.com's authoritative servers -> final answer. It returns the answer to the stub and caches every piece it learned, including the referrals.",
+    "Common record types: A (IPv4 address), AAAA (IPv6 address), CNAME (alias to another name; cannot coexist with other records at the same name), MX (mail server with priority), NS (authoritative name servers for a zone), TXT (free text, used for SPF, DKIM and domain verification), SOA (zone metadata including serial and negative caching TTL), PTR (reverse lookup from IP to name) and SRV (service location with port).",
+    "Every record carries a TTL in seconds that tells caches how long they may reuse it. Caching happens in the browser, the operating system, the recursive resolver and sometimes the home router. Long TTLs reduce load and latency; short TTLs allow faster changes, which is why teams lower TTLs a day before migrating servers. Negative answers (NXDOMAIN) are cached too.",
+    "DNS mostly uses UDP port 53 and switches to TCP for responses too large for UDP and for zone transfers. Plain DNS is unencrypted and unauthenticated, enabling cache poisoning and snooping. DNSSEC adds signatures so resolvers can verify records are authentic; DNS over HTTPS (DoH) and DNS over TLS (DoT) encrypt the query path for privacy. They solve different problems: integrity versus confidentiality."
+   ],
+   "diagram": "Resolving www.example.com (cold cache)\n Laptop        Recursive        Root    .com TLD    example.com\n (stub)        resolver        server    server     authoritative\n   |--1 query--->|                |         |            |\n   |             |--2 www.ex..?-->|         |            |\n   |             |<-3 ask .com ---|         |            |\n   |             |--4 www.ex..?------------>|            |\n   |             |<-5 ask ns1.example.com --|            |\n   |             |--6 www.ex..?------------------------->|\n   |             |<-7 A 93.184.215.14, TTL 3600 ---------|\n   |<-8 answer---|  (cached for 3600 s)",
+   "examples": [
+    {
+     "title": "Reading dig output",
+     "body": "dig www.example.com A might return 'www.example.com. 3600 IN A 93.184.215.14'. Fields: name, TTL in seconds, class IN (internet), type A, data. Running it again against the same resolver shows a smaller TTL, counting down, because the answer comes from cache."
+    },
+    {
+     "title": "A small zone",
+     "body": "example.in.  NS   ns1.provider.net.\nexample.in.  A    203.0.113.10\nwww          CNAME example.in.\nexample.in.  MX 10 mail.example.in.\nmail         A    203.0.113.20\nexample.in.  TXT  \"v=spf1 mx -all\"\nA browser asking for www gets the CNAME, then follows it to the A record."
+    }
+   ],
+   "interview": [
+    {
+     "q": "Explain recursive vs iterative DNS queries.",
+     "a": "In a recursive query the client asks the resolver to return the final answer and the resolver does all the work. In an iterative query the server returns the best referral it has, such as 'ask the .com servers', and the asker follows it. Stubs send recursive queries; recursive resolvers query root, TLD and authoritative servers iteratively."
+    },
+    {
+     "q": "What is the difference between A, AAAA, CNAME and MX records?",
+     "a": "A maps a name to an IPv4 address and AAAA to an IPv6 address. CNAME makes one name an alias of another canonical name, and the resolver follows it. MX lists the mail servers for a domain with priorities, lower values preferred."
+    },
+    {
+     "q": "What is TTL in DNS and how does it affect a migration?",
+     "a": "TTL is how long caches may keep a record. If a record has a 24-hour TTL, some users will keep using the old IP for up to a day after a change, so you lower the TTL well before the migration and raise it again afterwards."
+    },
+    {
+     "q": "Why does DNS use UDP?",
+     "a": "Most queries and answers fit in one small packet, so UDP avoids the handshake round trip and server connection state. DNS falls back to TCP when the response is truncated or for zone transfers, and encrypted variants run over TLS or HTTPS."
+    }
+   ],
+   "pitfalls": [
+    "Putting a CNAME at the zone apex alongside SOA and NS records; it is not allowed.",
+    "Assuming a DNS change is instant; caches honour the old TTL.",
+    "Confusing DNSSEC (authenticity) with DoH/DoT (privacy of the query).",
+    "Thinking there are only 13 root servers physically; there are 13 identities served by many anycast instances."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "Which record maps a name to an IPv6 address?",
+     "options": [
+      "A",
+      "AAAA",
+      "PTR",
+      "MX"
+     ],
+     "answer": 1,
+     "why": "AAAA (quad A) holds a 128-bit address."
+    },
+    {
+     "type": "mcq",
+     "q": "Which record would you check to see where email for a domain is delivered?",
+     "options": [
+      "NS",
+      "TXT",
+      "MX",
+      "CNAME"
+     ],
+     "answer": 2,
+     "why": "MX records list mail exchangers with priorities."
+    },
+    {
+     "type": "mcq",
+     "q": "A resolver returns 'ask the .in servers'. This response is a",
+     "options": [
+      "final answer",
+      "referral in an iterative query",
+      "NXDOMAIN",
+      "zone transfer"
+     ],
+     "answer": 1,
+     "why": "Root and TLD servers answer iteratively with referrals."
+    },
+    {
+     "type": "short",
+     "q": "Which transport and port does DNS normally use?",
+     "answer": "UDP 53",
+     "why": "TCP 53 is used for large responses and zone transfers."
+    },
+    {
+     "type": "mcq",
+     "q": "Lowering a record's TTL before a server move helps because",
+     "options": [
+      "it encrypts the record",
+      "caches expire the old address sooner",
+      "it speeds up root servers",
+      "it removes the CNAME"
+     ],
+     "answer": 1,
+     "why": "Shorter TTL means stale cached copies disappear faster after the change."
+    },
+    {
+     "type": "short",
+     "q": "Which record type is used for reverse lookup (IP to name)?",
+     "answer": "PTR",
+     "why": "PTR records live under in-addr.arpa or ip6.arpa."
+    },
+    {
+     "type": "mcq",
+     "q": "Which technology provides cryptographic authenticity of DNS answers?",
+     "options": [
+      "DoH",
+      "DNSSEC",
+      "NAT",
+      "TLS 1.3"
+     ],
+     "answer": 1,
+     "why": "DNSSEC signs records; DoH encrypts the transport but does not prove the record came from the zone owner."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Resolution chain",
+     "back": "Stub -> recursive resolver -> root -> TLD -> authoritative; cache everything per TTL"
+    },
+    {
+     "front": "Record types",
+     "back": "A, AAAA, CNAME, MX, NS, TXT, SOA, PTR, SRV"
+    },
+    {
+     "front": "TTL",
+     "back": "Seconds a cache may reuse a record; lower it before migrations"
+    },
+    {
+     "front": "DNSSEC vs DoH",
+     "back": "DNSSEC = signed answers (integrity); DoH/DoT = encrypted queries (privacy)"
+    }
+   ],
+   "links": [
+    {
+     "label": "Domain Name System (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Domain_Name_System"
+    }
+   ]
+  },
+  {
+   "id": "http-https",
+   "title": "HTTP, HTTPS and what happens when you type a URL",
+   "section": "Application layer",
+   "level": "intermediate",
+   "simple": "HTTP is the request-response language browsers and servers speak: the browser sends a method like GET and a path, and the server answers with a status code, headers and a body. HTTPS is the same conversation sent inside an encrypted TLS tunnel so nobody in between can read or change it.",
+   "deep": [
+    "Methods express intent. GET reads, HEAD reads only headers, POST creates or triggers processing, PUT replaces a resource, PATCH partially updates, DELETE removes, OPTIONS asks what is allowed (used by CORS preflight). Safe methods (GET, HEAD, OPTIONS) should not change state; idempotent methods (GET, HEAD, PUT, DELETE, OPTIONS) give the same result if repeated, which matters for retries. POST is neither safe nor idempotent.",
+    "Status codes group by first digit: 1xx informational, 2xx success (200 OK, 201 Created, 204 No Content), 3xx redirection (301 permanent, 302/307 temporary, 304 Not Modified for cache validation), 4xx client errors (400 Bad Request, 401 Unauthorized meaning not authenticated, 403 Forbidden meaning authenticated but not allowed, 404 Not Found, 409 Conflict, 429 Too Many Requests) and 5xx server errors (500, 502 Bad Gateway, 503 Service Unavailable, 504 Gateway Timeout).",
+    "Headers carry metadata: Host, User-Agent, Accept, Content-Type, Content-Length, Authorization, Cache-Control, ETag and If-None-Match for conditional requests, and Set-Cookie / Cookie for state. HTTP is stateless, so cookies let servers recognise a session. Secure cookies are sent only over HTTPS, HttpOnly cookies are hidden from JavaScript, and SameSite limits cross-site sending, which reduces CSRF risk.",
+    "HTTP/1.1 sends text messages over persistent TCP connections, but one connection handles one request at a time, so browsers open several connections and suffer head-of-line blocking. HTTP/2 is binary and multiplexes many streams on one TCP connection with header compression (HPACK), but a lost TCP packet still stalls all streams. HTTP/3 runs over QUIC on UDP: streams are independent at the transport level, TLS 1.3 is built in, connection setup takes fewer round trips, and connections can survive a change of network such as Wi-Fi to mobile data.",
+    "The TLS 1.3 handshake in outline: the client sends ClientHello with supported cipher suites and a key share; the server replies ServerHello with its key share, its certificate and a signature proving it owns the certificate's private key, all encrypted after the key exchange; both derive the same session keys via ephemeral Diffie-Hellman, giving forward secrecy. The client validates the certificate chain up to a trusted root and checks the hostname. This takes one round trip (TLS 1.2 needed two), and resumption can allow 0-RTT data."
+   ],
+   "diagram": "What happens when you type https://shop.example.in/cart\n 1 Browser parses URL; checks HSTS and its caches\n 2 DNS: browser/OS cache -> resolver -> IP 203.0.113.10\n 3 TCP handshake to 203.0.113.10:443  (1 RTT)\n 4 TLS 1.3 handshake, cert check       (1 RTT)\n 5 HTTP request:  GET /cart  Host: shop.example.in\n                  Cookie: session=...\n 6 Load balancer -> app server -> DB / cache\n 7 HTTP response: 200 OK, HTML\n 8 Browser parses HTML, builds DOM + CSSOM,\n   fetches CSS/JS/images (often in parallel, HTTP/2)\n 9 Layout, paint, run JavaScript; page is interactive",
+   "examples": [
+    {
+     "title": "A raw HTTP/1.1 exchange",
+     "body": "Request:\nGET /api/orders/42 HTTP/1.1\nHost: shop.example.in\nAccept: application/json\nCookie: session=abc\n\nResponse:\nHTTP/1.1 200 OK\nContent-Type: application/json\nCache-Control: private, max-age=60\nETag: \"v7\"\n\n{\"id\":42,\"status\":\"shipped\"}\nOn the next request the browser can send If-None-Match: \"v7\" and receive 304 Not Modified with no body."
+    },
+    {
+     "title": "401 or 403?",
+     "body": "A request with no login token to /admin returns 401: the server does not know who you are. A logged-in student hitting /admin returns 403: the server knows who you are and you are not allowed. A request for /admin/reports/9999 that does not exist returns 404."
+    }
+   ],
+   "interview": [
+    {
+     "q": "What happens when you type a URL and press Enter?",
+     "a": "The browser parses the URL and resolves the hostname via its caches and DNS. It opens a TCP connection (or QUIC for HTTP/3), performs a TLS handshake and validates the certificate, then sends the HTTP request. The server or load balancer routes it to an application that builds a response; the browser parses the HTML, fetches sub-resources, builds the DOM and CSSOM, lays out, paints and runs scripts."
+    },
+    {
+     "q": "Difference between PUT and POST?",
+     "a": "PUT sends the full representation for a known URL and is idempotent: repeating it leaves the same state. POST asks the server to process data, often creating a new resource with a server-chosen URL, and repeating it can create duplicates. PATCH applies a partial update."
+    },
+    {
+     "q": "How does HTTPS protect data?",
+     "a": "TLS authenticates the server with a certificate signed by a trusted authority, agrees on fresh session keys with ephemeral Diffie-Hellman, and then encrypts and integrity-protects every record. This provides confidentiality, integrity and server authentication; forward secrecy means a stolen long-term key cannot decrypt past sessions."
+    },
+    {
+     "q": "What did HTTP/2 and HTTP/3 improve?",
+     "a": "HTTP/2 multiplexes many requests on one connection with binary framing and header compression, removing application-level head-of-line blocking. HTTP/3 moves to QUIC over UDP so a lost packet blocks only its own stream, merges the transport and TLS handshakes for faster setup and supports connection migration."
+    },
+    {
+     "q": "What are cookie flags Secure, HttpOnly and SameSite for?",
+     "a": "Secure sends the cookie only over HTTPS. HttpOnly hides it from JavaScript, which limits theft through XSS. SameSite=Lax or Strict stops the browser from attaching the cookie to most cross-site requests, which blocks many CSRF attacks."
+    }
+   ],
+   "pitfalls": [
+    "Using 401 for 'logged in but not permitted'; that is 403.",
+    "Saying HTTPS hides which site you visit: the IP and usually the SNI hostname are visible, only the content and path are encrypted.",
+    "Claiming HTTP/2 fully removes head-of-line blocking; it still exists at the TCP layer.",
+    "Using GET for actions that change state, which breaks caching and allows accidental repeats by crawlers."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "Which status code means the cached copy is still valid?",
+     "options": [
+      "200",
+      "301",
+      "304",
+      "204"
+     ],
+     "answer": 2,
+     "why": "304 Not Modified answers a conditional request with no body."
+    },
+    {
+     "type": "mcq",
+     "q": "Which method is idempotent but not safe?",
+     "options": [
+      "GET",
+      "POST",
+      "PUT",
+      "HEAD"
+     ],
+     "answer": 2,
+     "why": "PUT changes state, but repeating it gives the same result."
+    },
+    {
+     "type": "mcq",
+     "q": "HTTP/3 runs on top of",
+     "options": [
+      "TCP",
+      "QUIC over UDP",
+      "SCTP",
+      "raw IP"
+     ],
+     "answer": 1,
+     "why": "QUIC provides reliable streams and TLS 1.3 over UDP."
+    },
+    {
+     "type": "short",
+     "q": "Which cookie attribute prevents JavaScript from reading the cookie?",
+     "answer": "HttpOnly",
+     "why": "It limits session theft through XSS."
+    },
+    {
+     "type": "mcq",
+     "q": "A gateway server got an invalid response from the upstream app. Which status?",
+     "options": [
+      "500",
+      "502",
+      "503",
+      "404"
+     ],
+     "answer": 1,
+     "why": "502 Bad Gateway: the proxy received a bad response upstream."
+    },
+    {
+     "type": "mcq",
+     "q": "How many round trips does a full TLS 1.3 handshake take before application data?",
+     "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ],
+     "answer": 1,
+     "why": "TLS 1.3 completes in one round trip; TLS 1.2 needed two."
+    },
+    {
+     "type": "short",
+     "q": "Which header carries the domain name so one IP can host many sites?",
+     "answer": "Host",
+     "why": "Virtual hosting relies on the Host header (and SNI in TLS)."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Safe vs idempotent",
+     "back": "Safe: no state change (GET, HEAD, OPTIONS). Idempotent: repeat = same state (also PUT, DELETE)"
+    },
+    {
+     "front": "401 vs 403",
+     "back": "401 not authenticated; 403 authenticated but forbidden"
+    },
+    {
+     "front": "HTTP versions",
+     "back": "1.1 text + keep-alive; 2 binary multiplexed over TCP; 3 over QUIC/UDP"
+    },
+    {
+     "front": "TLS gives",
+     "back": "Confidentiality, integrity, server authentication; forward secrecy with ephemeral DH"
+    }
+   ],
+   "links": [
+    {
+     "label": "HTTP overview (MDN)",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+    },
+    {
+     "label": "HTTP response status codes (MDN)",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"
+    },
+    {
+     "label": "Transport Layer Security (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Transport_Layer_Security"
+    }
+   ]
+  },
+  {
+   "id": "network-security",
+   "title": "Network and web security basics",
+   "section": "Application layer",
+   "level": "intermediate",
+   "simple": "Security is about keeping data secret, unchanged and available. Firewalls decide which traffic may pass, encryption protects data in transit, and careful coding stops attackers from tricking your application. Knowing how common attacks work lets you design defences against them.",
+   "deep": [
+    "Think in terms of the CIA triad: confidentiality (only the right people read data), integrity (data is not altered undetected) and availability (the service stays up). Encryption with TLS addresses confidentiality and integrity in transit, hashing and signatures address integrity and authenticity, and redundancy plus rate limiting address availability. Authentication proves who you are; authorisation decides what you may do.",
+    "Firewalls filter traffic. A stateless packet filter checks each packet's addresses, ports and protocol against rules. A stateful firewall tracks connections so reply traffic is allowed automatically. Application-layer firewalls and web application firewalls (WAFs) inspect HTTP content for attack patterns. Good practice is default deny, allowing only what is needed, plus network segmentation so a breach in one zone does not reach databases directly.",
+    "Man-in-the-middle attacks place an attacker between two parties, for example through ARP spoofing on a LAN, a rogue Wi-Fi hotspot or DNS spoofing. TLS with proper certificate validation defeats this because the attacker cannot present a valid certificate for the real hostname; HSTS forces browsers to use HTTPS so an attacker cannot downgrade to plain HTTP. Denial-of-service and distributed DoS attacks exhaust bandwidth, connection tables (SYN floods) or application resources; defences include rate limiting, SYN cookies, autoscaling, anycast CDNs and upstream scrubbing services.",
+    "SQL injection happens when user input is concatenated into a query so input becomes code. The fix is parameterised queries (prepared statements) everywhere, with least-privilege database accounts as a second layer; escaping by hand is fragile. Cross-site scripting (XSS) happens when untrusted input is rendered as HTML or script in another user's browser. Defences are context-aware output encoding (frameworks like React escape by default), avoiding raw HTML insertion, sanitising rich text, and a Content Security Policy.",
+    "Cross-site request forgery (CSRF) tricks a logged-in user's browser into sending a state-changing request to a site that trusts its cookies. Defences are SameSite cookies, anti-CSRF tokens tied to the session and checked on every state-changing request, checking Origin headers, and never changing state with GET. Contrast with XSS: XSS runs the attacker's code inside your site, while CSRF abuses the browser's automatic cookie sending from another site; XSS can defeat CSRF tokens, so fix XSS first."
+   ],
+   "diagram": "Defence in depth for a web app\n Internet\n    |\n [ DDoS protection / CDN ]   absorbs floods, caches\n    |\n [ Firewall: allow 443 only ]\n    |\n [ WAF ]                     blocks known attack patterns\n    |\n [ App: TLS, auth, CSRF tokens, output encoding ]\n    |\n [ Firewall: app subnet -> DB port only ]\n    |\n [ Database: least privilege, parameterised queries ]",
+   "examples": [
+    {
+     "title": "Vulnerable vs safe query",
+     "body": "Unsafe: building a string like \"SELECT * FROM users WHERE email = '\" + email + \"'\" lets crafted input change the query's logic. Safe: pass the value separately as a parameter, so the database always treats it as data.",
+     "code": "# safe: parameterised query\ncur.execute(\n    \"SELECT id, name FROM users WHERE email = %s\",\n    (email,),\n)",
+     "lang": "python"
+    },
+    {
+     "title": "CSRF token check",
+     "body": "When the server renders a form it embeds a random token linked to the session. On POST it compares the submitted token with the stored one and rejects mismatches. A malicious site can make the browser send the cookie but cannot read the token from your page because of the same-origin policy."
+    }
+   ],
+   "interview": [
+    {
+     "q": "How do you prevent SQL injection?",
+     "a": "Use parameterised queries or an ORM that parameterises for you, so input is never interpreted as SQL. Add input validation, least-privilege database users and error messages that do not leak schema details as extra layers."
+    },
+    {
+     "q": "What is the difference between XSS and CSRF?",
+     "a": "XSS injects script that runs in the victim's browser in the context of the vulnerable site, so it can read data and act as the user. CSRF makes the victim's browser send an authenticated request from another site without reading the response. XSS is fixed by output encoding and CSP; CSRF by SameSite cookies and anti-CSRF tokens."
+    },
+    {
+     "q": "How does HTTPS prevent a man-in-the-middle attack?",
+     "a": "The server proves its identity with a certificate chained to a trusted root, and the client checks the hostname and signature. An attacker without the server's private key cannot complete the handshake, and HSTS stops downgrades to HTTP."
+    },
+    {
+     "q": "Stateless vs stateful firewall?",
+     "a": "A stateless filter judges each packet independently against rules, so return traffic needs explicit rules. A stateful firewall tracks connection state and automatically allows packets belonging to established connections, which is simpler and safer to configure."
+    }
+   ],
+   "pitfalls": [
+    "Relying on client-side validation alone; attackers send requests directly.",
+    "Escaping SQL input manually instead of using parameters; edge cases slip through.",
+    "Assuming HTTPS stops XSS or SQL injection; TLS protects transport, not application logic.",
+    "Changing state on GET requests, which makes CSRF and accidental repeats trivial."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "Which is the primary defence against SQL injection?",
+     "options": [
+      "HTTPS",
+      "Parameterised queries",
+      "Longer passwords",
+      "CAPTCHA"
+     ],
+     "answer": 1,
+     "why": "Parameters keep data separate from SQL code."
+    },
+    {
+     "type": "mcq",
+     "q": "A comment field renders users' HTML unescaped to other visitors. This risks",
+     "options": [
+      "CSRF",
+      "Stored XSS",
+      "SYN flood",
+      "ARP spoofing"
+     ],
+     "answer": 1,
+     "why": "Untrusted input executed in other users' browsers is stored XSS."
+    },
+    {
+     "type": "mcq",
+     "q": "Which cookie setting most directly reduces CSRF?",
+     "options": [
+      "HttpOnly",
+      "SameSite=Lax",
+      "Max-Age",
+      "Path=/"
+     ],
+     "answer": 1,
+     "why": "SameSite stops the browser attaching the cookie to most cross-site requests."
+    },
+    {
+     "type": "short",
+     "q": "Which HTTP response header tells browsers to always use HTTPS for a site?",
+     "answer": "Strict-Transport-Security (HSTS)",
+     "why": "It prevents SSL stripping downgrades."
+    },
+    {
+     "type": "mcq",
+     "q": "A SYN flood mainly targets",
+     "options": [
+      "confidentiality",
+      "integrity",
+      "availability",
+      "authentication"
+     ],
+     "answer": 2,
+     "why": "It exhausts connection state so real users cannot connect."
+    },
+    {
+     "type": "mcq",
+     "q": "Which firewall automatically allows reply packets of an established connection?",
+     "options": [
+      "Stateless packet filter",
+      "Stateful firewall",
+      "Hub",
+      "DNS resolver"
+     ],
+     "answer": 1,
+     "why": "It keeps a state table of active connections."
+    },
+    {
+     "type": "short",
+     "q": "Name the security model of confidentiality, integrity and availability.",
+     "answer": "CIA triad",
+     "why": "These three goals frame most security decisions."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "SQL injection fix",
+     "back": "Parameterised queries + least privilege DB account"
+    },
+    {
+     "front": "XSS fix",
+     "back": "Context-aware output encoding, sanitise rich HTML, Content Security Policy"
+    },
+    {
+     "front": "CSRF fix",
+     "back": "SameSite cookies, anti-CSRF tokens, no state change on GET"
+    },
+    {
+     "front": "MITM defence",
+     "back": "TLS with certificate validation, HSTS, avoid untrusted Wi-Fi without VPN"
+    }
+   ],
+   "links": [
+    {
+     "label": "Denial-of-service attack (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Denial-of-service_attack"
+    },
+    {
+     "label": "Web security (MDN)",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/Security"
+    },
+    {
+     "label": "Cross-site request forgery (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Cross-site_request_forgery"
+    }
+   ]
+  },
+  {
+   "id": "number-representation",
+   "title": "Number representation",
+   "section": "Computer organization",
+   "level": "beginner",
+   "simple": "Computers store every number as bits. Unsigned integers are plain binary; negative integers almost always use two's complement, where you flip the bits and add one. Real numbers use the IEEE 754 floating point format, which stores a sign, an exponent and a fraction, much like scientific notation in base 2.",
+   "deep": [
+    "Binary is base 2 and hexadecimal is base 16; each hex digit is exactly four bits, which is why memory addresses and colours are written in hex. Convert decimal to binary by repeated division by 2 (or by subtracting powers of two), and binary to hex by grouping bits in fours from the right. An n-bit unsigned integer ranges from 0 to 2^n - 1.",
+    "Two's complement represents negative values so that the same adder circuit works for signed and unsigned numbers. To negate, invert every bit and add 1. The most significant bit has weight -2^(n-1), so an n-bit signed value ranges from -2^(n-1) to 2^(n-1) - 1; 8 bits give -128 to 127. There is a single zero, unlike sign-magnitude and one's complement, which both have +0 and -0. Sign extension copies the top bit when widening, so -45 in 8 bits (11010011) becomes 1111111111010011 in 16 bits.",
+    "Overflow in signed addition happens when two operands with the same sign produce a result with the other sign, or equivalently when the carry into the sign bit differs from the carry out. Adding 100 and 50 in 8 bits gives 10010110, which reads as -106. Unsigned overflow is detected by a carry out of the top bit. In C, signed overflow is undefined behaviour, while unsigned arithmetic wraps modulo 2^n.",
+    "IEEE 754 single precision uses 32 bits: 1 sign bit, 8 exponent bits stored with a bias of 127, and 23 fraction bits with an implicit leading 1 for normalised numbers. Value = (-1)^s x 1.f x 2^(e - 127). Double precision uses 1, 11 and 52 bits with bias 1023. Special patterns: exponent all zeros with fraction zero is +/-0, exponent all zeros otherwise is a denormal (no implicit 1), exponent all ones with fraction zero is infinity, and all ones with non-zero fraction is NaN.",
+    "Many decimal fractions cannot be represented exactly in binary, just as 1/3 cannot in decimal. 0.1 is stored as 0x3DCCCCCD, which is about 0.100000001 in single precision, so 0.1 + 0.2 == 0.3 is false in most languages. Compare floats with a tolerance, and use integers (paise instead of rupees) or decimal types for money."
+   ],
+   "diagram": "IEEE 754 single precision (32 bits)\n+---+----------+-------------------------+\n| S | Exponent |        Fraction         |\n| 1 |  8 bits  |        23 bits          |\n+---+----------+-------------------------+\n bit 31  30..23           22..0\n value = (-1)^S x 1.Fraction x 2^(Exponent - 127)\n\n-6.75 encoded:\n| 1 | 10000001 | 10110000000000000000000 |  = 0xC0D80000\n\n8-bit two's complement wheel\n 01111111 = +127   ...   00000001 = +1   00000000 = 0\n 11111111 = -1     ...   10000000 = -128",
+   "examples": [
+    {
+     "title": "Two's complement of -45 in 8 bits",
+     "body": "+45 = 32 + 8 + 4 + 1 = 00101101.\nInvert: 11010010.\nAdd 1: 11010011 = 0xD3.\nCheck: -128 + 64 + 16 + 2 + 1 = -45. As an unsigned byte the same bits read 211."
+    },
+    {
+     "title": "Encoding -6.75 in IEEE 754 single precision",
+     "body": "1. Sign: negative, so S = 1.\n2. 6.75 = 6 + 0.75 = 110 + 0.11 in binary = 110.11.\n3. Normalise: 1.1011 x 2^2.\n4. Exponent field = 2 + 127 = 129 = 10000001.\n5. Fraction = bits after the point: 1011 followed by 19 zeros.\n6. Bits: 1 10000001 10110000000000000000000 = 1100 0000 1101 1000 0000 ... = 0xC0D80000."
+    },
+    {
+     "title": "Decoding 0x41460000",
+     "body": "Binary: 0100 0001 0100 0110 0000 ... Sign 0. Exponent 10000010 = 130, so the power is 130 - 127 = 3. Fraction 1000110000..., so the significand is 1.100011. Value = 1.100011 x 2^3 = 1100.011 = 12 + 0.25 + 0.125 = 12.375."
+    },
+    {
+     "title": "Signed overflow",
+     "body": "100 = 01100100, 50 = 00110010. Sum = 10010110. Two positive operands produced a result with sign bit 1, so signed overflow occurred; the bits read as 150 - 256 = -106."
+    }
+   ],
+   "interview": [
+    {
+     "q": "Why do computers use two's complement?",
+     "a": "Addition and subtraction use the same binary adder for signed and unsigned values, there is only one representation of zero, and negation is a simple invert-and-add-one. Comparison and sign extension are also straightforward in hardware."
+    },
+    {
+     "q": "Why is 0.1 + 0.2 not equal to 0.3 in floating point?",
+     "a": "0.1 and 0.2 have infinite repeating binary expansions, so each is rounded to the nearest representable double. The rounded sum is 0.30000000000000004, which is not the same double as the rounded value of 0.3. Compare with a small tolerance or use decimal types for exact decimal arithmetic."
+    },
+    {
+     "q": "What is the bias in IEEE 754 and why use it?",
+     "a": "The exponent is stored as an unsigned number equal to the true exponent plus a bias (127 for single, 1023 for double). This lets hardware compare positive floats with integer comparison of their bit patterns and avoids a separate sign for the exponent."
+    },
+    {
+     "q": "How do you detect signed overflow in addition?",
+     "a": "Overflow occurs if both operands have the same sign and the result's sign differs. In hardware it is the XOR of the carry into and the carry out of the most significant bit."
+    }
+   ],
+   "pitfalls": [
+    "Forgetting to add 1 after inverting the bits; that gives one's complement.",
+    "Writing the true exponent into the field without adding the bias of 127.",
+    "Including the leading 1 in the 23-bit fraction field; it is implicit for normalised numbers.",
+    "Assuming the 8-bit range is -127 to 127; two's complement reaches -128."
+   ],
+   "practice": [
+    {
+     "type": "short",
+     "q": "8-bit two's complement of -45 in hex?",
+     "answer": "0xD3",
+     "why": "45 = 00101101, invert to 11010010, add 1 to get 11010011 = D3."
+    },
+    {
+     "type": "mcq",
+     "q": "Range of a 16-bit two's complement integer?",
+     "options": [
+      "-32767 to 32767",
+      "-32768 to 32767",
+      "0 to 65535",
+      "-65536 to 65535"
+     ],
+     "answer": 1,
+     "why": "-2^15 to 2^15 - 1."
+    },
+    {
+     "type": "short",
+     "q": "IEEE 754 single precision hex for 10.5?",
+     "answer": "0x41280000",
+     "why": "10.5 = 1010.1 = 1.0101 x 2^3; exponent 130 = 10000010; fraction 0101 then zeros."
+    },
+    {
+     "type": "mcq",
+     "q": "What does 0x3F800000 represent in IEEE 754 single precision?",
+     "options": [
+      "0.5",
+      "1.0",
+      "2.0",
+      "-1.0"
+     ],
+     "answer": 1,
+     "why": "Sign 0, exponent 127 (power 0), fraction 0: value 1.0."
+    },
+    {
+     "type": "mcq",
+     "q": "Exponent bits all 1s with a non-zero fraction encodes",
+     "options": [
+      "infinity",
+      "zero",
+      "NaN",
+      "a denormal"
+     ],
+     "answer": 2,
+     "why": "Fraction zero would be infinity; non-zero is NaN."
+    },
+    {
+     "type": "short",
+     "q": "Hex 0x2F in decimal?",
+     "answer": "47",
+     "why": "2 x 16 + 15 = 47."
+    },
+    {
+     "type": "mcq",
+     "q": "Adding 8-bit signed 01110000 (112) and 00100000 (32) gives",
+     "options": [
+      "144, no overflow",
+      "-112 with overflow",
+      "16 with overflow",
+      "-16, no overflow"
+     ],
+     "answer": 1,
+     "why": "Sum 10010000 has sign bit 1 from two positives: 144 - 256 = -112, overflow."
+    },
+    {
+     "type": "short",
+     "q": "Bias used for the exponent in IEEE 754 double precision?",
+     "answer": "1023",
+     "why": "Double uses an 11-bit exponent with bias 2^10 - 1 = 1023."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Negate in two's complement",
+     "back": "Invert all bits, add 1"
+    },
+    {
+     "front": "n-bit signed range",
+     "back": "-2^(n-1) to 2^(n-1) - 1"
+    },
+    {
+     "front": "IEEE 754 single layout",
+     "back": "1 sign, 8 exponent (bias 127), 23 fraction, implicit leading 1"
+    },
+    {
+     "front": "Special values",
+     "back": "Exp 0: zero or denormal; exp all 1s: infinity (frac 0) or NaN"
+    }
+   ],
+   "links": [
+    {
+     "label": "Two's complement (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Two%27s_complement"
+    },
+    {
+     "label": "IEEE 754 (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/IEEE_754"
+    }
+   ]
+  },
+  {
+   "id": "cpu-architecture",
+   "title": "CPU architecture and instruction cycle",
+   "section": "Computer organization",
+   "level": "intermediate",
+   "simple": "A CPU repeatedly fetches an instruction from memory, decodes what it means, executes it and stores the result. Inside are small fast storage slots called registers, an arithmetic logic unit that does the maths, and a control unit that coordinates everything. RISC designs use many simple instructions; CISC designs use fewer, more powerful ones.",
+   "deep": [
+    "The von Neumann architecture stores instructions and data in the same memory and moves both over the same bus, which keeps the design simple but creates the von Neumann bottleneck: the CPU often waits for memory. The Harvard architecture uses separate instruction and data memories so both can be accessed at once; modern CPUs are 'modified Harvard', with split L1 instruction and data caches over a unified main memory.",
+    "The datapath is the hardware that moves and transforms data: the register file, ALU, multiplexers, sign extension units and the buses between them. The control unit drives the datapath by setting control signals for each instruction, either hardwired (fast, typical in RISC) or microprogrammed (control steps stored as microcode, typical in older CISC). Key registers include the program counter (PC, address of the next instruction), instruction register (IR), memory address register (MAR), memory data register (MDR), status or flags register and the stack pointer.",
+    "The instruction cycle: fetch (MAR <- PC, read memory into MDR, IR <- MDR, PC <- PC + instruction size), decode (identify opcode and operands, read registers), execute (ALU operation or address calculation), memory access (load or store) and write back (update the destination register). Interrupts are checked between instructions. Performance follows the CPU time equation: time = instruction count x CPI x clock period, so architects trade fewer instructions against more cycles per instruction.",
+    "RISC (ARM, RISC-V, MIPS) uses fixed-length instructions, a load-store design where only loads and stores touch memory, many general-purpose registers, simple addressing modes and roughly one cycle per instruction, which suits pipelining. CISC (x86) has variable-length instructions, operations that work directly on memory, and complex addressing modes, giving denser code. Modern x86 chips decode CISC instructions into RISC-like micro-operations internally, so the distinction is now mostly about the instruction set, not the core.",
+    "Addressing modes tell the CPU where to find operands: immediate (the value is in the instruction), register, direct or absolute (the instruction holds the memory address), indirect (the instruction points to a location that holds the address), register indirect (a register holds the address), displacement or base plus offset (register + constant, used for struct fields and stack variables), indexed (base + index register, used for arrays) and PC-relative (used for branches and position-independent code)."
+   ],
+   "diagram": "Simplified single-bus CPU\n        +---------+     +--------------+\n        |   PC    |---->|     MAR      |----> address bus\n        +---------+     +--------------+\n        |   IR    |<----|     MDR      |<---> data bus\n        +---------+     +--------------+         |\n             |                                +------+\n        +---------+   +-------------------+   |Memory|\n        | Control |-->| Register file     |   +------+\n        |  unit   |   |  R0 .. R31        |\n        +---------+   +-------------------+\n             |              |       |\n             |            +-----------+\n             +----------->|    ALU    |--> flags (Z, N, C, V)\n                          +-----------+\n\n Fetch -> Decode -> Execute -> Memory -> Write back -> (next)",
+   "examples": [
+    {
+     "title": "CPU time equation",
+     "body": "A program runs 2 x 10^9 instructions with average CPI 1.5 on a 3 GHz CPU. Time = 2 x 10^9 x 1.5 / (3 x 10^9) = 1.0 second. A compiler change that cuts instructions to 1.6 x 10^9 but raises CPI to 1.8 gives 1.6 x 10^9 x 1.8 / (3 x 10^9) = 0.96 s, a small win."
+    },
+    {
+     "title": "Addressing modes on one load",
+     "body": "Assume R2 = 1000, memory[1000] = 2000, memory[1012] = 70, memory[2000] = 55.\nImmediate: LOAD R1, #1000 -> R1 = 1000.\nDirect: LOAD R1, 1000 -> R1 = 2000.\nIndirect: LOAD R1, @1000 -> address 2000 -> R1 = 55.\nRegister indirect: LOAD R1, (R2) -> R1 = 2000.\nDisplacement: LOAD R1, 12(R2) -> address 1012 -> R1 = 70."
+    }
+   ],
+   "interview": [
+    {
+     "q": "What is the von Neumann bottleneck?",
+     "a": "Because instructions and data share one memory and bus, the processor can only fetch one or the other at a time and often waits on slow memory. Caches, split instruction and data L1 caches, prefetching and wider buses are the main mitigations."
+    },
+    {
+     "q": "Compare RISC and CISC.",
+     "a": "RISC has a small set of fixed-length simple instructions, a load-store architecture and many registers, which makes pipelining and hardwired control easy. CISC offers complex, variable-length instructions that can operate on memory directly, giving compact code at the cost of complex decoding. Modern x86 translates CISC instructions into RISC-like micro-ops internally."
+    },
+    {
+     "q": "Walk through the instruction cycle.",
+     "a": "The PC's address goes to memory, the instruction is loaded into the IR and the PC advances. The control unit decodes the opcode and reads source registers, the ALU executes or computes an address, memory is accessed for loads and stores, and the result is written back to a register. Pending interrupts are checked before the next fetch."
+    },
+    {
+     "q": "What is the role of the program counter?",
+     "a": "The PC holds the address of the next instruction to fetch. It is incremented after each fetch and overwritten by jumps, branches, calls, returns and interrupts, which is how control flow is implemented."
+    }
+   ],
+   "pitfalls": [
+    "Confusing direct and immediate addressing: immediate holds the value, direct holds the address of the value.",
+    "Saying CISC is always slower; performance depends on instruction count, CPI and clock rate together.",
+    "Forgetting that the PC is updated during fetch, so PC-relative offsets are usually measured from the next instruction.",
+    "Treating MAR and MDR as general registers; they only interface with memory."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "Which register holds the address of the next instruction?",
+     "options": [
+      "IR",
+      "MAR",
+      "PC",
+      "MDR"
+     ],
+     "answer": 2,
+     "why": "The program counter points to the next instruction to fetch."
+    },
+    {
+     "type": "mcq",
+     "q": "In a load-store architecture, ALU instructions take operands from",
+     "options": [
+      "memory only",
+      "registers only",
+      "either memory or registers",
+      "the stack only"
+     ],
+     "answer": 1,
+     "why": "Only loads and stores access memory in RISC."
+    },
+    {
+     "type": "short",
+     "q": "Instructions 4 x 10^9, CPI 2, clock 2 GHz. CPU time in seconds?",
+     "answer": "4",
+     "why": "4 x 10^9 x 2 / (2 x 10^9) = 4 s."
+    },
+    {
+     "type": "mcq",
+     "q": "LOAD R1, 8(R3) uses which addressing mode?",
+     "options": [
+      "Immediate",
+      "Indirect",
+      "Displacement (base + offset)",
+      "PC-relative"
+     ],
+     "answer": 2,
+     "why": "The effective address is R3 + 8."
+    },
+    {
+     "type": "mcq",
+     "q": "The Harvard architecture differs from von Neumann by",
+     "options": [
+      "using binary",
+      "having separate instruction and data memories",
+      "having no registers",
+      "using microcode"
+     ],
+     "answer": 1,
+     "why": "Separate memories allow simultaneous instruction and data access."
+    },
+    {
+     "type": "mcq",
+     "q": "Microprogrammed control is most associated with",
+     "options": [
+      "RISC",
+      "CISC",
+      "GPUs only",
+      "DMA controllers"
+     ],
+     "answer": 1,
+     "why": "Complex instructions are easier to implement as sequences of microinstructions."
+    },
+    {
+     "type": "short",
+     "q": "Which addressing mode is typically used for branch targets in position-independent code?",
+     "answer": "PC-relative",
+     "why": "The target is PC plus an offset, so code works at any load address."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "CPU time",
+     "back": "Instruction count x CPI x clock period (= IC x CPI / frequency)"
+    },
+    {
+     "front": "Instruction cycle",
+     "back": "Fetch, decode, execute, memory, write back; check interrupts"
+    },
+    {
+     "front": "RISC traits",
+     "back": "Fixed length, load-store, many registers, simple modes, hardwired control"
+    },
+    {
+     "front": "Effective address modes",
+     "back": "Immediate, register, direct, indirect, register indirect, displacement, indexed, PC-relative"
+    }
+   ],
+   "links": [
+    {
+     "label": "Von Neumann architecture (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Von_Neumann_architecture"
+    },
+    {
+     "label": "Addressing mode (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Addressing_mode"
+    }
+   ]
+  },
+  {
+   "id": "pipelining",
+   "title": "Pipelining and hazards",
+   "section": "Computer organization",
+   "level": "advanced",
+   "simple": "Pipelining is like an assembly line for instructions: while one instruction is being executed, the next is being decoded and the one after is being fetched. Each instruction still takes the same time, but many more finish per second. Problems called hazards appear when instructions depend on each other or compete for the same hardware.",
+   "deep": [
+    "The classic RISC pipeline has five stages: IF (instruction fetch), ID (decode and register read), EX (ALU), MEM (data memory) and WB (register write back). Pipeline registers between stages hold intermediate values. The clock period is set by the slowest stage plus latch overhead, so balanced stages matter. Pipelining improves throughput, not the latency of a single instruction, which actually rises slightly because of latch delays.",
+    "Ideal timing: with k stages and n instructions, a pipeline needs k + n - 1 cycles versus n x k for a non-pipelined design with the same stage time, so speedup = nk / (k + n - 1), approaching k for large n. When stage delays differ, compare real times: non-pipelined time per instruction is the sum of stage delays, while the pipelined cycle is the maximum stage delay plus register overhead. With hazards, pipelined CPI = 1 + stall cycles per instruction, and speedup = pipeline depth / (1 + stalls per instruction) for balanced stages.",
+    "Structural hazards occur when two instructions need the same hardware in the same cycle, such as a single memory port for both instruction fetch and data access. Fixes are duplicating resources (separate I-cache and D-cache) or stalling. Data hazards occur when an instruction needs a result that an earlier instruction has not yet written: RAW (read after write) is the true dependency; WAR and WAW appear in out-of-order machines and are removed by register renaming.",
+    "Forwarding (bypassing) sends an ALU result straight from the EX/MEM or MEM/WB pipeline register to the ALU input of the next instruction, eliminating most RAW stalls. A load-use hazard still needs one stall cycle because the loaded value is available only after MEM; compilers reduce this by scheduling an independent instruction into that slot. Writing registers in the first half of a cycle and reading in the second half also removes the WB-ID conflict.",
+    "Control hazards come from branches: the pipeline does not know the next PC until the branch resolves. Options are stalling, predicting not-taken and flushing on a mispredict, resolving branches earlier in ID, delayed branches (older MIPS), and dynamic branch prediction with 2-bit saturating counters and branch target buffers. Branch penalty x branch frequency x mispredict rate adds directly to CPI, which is why deep pipelines need very accurate predictors."
+   ],
+   "diagram": "Ideal 5-stage pipeline (cycles across)\n Instr   1   2   3   4   5   6   7   8\n I1     IF  ID  EX  MEM WB\n I2         IF  ID  EX  MEM WB\n I3             IF  ID  EX  MEM WB\n I4                 IF  ID  EX  MEM WB\n\nLoad-use hazard with forwarding: one bubble\n Instr             1   2   3   4   5   6   7\n lw  x1, 0(x2)    IF  ID  EX  MEM WB\n add x3, x1, x4       IF  ID  --  EX  MEM WB\n                                ^ stall; MEM/WB -> EX",
+   "examples": [
+    {
+     "title": "Ideal speedup",
+     "body": "5 stages, 100 instructions, 1 cycle per stage.\nNon-pipelined: 100 x 5 = 500 cycles.\nPipelined: 5 + 100 - 1 = 104 cycles.\nSpeedup = 500 / 104 = 4.81, close to the stage count of 5."
+    },
+    {
+     "title": "Unequal stages with latch overhead",
+     "body": "Stage delays 70, 90, 100, 80, 60 ps; pipeline register delay 10 ps; 1000 instructions.\nNon-pipelined: each instruction takes 70 + 90 + 100 + 80 + 60 = 400 ps, total 400,000 ps.\nPipelined clock = max stage + latch = 100 + 10 = 110 ps; total = (5 + 999) x 110 = 110,440 ps.\nSpeedup = 400,000 / 110,440 = 3.62. Imbalance and latch overhead keep it well below 5."
+    },
+    {
+     "title": "Speedup with branch stalls",
+     "body": "20 percent of instructions are branches and each costs 2 stall cycles. CPI = 1 + 0.2 x 2 = 1.4. Relative to an unpipelined machine with balanced 5 stages, speedup = 5 / 1.4 = 3.57. Halving the penalty to 1 cycle gives CPI 1.2 and speedup 4.17."
+    }
+   ],
+   "interview": [
+    {
+     "q": "Does pipelining reduce the time of one instruction?",
+     "a": "No. It increases throughput by overlapping instructions; each instruction's latency stays the same or grows slightly due to pipeline register overhead. Speedup comes from completing roughly one instruction per cycle once the pipeline is full."
+    },
+    {
+     "q": "What are the three kinds of hazards?",
+     "a": "Structural hazards are resource conflicts, such as one memory port for fetch and data. Data hazards are dependencies on results not yet written. Control hazards arise from branches whose outcome or target is not yet known."
+    },
+    {
+     "q": "What is forwarding and when does it not help completely?",
+     "a": "Forwarding routes a result from a later pipeline register directly to the ALU input of a dependent instruction, avoiding waiting for write back. For a load followed immediately by a use, the data is available only after MEM, so one stall is still needed unless the compiler schedules an independent instruction in between."
+    },
+    {
+     "q": "How do processors reduce branch penalties?",
+     "a": "They predict branch outcomes and targets, using static rules or dynamic predictors such as 2-bit counters and branch target buffers, and fetch speculatively. Mispredicted instructions are flushed. Resolving branches earlier in the pipeline also shortens the penalty."
+    }
+   ],
+   "pitfalls": [
+    "Using n x k / k for pipelined time; the fill time means k + n - 1 cycles.",
+    "Taking the average stage delay as the clock period; it is the slowest stage plus latch overhead.",
+    "Assuming forwarding removes every data stall; load-use still costs one cycle in the classic pipeline.",
+    "Ignoring that deeper pipelines increase branch penalties and latch overhead."
+   ],
+   "practice": [
+    {
+     "type": "short",
+     "q": "A 6-stage pipeline runs 1000 instructions with no stalls. How many cycles?",
+     "answer": "1005",
+     "why": "k + n - 1 = 6 + 1000 - 1 = 1005."
+    },
+    {
+     "type": "mcq",
+     "q": "Stages 50, 60, 120, 70 ps with 10 ps latches. Pipelined clock period?",
+     "options": [
+      "75 ps",
+      "120 ps",
+      "130 ps",
+      "310 ps"
+     ],
+     "answer": 2,
+     "why": "Slowest stage 120 + latch 10 = 130 ps."
+    },
+    {
+     "type": "mcq",
+     "q": "Which hazard does register renaming remove?",
+     "options": [
+      "RAW",
+      "WAR and WAW",
+      "Structural",
+      "Control"
+     ],
+     "answer": 1,
+     "why": "Renaming removes false (name) dependencies; RAW is a true dependency."
+    },
+    {
+     "type": "short",
+     "q": "Base CPI 1, 25% loads, half of them followed by a dependent instruction costing 1 stall. New CPI?",
+     "answer": "1.125",
+     "why": "1 + 0.25 x 0.5 x 1 = 1.125."
+    },
+    {
+     "type": "mcq",
+     "q": "A single shared memory for instructions and data causes which hazard?",
+     "options": [
+      "Data",
+      "Control",
+      "Structural",
+      "WAW"
+     ],
+     "answer": 2,
+     "why": "Fetch and a load or store compete for the same resource."
+    },
+    {
+     "type": "mcq",
+     "q": "For very large n, ideal k-stage pipeline speedup approaches",
+     "options": [
+      "1",
+      "k/2",
+      "k",
+      "n"
+     ],
+     "answer": 2,
+     "why": "nk / (k + n - 1) tends to k."
+    },
+    {
+     "type": "short",
+     "q": "CPI is 1.4 due to branch stalls in a balanced 5-stage pipeline. Speedup over unpipelined?",
+     "answer": "3.57",
+     "why": "5 / 1.4 = 3.57."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Pipeline cycles",
+     "back": "k + n - 1 for n instructions on k stages"
+    },
+    {
+     "front": "Clock period",
+     "back": "Max stage delay + pipeline register delay"
+    },
+    {
+     "front": "Hazards",
+     "back": "Structural (resource), data (RAW true; WAR/WAW name), control (branches)"
+    },
+    {
+     "front": "Load-use",
+     "back": "One stall even with forwarding; fix by compiler scheduling"
+    }
+   ],
+   "links": [
+    {
+     "label": "Instruction pipelining (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Instruction_pipelining"
+    },
+    {
+     "label": "Hazard (computer architecture) (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Hazard_(computer_architecture)"
+    }
+   ]
+  },
+  {
+   "id": "memory-hierarchy",
+   "title": "Memory hierarchy and caches",
+   "section": "Computer organization",
+   "level": "advanced",
+   "simple": "Fast memory is small and expensive, while large memory is slow and cheap, so computers stack them: registers, then several levels of cache, then RAM, then SSD or disk. Programs tend to reuse the same data and nearby data, so a small cache holding recent blocks serves most requests quickly.",
+   "deep": [
+    "Locality makes the hierarchy work. Temporal locality means recently used data is likely to be used again soon (loop counters, hot functions). Spatial locality means data near a recently used address is likely to be used soon (array elements, sequential instructions). Caches move whole blocks (lines), typically 64 bytes, to exploit spatial locality, and keep recent blocks to exploit temporal locality. Iterating a 2D array row by row in C is fast for this reason; column by column causes many misses.",
+    "A cache splits each address into tag, index and block offset. Offset bits = log2(block size). In a direct-mapped cache each block can go in exactly one line: index bits = log2(number of lines). In a k-way set-associative cache each block maps to one set and can sit in any of its k ways: index bits = log2(number of sets). A fully associative cache has no index; any block can go anywhere and every tag is compared in parallel. The tag is whatever remains of the address.",
+    "Misses are classified as compulsory (first access to a block), capacity (the working set is larger than the cache) and conflict (too many blocks map to the same set). Higher associativity cuts conflict misses but needs more comparators and slower hits; larger blocks help spatial locality but too large increases miss penalty and pollution. Replacement policies for associative caches include LRU, approximations such as pseudo-LRU, FIFO and random.",
+    "Writes need a policy. Write-through updates both cache and memory on every write, usually with a write buffer; it is simple and keeps memory consistent. Write-back updates only the cache and marks the line dirty, writing to memory when it is evicted, which saves bandwidth. On a write miss, write-allocate loads the block first (paired with write-back) and no-write-allocate writes straight to memory (often paired with write-through).",
+    "Average memory access time (AMAT) = hit time + miss rate x miss penalty. For multiple levels, the L1 miss penalty is itself the AMAT of L2: AMAT = H1 + m1 x (H2 + m2 x Mem), where m2 is the local miss rate of L2. Some exam problems use the 'simultaneous access' model instead, where T = h x Tc + (1 - h) x Tm; read the question carefully to see which model it assumes."
+   ],
+   "diagram": "Memory hierarchy (faster and smaller at the top)\n   Registers      < 1 ns      ~1 KB\n   L1 cache       ~1 ns       32-64 KB per core\n   L2 cache       ~4 ns       256 KB - 2 MB\n   L3 cache       ~10-20 ns   8 - 64 MB shared\n   DRAM           ~60-100 ns  GBs\n   SSD            ~100 us     TBs\n\nAddress split: 32 KB cache, 64 B blocks, 32-bit address\n Direct mapped (512 lines):\n +-------------------+-----------+--------+\n |     Tag (17)      | Index (9) | Off (6)|\n +-------------------+-----------+--------+\n 4-way set associative (128 sets):\n +---------------------+---------+--------+\n |      Tag (19)       |Index (7)| Off (6)|\n +---------------------+---------+--------+\n Fully associative:\n +-------------------------------+--------+\n |           Tag (26)            | Off (6)|\n +-------------------------------+--------+",
+   "examples": [
+    {
+     "title": "Address breakdown",
+     "body": "32 KB cache, 64-byte blocks, 32-bit addresses.\nLines = 32768 / 64 = 512. Offset = log2(64) = 6 bits.\nDirect mapped: index = log2(512) = 9 bits, tag = 32 - 9 - 6 = 17 bits.\n4-way: sets = 512 / 4 = 128, index = 7 bits, tag = 19 bits.\nFully associative: tag = 32 - 6 = 26 bits.\nFor address 0x00012345 in the direct-mapped cache: offset = 0x12345 mod 64 = 5, line = (0x12345 / 64) mod 512 = 141, tag = 0x12345 / 32768 = 2."
+    },
+    {
+     "title": "Single-level AMAT",
+     "body": "Cache hit time 2 ns, hit ratio 0.9, memory 50 ns (hierarchical model: on a miss, memory is accessed after the cache check). AMAT = 2 + 0.1 x 50 = 7 ns. Under the simultaneous model, T = 0.9 x 2 + 0.1 x 50 = 6.8 ns."
+    },
+    {
+     "title": "Two-level AMAT",
+     "body": "L1 hit time 1 ns, L1 miss rate 5 percent; L2 hit time 10 ns, L2 local miss rate 20 percent; memory 100 ns.\nL1 miss penalty = 10 + 0.2 x 100 = 30 ns.\nAMAT = 1 + 0.05 x 30 = 2.5 ns.\nThe global L2 miss rate is 0.05 x 0.2 = 1 percent of all accesses."
+    }
+   ],
+   "interview": [
+    {
+     "q": "What is the difference between direct-mapped and set-associative caches?",
+     "a": "In a direct-mapped cache each memory block has exactly one possible line, so lookup is fast but blocks that share an index evict each other. In a k-way set-associative cache each block maps to a set of k lines and can use any of them, which reduces conflict misses at the cost of comparing k tags and choosing a victim."
+    },
+    {
+     "q": "Explain write-through vs write-back.",
+     "a": "Write-through writes every store to both the cache and the next level, keeping memory up to date but generating more traffic. Write-back writes only to the cache and marks the line dirty, writing it out on eviction; it saves bandwidth but needs dirty bits and complicates coherence."
+    },
+    {
+     "q": "How would you compute AMAT for a two-level cache?",
+     "a": "AMAT = L1 hit time + L1 miss rate x (L2 hit time + L2 local miss rate x memory time). The L2 term is the effective miss penalty seen by L1."
+    },
+    {
+     "q": "Why is iterating a matrix row by row faster than column by column in C?",
+     "a": "C stores 2D arrays in row-major order, so consecutive elements of a row are adjacent in memory and share cache lines. Row-wise loops use every byte of each fetched line; column-wise loops jump by a whole row each step and may miss on almost every access."
+    }
+   ],
+   "pitfalls": [
+    "Using the number of lines instead of the number of sets for index bits in a set-associative cache.",
+    "Multiplying the miss rate by memory time but forgetting to add the hit time in AMAT.",
+    "Mixing global and local L2 miss rates in the same formula.",
+    "Thinking higher associativity always helps; it slows hits and does not reduce compulsory or capacity misses."
+   ],
+   "practice": [
+    {
+     "type": "short",
+     "q": "16 KB direct-mapped cache, 32-byte blocks, 32-bit address. How many tag bits?",
+     "answer": "18",
+     "why": "Lines = 512 (9 index bits), offset 5 bits, tag = 32 - 9 - 5 = 18."
+    },
+    {
+     "type": "mcq",
+     "q": "A 2-way set-associative cache has 256 lines of 64 B. Index bits?",
+     "options": [
+      "6",
+      "7",
+      "8",
+      "9"
+     ],
+     "answer": 1,
+     "why": "Sets = 256 / 2 = 128, log2(128) = 7."
+    },
+    {
+     "type": "short",
+     "q": "Hit time 1 ns, miss rate 3%, miss penalty 80 ns. AMAT in ns?",
+     "answer": "3.4",
+     "why": "1 + 0.03 x 80 = 3.4 ns."
+    },
+    {
+     "type": "mcq",
+     "q": "Looping over the same array several times mainly benefits from",
+     "options": [
+      "temporal locality",
+      "spatial locality only",
+      "DMA",
+      "write-through"
+     ],
+     "answer": 0,
+     "why": "The same data is reused over time."
+    },
+    {
+     "type": "mcq",
+     "q": "Which miss type does increasing associativity reduce?",
+     "options": [
+      "Compulsory",
+      "Capacity",
+      "Conflict",
+      "Coherence"
+     ],
+     "answer": 2,
+     "why": "More ways let blocks with the same index coexist."
+    },
+    {
+     "type": "short",
+     "q": "L1 hit 1 ns, L1 miss rate 2%, L2 hit 10 ns, L2 local miss rate 25%, memory 100 ns. AMAT in ns?",
+     "answer": "1.7",
+     "why": "1 + 0.02 x (10 + 0.25 x 100) = 1 + 0.02 x 35 = 1.7."
+    },
+    {
+     "type": "mcq",
+     "q": "Write-back caches need which extra bit per line?",
+     "options": [
+      "Valid only",
+      "Dirty",
+      "Parity only",
+      "Lock"
+     ],
+     "answer": 1,
+     "why": "The dirty bit marks lines that must be written to memory on eviction."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Address fields",
+     "back": "Tag | index | offset; offset = log2(block), index = log2(sets)"
+    },
+    {
+     "front": "AMAT",
+     "back": "Hit time + miss rate x miss penalty; nest for L2"
+    },
+    {
+     "front": "3 Cs of misses",
+     "back": "Compulsory, capacity, conflict"
+    },
+    {
+     "front": "Write policies",
+     "back": "Write-through (+ no-write-allocate) vs write-back (+ write-allocate, dirty bit)"
+    }
+   ],
+   "links": [
+    {
+     "label": "CPU cache (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/CPU_cache"
+    },
+    {
+     "label": "Locality of reference (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Locality_of_reference"
+    }
+   ]
+  },
+  {
+   "id": "io-interrupts",
+   "title": "I/O: polling, interrupts and DMA",
+   "section": "Computer organization",
+   "level": "intermediate",
+   "simple": "The CPU talks to devices like keyboards, disks and network cards in three main ways. With polling it keeps asking the device if it is ready. With interrupts the device taps the CPU on the shoulder when it needs attention. With DMA a helper controller copies large blocks of data directly to memory and interrupts the CPU only when the whole transfer is done.",
+   "deep": [
+    "Devices are controlled through registers: status (ready, busy, error), control (start, mode) and data. The CPU reaches them through port-mapped I/O, with special instructions such as x86 IN and OUT, or memory-mapped I/O, where device registers appear at ordinary memory addresses and normal loads and stores are used. Most modern systems, including ARM and RISC-V, use memory-mapped I/O.",
+    "Polling (programmed I/O with busy waiting) loops reading a status register until the device is ready. It is simple, has low latency when the device is almost always ready, and is still used in very high-speed networking (busy-poll drivers) where interrupt overhead would dominate. It wastes CPU cycles when events are rare or the device is slow.",
+    "Interrupt-driven I/O lets the CPU do other work. When the device is ready it raises an interrupt line; at the end of the current instruction the CPU saves the PC and state, disables or masks lower-priority interrupts, looks up the handler in an interrupt vector table, runs the interrupt service routine, restores state and returns. Interrupts have priorities and can be masked; non-maskable interrupts handle critical events. Too many interrupts per second (an interrupt storm) can starve useful work, which is why network cards use interrupt coalescing.",
+    "Direct memory access offloads bulk transfers. The CPU programs the DMA controller with the source, destination memory address, byte count and direction, then continues working. The controller takes the bus to move data — in burst mode for a whole block at once, or in cycle stealing mode one word at a time between CPU bus cycles — and raises one interrupt at the end. DMA interacts with caches: the OS must flush or invalidate cache lines, or the hardware must be cache-coherent, so the CPU and device see the same data.",
+    "Interrupts (hardware, asynchronous) differ from exceptions or traps (synchronous, caused by the current instruction, such as divide by zero, page faults or a system call instruction). All use a similar vectoring mechanism, which is how the operating system regains control from user programs."
+   ],
+   "diagram": "Three ways to read 4 KB from a disk\n Polling:     CPU: ready? ready? ready? read word, repeat x 1024\n Interrupt:   CPU: start -> other work <-IRQ- read word, repeat\n DMA:         CPU: program DMA -> other work .......... <-IRQ-\n              DMA: [mem]<==== 4 KB over the bus ====[disk]\n\nInterrupt handling\n device --IRQ--> CPU finishes current instruction\n                 save PC + flags\n                 vector table[irq] -> ISR address\n                 run ISR (ack device, move data)\n                 restore state, return from interrupt",
+   "examples": [
+    {
+     "title": "Polling overhead",
+     "body": "A 1 GHz CPU polls a device and each poll costs 100 cycles.\nMouse polled 1,000 times per second: 100,000 cycles per second = 0.01 percent of the CPU, acceptable.\nDisk delivering 4 MB/s in 16-byte units must be polled 4,000,000 / 16 = 250,000 times per second: 25,000,000 cycles = 2.5 percent of the CPU, even when the disk is idle if polling continues."
+    },
+    {
+     "title": "DMA saves interrupts",
+     "body": "The same 4 MB/s disk using interrupts per 16-byte unit would raise 250,000 interrupts per second. With DMA moving 4 KB blocks it raises about 4,000,000 / 4096 = 977 interrupts per second, and the CPU only sets up each transfer and handles its completion."
+    }
+   ],
+   "interview": [
+    {
+     "q": "Compare polling, interrupts and DMA.",
+     "a": "Polling has the CPU repeatedly check device status, which is simple but wastes cycles when events are rare. Interrupts let the device signal readiness so the CPU can work meanwhile, at a cost per event. DMA lets a controller move whole blocks to memory with a single completion interrupt, which is best for high-volume transfers like disks and network cards."
+    },
+    {
+     "q": "What happens when an interrupt occurs?",
+     "a": "The CPU completes the current instruction, saves the program counter and processor state, identifies the source through the interrupt vector, and jumps to the interrupt service routine. The ISR services the device and acknowledges the interrupt; the CPU then restores state and resumes the interrupted program."
+    },
+    {
+     "q": "What is the difference between an interrupt and a trap?",
+     "a": "An interrupt is asynchronous and comes from outside the current instruction stream, such as a timer or device. A trap or exception is synchronous and caused by the executing instruction, such as a system call, divide by zero or page fault."
+    },
+    {
+     "q": "Why is polling sometimes preferred over interrupts?",
+     "a": "When events arrive extremely frequently or latency must be minimal, the fixed overhead of entering and leaving an interrupt handler can exceed the cost of polling. High-performance network stacks and some embedded systems poll for this reason."
+    }
+   ],
+   "pitfalls": [
+    "Saying DMA needs no CPU involvement at all; the CPU sets up the transfer and handles the completion interrupt.",
+    "Forgetting cache coherence when a device writes memory through DMA.",
+    "Treating interrupts as free; each one costs a context save, handler execution and restore.",
+    "Confusing memory-mapped I/O with DMA; one is an addressing scheme, the other a transfer mechanism."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "Which technique is best for transferring large blocks from disk to memory?",
+     "options": [
+      "Polling",
+      "Interrupt per byte",
+      "DMA",
+      "Port-mapped I/O"
+     ],
+     "answer": 2,
+     "why": "DMA moves the block and interrupts once."
+    },
+    {
+     "type": "mcq",
+     "q": "In cycle stealing mode, the DMA controller",
+     "options": [
+      "holds the bus for the whole block",
+      "takes the bus one word at a time between CPU cycles",
+      "never uses the bus",
+      "runs on the CPU"
+     ],
+     "answer": 1,
+     "why": "It interleaves single-word transfers with CPU bus use."
+    },
+    {
+     "type": "short",
+     "q": "1 GHz CPU, poll costs 200 cycles, 50,000 polls per second. Percentage of CPU used?",
+     "answer": "1%",
+     "why": "200 x 50,000 = 10^7 cycles of 10^9, which is 1 percent."
+    },
+    {
+     "type": "mcq",
+     "q": "A divide-by-zero during an instruction raises a",
+     "options": [
+      "hardware interrupt",
+      "trap or exception",
+      "DMA request",
+      "bus grant"
+     ],
+     "answer": 1,
+     "why": "It is synchronous with the faulting instruction."
+    },
+    {
+     "type": "mcq",
+     "q": "Device registers that appear at normal memory addresses are called",
+     "options": [
+      "port-mapped I/O",
+      "memory-mapped I/O",
+      "virtual memory",
+      "cache lines"
+     ],
+     "answer": 1,
+     "why": "Ordinary loads and stores access them."
+    },
+    {
+     "type": "short",
+     "q": "What table maps interrupt numbers to handler addresses?",
+     "answer": "Interrupt vector table",
+     "why": "The CPU indexes it with the interrupt number to find the ISR."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Polling",
+     "back": "CPU busy-waits on status; simple, wasteful when events are rare"
+    },
+    {
+     "front": "Interrupt sequence",
+     "back": "Finish instruction, save PC/state, vector to ISR, service, restore, return"
+    },
+    {
+     "front": "DMA",
+     "back": "CPU programs address, count, direction; controller moves data; one completion interrupt"
+    },
+    {
+     "front": "Interrupt vs trap",
+     "back": "Interrupt: asynchronous, external. Trap/exception: synchronous, caused by instruction"
+    }
+   ],
+   "links": [
+    {
+     "label": "Direct memory access (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Direct_memory_access"
+    },
+    {
+     "label": "Interrupt (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Interrupt"
+    }
+   ]
+  },
+  {
+   "id": "compiler-phases",
+   "title": "Phases of a compiler",
+   "section": "Compilers",
+   "level": "intermediate",
+   "simple": "A compiler translates source code into machine code in stages. It first breaks the text into tokens, then checks the grammar and builds a tree, then checks meaning such as types, then converts the tree into a simpler intermediate form, improves it and finally produces machine instructions. An interpreter runs the program directly instead of producing a separate executable.",
+   "deep": [
+    "Lexical analysis (the scanner) reads characters and groups them into tokens such as identifiers, keywords, numbers, operators and punctuation, discarding whitespace and comments. Token patterns are described with regular expressions and recognised by finite automata, which tools like lex and flex generate. The scanner also fills the symbol table with identifiers and reports errors such as an illegal character or an unterminated string.",
+    "Syntax analysis (the parser) checks that the token sequence follows the language's context-free grammar and builds a parse tree or, more usefully, an abstract syntax tree that drops punctuation. Semantic analysis then walks the AST to enforce rules that a grammar cannot express: variables declared before use, type compatibility, correct number of function arguments, and implicit conversions. It annotates the tree with types and resolves each name to its declaration through the symbol table.",
+    "Intermediate representation decouples the front end (language specific) from the back end (machine specific). Common IRs are three-address code (each instruction has at most one operator, like t1 = b * c), static single assignment form (each variable assigned once, used by LLVM and GCC), and stack-based bytecode (JVM, CPython). With an IR, m languages and n targets need m + n components instead of m x n compilers.",
+    "Optimisation transforms IR to run faster or use less memory without changing behaviour. Local and global examples: constant folding and propagation, common subexpression elimination, dead code elimination, copy propagation, loop-invariant code motion, strength reduction (replace multiply by shift or add), inlining and loop unrolling. Code generation then selects machine instructions, allocates registers (often by graph colouring), and orders instructions to avoid pipeline stalls. The symbol table and error handler are used by every phase.",
+    "A compiler translates the whole program ahead of time, so errors appear before running and the output runs fast. An interpreter executes the program statement by statement (or by walking bytecode), giving quick start-up, easy debugging and portability but slower execution. A JIT (just-in-time) compiler, used by the JVM HotSpot, V8 and PyPy, starts by interpreting, profiles which code is hot, and compiles those paths to native code at run time using live information such as actual types, sometimes beating ahead-of-time compilers on long-running programs."
+   ],
+   "diagram": "source: total = price + tax * 2;\n   |\n [ Lexical analysis ]  id(total) = id(price) + id(tax) * num(2) ;\n   |\n [ Syntax analysis ]          =\n   |                        /   \\\n   |                    total     +\n   |                            /   \\\n   |                        price     *\n   |                                /   \\\n   |                             tax     2\n [ Semantic analysis ]  types: float = float + float * int->float\n   |\n [ Intermediate code ]  t1 = tax * 2.0\n   |                    t2 = price + t1\n   |                    total = t2\n [ Optimisation ]       t1 = tax + tax     (strength reduction)\n   |                    total = price + t1\n [ Code generation ]    load, add, add, store\n   |\n target machine code      (symbol table used by every phase)",
+   "examples": [
+    {
+     "title": "Tokens of one line",
+     "body": "if (count >= 10) count = 0;\nTokens: keyword(if), lparen, id(count), relop(>=), num(10), rparen, id(count), assign, num(0), semicolon. Total 10 tokens. Whitespace is skipped. A typo like 'cou#nt' is a lexical error; 'if count >= 10)' is a syntax error; using an undeclared variable is a semantic error."
+    },
+    {
+     "title": "Optimisations on three-address code",
+     "body": "Before:\nx = 4 * 8\ny = a + b\nz = a + b\nunused = y * 2\nAfter constant folding x = 32; common subexpression elimination z = y; and, if 'unused' is never read, dead code elimination removes the last line."
+    }
+   ],
+   "interview": [
+    {
+     "q": "What are the phases of a compiler?",
+     "a": "Lexical analysis produces tokens, syntax analysis builds a parse tree or AST, semantic analysis checks types and scopes, intermediate code generation produces an IR, optimisation improves the IR, and code generation emits target instructions with register allocation. A symbol table and error handler support all phases."
+    },
+    {
+     "q": "Compiler vs interpreter vs JIT?",
+     "a": "A compiler translates the whole program to machine code before execution, giving fast runs and early error detection. An interpreter executes source or bytecode directly, giving fast start-up and flexibility but slower execution. A JIT interprets first, profiles, and compiles hot code to native code at run time using observed behaviour."
+    },
+    {
+     "q": "Why do compilers use an intermediate representation?",
+     "a": "An IR separates language-specific front ends from machine-specific back ends, so many languages and targets can share one optimiser. It is also simpler to analyse and transform than source code or machine code, which makes optimisations easier to write."
+    },
+    {
+     "q": "Give examples of errors caught in each phase.",
+     "a": "Lexical: an invalid character or unterminated string literal. Syntax: a missing semicolon or unbalanced parentheses. Semantic: a type mismatch, undeclared identifier or wrong number of arguments. Logic errors like an off-by-one loop are not detected by the compiler at all."
+    }
+   ],
+   "pitfalls": [
+    "Saying the parser detects type errors; type checking is semantic analysis.",
+    "Treating Java as purely interpreted; it is compiled to bytecode, then interpreted and JIT-compiled by the JVM.",
+    "Assuming optimisation may change program output; correct optimisations preserve observable behaviour.",
+    "Confusing the parse tree with the AST; the AST omits grammar details like parentheses and punctuation."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "Which phase uses regular expressions and finite automata?",
+     "options": [
+      "Lexical analysis",
+      "Syntax analysis",
+      "Semantic analysis",
+      "Code generation"
+     ],
+     "answer": 0,
+     "why": "Token patterns are regular languages."
+    },
+    {
+     "type": "mcq",
+     "q": "An undeclared variable is detected in",
+     "options": [
+      "lexical analysis",
+      "syntax analysis",
+      "semantic analysis",
+      "linking only"
+     ],
+     "answer": 2,
+     "why": "Name resolution and type checks are semantic."
+    },
+    {
+     "type": "short",
+     "q": "How many tokens are in: x = y + 10;",
+     "answer": "6",
+     "why": "id(x), =, id(y), +, num(10), ;"
+    },
+    {
+     "type": "mcq",
+     "q": "Replacing x * 2 with x + x or x << 1 is called",
+     "options": [
+      "constant folding",
+      "strength reduction",
+      "dead code elimination",
+      "inlining"
+     ],
+     "answer": 1,
+     "why": "A cheaper operation replaces an expensive one."
+    },
+    {
+     "type": "mcq",
+     "q": "Which runtime compiles hot code paths to native code while the program runs?",
+     "options": [
+      "Pure interpreter",
+      "Assembler",
+      "JIT compiler",
+      "Linker"
+     ],
+     "answer": 2,
+     "why": "JITs profile then compile frequently executed code."
+    },
+    {
+     "type": "mcq",
+     "q": "Graph colouring is commonly used for",
+     "options": [
+      "parsing",
+      "register allocation",
+      "lexing",
+      "type checking"
+     ],
+     "answer": 1,
+     "why": "Variables that are live at the same time cannot share a register, modelled as coloured graph nodes."
+    },
+    {
+     "type": "short",
+     "q": "Name the IR form in which every variable is assigned exactly once.",
+     "answer": "SSA (static single assignment)",
+     "why": "SSA simplifies data-flow analysis and is used by LLVM and GCC."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Phases",
+     "back": "Lexical, syntax, semantic, IR generation, optimisation, code generation"
+    },
+    {
+     "front": "Three-address code",
+     "back": "At most one operator per instruction: t1 = a op b"
+    },
+    {
+     "front": "Common optimisations",
+     "back": "Constant folding, CSE, dead code elimination, loop-invariant motion, strength reduction"
+    },
+    {
+     "front": "JIT",
+     "back": "Interpret, profile, compile hot paths to native code at run time"
+    }
+   ],
+   "links": [
+    {
+     "label": "Compiler (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Compiler"
+    },
+    {
+     "label": "Just-in-time compilation (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Just-in-time_compilation"
+    }
+   ]
+  },
+  {
+   "id": "parsing-basics",
+   "title": "Grammars and parsing",
+   "section": "Compilers",
+   "level": "advanced",
+   "simple": "A grammar is a set of rewriting rules that describes which token sequences form valid programs. A parser checks a program against the grammar and builds a tree showing its structure. Top-down parsers start from the start symbol and expand rules; bottom-up parsers start from the tokens and combine them into larger pieces.",
+   "deep": [
+    "A context-free grammar has terminals (tokens), non-terminals (syntactic categories), productions such as E -> E + T, and a start symbol. A derivation repeatedly replaces a non-terminal by a production body; leftmost and rightmost derivations always expand the leftmost or rightmost non-terminal. The parse tree records which production was used at each step, and operator precedence and associativity are encoded by the grammar's layering (E for +, T for *, F for atoms).",
+    "A grammar is ambiguous if some string has two different parse trees (equivalently two leftmost derivations). E -> E + E | E * E | id is ambiguous because id + id * id can group either way. Fixes are rewriting the grammar with precedence levels, or keeping the ambiguous grammar and giving the parser precedence and associativity declarations, as yacc and bison allow. The dangling-else problem is the classic case, resolved by attaching else to the nearest unmatched if.",
+    "Top-down parsing builds the tree from the root. Recursive descent writes one function per non-terminal; predictive LL(1) parsing chooses a production by looking at one token of lookahead with a parse table. LL grammars cannot be left-recursive (E -> E + T would loop forever) and must be left-factored when two productions share a prefix. Left recursion A -> A a | b is removed by rewriting to A -> b A', A' -> a A' | epsilon.",
+    "FIRST(X) is the set of terminals that can begin a string derived from X (plus epsilon if X can vanish). FOLLOW(A) is the set of terminals that can appear immediately after A in some sentential form, with $ for end of input in FOLLOW of the start symbol. An LL(1) parser puts production A -> alpha in table entry [A, a] for each a in FIRST(alpha), and if alpha can derive epsilon, also for each a in FOLLOW(A). A grammar is LL(1) when no table cell gets two productions.",
+    "Bottom-up parsing builds the tree from the leaves using shift-reduce: shift tokens onto a stack and reduce when the top of the stack matches a production's right side (a handle). LR parsers (SLR, LALR(1), canonical LR(1)) decide shifts and reductions with a state machine and handle a larger class of grammars than LL, including left recursion. Yacc and bison generate LALR(1) parsers; hand-written production compilers such as GCC and Clang use recursive descent for flexibility and better error messages. Conflicts appear as shift-reduce or reduce-reduce."
+   ],
+   "diagram": "Grammar (no left recursion)\n E  -> T E'          E' -> + T E' | eps\n T  -> F T'          T' -> * F T' | eps\n F  -> ( E ) | id\n\nParse tree for id + id * id\n              E\n            /   \\\n           T     E'\n          / \\   / | \\\n         F  T' +  T  E'\n         |  |    / \\  \\\n        id eps  F   T' eps\n                |  / | \\\n               id *  F  T'\n                     |   \\\n                    id   eps",
+   "examples": [
+    {
+     "title": "FIRST and FOLLOW for the expression grammar",
+     "body": "FIRST(F) = { (, id }. FIRST(T) = FIRST(F) = { (, id }. FIRST(E) = { (, id }.\nFIRST(E') = { +, eps }. FIRST(T') = { *, eps }.\nFOLLOW(E) = { ), $ } because E is the start symbol and appears before ) in F -> ( E ).\nFOLLOW(E') = FOLLOW(E) = { ), $ }.\nFOLLOW(T) = (FIRST(E') minus eps) union FOLLOW(E') = { +, ), $ }. FOLLOW(T') = FOLLOW(T).\nFOLLOW(F) = (FIRST(T') minus eps) union FOLLOW(T) = { *, +, ), $ }."
+    },
+    {
+     "title": "Shift-reduce trace for id + id",
+     "body": "Grammar E -> E + T | T, T -> id.\nStack $ | input id + id $ : shift id\n$ id : reduce T -> id\n$ T : reduce E -> T\n$ E : shift +\n$ E + : shift id\n$ E + id : reduce T -> id\n$ E + T : reduce E -> E + T\n$ E with input $ : accept."
+    },
+    {
+     "title": "Removing left recursion",
+     "body": "A -> A x | y generates y, yx, yxx and so on. Rewrite as A -> y A' and A' -> x A' | eps. The language is the same, but a recursive descent parser no longer calls A forever without consuming input."
+    }
+   ],
+   "interview": [
+    {
+     "q": "What is an ambiguous grammar? Give an example.",
+     "a": "A grammar is ambiguous if some sentence has more than one parse tree. E -> E + E | E * E | id is ambiguous because id + id * id can be grouped as (id + id) * id or id + (id * id). Adding precedence levels to the grammar or precedence declarations to the parser removes the ambiguity."
+    },
+    {
+     "q": "Compare top-down and bottom-up parsing.",
+     "a": "Top-down parsers start at the start symbol and predict productions to match the input, as in recursive descent and LL(1); they are easy to hand-write but need grammars without left recursion. Bottom-up parsers shift tokens and reduce handles toward the start symbol, as in LR and LALR; they accept more grammars and are usually generated by tools."
+    },
+    {
+     "q": "Why are FIRST and FOLLOW sets needed?",
+     "a": "They tell a predictive parser which production to choose given the next token. FIRST says which tokens can start a production's body; FOLLOW handles productions that can derive empty, by saying which tokens may legally come next. Together they fill the LL(1) parse table and reveal conflicts."
+    },
+    {
+     "q": "Why can't LL parsers handle left recursion?",
+     "a": "With A -> A x, a top-down parser expanding A immediately tries to expand A again without consuming any input, leading to infinite recursion. Left recursion must be rewritten into right recursion with a new non-terminal first."
+    }
+   ],
+   "pitfalls": [
+    "Forgetting to add $ to FOLLOW of the start symbol.",
+    "Putting epsilon into a FOLLOW set; FOLLOW sets contain only terminals and $.",
+    "Assuming every unambiguous grammar is LL(1); it may still need left factoring or more lookahead.",
+    "Thinking ambiguity is a property of the language; it is a property of a particular grammar (though some languages are inherently ambiguous)."
+   ],
+   "practice": [
+    {
+     "type": "mcq",
+     "q": "Which grammar is left-recursive?",
+     "options": [
+      "S -> a S | b",
+      "S -> S a | b",
+      "S -> a B, B -> b",
+      "S -> ( S ) | eps"
+     ],
+     "answer": 1,
+     "why": "The body starts with S itself."
+    },
+    {
+     "type": "short",
+     "q": "For E' -> + T E' | eps with E the start symbol, what is FOLLOW(E') in the expression grammar?",
+     "answer": "{ ), $ }",
+     "why": "FOLLOW(E') = FOLLOW(E) = { ), $ }."
+    },
+    {
+     "type": "mcq",
+     "q": "LR parsers build the parse tree",
+     "options": [
+      "top-down from the root",
+      "bottom-up from the leaves",
+      "from the middle out",
+      "without a stack"
+     ],
+     "answer": 1,
+     "why": "They shift tokens and reduce handles toward the start symbol."
+    },
+    {
+     "type": "mcq",
+     "q": "The dangling-else problem is an example of",
+     "options": [
+      "left recursion",
+      "ambiguity",
+      "a lexical error",
+      "dead code"
+     ],
+     "answer": 1,
+     "why": "if-if-else has two parse trees unless else binds to the nearest if."
+    },
+    {
+     "type": "short",
+     "q": "FIRST(T') for T' -> * F T' | eps?",
+     "answer": "{ *, eps }",
+     "why": "T' starts with * or derives the empty string."
+    },
+    {
+     "type": "mcq",
+     "q": "Yacc and bison generate which kind of parser?",
+     "options": [
+      "LL(1)",
+      "Recursive descent",
+      "LALR(1)",
+      "Earley"
+     ],
+     "answer": 2,
+     "why": "They build LALR(1) tables."
+    },
+    {
+     "type": "mcq",
+     "q": "A conflict in which the parser cannot decide between shifting and reducing is",
+     "options": [
+      "shift-reduce",
+      "reduce-reduce",
+      "FIRST-FOLLOW",
+      "lexical"
+     ],
+     "answer": 0,
+     "why": "Shift-reduce conflicts often come from ambiguity such as dangling else."
+    }
+   ],
+   "flashcards": [
+    {
+     "front": "Ambiguous grammar",
+     "back": "Some string has two or more parse trees"
+    },
+    {
+     "front": "Remove left recursion",
+     "back": "A -> A x | y becomes A -> y A', A' -> x A' | eps"
+    },
+    {
+     "front": "FIRST / FOLLOW",
+     "back": "FIRST: terminals that can start X; FOLLOW: terminals that can come right after A ($ for start)"
+    },
+    {
+     "front": "LL vs LR",
+     "back": "LL: top-down, leftmost derivation, predictive; LR: bottom-up, rightmost derivation in reverse, shift-reduce"
+    }
+   ],
+   "links": [
+    {
+     "label": "Context-free grammar (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Context-free_grammar"
+    },
+    {
+     "label": "LL parser (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/LL_parser"
+    },
+    {
+     "label": "LR parser (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/LR_parser"
+    }
+   ]
+  }
+ ]
+}

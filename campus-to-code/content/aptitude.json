@@ -1,0 +1,3505 @@
+{
+  "id": "aptitude",
+  "title": "Quantitative aptitude",
+  "summary": "Formulas, shortcuts, worked examples and placement-style practice for the quantitative sections of TCS NQT, Infosys, Accenture, Wipro, Cognizant and product-company aptitude rounds.",
+  "icon": "percent",
+  "sections": [
+    "Numbers",
+    "Commercial math",
+    "Rates & work",
+    "Counting & chance",
+    "Geometry & data"
+  ],
+  "roadmap": [
+    {
+      "tier": "Tier 1 · Core arithmetic",
+      "goal": "Fast, error-free number sense and percentage thinking — the base for every other topic.",
+      "topics": [
+        "number-system",
+        "simplification",
+        "percentages",
+        "ratio-proportion",
+        "averages"
+      ]
+    },
+    {
+      "tier": "Tier 2 · Commercial maths",
+      "goal": "Solve money questions in under a minute each using factors and alligation.",
+      "topics": [
+        "profit-loss",
+        "mixtures-alligation",
+        "interest"
+      ]
+    },
+    {
+      "tier": "Tier 3 · Rates",
+      "goal": "Model work and motion problems as rates and relative speeds.",
+      "topics": [
+        "time-work",
+        "time-speed-distance"
+      ]
+    },
+    {
+      "tier": "Tier 4 · Advanced quant",
+      "goal": "Handle counting, chance, sequences, algebra and shapes that separate high scorers.",
+      "topics": [
+        "permutations-combinations",
+        "probability",
+        "progressions",
+        "logarithms-equations",
+        "geometry",
+        "mensuration"
+      ]
+    },
+    {
+      "tier": "Tier 5 · Data sets",
+      "goal": "Read tables and charts accurately and approximate under time pressure.",
+      "topics": [
+        "data-interpretation"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "title": "One-line shortcuts to revise before a test",
+      "columns": [
+        "Situation",
+        "Shortcut",
+        "Example"
+      ],
+      "rows": [
+        [
+          "Successive change a% and b%",
+          "a + b + ab/100",
+          "+20% then −10% → +8%"
+        ],
+        [
+          "Price up r%, spend fixed",
+          "Cut use by r/(100 + r) × 100",
+          "+25% → cut 20%"
+        ],
+        [
+          "Mark-up m%, discount d%",
+          "SP/CP = (1 + m/100)(1 − d/100)",
+          "25%, 12% → +10%"
+        ],
+        [
+          "Mixing two prices",
+          "Cheap : dear = (d − m) : (m − c)",
+          "42, 54 → 46: 2 : 1"
+        ],
+        [
+          "CI − SI, 2 years",
+          "P(R/100)²",
+          "₹25,000 at 6% → ₹90"
+        ],
+        [
+          "Two workers together",
+          "ab/(a + b)",
+          "12 and 18 days → 7.2"
+        ],
+        [
+          "Equal-distance average speed",
+          "2ab/(a + b)",
+          "60, 40 → 48 km/h"
+        ],
+        [
+          "Identical items to r people",
+          "C(n + r − 1, r − 1)",
+          "8 to 3 → 45"
+        ]
+      ]
+    },
+    {
+      "title": "Which quantity scales how",
+      "columns": [
+        "If every length is multiplied by k",
+        "Perimeter",
+        "Area",
+        "Volume"
+      ],
+      "rows": [
+        [
+          "Effect",
+          "× k",
+          "× k²",
+          "× k³"
+        ],
+        [
+          "k = 1.1 (10% rise)",
+          "+10%",
+          "+21%",
+          "+33.1%"
+        ],
+        [
+          "k = 2",
+          "× 2",
+          "× 4",
+          "× 8"
+        ]
+      ]
+    }
+  ],
+  "furtherPractice": [
+    {
+      "label": "IndiaBix aptitude questions",
+      "url": "https://www.indiabix.com/aptitude/questions-and-answers/"
+    },
+    {
+      "label": "IndiaBix data interpretation",
+      "url": "https://www.indiabix.com/data-interpretation/questions-and-answers/"
+    },
+    {
+      "label": "Khan Academy math",
+      "url": "https://www.khanacademy.org/math"
+    }
+  ],
+  "topics": [
+    {
+      "id": "number-system",
+      "title": "Number system",
+      "section": "Numbers",
+      "level": "beginner",
+      "simple": "Most aptitude papers open with questions on how whole numbers behave: which numbers divide others, the biggest common divisor (HCF), the smallest common multiple (LCM), what is left over after division and what the last digit of a huge power is. Each of these has a short rule, so you rarely need long calculation.",
+      "deep": [
+        "Divisibility rules: 2 – last digit even; 3 – digit sum divisible by 3; 4 – last two digits divisible by 4; 5 – ends in 0 or 5; 6 – divisible by 2 and 3; 8 – last three digits divisible by 8; 9 – digit sum divisible by 9; 11 – difference between the sums of alternate digits is 0 or a multiple of 11. For a composite divisor, split it into co-prime factors (12 = 3 × 4, 72 = 8 × 9) and test each.",
+        "HCF and LCM: write each number as a product of primes. The HCF takes the lowest power of every common prime; the LCM takes the highest power of every prime that appears. For two numbers, HCF × LCM = product of the numbers. For fractions, HCF = HCF(numerators)/LCM(denominators) and LCM = LCM(numerators)/HCF(denominators). 'Largest number that divides … leaving remainders' is an HCF question after subtracting remainders; 'smallest number that leaves remainder r' is LCM + r.",
+        "Remainders: work modulo the divisor. (a × b) mod n = ((a mod n)(b mod n)) mod n, and the same holds for sums and powers. Look for a power that gives remainder 1 or −1: 2³ ≡ 1 (mod 7), 10 ≡ −1 (mod 11), 17 ≡ 1 (mod 16). Then a^k reduces to a small power. Negative remainders are allowed while working; convert back by adding the divisor.",
+        "Unit digit: only the last digit of the base matters, and its powers repeat with period at most 4. Digits 0, 1, 5, 6 always repeat themselves; 4 and 9 alternate with period 2; 2, 3, 7, 8 have period 4. Find exponent mod 4 (use 4 when the remainder is 0) and read the cycle.",
+        "Counting factors: if N = p^a × q^b × r^c, the number of factors is (a+1)(b+1)(c+1) and the sum of factors is (1+p+…+p^a)(1+q+…+q^b)(1+r+…+r^c). For even factors fix at least one 2; odd factors drop the power of 2 entirely. Trailing zeros of n! = ⌊n/5⌋ + ⌊n/25⌋ + ⌊n/125⌋ + …"
+      ],
+      "diagram": "Unit-digit cycles (exponent mod 4 -> 1 2 3 0)\n  2 : 2 4 8 6      3 : 3 9 7 1\n  7 : 7 9 3 1      8 : 8 4 2 6\n  4 : 4 6 (odd/even)   9 : 9 1 (odd/even)\n  0, 1, 5, 6 : always themselves",
+      "examples": [
+        {
+          "title": "Unit digit of 3^87",
+          "body": "Cycle of 3 is 3, 9, 7, 1. 87 mod 4 = 3, so take the third entry: the unit digit is 7."
+        },
+        {
+          "title": "HCF and LCM of 84 and 126",
+          "body": "84 = 2² × 3 × 7 and 126 = 2 × 3² × 7. HCF = 2 × 3 × 7 = 42; LCM = 2² × 3² × 7 = 252. Check: 42 × 252 = 10,584 = 84 × 126."
+        },
+        {
+          "title": "Factors of 1800 and a remainder",
+          "body": "1800 = 2³ × 3² × 5², so it has (3+1)(2+1)(2+1) = 36 factors. Separately, 17^33 mod 16: 17 ≡ 1 (mod 16), so 17^33 ≡ 1. And 5^73 mod 6: 5 ≡ −1 (mod 6), an odd power gives −1 ≡ 5."
+        }
+      ],
+      "interview": [
+        {
+          "q": "How do you quickly find the remainder of a huge power such as 5^73 ÷ 6?",
+          "a": "Reduce the base modulo the divisor first and look for a value of 1 or −1. Here 5 ≡ −1 (mod 6), so 5^73 ≡ (−1)^73 = −1, which is 5 after adding 6. This avoids computing the power at all."
+        },
+        {
+          "q": "Why does HCF × LCM equal the product only for two numbers?",
+          "a": "For two numbers every prime's exponent appears once as the minimum (in the HCF) and once as the maximum (in the LCM), so min + max = the sum of both exponents. With three numbers the middle exponent is lost, so the identity fails."
+        },
+        {
+          "q": "How many trailing zeros does 1000! have, and why do you only count 5s?",
+          "a": "⌊1000/5⌋ + ⌊1000/25⌋ + ⌊1000/125⌋ + ⌊1000/625⌋ = 200 + 40 + 8 + 1 = 249. Each zero needs a 2 × 5 pair, and factorials contain far more 2s than 5s, so the 5s set the limit."
+        },
+        {
+          "q": "Explain the divisibility test for 11 with an example.",
+          "a": "Add digits in odd positions and in even positions separately; the number is divisible by 11 when the difference is 0 or a multiple of 11. For 918,082: (9+8+8) − (1+0+2) = 22, which is a multiple of 11, so it divides."
+        }
+      ],
+      "pitfalls": [
+        "Using exponent mod 4 = 0 as 'position 0' in a unit-digit cycle; a remainder of 0 means the fourth (last) entry of the cycle.",
+        "Applying HCF × LCM = product to three numbers; it only holds for two.",
+        "Forgetting to subtract the remainders before taking the HCF in 'leaves remainders 7, 8, 11' problems.",
+        "Testing divisibility by 12 with 2 and 6; the factors must be co-prime, so test 3 and 4."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "What is the unit digit of 7^243?",
+          "options": [
+            "9",
+            "7",
+            "1",
+            "3"
+          ],
+          "answer": 3,
+          "why": "Powers of 7 end in the cycle 7, 9, 3, 1. 243 = 4×60 + 3, so the unit digit matches 7³, which ends in 3."
+        },
+        {
+          "type": "mcq",
+          "q": "The HCF of two numbers is 14 and their LCM is 420. If one number is 70, the other is:",
+          "options": [
+            "84",
+            "112",
+            "126",
+            "98"
+          ],
+          "answer": 0,
+          "why": "HCF × LCM = product of the two numbers, so the other number = 14 × 420 ÷ 70 = 84. Check: HCF(70, 84) = 14 and LCM(70, 84) = 420."
+        },
+        {
+          "type": "mcq",
+          "q": "How many positive factors does 720 have?",
+          "options": [
+            "28",
+            "30",
+            "24",
+            "36"
+          ],
+          "answer": 1,
+          "why": "720 = 2⁴ × 3² × 5¹. Number of factors = (4+1)(2+1)(1+1) = 30."
+        },
+        {
+          "type": "mcq",
+          "q": "What is the remainder when 2^100 is divided by 7?",
+          "options": [
+            "2",
+            "4",
+            "6",
+            "1"
+          ],
+          "answer": 0,
+          "why": "2³ = 8 leaves remainder 1 mod 7. 2^100 = (2³)^33 × 2, so the remainder is 1^33 × 2 = 2."
+        },
+        {
+          "type": "mcq",
+          "q": "The smallest number that leaves remainder 5 when divided by 12, 18 and 30 is:",
+          "options": [
+            "185",
+            "365",
+            "545",
+            "175"
+          ],
+          "answer": 0,
+          "why": "LCM(12, 18, 30) = 180. Add the common remainder: 180 + 5 = 185."
+        },
+        {
+          "type": "mcq",
+          "q": "The largest number that divides 398, 445 and 517 leaving remainders 7, 8 and 11 respectively is:",
+          "options": [
+            "17",
+            "23",
+            "46",
+            "19"
+          ],
+          "answer": 1,
+          "why": "Subtract the remainders: 391, 437 and 506. HCF(391, 437, 506) = 23 because 391 = 17×23, 437 = 19×23 and 506 = 22×23."
+        },
+        {
+          "type": "mcq",
+          "q": "The six-digit number 53k472 is divisible by 11. What is the digit k?",
+          "options": [
+            "5",
+            "2",
+            "9",
+            "8"
+          ],
+          "answer": 3,
+          "why": "Rule for 11: (sum of digits in odd places) − (sum in even places) must be 0 or a multiple of 11. Odd places 5 + k + 7, even places 3 + 4 + 2 = 9. Difference k + 3 = 11 gives k = 8."
+        },
+        {
+          "type": "short",
+          "q": "How many trailing zeros does 125! have?",
+          "answer": "31",
+          "why": "Count factors of 5: ⌊125/5⌋ + ⌊125/25⌋ + ⌊125/125⌋ = 25 + 5 + 1 = 31. Factors of 2 are always more plentiful, so 5s decide."
+        },
+        {
+          "type": "mcq",
+          "q": "A number leaves remainder 17 when divided by 39. What remainder does it leave when divided by 13?",
+          "options": [
+            "9",
+            "4",
+            "13",
+            "0"
+          ],
+          "answer": 1,
+          "why": "The number is 39q + 17. Since 39 is a multiple of 13, only 17 matters: 17 = 13 + 4, so the remainder is 4."
+        },
+        {
+          "type": "mcq",
+          "q": "How many even factors does 360 have?",
+          "options": [
+            "24",
+            "18",
+            "16",
+            "12"
+          ],
+          "answer": 1,
+          "why": "360 = 2³ × 3² × 5. An even factor needs at least one 2, so the power of 2 has 3 choices (1, 2 or 3): 3 × 3 × 2 = 18."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Number of factors of p^a q^b r^c",
+          "back": "(a+1)(b+1)(c+1)"
+        },
+        {
+          "front": "HCF × LCM for two numbers",
+          "back": "Equals the product of the two numbers."
+        },
+        {
+          "front": "Trailing zeros of n!",
+          "back": "⌊n/5⌋ + ⌊n/25⌋ + ⌊n/125⌋ + … (count of factor 5)."
+        },
+        {
+          "front": "Unit-digit cycle length",
+          "back": "At most 4. Use exponent mod 4; a remainder of 0 means the 4th term of the cycle."
+        },
+        {
+          "front": "Divisibility by 11",
+          "back": "Alternate-digit sums differ by 0 or a multiple of 11."
+        },
+        {
+          "front": "Smallest number leaving remainder r with divisors a, b, c",
+          "back": "LCM(a, b, c) + r"
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix aptitude",
+          "url": "https://www.indiabix.com/aptitude/questions-and-answers/"
+        },
+        {
+          "label": "Divisibility rules (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Divisibility_rule"
+        }
+      ]
+    },
+    {
+      "id": "simplification",
+      "title": "Simplification & approximation",
+      "section": "Numbers",
+      "level": "beginner",
+      "simple": "Simplification questions give a long expression and ask for its value. You need the correct order of operations (BODMAS), comfort with fractions, surds (square roots that do not come out whole) and powers, and the habit of rounding sensibly when the options are far apart.",
+      "deep": [
+        "BODMAS: Brackets, Orders (powers and roots), Division and Multiplication (left to right, equal rank), Addition and Subtraction (left to right, equal rank). The common trap is treating 'D before M' as a strict rule: 24 ÷ 4 × 3 is 18, not 2. Inside brackets, the innermost pair goes first, and a 'of' between numbers (as in '1/2 of 40') binds like multiplication.",
+        "Approximation: when the options are spread out, round every number to the nearest convenient value (39.97% → 40%, 801.2 → 800, 5.02 → 5) and keep track of whether you rounded up or down. If options are close, round less aggressively or round in opposite directions so errors cancel. Know squares to 30, cubes to 15 and the fractions 1/6 = 16.67%, 1/7 ≈ 14.29%, 1/8 = 12.5%, 1/9 ≈ 11.11%, 1/11 ≈ 9.09%.",
+        "Indices: a^m × a^n = a^(m+n); a^m ÷ a^n = a^(m−n); (a^m)^n = a^(mn); a^0 = 1; a^(−n) = 1/a^n; a^(p/q) = (q-th root of a)^p. To solve an exponential equation, rewrite both sides with the same base and equate exponents.",
+        "Surds: √(ab) = √a × √b; simplify by pulling out square factors (√72 = 6√2). Rationalise a denominator √a − √b by multiplying by its conjugate √a + √b, which gives a − b. To compare roots of different orders, raise each to the LCM of the root orders.",
+        "Algebraic identities shorten many 'decimal' questions: (a+b)² = a² + 2ab + b², a² − b² = (a+b)(a−b), a³ + b³ = (a+b)(a² − ab + b²), a³ − b³ = (a−b)(a² + ab + b²). When an expression looks like one of these with decimals such as 0.6 and 0.4, the answer is usually a + b or a − b."
+      ],
+      "examples": [
+        {
+          "title": "BODMAS without traps",
+          "body": "36 − 12 ÷ 4 × 3 + 2³. Order first: 2³ = 8. Then ÷ and × left to right: 12 ÷ 4 = 3, 3 × 3 = 9. Finally 36 − 9 + 8 = 35."
+        },
+        {
+          "title": "Index form",
+          "body": "16^(3/4) = (⁴√16)³ = 2³ = 8. Taking the root first keeps the numbers small."
+        },
+        {
+          "title": "Approximation with spread options",
+          "body": "19.98% of 2501.3 ≈ 20% of 2500 = 500. If the choices are 450, 500, 550 and 600, pick 500 without further work."
+        }
+      ],
+      "interview": [
+        {
+          "q": "Why is 24 ÷ 4 × 3 equal to 18 and not 2?",
+          "a": "Division and multiplication have equal precedence and are evaluated left to right. 24 ÷ 4 = 6 first, then 6 × 3 = 18. BODMAS lists D before M only for the mnemonic, not as a priority rule."
+        },
+        {
+          "q": "How do you compare ∛3 and √2 without a calculator?",
+          "a": "Raise both to the 6th power, the LCM of 3 and 2. (∛3)⁶ = 9 and (√2)⁶ = 8, so ∛3 is larger. The ordering is preserved because both are positive."
+        },
+        {
+          "q": "When is approximation risky in an aptitude paper?",
+          "a": "When the options are close together, such as 712, 716 and 720. Then rounding errors can push you to a wrong option, so compute the significant part exactly and only round the minor terms."
+        }
+      ],
+      "pitfalls": [
+        "Doing all divisions before all multiplications; they are equal rank and go left to right.",
+        "Writing √(a + b) = √a + √b; roots do not split over addition.",
+        "Rounding every term in the same direction when options are close, which piles up error.",
+        "Treating a^(−n) as −a^n; a negative exponent means a reciprocal, not a negative value."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "48 ÷ 6 × 4 − 3² + 15 = ?",
+          "options": [
+            "38",
+            "29",
+            "−5",
+            "44"
+          ],
+          "answer": 0,
+          "why": "Order: power first (3² = 9), then ÷ and × left to right (48 ÷ 6 = 8, 8 × 4 = 32), then + and −: 32 − 9 + 15 = 38."
+        },
+        {
+          "type": "mcq",
+          "q": "Approximate value of 39.97% of 801.2 + 249.9 ÷ 5.02:",
+          "options": [
+            "360",
+            "350",
+            "380",
+            "370"
+          ],
+          "answer": 3,
+          "why": "Round to friendly numbers: 40% of 800 = 320 and 250 ÷ 5 = 50, total about 370. The exact value is 370.1, so the approximation holds."
+        },
+        {
+          "type": "mcq",
+          "q": "(√12 + √27)² = ?",
+          "options": [
+            "45",
+            "81",
+            "75",
+            "39"
+          ],
+          "answer": 2,
+          "why": "√12 = 2√3 and √27 = 3√3, so the sum is 5√3 and its square is 25 × 3 = 75."
+        },
+        {
+          "type": "mcq",
+          "q": "8^(2/3) × 27^(−1/3) = ?",
+          "options": [
+            "4/3",
+            "6",
+            "2/3",
+            "3/2"
+          ],
+          "answer": 0,
+          "why": "8^(2/3) = (∛8)² = 4; 27^(−1/3) = 1/∛27 = 1/3. Product = 4/3."
+        },
+        {
+          "type": "mcq",
+          "q": "Rationalise 1/(√7 − √5).",
+          "options": [
+            "(√7 − √5)/2",
+            "(√7 + √5)/12",
+            "(√7 + √5)/2",
+            "√7 + √5"
+          ],
+          "answer": 2,
+          "why": "Multiply top and bottom by √7 + √5: the denominator becomes 7 − 5 = 2, giving (√7 + √5)/2."
+        },
+        {
+          "type": "mcq",
+          "q": "If 2^(x+3) = 32^(x−1), then x = ?",
+          "options": [
+            "4",
+            "1",
+            "3",
+            "2"
+          ],
+          "answer": 3,
+          "why": "32 = 2⁵, so 2^(x+3) = 2^(5x−5). Equate exponents: x + 3 = 5x − 5, so 4x = 8 and x = 2."
+        },
+        {
+          "type": "mcq",
+          "q": "(0.6³ + 0.4³) ÷ (0.6² − 0.6 × 0.4 + 0.4²) = ?",
+          "options": [
+            "0.24",
+            "1.2",
+            "0.2",
+            "1"
+          ],
+          "answer": 3,
+          "why": "This is (a³ + b³)/(a² − ab + b²) with a = 0.6, b = 0.4, which simplifies to a + b = 1."
+        },
+        {
+          "type": "mcq",
+          "q": "Which is the largest: ∛4, √2, ⁴√5, ⁶√10?",
+          "options": [
+            "⁴√5",
+            "∛4",
+            "√2",
+            "⁶√10"
+          ],
+          "answer": 1,
+          "why": "Raise all to the 12th power (LCM of 3, 2, 4, 6): 4⁴ = 256, 2⁶ = 64, 5³ = 125, 10² = 100. The largest is 256, so ∛4 wins."
+        },
+        {
+          "type": "short",
+          "q": "Simplify 1 − 1/(1 + 1/(1 + 1/2)). Give a fraction.",
+          "answer": "2/5",
+          "why": "Work from the bottom: 1 + 1/2 = 3/2; 1/(3/2) = 2/3; 1 + 2/3 = 5/3; 1/(5/3) = 3/5; 1 − 3/5 = 2/5."
+        },
+        {
+          "type": "mcq",
+          "q": "√7.84 + √0.0784 = ?",
+          "options": [
+            "0.308",
+            "30.8",
+            "3.08",
+            "3.8"
+          ],
+          "answer": 2,
+          "why": "√7.84 = 2.8 and √0.0784 = 0.28 (shift the decimal two places in the square, one in the root). Sum = 3.08."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "BODMAS rank of ÷ and ×",
+          "back": "Equal rank, evaluated left to right."
+        },
+        {
+          "front": "a^(p/q)",
+          "back": "(q-th root of a) raised to p."
+        },
+        {
+          "front": "Rationalise 1/(√a − √b)",
+          "back": "Multiply by √a + √b: (√a + √b)/(a − b)."
+        },
+        {
+          "front": "(a³ + b³)/(a² − ab + b²)",
+          "back": "a + b"
+        },
+        {
+          "front": "Comparing different roots",
+          "back": "Raise all to the LCM of the root orders and compare."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix aptitude",
+          "url": "https://www.indiabix.com/aptitude/questions-and-answers/"
+        },
+        {
+          "label": "Order of operations (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Order_of_operations"
+        }
+      ]
+    },
+    {
+      "id": "progressions",
+      "title": "Progressions (AP & GP)",
+      "section": "Numbers",
+      "level": "beginner",
+      "simple": "A progression is a list of numbers that follows a fixed pattern. In an arithmetic progression (AP) you add the same number each time; in a geometric progression (GP) you multiply by the same number. Placement papers ask for a particular term, the sum of terms, or how many terms fit a condition.",
+      "deep": [
+        "AP: first term a, common difference d. nth term Tₙ = a + (n − 1)d. Sum of n terms Sₙ = n/2 × [2a + (n − 1)d] = n/2 × (first + last). The number of terms between two values is (last − first)/d + 1. Three numbers in AP are best written a − d, a, a + d so their sum is 3a.",
+        "GP: first term a, ratio r. Tₙ = a r^(n−1). Sₙ = a(rⁿ − 1)/(r − 1) for r ≠ 1. When |r| < 1 the infinite sum converges to a/(1 − r). Three numbers in GP can be written a/r, a, ar so their product is a³.",
+        "Standard sums: 1 + 2 + … + n = n(n+1)/2; 1² + … + n² = n(n+1)(2n+1)/6; 1³ + … + n³ = [n(n+1)/2]²; sum of the first n odd numbers = n²; sum of the first n even numbers = n(n+1).",
+        "Means: for positive a and b, AM = (a + b)/2, GM = √(ab), HM = 2ab/(a + b). Always AM ≥ GM ≥ HM, with equality only when a = b, and for two numbers GM² = AM × HM. If a, b, c are in AP, then b = (a + c)/2; in GP, b² = ac; in HP, 1/a, 1/b, 1/c are in AP.",
+        "Counting multiples is an AP problem: the multiples of k from L to U form an AP with difference k. Find the first and last multiple inside the range, then use (last − first)/k + 1. The same idea handles 'how many terms of 7, 11, 15, … are below 500'."
+      ],
+      "examples": [
+        {
+          "title": "Seats in an auditorium",
+          "body": "Row 1 has 20 seats and each later row has 2 more. With 25 rows the hall seats S = 25/2 × (2 × 20 + 24 × 2) = 12.5 × 88 = 1100. Check with first + last: row 25 has 68 seats, (20 + 68) × 25/2 = 1100."
+        },
+        {
+          "title": "A bouncing ball",
+          "body": "A ball dropped from 10 m rebounds to half its height each time. Total distance = 10 + 2 × (5 + 2.5 + …) = 10 + 2 × 5/(1 − 1/2) = 10 + 20 = 30 m."
+        },
+        {
+          "title": "AP from two terms",
+          "body": "An AP has T₃ = 13 and T₂₅ = 79. The gap is 22 steps, so 22d = 66, d = 3 and a = 13 − 2 × 3 = 7. The sum of the first 25 terms is 25/2 × (7 + 79) = 1075."
+        }
+      ],
+      "interview": [
+        {
+          "q": "How do you find how many terms of an AP lie in a range?",
+          "a": "Identify the first and last terms inside the range that belong to the AP, then count = (last − first)/d + 1. For three-digit multiples of 7, that is (994 − 105)/7 + 1 = 128."
+        },
+        {
+          "q": "When does an infinite GP have a finite sum?",
+          "a": "Only when the absolute value of the ratio is less than 1. Then the terms shrink towards zero and the sum is a/(1 − r). For |r| ≥ 1 the series diverges or oscillates."
+        },
+        {
+          "q": "Why is AM ≥ GM for two positive numbers?",
+          "a": "AM − GM = (a + b)/2 − √(ab) = (√a − √b)²/2, which is a square and so never negative. It is zero only when a = b."
+        }
+      ],
+      "pitfalls": [
+        "Using n instead of n − 1 in the nth-term formula, which shifts every answer by one step.",
+        "Forgetting the '+1' when counting terms between two values.",
+        "Using a/(1 − r) for a GP with r ≥ 1; the infinite sum does not exist there.",
+        "Mixing up GP sum formulas for r > 1 and r < 1; both are equivalent, so pick one and apply it carefully."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "The 15th term of the AP 7, 11, 15, 19, … is:",
+          "options": [
+            "67",
+            "71",
+            "63",
+            "59"
+          ],
+          "answer": 2,
+          "why": "a = 7, d = 4. Tₙ = a + (n − 1)d = 7 + 14 × 4 = 63."
+        },
+        {
+          "type": "mcq",
+          "q": "Sum of the first 30 terms of the AP 4, 9, 14, … is:",
+          "options": [
+            "2295",
+            "2395",
+            "2495",
+            "2195"
+          ],
+          "answer": 0,
+          "why": "Sₙ = n/2 × [2a + (n − 1)d] = 15 × (8 + 29 × 5) = 15 × 153 = 2295."
+        },
+        {
+          "type": "mcq",
+          "q": "How many three-digit numbers are divisible by 7?",
+          "options": [
+            "127",
+            "128",
+            "126",
+            "129"
+          ],
+          "answer": 1,
+          "why": "First is 105, last is 994. Count = (994 − 105)/7 + 1 = 127 + 1 = 128."
+        },
+        {
+          "type": "mcq",
+          "q": "The 8th term of the GP 3, 6, 12, … is:",
+          "options": [
+            "384",
+            "192",
+            "1536",
+            "768"
+          ],
+          "answer": 0,
+          "why": "a = 3, r = 2. Tₙ = a r^(n−1) = 3 × 2⁷ = 384."
+        },
+        {
+          "type": "mcq",
+          "q": "Sum to infinity of 18 + 6 + 2 + 2/3 + … is:",
+          "options": [
+            "26",
+            "24",
+            "27",
+            "36"
+          ],
+          "answer": 2,
+          "why": "r = 1/3, which has |r| < 1, so S∞ = a/(1 − r) = 18 ÷ (2/3) = 27."
+        },
+        {
+          "type": "mcq",
+          "q": "The sum of the first 20 odd natural numbers is:",
+          "options": [
+            "380",
+            "200",
+            "420",
+            "400"
+          ],
+          "answer": 3,
+          "why": "The sum of the first n odd numbers is n², so 20² = 400."
+        },
+        {
+          "type": "mcq",
+          "q": "In an AP the 4th term is 17 and the 10th term is 41. The 20th term is:",
+          "options": [
+            "81",
+            "79",
+            "85",
+            "77"
+          ],
+          "answer": 0,
+          "why": "6d = 41 − 17 = 24, so d = 4 and a = 17 − 3 × 4 = 5. T₂₀ = 5 + 19 × 4 = 81."
+        },
+        {
+          "type": "mcq",
+          "q": "1² + 2² + 3² + … + 12² = ?",
+          "options": [
+            "572",
+            "728",
+            "650",
+            "506"
+          ],
+          "answer": 2,
+          "why": "Σk² = n(n+1)(2n+1)/6 = 12 × 13 × 25 / 6 = 650."
+        },
+        {
+          "type": "short",
+          "q": "Find 5 + 10 + 20 + … up to 8 terms.",
+          "answer": "1275",
+          "why": "GP with a = 5, r = 2, n = 8: S = a(rⁿ − 1)/(r − 1) = 5 × 255 = 1275."
+        },
+        {
+          "type": "mcq",
+          "q": "For two positive numbers 4 and 16, which statement is true?",
+          "options": [
+            "AM = 10, GM = 8, HM = 7.2",
+            "AM = 10, GM = 8, HM = 6.4",
+            "AM = 8, GM = 10, HM = 6.4",
+            "AM = 10, GM = 6.4, HM = 8"
+          ],
+          "answer": 1,
+          "why": "AM = (4 + 16)/2 = 10; GM = √64 = 8; HM = 2ab/(a + b) = 128/20 = 6.4. Note AM ≥ GM ≥ HM and AM × HM = GM² = 64."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "AP nth term and sum",
+          "back": "Tₙ = a + (n−1)d; Sₙ = n/2 [2a + (n−1)d] = n/2 (first + last)"
+        },
+        {
+          "front": "GP nth term and sum",
+          "back": "Tₙ = a r^(n−1); Sₙ = a(rⁿ − 1)/(r − 1); S∞ = a/(1 − r) for |r| < 1"
+        },
+        {
+          "front": "1² + 2² + … + n²",
+          "back": "n(n+1)(2n+1)/6"
+        },
+        {
+          "front": "1³ + 2³ + … + n³",
+          "back": "[n(n+1)/2]²"
+        },
+        {
+          "front": "AM, GM, HM relation",
+          "back": "AM ≥ GM ≥ HM; for two numbers GM² = AM × HM"
+        }
+      ],
+      "links": [
+        {
+          "label": "Khan Academy math courses",
+          "url": "https://www.khanacademy.org/math"
+        },
+        {
+          "label": "Further practice: IndiaBix aptitude",
+          "url": "https://www.indiabix.com/aptitude/questions-and-answers/"
+        }
+      ]
+    },
+    {
+      "id": "logarithms-equations",
+      "title": "Logarithms & equations",
+      "section": "Numbers",
+      "level": "intermediate",
+      "simple": "A logarithm answers 'to what power must I raise the base to get this number?' — log₂ 8 = 3 because 2³ = 8. Equations questions ask you to find unknowns from one or more conditions, and inequalities ask for the range of values that keep a statement true.",
+      "deep": [
+        "Log rules (base b > 0, b ≠ 1, arguments positive): log(mn) = log m + log n; log(m/n) = log m − log n; log mᵏ = k log m; log_b b = 1; log_b 1 = 0; change of base log_b a = log a / log b; log_b a × log_a b = 1; b^(log_b a) = a. Remember log(m + n) has no simple rule.",
+        "Common logs (base 10) count digits: a positive integer N has ⌊log N⌋ + 1 digits. Memorise log 2 ≈ 0.3010, log 3 ≈ 0.4771, log 7 ≈ 0.8451; then log 5 = 1 − log 2 ≈ 0.6990 and logs of 4, 6, 8, 9, 12 follow from the rules.",
+        "Linear equations: for two unknowns use elimination (scale and add to cancel a variable) or substitution. A system a₁x + b₁y = c₁, a₂x + b₂y = c₂ has a unique solution when a₁/a₂ ≠ b₁/b₂, no solution when a₁/a₂ = b₁/b₂ ≠ c₁/c₂, and infinitely many when all three ratios are equal.",
+        "Quadratics ax² + bx + c = 0: roots = [−b ± √(b² − 4ac)]/2a. Sum of roots = −b/a, product = c/a. The discriminant D = b² − 4ac decides the nature: D > 0 two real roots (rational if D is a perfect square and coefficients are rational), D = 0 equal roots, D < 0 no real roots. Many questions can be answered from sum and product alone.",
+        "Inequalities: adding or subtracting keeps the direction; multiplying or dividing by a negative number reverses it. For a quadratic (x − p)(x − q) with p < q, the expression is negative between the roots and positive outside them. Watch whether the boundary is included (≤) or excluded (<) when counting integers."
+      ],
+      "examples": [
+        {
+          "title": "Log of 5 from log 2",
+          "body": "log 5 = log(10/2) = 1 − log 2 = 1 − 0.3010 = 0.6990."
+        },
+        {
+          "title": "Solve log₂ x + log₂ (x − 2) = 3",
+          "body": "Combine: log₂ [x(x − 2)] = 3, so x² − 2x = 8, giving x = 4 or x = −2. A log needs a positive argument, so x = 4 only. Check: log₂ 4 + log₂ 2 = 2 + 1 = 3."
+        },
+        {
+          "title": "Ticket prices",
+          "body": "2 adult and 3 child tickets cost ₹1,150; 3 adult and 2 child tickets cost ₹1,350. Adding gives 5(a + c) = 2,500 so a + c = 500; subtracting gives a − c = 200. So adult = ₹350, child = ₹150."
+        }
+      ],
+      "interview": [
+        {
+          "q": "Why can log(m + n) not be simplified like log(mn)?",
+          "a": "Logs turn multiplication into addition because powers of the same base multiply by adding exponents. There is no such identity for adding the original numbers, so log(m + n) stays as it is."
+        },
+        {
+          "q": "How do you count digits of 3^40 using logs?",
+          "a": "log 3^40 = 40 × 0.4771 = 19.084. The digit count is floor(19.084) + 1 = 20."
+        },
+        {
+          "q": "What does the discriminant tell you?",
+          "a": "It decides how many real roots a quadratic has: positive means two distinct roots, zero means one repeated root, negative means none. For rational coefficients a perfect-square discriminant gives rational roots."
+        }
+      ],
+      "pitfalls": [
+        "Accepting a root that makes a log argument zero or negative; always check the domain.",
+        "Forgetting to flip the inequality sign when multiplying or dividing by a negative number.",
+        "Writing log 9 / log 27 as log(9/27); the quotient of logs is not the log of a quotient.",
+        "Counting the boundary integers of a strict inequality."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "log₃ 243 + log₂ (1/8) = ?",
+          "options": [
+            "2",
+            "−2",
+            "8",
+            "5"
+          ],
+          "answer": 0,
+          "why": "243 = 3⁵ so log₃ 243 = 5; 1/8 = 2⁻³ so log₂(1/8) = −3. Sum = 2."
+        },
+        {
+          "type": "mcq",
+          "q": "Given log 2 = 0.3010, the value of log 80 is:",
+          "options": [
+            "1.6020",
+            "1.9030",
+            "2.9030",
+            "0.9030"
+          ],
+          "answer": 1,
+          "why": "log 80 = log 8 + log 10 = 3 log 2 + 1 = 0.9030 + 1 = 1.9030."
+        },
+        {
+          "type": "mcq",
+          "q": "If log_x (1/64) = −3/2, then x = ?",
+          "options": [
+            "16",
+            "4",
+            "8",
+            "32"
+          ],
+          "answer": 0,
+          "why": "x^(−3/2) = 1/64, so x^(3/2) = 64 and x = 64^(2/3) = (∛64)² = 16."
+        },
+        {
+          "type": "mcq",
+          "q": "If 3x + 2y = 16 and 5x − y = 5, then x + y = ?",
+          "options": [
+            "7",
+            "8",
+            "5",
+            "6"
+          ],
+          "answer": 0,
+          "why": "From the second equation y = 5x − 5. Substitute: 3x + 10x − 10 = 16, so x = 2 and y = 5. x + y = 7."
+        },
+        {
+          "type": "mcq",
+          "q": "The roots of x² − 9x + 14 = 0 are α and β. What is 1/α + 1/β?",
+          "options": [
+            "14/9",
+            "−9/14",
+            "7/2",
+            "9/14"
+          ],
+          "answer": 3,
+          "why": "1/α + 1/β = (α + β)/(αβ) = 9/14 using sum = −b/a = 9 and product = c/a = 14 (roots are 2 and 7)."
+        },
+        {
+          "type": "mcq",
+          "q": "The equation 3x² − 4x + 5 = 0 has:",
+          "options": [
+            "two equal real roots",
+            "two distinct real roots",
+            "one positive and one negative root",
+            "no real roots"
+          ],
+          "answer": 3,
+          "why": "Discriminant b² − 4ac = 16 − 60 = −44 < 0, so there are no real roots."
+        },
+        {
+          "type": "mcq",
+          "q": "The smallest integer x satisfying 3x − 7 > 2x + 5 is:",
+          "options": [
+            "14",
+            "13",
+            "11",
+            "12"
+          ],
+          "answer": 1,
+          "why": "Subtract 2x and add 7: x > 12. The inequality is strict, so the smallest integer is 13."
+        },
+        {
+          "type": "mcq",
+          "q": "log 9 ÷ log 27 = ?",
+          "options": [
+            "log (1/3)",
+            "1/3",
+            "3/2",
+            "2/3"
+          ],
+          "answer": 3,
+          "why": "log 9 = 2 log 3 and log 27 = 3 log 3, so the ratio is 2/3. It is not log(9/27)."
+        },
+        {
+          "type": "short",
+          "q": "Given log 2 = 0.30103, how many digits does 2^50 have?",
+          "answer": "16",
+          "why": "log 2^50 = 50 × 0.30103 = 15.05. The number of digits = floor(log) + 1 = 16."
+        },
+        {
+          "type": "mcq",
+          "q": "How many integers satisfy x² − 5x − 14 ≤ 0?",
+          "options": [
+            "10",
+            "9",
+            "11",
+            "8"
+          ],
+          "answer": 0,
+          "why": "x² − 5x − 14 = (x − 7)(x + 2) ≤ 0 holds for −2 ≤ x ≤ 7. Integers from −2 to 7 inclusive: 10."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "log(mn), log(m/n), log mᵏ",
+          "back": "log m + log n; log m − log n; k log m"
+        },
+        {
+          "front": "Change of base",
+          "back": "log_b a = log a / log b"
+        },
+        {
+          "front": "Digits of N",
+          "back": "⌊log₁₀ N⌋ + 1"
+        },
+        {
+          "front": "Sum and product of roots of ax² + bx + c",
+          "back": "Sum = −b/a, product = c/a"
+        },
+        {
+          "front": "Discriminant meaning",
+          "back": "D > 0 two real roots; D = 0 equal roots; D < 0 no real roots"
+        }
+      ],
+      "links": [
+        {
+          "label": "Khan Academy math courses",
+          "url": "https://www.khanacademy.org/math"
+        },
+        {
+          "label": "Further practice: IndiaBix aptitude",
+          "url": "https://www.indiabix.com/aptitude/questions-and-answers/"
+        }
+      ]
+    },
+    {
+      "id": "percentages",
+      "title": "Percentages",
+      "section": "Commercial math",
+      "level": "beginner",
+      "simple": "A percentage is a fraction out of 100. Almost every commercial-maths question — profit, discount, interest, data interpretation — is a percentage question in disguise. The most important habit is asking 'percent of what?', because the base changes from one statement to the next.",
+      "deep": [
+        "Conversions to memorise: 1/2 = 50%, 1/3 = 33.33%, 1/4 = 25%, 1/5 = 20%, 1/6 = 16.67%, 1/7 ≈ 14.29%, 1/8 = 12.5%, 1/9 ≈ 11.11%, 1/11 ≈ 9.09%, 1/12 ≈ 8.33%. Use multiplying factors: a 15% rise is × 1.15 and a 15% fall is × 0.85. 'x% of y' always equals 'y% of x', which turns 18% of 50 into 50% of 18 = 9.",
+        "Base changes: if A is r% more than B, then B is r/(100 + r) × 100% less than A. If A is r% less than B, then B is r/(100 − r) × 100% more than A. The same formula gives the cut in consumption needed when price rises by r% (expenditure constant): r/(100 + r) × 100.",
+        "Successive change: two changes a% and b% combine to a + b + ab/100 (use negatives for decreases). A rise of x% followed by a fall of x% is always a net loss of x²/100 %. For three or more changes, multiply the factors directly: 1.1 × 0.9 × 1.05.",
+        "Percentage points vs percent: moving from 8% to 10% is a rise of 2 percentage points but a 25% increase in the rate. Data-interpretation and news-style questions deliberately mix these two; read which one is asked.",
+        "Population and depreciation: after n years at r% growth, P × (1 + r/100)ⁿ; at r% depreciation, P × (1 − r/100)ⁿ. To go back n years, divide by the same factor. Exam marks: if x% fails by a marks and y% passes by b marks, the maximum is (a + b) × 100/(y − x)."
+      ],
+      "examples": [
+        {
+          "title": "Base change",
+          "body": "A school bag's price falls from ₹200 to ₹160. The fall is ₹40, and as a percent of the old price that is 40/200 = 20%. If the price then returns to ₹200, the rise is 40/160 = 25% because the base is now ₹160."
+        },
+        {
+          "title": "Successive change on a salary",
+          "body": "₹80,000 gets a 5% raise and then a 8% cut. Final = 80,000 × 1.05 × 0.92 = ₹77,280, a net change of 5 − 8 − 0.4 = −3.4%."
+        },
+        {
+          "title": "x% of y = y% of x",
+          "body": "15% of 240 = 240% of 15 = 36. Pick whichever form is easier to compute mentally."
+        }
+      ],
+      "interview": [
+        {
+          "q": "If a price rises by 10% and then falls by 10%, why is it lower than before?",
+          "a": "The fall is taken on the larger base. ₹100 becomes ₹110, and 10% of ₹110 is ₹11, leaving ₹99. In general a rise and fall of x% leaves a net loss of x²/100 %."
+        },
+        {
+          "q": "What is the difference between a percentage point and a percent change?",
+          "a": "Percentage points are the arithmetic difference between two percentages, such as 8% to 10% being 2 points. Percent change compares that difference to the starting value, here 2/8 = 25%."
+        },
+        {
+          "q": "How do you quickly find what percent 37 is of 296?",
+          "a": "Simplify the fraction first: 37/296 = 1/8, which is 12.5%. Recognising standard fractions avoids long division."
+        }
+      ],
+      "pitfalls": [
+        "Adding successive percentages (20% up then 10% down is not 10% up); multiply factors or use a + b + ab/100.",
+        "Using the new value as the base when the question asks for change relative to the original.",
+        "Confusing percentage points with percent change in rate questions.",
+        "Forgetting that invalid votes reduce the base before the winner's percent is applied."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "The price of cooking oil rises by 25%. By what percent must a family cut its consumption to keep the monthly spend unchanged?",
+          "options": [
+            "25%",
+            "16.67%",
+            "20%",
+            "22.5%"
+          ],
+          "answer": 2,
+          "why": "New consumption = 1/1.25 = 0.8 of the old, so the cut is 20%. Shortcut: r/(100 + r) × 100 = 25/125 × 100."
+        },
+        {
+          "type": "mcq",
+          "q": "A phone's price is raised by 20% and then reduced by 10%. The net change is:",
+          "options": [
+            "8% increase",
+            "10% increase",
+            "12% increase",
+            "2% decrease"
+          ],
+          "answer": 0,
+          "why": "Successive change: 1.20 × 0.90 = 1.08, an 8% increase. Formula: a + b + ab/100 = 20 − 10 − 2 = 8."
+        },
+        {
+          "type": "mcq",
+          "q": "A bank raises its home-loan rate from 8% to 10%. By what percent has the rate increased?",
+          "options": [
+            "25%",
+            "10%",
+            "20%",
+            "2%"
+          ],
+          "answer": 0,
+          "why": "The rise is 2 percentage points, but as a percent of the old rate it is 2/8 × 100 = 25%."
+        },
+        {
+          "type": "mcq",
+          "q": "A's income is 25% more than B's. B's income is what percent less than A's?",
+          "options": [
+            "20%",
+            "15%",
+            "25%",
+            "33.33%"
+          ],
+          "answer": 0,
+          "why": "Take B = 100, A = 125. B is 25 less than A, and 25/125 × 100 = 20%."
+        },
+        {
+          "type": "mcq",
+          "q": "A town of 50,000 people grows by 10% in each of two years. Its population after two years is:",
+          "options": [
+            "60,000",
+            "55,000",
+            "61,000",
+            "60,500"
+          ],
+          "answer": 3,
+          "why": "50,000 × 1.1 × 1.1 = 60,500. Successive growth compounds, so it is not 50,000 × 1.2."
+        },
+        {
+          "type": "mcq",
+          "q": "Ravi spends 72% of his monthly salary and saves ₹8,400. His salary is:",
+          "options": [
+            "₹32,000",
+            "₹30,000",
+            "₹28,000",
+            "₹35,000"
+          ],
+          "answer": 1,
+          "why": "Savings are 28% of salary, so salary = 8,400 ÷ 0.28 = ₹30,000."
+        },
+        {
+          "type": "mcq",
+          "q": "In a college election 1,25,000 votes were cast and 4% were invalid. The winner got 58% of the valid votes in a two-way contest. By how many votes did the winner win?",
+          "options": [
+            "18,400",
+            "19,200",
+            "20,000",
+            "16,000"
+          ],
+          "answer": 1,
+          "why": "Valid votes = 96% of 1,25,000 = 1,20,000. The margin is (58 − 42)% of valid votes = 16% × 1,20,000 = 19,200."
+        },
+        {
+          "type": "mcq",
+          "q": "18% of 250 is what percent of 90?",
+          "options": [
+            "50%",
+            "60%",
+            "45%",
+            "55%"
+          ],
+          "answer": 0,
+          "why": "18% of 250 = 45, and 45 is half of 90, so 50%."
+        },
+        {
+          "type": "short",
+          "q": "A number increased by 35% becomes 405. What is the number?",
+          "answer": "300",
+          "why": "Number × 1.35 = 405, so the number = 405 ÷ 1.35 = 300."
+        },
+        {
+          "type": "mcq",
+          "q": "A student scoring 30% fails by 24 marks, while another scoring 42% gets 36 marks more than the pass mark. What are the maximum marks?",
+          "options": [
+            "500",
+            "400",
+            "450",
+            "600"
+          ],
+          "answer": 0,
+          "why": "The gap between 30% and 42% equals 24 + 36 = 60 marks, so 12% of the maximum is 60 and the maximum is 500. (Pass mark = 150 + 24 = 174.)"
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "A is r% more than B; B is ?% less than A",
+          "back": "r/(100 + r) × 100"
+        },
+        {
+          "front": "Successive changes a% and b%",
+          "back": "a + b + ab/100 (use negatives for decreases)"
+        },
+        {
+          "front": "Rise x% then fall x%",
+          "back": "Net loss of x²/100 %"
+        },
+        {
+          "front": "Price up r%, keep spend fixed",
+          "back": "Cut consumption by r/(100 + r) × 100 %"
+        },
+        {
+          "front": "1/7, 1/9, 1/11 as percent",
+          "back": "14.29%, 11.11%, 9.09%"
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix aptitude",
+          "url": "https://www.indiabix.com/aptitude/questions-and-answers/"
+        },
+        {
+          "label": "Percentage (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Percentage"
+        }
+      ]
+    },
+    {
+      "id": "profit-loss",
+      "title": "Profit, loss & discount",
+      "section": "Commercial math",
+      "level": "beginner",
+      "simple": "Cost price (CP) is what the seller paid, selling price (SP) is what the buyer pays, and marked price (MP) is the tag price before discount. Profit and loss percent are always measured on the cost price; discount percent is always measured on the marked price.",
+      "deep": [
+        "Core formulas: Profit = SP − CP; Profit% = Profit/CP × 100; SP = CP × (100 + P%)/100; CP = SP × 100/(100 + P%). For loss, replace + with −. Discount = MP − SP; Discount% = Discount/MP × 100; SP = MP × (100 − D%)/100.",
+        "Linking markup and discount: if goods are marked m% above cost and sold at d% discount, SP/CP = (1 + m/100)(1 − d/100). To get a target profit p% after discount d%, MP = CP × (100 + p)/(100 − d). Successive discounts a% and b% equal a single discount of a + b − ab/100.",
+        "Same SP, equal profit and loss: if two items are sold at the same price, one at x% profit and the other at x% loss, there is always a net loss of x²/100 % of the total cost. The amount of the loss needs the actual costs, found by dividing each SP by its factor.",
+        "False weights and quantities: a dishonest seller who gives G grams instead of 1000 and charges for 1000 gains (1000 − G)/G × 100 %. If he also adds a markup, multiply factors: SP/CP = (1 + markup) × 1000/G. 'CP of x items = SP of y items' gives profit% = (x − y)/y × 100.",
+        "Offers: 'buy n, get m free' is a discount of m/(n + m). A shopkeeper who sells at cost price but cheats on weight still earns a profit, because the base is the quantity actually given."
+      ],
+      "examples": [
+        {
+          "title": "Profit percent",
+          "body": "A cycle costs ₹800 and sells for ₹1,000. Profit = ₹200; profit% = 200/800 × 100 = 25%. Note it is not 200/1000."
+        },
+        {
+          "title": "Two discounts on a jacket",
+          "body": "Marked ₹2,000 with discounts of 15% and then 10%: 2,000 × 0.85 × 0.90 = ₹1,530. Single equivalent = 15 + 10 − 1.5 = 23.5%."
+        },
+        {
+          "title": "Marking for a target profit",
+          "body": "CP ₹600, desired profit 25%, discount 20%. MP = 600 × 125/80 = ₹937.50. Check: 937.50 × 0.8 = ₹750 = 600 × 1.25."
+        }
+      ],
+      "interview": [
+        {
+          "q": "Why is profit percent calculated on cost price, not selling price?",
+          "a": "By convention profit measures the return on the money the seller invested, which is the cost price. Some businesses quote margin on SP, but aptitude tests always use CP unless they say margin on selling price."
+        },
+        {
+          "q": "If an item is sold at the same price for 20% profit and another for 20% loss, what is the net effect?",
+          "a": "There is a net loss of 20²/100 = 4% on total cost. The loss-making item had a higher cost, so its loss outweighs the other item's profit."
+        },
+        {
+          "q": "How do you handle a dishonest dealer who marks up 10% and also uses a 900 g weight?",
+          "a": "Multiply the factors: SP/CP = 1.10 × 1000/900 = 1.2222, so the gain is 22.22%. Each trick multiplies, it does not add."
+        }
+      ],
+      "pitfalls": [
+        "Taking discount on cost price; discount is always a percent of the marked price.",
+        "Adding successive discounts directly (20% + 15% ≠ 35%).",
+        "Using 1000 instead of the weight actually given as the base in false-weight problems.",
+        "Assuming equal profit and loss percents on equal selling prices cancel out."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "A cooler bought for ₹640 is sold for ₹736. The profit percent is:",
+          "options": [
+            "13.5%",
+            "12%",
+            "15%",
+            "16%"
+          ],
+          "answer": 2,
+          "why": "Profit = 96 on a cost of 640. 96/640 × 100 = 15%."
+        },
+        {
+          "type": "mcq",
+          "q": "A shop marks goods 25% above cost and gives a 12% discount. Its profit percent is:",
+          "options": [
+            "10%",
+            "13%",
+            "12%",
+            "8%"
+          ],
+          "answer": 0,
+          "why": "SP = CP × 1.25 × 0.88 = 1.10 × CP, so the profit is 10%."
+        },
+        {
+          "type": "mcq",
+          "q": "Two successive discounts of 20% and 15% equal a single discount of:",
+          "options": [
+            "30%",
+            "32%",
+            "35%",
+            "34%"
+          ],
+          "answer": 1,
+          "why": "Price after both = 0.80 × 0.85 = 0.68, so the single discount is 32%. Formula: a + b − ab/100 = 35 − 3 = 32."
+        },
+        {
+          "type": "mcq",
+          "q": "A grocer claims to sell at cost price but uses a 900 g weight for 1 kg. His gain percent is:",
+          "options": [
+            "10%",
+            "11 1/9%",
+            "9 1/11%",
+            "12.5%"
+          ],
+          "answer": 1,
+          "why": "He gives 900 g but charges for 1000 g. Gain = 100/900 × 100 = 11 1/9 %. The base is what he actually gives."
+        },
+        {
+          "type": "mcq",
+          "q": "Two scooters are each sold for ₹9,900, one at a 10% profit and the other at a 10% loss. The overall result is:",
+          "options": [
+            "loss of ₹200",
+            "loss of ₹99",
+            "gain of ₹200",
+            "no profit, no loss"
+          ],
+          "answer": 0,
+          "why": "Costs: 9,900/1.1 = 9,000 and 9,900/0.9 = 11,000, total 20,000. Revenue 19,800, so a loss of ₹200 (1%)."
+        },
+        {
+          "type": "mcq",
+          "q": "If the cost price of 15 pens equals the selling price of 12 pens, the profit percent is:",
+          "options": [
+            "25%",
+            "15%",
+            "20%",
+            "30%"
+          ],
+          "answer": 0,
+          "why": "Let each pen cost ₹1. 12 pens sell for ₹15, so profit = 3 on a cost of 12, i.e. 25%."
+        },
+        {
+          "type": "mcq",
+          "q": "A trader wants a 20% profit after allowing a 10% discount. If an item costs ₹1,350, its marked price should be:",
+          "options": [
+            "₹1,850",
+            "₹1,800",
+            "₹1,750",
+            "₹1,620"
+          ],
+          "answer": 1,
+          "why": "Required SP = 1,350 × 1.2 = 1,620. MP × 0.9 = 1,620, so MP = ₹1,800."
+        },
+        {
+          "type": "mcq",
+          "q": "A watch sold for ₹2,760 makes an 8% loss. To earn a 12% profit it should be sold for:",
+          "options": [
+            "₹3,240",
+            "₹3,360",
+            "₹3,300",
+            "₹3,400"
+          ],
+          "answer": 1,
+          "why": "CP = 2,760 ÷ 0.92 = ₹3,000. SP for 12% profit = 3,000 × 1.12 = ₹3,360."
+        },
+        {
+          "type": "short",
+          "q": "A bag sold for ₹1,120 earns a 12% profit. Find its cost price in rupees.",
+          "answer": "1000",
+          "why": "CP = SP ÷ 1.12 = 1,120 ÷ 1.12 = ₹1,000."
+        },
+        {
+          "type": "mcq",
+          "q": "A 'buy 3, get 1 free' offer is equivalent to a discount of:",
+          "options": [
+            "20%",
+            "33.33%",
+            "25%",
+            "30%"
+          ],
+          "answer": 2,
+          "why": "You pay for 3 items and take home 4. The free item is 1/4 of the goods, a 25% discount."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Profit% and discount% bases",
+          "back": "Profit/loss on CP; discount on MP."
+        },
+        {
+          "front": "MP for target profit p% after discount d%",
+          "back": "MP = CP × (100 + p)/(100 − d)"
+        },
+        {
+          "front": "Successive discounts a% and b%",
+          "back": "Single discount = a + b − ab/100"
+        },
+        {
+          "front": "False weight G g for 1 kg",
+          "back": "Gain% = (1000 − G)/G × 100"
+        },
+        {
+          "front": "CP of x items = SP of y items",
+          "back": "Profit% = (x − y)/y × 100"
+        },
+        {
+          "front": "Same SP, x% profit and x% loss",
+          "back": "Net loss of x²/100 %"
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix aptitude",
+          "url": "https://www.indiabix.com/aptitude/questions-and-answers/"
+        },
+        {
+          "label": "Markup (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Markup_(business)"
+        }
+      ]
+    },
+    {
+      "id": "ratio-proportion",
+      "title": "Ratio, proportion & partnership",
+      "section": "Commercial math",
+      "level": "beginner",
+      "simple": "A ratio compares two quantities of the same kind, such as 3 boys for every 4 girls. A proportion says two ratios are equal. Partnership problems split profit in the ratio of each partner's money multiplied by the time it stayed in the business; age problems are ratio problems with a time shift.",
+      "deep": [
+        "Ratio basics: a : b is the fraction a/b; multiplying both terms by the same non-zero number keeps the ratio. To combine a : b and b : c, make the common term equal using the LCM. To share an amount S in a : b : c, each part is S/(a + b + c) and the shares are a, b, c parts.",
+        "Proportion: a : b = c : d means ad = bc. The fourth proportional to a, b, c is bc/a; the third proportional to a and b is b²/a; the mean proportional of a and b is √(ab). Direct proportion: y = kx. Inverse proportion: xy = k (more workers, fewer days).",
+        "Partnership: profit is shared in the ratio of capital × time. If a partner adds or withdraws money mid-year, split their contribution into periods: (C₁ × t₁) + (C₂ × t₂). A working partner's salary or commission is paid first, and only the remainder is shared by investment ratio.",
+        "Ages: let present ages be multiples of an unknown, write the condition 'n years ago' or 'after n years' by subtracting or adding n to each person, and solve the resulting linear equation. The difference between two people's ages never changes, which is often the quickest handle.",
+        "Coins and mixtures: when items have different unit values, find the value of one 'set' in the given ratio, divide the total value by it to get the number of sets, then multiply back. This avoids fractions in the equation."
+      ],
+      "examples": [
+        {
+          "title": "Comparing ratios of fractions",
+          "body": "2/3 : 5/6 = (2/3)/(5/6) = 4/5, so the ratio is 4 : 5. Multiplying both terms by 6 gives 4 : 5 directly."
+        },
+        {
+          "title": "Partnership with a change in capital",
+          "body": "P puts ₹50,000 for the full year. Q starts with ₹40,000 and adds ₹30,000 after 6 months. Shares: P = 50,000 × 12 = 6,00,000; Q = 40,000 × 6 + 70,000 × 6 = 6,60,000. Ratio 10 : 11. Out of ₹52,500 profit P gets 10/21 × 52,500 = ₹25,000."
+        },
+        {
+          "title": "Third proportional",
+          "body": "The third proportional to 9 and 12 is 12²/9 = 16, because 9 : 12 = 12 : 16."
+        }
+      ],
+      "interview": [
+        {
+          "q": "How do you combine A : B = 2 : 3 and B : C = 4 : 5?",
+          "a": "Make B equal using LCM(3, 4) = 12: A : B = 8 : 12 and B : C = 12 : 15. Then A : B : C = 8 : 12 : 15."
+        },
+        {
+          "q": "In a partnership, why multiply capital by time?",
+          "a": "Money that stays longer in the business has been at risk longer and has generated more of the profit. Capital × time (rupee-months) puts all contributions on one scale."
+        },
+        {
+          "q": "What is the quickest way into an age-ratio problem?",
+          "a": "Write present ages as kx and mx, shift both by the same number of years and equate the cross-products. Remember the age difference is constant, which often lets you solve with one ratio."
+        }
+      ],
+      "pitfalls": [
+        "Adding the same number to both terms of a ratio and expecting the ratio to stay the same; it changes unless the terms are equal.",
+        "Ignoring the time factor in partnership when partners invest for different months.",
+        "Forgetting to pay a working partner's salary before splitting the remaining profit.",
+        "Mixing up 'n years ago' and 'after n years' when shifting ages."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "₹7,800 is divided among three friends in the ratio 2 : 3 : 5. The largest share is:",
+          "options": [
+            "₹3,900",
+            "₹3,120",
+            "₹3,600",
+            "₹4,200"
+          ],
+          "answer": 0,
+          "why": "Total parts = 10, so one part = ₹780. The largest share = 5 × 780 = ₹3,900."
+        },
+        {
+          "type": "mcq",
+          "q": "If a : b = 3 : 4 and b : c = 6 : 7, then a : b : c is:",
+          "options": [
+            "18 : 24 : 7",
+            "9 : 12 : 14",
+            "3 : 4 : 7",
+            "6 : 8 : 7"
+          ],
+          "answer": 1,
+          "why": "Make b equal: LCM(4, 6) = 12. a : b = 9 : 12 and b : c = 12 : 14, so a : b : c = 9 : 12 : 14."
+        },
+        {
+          "type": "mcq",
+          "q": "A invests ₹60,000 for 12 months and B invests ₹75,000 for 8 months. Out of a profit of ₹33,000, A gets:",
+          "options": [
+            "₹16,500",
+            "₹19,800",
+            "₹18,000",
+            "₹15,000"
+          ],
+          "answer": 2,
+          "why": "Capital × time: A = 7,20,000 and B = 6,00,000, ratio 6 : 5. A's share = 6/11 × 33,000 = ₹18,000."
+        },
+        {
+          "type": "mcq",
+          "q": "The ages of a father and son are in the ratio 7 : 2. After 10 years the ratio will be 9 : 4. The father's present age is:",
+          "options": [
+            "28",
+            "49",
+            "35",
+            "42"
+          ],
+          "answer": 2,
+          "why": "(7x + 10)/(2x + 10) = 9/4 gives 28x + 40 = 18x + 90, so x = 5 and the father is 35."
+        },
+        {
+          "type": "mcq",
+          "q": "The fourth proportional to 4, 9 and 12 is:",
+          "options": [
+            "27",
+            "24",
+            "36",
+            "21"
+          ],
+          "answer": 0,
+          "why": "4 : 9 = 12 : x, so x = 9 × 12/4 = 27."
+        },
+        {
+          "type": "mcq",
+          "q": "The mean proportional between 9 and 25 is:",
+          "options": [
+            "15",
+            "12",
+            "17",
+            "16"
+          ],
+          "answer": 0,
+          "why": "Mean proportional = √(9 × 25) = √225 = 15."
+        },
+        {
+          "type": "mcq",
+          "q": "A bag has ₹1, 50 paise and 25 paise coins in the ratio 3 : 4 : 8, worth ₹168 in all. How many 50 paise coins are there?",
+          "options": [
+            "96",
+            "72",
+            "84",
+            "112"
+          ],
+          "answer": 0,
+          "why": "Value of one set = 3 × 1 + 4 × 0.5 + 8 × 0.25 = ₹7. ₹168 ÷ 7 = 24 sets, so 50 paise coins = 4 × 24 = 96."
+        },
+        {
+          "type": "mcq",
+          "q": "Two numbers are in the ratio 5 : 7. If 6 is added to each, the ratio becomes 7 : 9. Their sum is:",
+          "options": [
+            "30",
+            "48",
+            "36",
+            "24"
+          ],
+          "answer": 2,
+          "why": "(5x + 6)/(7x + 6) = 7/9 gives 45x + 54 = 49x + 42, so x = 3. The numbers are 15 and 21; sum 36."
+        },
+        {
+          "type": "short",
+          "q": "The sum of the present ages of A and B is 50. Five years ago their ages were in the ratio 3 : 5. What is B's present age?",
+          "answer": "30",
+          "why": "Five years ago the sum was 40, split 3 : 5 as 15 and 25. B is now 25 + 5 = 30."
+        },
+        {
+          "type": "mcq",
+          "q": "The salaries of A and B are in the ratio 5 : 8. Each gets a raise of ₹12,000 and the ratio becomes 3 : 4. B's new salary is:",
+          "options": [
+            "₹32,000",
+            "₹36,000",
+            "₹44,000",
+            "₹40,000"
+          ],
+          "answer": 1,
+          "why": "4(5x + 12,000) = 3(8x + 12,000) gives 20x + 48,000 = 24x + 36,000, so x = 3,000. B's new salary = 24,000 + 12,000 = ₹36,000."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Fourth, third and mean proportional",
+          "back": "bc/a; b²/a; √(ab)"
+        },
+        {
+          "front": "Combine a : b and b : c",
+          "back": "Equalise b using the LCM, then read a : b : c."
+        },
+        {
+          "front": "Partnership share basis",
+          "back": "Capital × time for each partner."
+        },
+        {
+          "front": "Age difference over time",
+          "back": "Stays constant; use it to check answers."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix aptitude",
+          "url": "https://www.indiabix.com/aptitude/questions-and-answers/"
+        },
+        {
+          "label": "Khan Academy math courses",
+          "url": "https://www.khanacademy.org/math"
+        }
+      ]
+    },
+    {
+      "id": "averages",
+      "title": "Averages",
+      "section": "Commercial math",
+      "level": "beginner",
+      "simple": "The average (mean) is the total divided by how many items there are. Nearly every averages question is easiest if you convert averages back into totals, do the addition or subtraction on totals, and divide again at the end.",
+      "deep": [
+        "Average = sum/count, so sum = average × count. When one item joins, leaves or is corrected, change the total and recompute. For consecutive numbers (or any AP) the average is the middle term, or the mean of the first and last terms.",
+        "Weighted average: (n₁a₁ + n₂a₂ + …)/(n₁ + n₂ + …). The result always lies between the smallest and largest group averages and sits closer to the bigger group. This is the same idea as alligation, which is often the faster tool.",
+        "Replacement: if one member of a group of n is replaced and the average changes by d, the newcomer = old member + n × d (use − for a fall). If a new member joins and the average rises by d, the newcomer = old average + (n + 1) × d.",
+        "Overlap problems: when two groups share a middle item (first six and last six of eleven results), the shared item = sum of both group totals − overall total. Correction problems: the average shifts by (wrong − right)/n.",
+        "Average speed is not the plain mean of speeds: for equal distances at speeds a and b it is 2ab/(a + b); for equal times it is (a + b)/2. Cricket averages: runs needed = target average × innings − runs so far."
+      ],
+      "examples": [
+        {
+          "title": "Weighted average of grades",
+          "body": "Three subjects at 60, five at 70 and two at 80 average (180 + 350 + 160)/10 = 69."
+        },
+        {
+          "title": "Joining a group",
+          "body": "A team of 20 averages 45 kg of luggage. Five members join with no luggage. New average = (20 × 45 + 0)/25 = 36 kg."
+        },
+        {
+          "title": "Overlap of groups",
+          "body": "Eleven results average 50; the first six average 49 and the last six average 52. Sixth result = 294 + 312 − 550 = 56."
+        }
+      ],
+      "interview": [
+        {
+          "q": "Why is it safer to work with totals than averages?",
+          "a": "Totals add and subtract directly when items join, leave or are corrected, while averages do not. Converting to totals turns most average problems into one-line arithmetic."
+        },
+        {
+          "q": "If a new member raises a group's average, what does that say about them?",
+          "a": "They must be above the old average. In fact newcomer = old average + (new count) × increase, because the extra above the old average is spread over everyone."
+        },
+        {
+          "q": "When is the average of speeds equal to the arithmetic mean?",
+          "a": "Only when equal time is spent at each speed. For equal distances use the harmonic mean 2ab/(a + b)."
+        }
+      ],
+      "pitfalls": [
+        "Averaging averages of groups with different sizes; you must weight by group size.",
+        "In replacement problems, multiplying the change by n + 1 instead of n (or vice versa).",
+        "Forgetting to age every family member when moving between 'years ago' and now.",
+        "Taking the plain mean of two speeds over equal distances."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "The average of five numbers is 42. If one number is removed the average of the rest is 40. The removed number is:",
+          "options": [
+            "50",
+            "44",
+            "52",
+            "46"
+          ],
+          "answer": 0,
+          "why": "Total of five = 210, total of four = 160. Removed number = 210 − 160 = 50."
+        },
+        {
+          "type": "mcq",
+          "q": "Section A has 30 students averaging 72 marks and section B has 20 students averaging 65. The combined average is:",
+          "options": [
+            "69",
+            "68.5",
+            "70",
+            "69.2"
+          ],
+          "answer": 3,
+          "why": "Weighted average = (30 × 72 + 20 × 65)/50 = (2,160 + 1,300)/50 = 69.2."
+        },
+        {
+          "type": "mcq",
+          "q": "The average weight of 8 people rises by 2.5 kg when one of them, weighing 62 kg, is replaced by a newcomer. The newcomer weighs:",
+          "options": [
+            "80 kg",
+            "72 kg",
+            "78 kg",
+            "82 kg"
+          ],
+          "answer": 3,
+          "why": "Total rises by 8 × 2.5 = 20 kg, so the newcomer = 62 + 20 = 82 kg."
+        },
+        {
+          "type": "mcq",
+          "q": "A batter scores 98 in the 17th innings and raises the average by 3. The new average is:",
+          "options": [
+            "47",
+            "48",
+            "51",
+            "50"
+          ],
+          "answer": 3,
+          "why": "Old average a: 16a + 98 = 17(a + 3), so a = 98 − 51 = 47. New average = 50."
+        },
+        {
+          "type": "mcq",
+          "q": "The average of 7 consecutive even numbers is 36. The largest of them is:",
+          "options": [
+            "46",
+            "44",
+            "42",
+            "40"
+          ],
+          "answer": 2,
+          "why": "The middle (4th) number equals the average, 36. Three steps of 2 above it: 42."
+        },
+        {
+          "type": "mcq",
+          "q": "Three years ago the average age of a family of four was 26. A child has since been born and the family of five now averages 24. The child's age is:",
+          "options": [
+            "2",
+            "4",
+            "5",
+            "3"
+          ],
+          "answer": 1,
+          "why": "Present total for the four = 4 × 26 + 4 × 3 = 116. Total for five = 120, so the child is 4."
+        },
+        {
+          "type": "mcq",
+          "q": "The average marks of 40 students was 64, but one score was entered as 86 instead of 46. The correct average is:",
+          "options": [
+            "62",
+            "65",
+            "63",
+            "63.5"
+          ],
+          "answer": 2,
+          "why": "The total was 40 too high, so the average falls by 40/40 = 1: correct average = 63."
+        },
+        {
+          "type": "short",
+          "q": "The average of 11 results is 50. The first six average 49 and the last six average 52. Find the sixth result.",
+          "answer": "56",
+          "why": "The sixth result is counted in both groups: 294 + 312 − 550 = 56."
+        },
+        {
+          "type": "mcq",
+          "q": "A workshop's average salary is ₹18,000. Six technicians average ₹30,000 and the rest average ₹15,000. How many workers are there?",
+          "options": [
+            "36",
+            "24",
+            "27",
+            "30"
+          ],
+          "answer": 3,
+          "why": "6 × 30,000 + (n − 6) × 15,000 = 18,000n gives 90,000 = 3,000n, so n = 30. Alligation gives the same: 3,000 : 12,000 = 1 : 4."
+        },
+        {
+          "type": "mcq",
+          "q": "A courier rides 120 km from Pune to Nashik at 40 km/h and returns at 60 km/h. The average speed for the round trip is:",
+          "options": [
+            "48 km/h",
+            "50 km/h",
+            "52 km/h",
+            "45 km/h"
+          ],
+          "answer": 0,
+          "why": "Total distance 240 km, total time 3 + 2 = 5 h, so 48 km/h. Shortcut for equal distances: 2ab/(a + b) = 4,800/100 = 48."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Weighted average",
+          "back": "(n₁a₁ + n₂a₂)/(n₁ + n₂)"
+        },
+        {
+          "front": "Replacement changes average by d in a group of n",
+          "back": "New = old member + n × d"
+        },
+        {
+          "front": "New member raises average by d (group was n)",
+          "back": "New = old average + (n + 1) × d"
+        },
+        {
+          "front": "Average of consecutive numbers",
+          "back": "The middle term, or (first + last)/2"
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix aptitude",
+          "url": "https://www.indiabix.com/aptitude/questions-and-answers/"
+        },
+        {
+          "label": "Weighted arithmetic mean (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Weighted_arithmetic_mean"
+        }
+      ]
+    },
+    {
+      "id": "mixtures-alligation",
+      "title": "Mixtures & alligation",
+      "section": "Commercial math",
+      "level": "intermediate",
+      "simple": "Mixture problems combine two things with different prices, strengths or ratios. Alligation is a quick cross-subtraction rule that tells you in what ratio to mix a cheap and a dear item to hit a target average, without writing an equation.",
+      "deep": [
+        "Alligation rule: if a cheaper item costs c, a dearer item costs d and the mixture should cost m (c < m < d), then cheaper : dearer = (d − m) : (m − c). It is just the weighted-average equation rearranged, so it works for any 'average-type' quantity — prices, percent concentration, profit percents, speeds over equal time, marks of two groups.",
+        "Setting it up: write the two values on top, the target in the middle, and subtract diagonally (always larger minus smaller). The difference that sits below the cheap item belongs to the dear item and vice versa. If the selling price and profit are given, first convert SP back to the mixture's cost price.",
+        "Ratio of mixtures: when two mixtures with known component ratios are combined, convert each to a fraction of the whole (for 3 : 2, copper is 3/5), multiply by the quantity used, and add component-wise. Do not add the ratio terms directly unless the totals are equal parts.",
+        "Repeated replacement: from a container of V litres, x litres are removed and replaced with another liquid, n times. The original liquid left = V × (1 − x/V)ⁿ. This only applies when the same amount is removed each time and the container is topped back to V.",
+        "Adding a pure component: to raise concentration from p% to q% by adding pure substance to V litres, solve pV/100 + x = q(V + x)/100. To dilute by adding water, the amount of the solute stays fixed, which gives the equation immediately."
+      ],
+      "diagram": "        cheaper c            dearer d\n           \\                 /\n            \\    mean m     /\n            /               \\\n     (d - m)                 (m - c)\n  quantity of cheaper : quantity of dearer",
+      "examples": [
+        {
+          "title": "Cashew blend",
+          "body": "Cashews at ₹900/kg and ₹600/kg are blended to sell at a cost of ₹700/kg. Ratio cheaper : dearer = (900 − 700) : (700 − 600) = 200 : 100 = 2 : 1. So 20 kg of the ₹600 grade goes with 10 kg of the ₹900 grade."
+        },
+        {
+          "title": "Profit-based alligation",
+          "body": "Two teas at ₹280 and ₹360 per kg are sold as a blend at ₹390 for a 30% profit. Blend cost = 390/1.3 = ₹300. Ratio = (360 − 300) : (300 − 280) = 3 : 1."
+        },
+        {
+          "title": "Repeated replacement",
+          "body": "A 100 L drum of diesel: 10 L is replaced with kerosene, twice. Diesel left = 100 × (0.9)² = 81 L, so the mix is 81 : 19."
+        }
+      ],
+      "interview": [
+        {
+          "q": "Why does alligation work?",
+          "a": "It comes from the weighted average: q₁c + q₂d = (q₁ + q₂)m rearranges to q₁/q₂ = (d − m)/(m − c). Each quantity is proportional to the distance of the other value from the mean."
+        },
+        {
+          "q": "Can alligation be used for profit percentages?",
+          "a": "Yes, as long as the percentages are on the same base. If parts of one stock earn 8% and 18% and the overall is 14%, the cost of the two parts is in the ratio (18 − 14) : (14 − 8)."
+        },
+        {
+          "q": "What changes in repeated replacement if different amounts are drawn each time?",
+          "a": "Multiply separate factors: V × (1 − x₁/V)(1 − x₂/V)…, because each step removes a fraction of what is currently there."
+        }
+      ],
+      "pitfalls": [
+        "Using the selling price as the mean in alligation when profit is involved; convert to cost price first.",
+        "Swapping the ratio: the difference beside the dearer item gives the quantity of the cheaper item.",
+        "Adding ratio terms of two mixtures (3 : 2 plus 1 : 4 is not 4 : 6 unless equal total amounts are used).",
+        "Applying (1 − x/V)ⁿ when the container is not refilled to the same volume."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Rice at ₹42/kg is mixed with rice at ₹54/kg to get a blend worth ₹46/kg. The ratio of cheaper to dearer rice is:",
+          "options": [
+            "1 : 2",
+            "4 : 3",
+            "2 : 1",
+            "3 : 2"
+          ],
+          "answer": 2,
+          "why": "Alligation: (54 − 46) : (46 − 42) = 8 : 4 = 2 : 1, cheaper to dearer."
+        },
+        {
+          "type": "mcq",
+          "q": "A 40 L mixture has milk and water in the ratio 5 : 3. How much water must be added to make the ratio 1 : 1?",
+          "options": [
+            "8 L",
+            "10 L",
+            "12 L",
+            "15 L"
+          ],
+          "answer": 1,
+          "why": "Milk = 25 L, water = 15 L. For 1 : 1 water must equal 25 L, so add 10 L."
+        },
+        {
+          "type": "mcq",
+          "q": "A can holds 80 L of milk. 8 L is drawn and replaced with water, and this is done three times in all. How much milk remains?",
+          "options": [
+            "57.6 L",
+            "60 L",
+            "58.32 L",
+            "56 L"
+          ],
+          "answer": 2,
+          "why": "Milk left = 80 × (1 − 8/80)³ = 80 × 0.729 = 58.32 L."
+        },
+        {
+          "type": "mcq",
+          "q": "Alloy X has copper and zinc in the ratio 3 : 2 and alloy Y in the ratio 1 : 4. Equal weights are melted together. The ratio of copper to zinc is:",
+          "options": [
+            "2 : 3",
+            "4 : 5",
+            "3 : 2",
+            "1 : 1"
+          ],
+          "answer": 0,
+          "why": "Per kg of each: copper = 3/5 + 1/5 = 4/5, zinc = 2/5 + 4/5 = 6/5. Ratio 4 : 6 = 2 : 3."
+        },
+        {
+          "type": "mcq",
+          "q": "Tea costing ₹280/kg and ₹360/kg is blended and sold at ₹390/kg for a 30% profit. In what ratio were they mixed?",
+          "options": [
+            "1 : 3",
+            "3 : 2",
+            "3 : 1",
+            "2 : 1"
+          ],
+          "answer": 2,
+          "why": "Cost of the blend = 390 ÷ 1.3 = ₹300/kg. Alligation: (360 − 300) : (300 − 280) = 60 : 20 = 3 : 1."
+        },
+        {
+          "type": "mcq",
+          "q": "15 kg of dal at ₹60/kg is mixed with 25 kg at ₹68/kg. The cost of the mixture per kg is:",
+          "options": [
+            "₹66",
+            "₹65.5",
+            "₹65",
+            "₹64"
+          ],
+          "answer": 2,
+          "why": "(15 × 60 + 25 × 68)/40 = (900 + 1,700)/40 = ₹65."
+        },
+        {
+          "type": "mcq",
+          "q": "A 60 L solution contains 20% alcohol. How much pure alcohol must be added to make it 40% alcohol?",
+          "options": [
+            "24 L",
+            "15 L",
+            "20 L",
+            "12 L"
+          ],
+          "answer": 2,
+          "why": "Alcohol now = 12 L. 12 + x = 0.4(60 + x) gives 0.6x = 12, so x = 20 L."
+        },
+        {
+          "type": "mcq",
+          "q": "A trader sells part of 1,000 kg of sugar at 8% profit and the rest at 18% profit, making 14% overall. How much was sold at 18% profit?",
+          "options": [
+            "650 kg",
+            "400 kg",
+            "500 kg",
+            "600 kg"
+          ],
+          "answer": 3,
+          "why": "Alligation on profit %: (18 − 14) : (14 − 8) = 4 : 6 for the 8% and 18% parts. The 18% part = 6/10 × 1,000 = 600 kg."
+        },
+        {
+          "type": "short",
+          "q": "A 50 L can of pure juice has 10 L drawn and replaced with water. This is done twice. How many litres of juice remain?",
+          "answer": "32",
+          "why": "Juice = 50 × (1 − 10/50)² = 50 × 0.64 = 32 L."
+        },
+        {
+          "type": "mcq",
+          "q": "Milk costs ₹50/L. In what ratio of water to milk should a milkman mix them so that the mixture costs ₹40/L? (Water is free.)",
+          "options": [
+            "1 : 5",
+            "1 : 3",
+            "1 : 4",
+            "4 : 1"
+          ],
+          "answer": 2,
+          "why": "Alligation with water at ₹0: water : milk = (50 − 40) : (40 − 0) = 10 : 40 = 1 : 4."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Alligation rule",
+          "back": "Cheaper : dearer = (d − m) : (m − c)"
+        },
+        {
+          "front": "Repeated replacement",
+          "back": "Original left = V(1 − x/V)ⁿ"
+        },
+        {
+          "front": "Water at cost 0 in alligation",
+          "back": "Water : milk = (price − mean) : mean"
+        },
+        {
+          "front": "Alligation with profit",
+          "back": "Convert SP to the mixture's CP first, then allegate."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix aptitude",
+          "url": "https://www.indiabix.com/aptitude/questions-and-answers/"
+        },
+        {
+          "label": "Alligation (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Alligation"
+        }
+      ]
+    },
+    {
+      "id": "interest",
+      "title": "Simple & compound interest",
+      "section": "Commercial math",
+      "level": "intermediate",
+      "simple": "Interest is the price of borrowing money. Simple interest (SI) is paid only on the original amount, so it grows by the same rupees every year. Compound interest (CI) is paid on the original amount plus earlier interest, so it grows a little faster each year.",
+      "deep": [
+        "Simple interest: SI = P × R × T/100 and amount A = P + SI. SI is the same every year, so the interest for one year = difference of amounts for consecutive years. A sum doubles under SI in 100/R years; it becomes n times in (n − 1) × 100/R years.",
+        "Compound interest: A = P(1 + R/100)ᵀ and CI = A − P. For half-yearly compounding use R/2 per period and 2T periods; for quarterly use R/4 and 4T. If rates differ year to year, multiply the factors: P(1 + R₁/100)(1 + R₂/100). Effective annual rate = (1 + R/(100k))ᵏ − 1 for k compounding periods a year.",
+        "CI − SI shortcuts: for 2 years, CI − SI = P(R/100)²; for 3 years, CI − SI = P(R/100)²(3 + R/100) = P R²(300 + R)/100³. The 2-year CI is also SI for 2 years plus interest on the first year's interest.",
+        "Growth multiples under CI: if a sum becomes k times in t years, it becomes kⁿ times in n·t years, because (1 + r)ᵗ = k implies (1 + r)^(nt) = kⁿ. The rule of 72 gives a quick estimate of doubling time: about 72/R years.",
+        "Instalments: a loan equals the present value of its instalments. For equal annual instalments x at R% CI over n years, P = x/(1 + r) + x/(1 + r)² + … + x/(1 + r)ⁿ with r = R/100. Under simple interest, the convention in tests is that each instalment plus its interest up to the end equals the principal plus its interest."
+      ],
+      "examples": [
+        {
+          "title": "SI vs CI side by side",
+          "body": "₹50,000 at 7% for 2 years. SI = 50,000 × 7 × 2/100 = ₹7,000. CI = 50,000 × (1.07² − 1) = 50,000 × 0.1449 = ₹7,245. The extra ₹245 is 7% interest on the first year's ₹3,500."
+        },
+        {
+          "title": "CI − SI for 3 years",
+          "body": "P = ₹20,000, R = 10%: difference = 20,000 × 0.01 × 3.1 = ₹620. Check: CI = 20,000 × (1.331 − 1) = 6,620; SI = 6,000."
+        },
+        {
+          "title": "Four-year SI",
+          "body": "₹50,000 at 7% simple interest for 4 years earns 50,000 × 7 × 4/100 = ₹14,000, so the amount is ₹64,000."
+        }
+      ],
+      "interview": [
+        {
+          "q": "Why is CI − SI for two years equal to P(R/100)²?",
+          "a": "In year one both earn P × R/100. In year two CI also earns interest on the first year's interest, which is P(R/100) × R/100. That extra term is the whole difference."
+        },
+        {
+          "q": "How does half-yearly compounding change the calculation?",
+          "a": "Halve the rate and double the number of periods. 10% a year compounded half-yearly is 5% for each of 2T periods, giving a slightly higher effective rate than 10%."
+        },
+        {
+          "q": "What is the rule of 72?",
+          "a": "At R% compound interest, money roughly doubles in 72/R years. At 8% it doubles in about 9 years; the exact figure is 9.006 years."
+        }
+      ],
+      "pitfalls": [
+        "Using the annual rate with half-yearly periods; divide the rate and multiply the periods.",
+        "Quoting the amount when the question asks for the interest (or vice versa).",
+        "Using the 2-year CI − SI formula for 3 years; the 3-year version has an extra (3 + R/100) factor.",
+        "Computing instalment loans by adding instalments instead of discounting each back to today."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Simple interest on ₹12,000 at 8% per annum for 3 years is:",
+          "options": [
+            "₹2,400",
+            "₹3,000",
+            "₹3,120",
+            "₹2,880"
+          ],
+          "answer": 3,
+          "why": "SI = P × R × T/100 = 12,000 × 8 × 3/100 = ₹2,880."
+        },
+        {
+          "type": "mcq",
+          "q": "Compound interest on ₹10,000 at 10% per annum for 2 years, compounded annually, is:",
+          "options": [
+            "₹2,100",
+            "₹2,000",
+            "₹2,050",
+            "₹2,210"
+          ],
+          "answer": 0,
+          "why": "Amount = 10,000 × 1.1² = 12,100, so CI = ₹2,100."
+        },
+        {
+          "type": "mcq",
+          "q": "The difference between CI and SI on ₹25,000 for 2 years at 6% per annum is:",
+          "options": [
+            "₹60",
+            "₹90",
+            "₹75",
+            "₹120"
+          ],
+          "answer": 1,
+          "why": "For 2 years, CI − SI = P(R/100)² = 25,000 × 0.0036 = ₹90."
+        },
+        {
+          "type": "mcq",
+          "q": "CI on ₹16,000 for 1 year at 10% per annum compounded half-yearly is:",
+          "options": [
+            "₹1,640",
+            "₹1,600",
+            "₹1,680",
+            "₹1,664"
+          ],
+          "answer": 0,
+          "why": "Half-yearly: rate 5% per period, 2 periods. 16,000 × 1.05² = 17,640, so CI = ₹1,640."
+        },
+        {
+          "type": "mcq",
+          "q": "At what simple interest rate does a sum double itself in 8 years?",
+          "options": [
+            "11.5%",
+            "15%",
+            "12.5%",
+            "10%"
+          ],
+          "answer": 2,
+          "why": "Doubling means SI = P. P = P × R × 8/100 gives R = 100/8 = 12.5%."
+        },
+        {
+          "type": "mcq",
+          "q": "A sum becomes 4 times itself in 6 years at compound interest. In how many years will it become 8 times?",
+          "options": [
+            "8",
+            "18",
+            "9",
+            "12"
+          ],
+          "answer": 2,
+          "why": "(1 + r)⁶ = 4 = 2², so (1 + r)³ = 2. 8 = 2³ needs (1 + r)⁹, i.e. 9 years."
+        },
+        {
+          "type": "mcq",
+          "q": "The difference between CI and SI on ₹8,000 for 3 years at 5% per annum is:",
+          "options": [
+            "₹61",
+            "₹64",
+            "₹50",
+            "₹58"
+          ],
+          "answer": 0,
+          "why": "For 3 years, CI − SI = P(R/100)²(3 + R/100) = 8,000 × 0.0025 × 3.05 = ₹61."
+        },
+        {
+          "type": "mcq",
+          "q": "A loan is repaid in two equal annual instalments of ₹4,410 at 5% compound interest. The loan amount was:",
+          "options": [
+            "₹8,000",
+            "₹8,820",
+            "₹8,400",
+            "₹8,200"
+          ],
+          "answer": 3,
+          "why": "Present value of instalments = 4,410/1.05 + 4,410/1.05² = 4,200 + 4,000 = ₹8,200."
+        },
+        {
+          "type": "short",
+          "q": "A sum at simple interest amounts to ₹9,800 in 3 years and ₹11,200 in 5 years. Find the principal in rupees.",
+          "answer": "7700",
+          "why": "Two years' interest = 1,400, so one year's = 700. Principal = 9,800 − 3 × 700 = ₹7,700."
+        },
+        {
+          "type": "mcq",
+          "q": "The effective annual rate of 12% per annum compounded quarterly is about:",
+          "options": [
+            "12.36%",
+            "12%",
+            "12.55%",
+            "12.68%"
+          ],
+          "answer": 2,
+          "why": "Quarterly rate 3%, four periods: 1.03⁴ = 1.1255, so the effective rate is about 12.55%."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "SI and CI amount",
+          "back": "SI = PRT/100; A(CI) = P(1 + R/100)ᵀ"
+        },
+        {
+          "front": "CI − SI for 2 years",
+          "back": "P(R/100)²"
+        },
+        {
+          "front": "CI − SI for 3 years",
+          "back": "P(R/100)²(3 + R/100)"
+        },
+        {
+          "front": "Half-yearly compounding",
+          "back": "Rate R/2, periods 2T"
+        },
+        {
+          "front": "k times in t years (CI)",
+          "back": "kⁿ times in n·t years"
+        },
+        {
+          "front": "Equal instalments x at r",
+          "back": "Loan = Σ x/(1 + r)ⁱ for i = 1 … n"
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix aptitude",
+          "url": "https://www.indiabix.com/aptitude/questions-and-answers/"
+        },
+        {
+          "label": "Compound interest (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Compound_interest"
+        }
+      ]
+    },
+    {
+      "id": "time-work",
+      "title": "Time & work, pipes & cisterns",
+      "section": "Rates & work",
+      "level": "intermediate",
+      "simple": "Time-and-work problems ask how long a job takes when people (or machines, or pipes) work at different speeds. Turn every person into a rate — the fraction of the job they do in one day — then add rates for people who work together.",
+      "deep": [
+        "Rate method: if A finishes a job in a days, A's rate is 1/a of the job per day. Rates add: together A and B take 1/(1/a + 1/b) = ab/(a + b) days. For three people, add three rates. Work done = rate × time, and the remaining fraction is what someone else must finish.",
+        "LCM (units) method: assume the total work is the LCM of the individual times, so each rate becomes a whole number of units per day. With times 10, 12 and 15, take 60 units: rates 6, 5 and 4 units/day. This removes fractions and makes efficiency ratios obvious.",
+        "Efficiency: if A is k times as efficient as B, A takes 1/k of B's time. Efficiency is inversely proportional to time. Wages for a shared job are split in the ratio of work done, which for equal time is the ratio of efficiencies (rates), not of days taken.",
+        "Man-days and man-hours: work = men × days × hours per day (× efficiency if given). So M₁D₁H₁/W₁ = M₂D₂H₂/W₂. When men and women (or adults and children) are mixed, convert everyone to one unit using the given equivalence.",
+        "Pipes and cisterns: an inlet that fills in a hours has rate +1/a; an outlet or leak that empties in b hours has rate −1/b. Net rate = sum of signed rates. If the net rate is negative the tank never fills. For 'opened alternately' problems, work in cycles and handle the last partial cycle separately."
+      ],
+      "diagram": "  Work = Rate x Time      Combined rate = sum of rates\n\n  A: 10 days  -> 6 u/day \\\n  B: 12 days  -> 5 u/day  >  15 u/day -> 60/15 = 4 days\n  C: 15 days  -> 4 u/day /\n  (total work = LCM(10,12,15) = 60 units)",
+      "examples": [
+        {
+          "title": "Two printers",
+          "body": "Printer X prints a batch in 20 min and Y in 30 min. Together: 1/20 + 1/30 = 1/12, so 12 minutes. With 60 units of work: 3 + 2 = 5 units/min, 60/5 = 12."
+        },
+        {
+          "title": "Tank with a leak",
+          "body": "A tap fills a tank in 6 h. With a leak it takes 18 h. Leak rate = 1/6 − 1/18 = 1/9, so the leak alone empties a full tank in 9 h."
+        },
+        {
+          "title": "Man-hours",
+          "body": "10 workers working 8 h/day finish a road in 12 days, i.e. 960 man-hours. 8 workers working 10 h/day need 960/80 = 12 days as well."
+        }
+      ],
+      "interview": [
+        {
+          "q": "Why do you add rates and not times when people work together?",
+          "a": "Each person contributes a fraction of the job per day, and those fractions accumulate together. Times are not additive; two people never take the sum of their individual times."
+        },
+        {
+          "q": "How should wages be split if A and B work together the whole time?",
+          "a": "In the ratio of the work each actually did. For equal time that is the ratio of their rates, which is the inverse of their individual times."
+        },
+        {
+          "q": "What does a negative net rate in a pipes problem mean?",
+          "a": "The outlets drain faster than the inlets fill, so the tank empties or never fills. The question then usually asks how long until it is empty."
+        }
+      ],
+      "pitfalls": [
+        "Adding days instead of rates when people work together.",
+        "Splitting wages in the ratio of days taken rather than work done.",
+        "Forgetting to give a leak or outlet a negative rate.",
+        "Ignoring hours per day in man-day problems when they change between scenarios."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Asha can paint a wall in 12 days and Bilal in 18 days. Working together they finish in:",
+          "options": [
+            "7.2 days",
+            "8 days",
+            "7 days",
+            "7.5 days"
+          ],
+          "answer": 0,
+          "why": "Combined rate = 1/12 + 1/18 = 5/36 of the wall per day, so time = 36/5 = 7.2 days. LCM method: wall = 36 units, rates 3 + 2 = 5 units/day."
+        },
+        {
+          "type": "mcq",
+          "q": "A and B together finish a job in 10 days; A alone takes 15 days. B alone would take:",
+          "options": [
+            "25 days",
+            "35 days",
+            "20 days",
+            "30 days"
+          ],
+          "answer": 3,
+          "why": "B's rate = 1/10 − 1/15 = 1/30, so B takes 30 days."
+        },
+        {
+          "type": "mcq",
+          "q": "Pipes P and Q fill a tank in 20 min and 30 min; pipe R empties it in 15 min. With all three open, an empty tank fills in:",
+          "options": [
+            "90 min",
+            "60 min",
+            "45 min",
+            "30 min"
+          ],
+          "answer": 1,
+          "why": "Net rate = 1/20 + 1/30 − 1/15 = (3 + 2 − 4)/60 = 1/60 per minute, so 60 minutes."
+        },
+        {
+          "type": "mcq",
+          "q": "24 workers build a wall in 15 days working 8 hours a day. How many days will 20 workers take working 9 hours a day?",
+          "options": [
+            "16",
+            "18",
+            "15",
+            "14"
+          ],
+          "answer": 0,
+          "why": "Work in man-hours is constant: 24 × 15 × 8 = 20 × D × 9, so D = 2,880/180 = 16 days."
+        },
+        {
+          "type": "mcq",
+          "q": "A is twice as efficient as B, and together they finish a task in 14 days. A alone would take:",
+          "options": [
+            "24 days",
+            "28 days",
+            "21 days",
+            "18 days"
+          ],
+          "answer": 2,
+          "why": "Rates in the ratio 2 : 1, combined 3 units/day, so total work = 42 units. A alone: 42/2 = 21 days."
+        },
+        {
+          "type": "mcq",
+          "q": "A can do a job in 20 days. He works for 4 days, then B finishes the rest in 12 days. B alone could do the whole job in:",
+          "options": [
+            "15 days",
+            "16 days",
+            "18 days",
+            "12 days"
+          ],
+          "answer": 0,
+          "why": "A finishes 4/20 = 1/5. B does the remaining 4/5 in 12 days, so the full job takes 12 ÷ 4/5 = 15 days."
+        },
+        {
+          "type": "mcq",
+          "q": "A tap fills a tank in 6 hours, but a leak at the bottom can empty a full tank in 9 hours. With the leak, filling takes:",
+          "options": [
+            "18 h",
+            "12 h",
+            "15 h",
+            "20 h"
+          ],
+          "answer": 0,
+          "why": "Net rate = 1/6 − 1/9 = 1/18 per hour, so 18 hours."
+        },
+        {
+          "type": "mcq",
+          "q": "A can finish a job in 10 days and B in 15 days. Working together they earn ₹4,500. A's share is:",
+          "options": [
+            "₹2,700",
+            "₹1,800",
+            "₹3,000",
+            "₹2,250"
+          ],
+          "answer": 0,
+          "why": "Wages split in the ratio of work done, i.e. of rates: 1/10 : 1/15 = 3 : 2. A gets 3/5 × 4,500 = ₹2,700."
+        },
+        {
+          "type": "short",
+          "q": "12 men or 18 women can finish a job in 14 days. In how many days will 8 men and 16 women finish it?",
+          "answer": "9",
+          "why": "1 man = 18/12 = 1.5 women, so 8 men = 12 women and the team equals 28 women. Work = 18 × 14 = 252 woman-days; 252/28 = 9 days."
+        },
+        {
+          "type": "mcq",
+          "q": "A, B and C can complete a job in 10, 12 and 15 days respectively. Together they take:",
+          "options": [
+            "5 days",
+            "3 days",
+            "4 days",
+            "6 days"
+          ],
+          "answer": 2,
+          "why": "Take work = LCM = 60 units: rates 6 + 5 + 4 = 15 units/day, so 60/15 = 4 days."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Two workers a and b days",
+          "back": "Together ab/(a + b) days"
+        },
+        {
+          "front": "Man-hours rule",
+          "back": "M₁D₁H₁/W₁ = M₂D₂H₂/W₂"
+        },
+        {
+          "front": "Inlet a hours, outlet b hours",
+          "back": "Net rate 1/a − 1/b; time = ab/(b − a) if b > a"
+        },
+        {
+          "front": "LCM method",
+          "back": "Take total work = LCM of times so every rate is a whole number."
+        },
+        {
+          "front": "Wages in a shared job",
+          "back": "Split by work done (rate × time), not by days."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix aptitude",
+          "url": "https://www.indiabix.com/aptitude/questions-and-answers/"
+        },
+        {
+          "label": "Khan Academy math courses",
+          "url": "https://www.khanacademy.org/math"
+        }
+      ]
+    },
+    {
+      "id": "time-speed-distance",
+      "title": "Time, speed & distance",
+      "section": "Rates & work",
+      "level": "intermediate",
+      "simple": "Distance = speed × time is the only formula you truly need. Trains, boats, races and 'late or early' problems are all this formula with a small twist: what distance is really covered, and what speed applies relative to the other object.",
+      "deep": [
+        "Units: km/h to m/s multiply by 5/18; m/s to km/h multiply by 18/5. Keep all quantities in one unit system before dividing. If speeds are in the ratio a : b over the same distance, times are in the ratio b : a.",
+        "Relative speed: objects moving in opposite directions close at (u + v); in the same direction at |u − v|. Trains: passing a pole or a person covers the train's length; passing a platform, bridge or another train covers the sum of both lengths. Use the relative speed when the other object also moves.",
+        "Average speed = total distance/total time. For equal distances at speeds a and b it is 2ab/(a + b); for three equal distances 3abc/(ab + bc + ca). For equal time intervals it is the plain mean. Never average speeds directly when distances are equal.",
+        "Boats and streams: with boat speed b in still water and stream s, downstream = b + s and upstream = b − s. So b = (down + up)/2 and s = (down − up)/2. A round trip of distance d each way takes d/(b + s) + d/(b − s).",
+        "Races and circular tracks: 'A beats B by x m' means when A finishes, B is x m short, so their speeds are in the ratio L : (L − x). On a circular track of length L, two runners in the same direction meet every L/(u − v) time units, and in opposite directions every L/(u + v). 'Late/early' problems: the time difference equals d/v₁ − d/v₂."
+      ],
+      "diagram": "  Opposite directions:  A ---->      <---- B   relative = u + v\n  Same direction:       A ---->  B -->        relative = u - v\n\n  Train past pole:      distance = train length\n  Train past platform:  distance = train + platform\n  Boat:  down = b + s,  up = b - s",
+      "examples": [
+        {
+          "title": "Train over a bridge",
+          "body": "A 200 m train at 90 km/h (25 m/s) crosses a 250 m bridge. Distance = 450 m, time = 450/25 = 18 s."
+        },
+        {
+          "title": "Commute with two speeds",
+          "body": "Going to college at 30 km/h and returning at 20 km/h over the same road: average speed = 2 × 30 × 20/50 = 24 km/h."
+        },
+        {
+          "title": "Boat speeds",
+          "body": "Downstream 18 km/h and upstream 12 km/h. Boat = (18 + 12)/2 = 15 km/h, stream = (18 − 12)/2 = 3 km/h."
+        }
+      ],
+      "interview": [
+        {
+          "q": "Why is the average speed for a round trip at 60 and 40 km/h not 50 km/h?",
+          "a": "More time is spent at the slower speed, so it carries more weight. Over equal distances the correct average is the harmonic mean 2ab/(a + b) = 48 km/h."
+        },
+        {
+          "q": "What distance does a train cover when it crosses another train?",
+          "a": "The sum of both trains' lengths. Combine that with the relative speed — sum of speeds if opposite, difference if same direction."
+        },
+        {
+          "q": "How do you find the stream speed from downstream and upstream speeds?",
+          "a": "Half their difference. The boat's still-water speed is half their sum."
+        }
+      ],
+      "pitfalls": [
+        "Mixing m/s and km/h in one equation; convert first with 5/18 or 18/5.",
+        "Forgetting to add the platform or the other train's length.",
+        "Using the plain mean of two speeds over equal distances.",
+        "Using u + v for trains moving in the same direction."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "72 km/h expressed in metres per second is:",
+          "options": [
+            "24 m/s",
+            "20 m/s",
+            "18 m/s",
+            "25 m/s"
+          ],
+          "answer": 1,
+          "why": "Multiply by 5/18: 72 × 5/18 = 20 m/s."
+        },
+        {
+          "type": "mcq",
+          "q": "A 240 m train passes a signal pole in 12 seconds. Its speed is:",
+          "options": [
+            "66 km/h",
+            "72 km/h",
+            "60 km/h",
+            "80 km/h"
+          ],
+          "answer": 1,
+          "why": "Passing a pole, the train covers its own length: 240/12 = 20 m/s = 20 × 18/5 = 72 km/h."
+        },
+        {
+          "type": "mcq",
+          "q": "A 180 m train at 54 km/h crosses a 270 m platform in:",
+          "options": [
+            "33 s",
+            "24 s",
+            "27 s",
+            "30 s"
+          ],
+          "answer": 3,
+          "why": "Distance = train + platform = 450 m; speed = 54 × 5/18 = 15 m/s; time = 30 s."
+        },
+        {
+          "type": "mcq",
+          "q": "Two trains, 160 m and 140 m long, run on parallel tracks in opposite directions at 60 km/h and 48 km/h. They cross each other in:",
+          "options": [
+            "15 s",
+            "10 s",
+            "9 s",
+            "12 s"
+          ],
+          "answer": 1,
+          "why": "Relative speed = 60 + 48 = 108 km/h = 30 m/s. Distance = 160 + 140 = 300 m. Time = 10 s."
+        },
+        {
+          "type": "mcq",
+          "q": "A boat goes 16 km/h downstream and 10 km/h upstream. The speed of the stream is:",
+          "options": [
+            "6 km/h",
+            "2 km/h",
+            "3 km/h",
+            "4 km/h"
+          ],
+          "answer": 2,
+          "why": "Stream = (downstream − upstream)/2 = 6/2 = 3 km/h. (Boat in still water = 13 km/h.)"
+        },
+        {
+          "type": "mcq",
+          "q": "Meena drives to her village at 60 km/h and returns along the same road at 40 km/h. Her average speed is:",
+          "options": [
+            "45 km/h",
+            "48 km/h",
+            "50 km/h",
+            "52 km/h"
+          ],
+          "answer": 1,
+          "why": "Equal distances: average = 2ab/(a + b) = 4,800/100 = 48 km/h, not the plain mean 50."
+        },
+        {
+          "type": "mcq",
+          "q": "In a 400 m race A beats B by 40 m. In a 1 km race at the same speeds, A beats B by:",
+          "options": [
+            "100 m",
+            "40 m",
+            "80 m",
+            "120 m"
+          ],
+          "answer": 0,
+          "why": "Speed ratio B : A = 360 : 400 = 0.9. When A runs 1,000 m, B runs 900 m, so A wins by 100 m."
+        },
+        {
+          "type": "mcq",
+          "q": "Walking at 5 km/h Ravi reaches the station 7 minutes late; at 6 km/h he is 5 minutes early. The distance to the station is:",
+          "options": [
+            "6 km",
+            "5 km",
+            "7.5 km",
+            "8 km"
+          ],
+          "answer": 0,
+          "why": "The time difference is 12 min = 1/5 h. d/5 − d/6 = d/30 = 1/5, so d = 6 km."
+        },
+        {
+          "type": "short",
+          "q": "A 210 m train running at 75 km/h overtakes a man walking at 3 km/h in the same direction. How many seconds does it take? (Number only.)",
+          "answer": "10.5",
+          "why": "Same direction: relative speed = 75 − 3 = 72 km/h = 20 m/s. Time = 210/20 = 10.5 s."
+        },
+        {
+          "type": "mcq",
+          "q": "A boat takes 5 hours to go 24 km upstream and come back. If the stream flows at 2 km/h, the boat's speed in still water is:",
+          "options": [
+            "8 km/h",
+            "12 km/h",
+            "10 km/h",
+            "9 km/h"
+          ],
+          "answer": 2,
+          "why": "24/(b − 2) + 24/(b + 2) = 5 gives 5b² − 48b − 20 = 0, so b = 10 (the other root is negative). Check: 24/8 + 24/12 = 3 + 2 = 5 h."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "km/h ↔ m/s",
+          "back": "× 5/18 to m/s; × 18/5 to km/h"
+        },
+        {
+          "front": "Average speed over equal distances",
+          "back": "2ab/(a + b)"
+        },
+        {
+          "front": "Relative speed",
+          "back": "Opposite: u + v; same direction: u − v"
+        },
+        {
+          "front": "Boat and stream",
+          "back": "b = (down + up)/2; s = (down − up)/2"
+        },
+        {
+          "front": "A beats B by x m in L m",
+          "back": "Speed ratio A : B = L : (L − x)"
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix aptitude",
+          "url": "https://www.indiabix.com/aptitude/questions-and-answers/"
+        },
+        {
+          "label": "Relative velocity (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Relative_velocity"
+        }
+      ]
+    },
+    {
+      "id": "permutations-combinations",
+      "title": "Permutations & combinations",
+      "section": "Counting & chance",
+      "level": "intermediate",
+      "simple": "Counting questions ask 'in how many ways'. If order matters (seating, passwords, rankings) it is a permutation; if only the group matters (committees, teams, hands of cards) it is a combination. Break a task into steps and multiply when all steps happen together; add when you choose one case or another.",
+      "deep": [
+        "Fundamental principle: if one step can be done in m ways and an independent next step in n ways, both together can be done in m × n ways (rule of product). If you choose one of two non-overlapping cases, add them (rule of sum). Most problems are a product of choices made position by position.",
+        "Permutations: arranging r of n distinct items = P(n, r) = n!/(n − r)!. All n items: n!. With repeated items, divide by the factorial of each repeat count: n!/(p! q! …). With repetition allowed, r positions from n choices give nʳ.",
+        "Restrictions: items that must be together are glued into one block, then multiplied by the internal arrangements of the block. Items that must not be adjacent are placed in the gaps left by the others (gap method). 'At least one' is usually total − none. Fixed positions are filled first.",
+        "Circular arrangements: n distinct people around a table = (n − 1)! because rotations are identical. If clockwise and anticlockwise are also the same (necklace, garland), (n − 1)!/2.",
+        "Combinations: choosing r of n = C(n, r) = n!/[r!(n − r)!], with C(n, r) = C(n, n − r). Selections from n distinct items in any number = 2ⁿ (2ⁿ − 1 if at least one). Handshakes or lines through n points = C(n, 2); diagonals of an n-gon = n(n − 3)/2. Distributing n identical items to r people with zero allowed = C(n + r − 1, r − 1); with each getting at least one = C(n − 1, r − 1)."
+      ],
+      "examples": [
+        {
+          "title": "Word with a repeated letter",
+          "body": "The letters of APPLE: five letters with P twice: 5!/2! = 60 arrangements."
+        },
+        {
+          "title": "At least one woman",
+          "body": "Choose 3 people from 6 men and 2 women with at least one woman: total C(8, 3) = 56 minus all-men C(6, 3) = 20, giving 36."
+        },
+        {
+          "title": "Identical items",
+          "body": "Distribute 8 identical pens among 3 students, zero allowed: C(10, 2) = 45. If each must get at least one, give one each first and share the remaining 5: C(7, 2) = 21."
+        }
+      ],
+      "interview": [
+        {
+          "q": "How do you decide between permutation and combination?",
+          "a": "Ask whether swapping two chosen items gives a different outcome. If yes (positions, ranks, codes) it is a permutation; if no (a team or a set) it is a combination."
+        },
+        {
+          "q": "Why is a circular arrangement (n − 1)! and not n!?",
+          "a": "Rotating everyone one seat gives the same circular order, and each order has n rotations. Dividing n! by n leaves (n − 1)!."
+        },
+        {
+          "q": "When is complementary counting useful?",
+          "a": "When the condition says 'at least one' or excludes something messy. Counting the total and subtracting the forbidden cases is usually shorter than adding many separate cases."
+        }
+      ],
+      "pitfalls": [
+        "Forgetting that a number cannot start with 0 when counting digit arrangements.",
+        "Not dividing by repeat factorials for repeated letters.",
+        "Using n! for circular seating instead of (n − 1)!.",
+        "Multiplying when the cases are alternatives (should add) or adding when steps happen together (should multiply)."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "In how many ways can the letters of PLACEMENT be arranged?",
+          "options": [
+            "1,81,440",
+            "90,720",
+            "40,320",
+            "3,62,880"
+          ],
+          "answer": 0,
+          "why": "9 letters with E repeated twice: 9!/2! = 3,62,880/2 = 1,81,440."
+        },
+        {
+          "type": "mcq",
+          "q": "In how many arrangements of CODING do the two vowels stay together?",
+          "options": [
+            "360",
+            "720",
+            "120",
+            "240"
+          ],
+          "answer": 3,
+          "why": "Glue O and I into one block: 5 units arrange in 5! = 120 ways, and the block itself in 2! ways. 120 × 2 = 240."
+        },
+        {
+          "type": "mcq",
+          "q": "In how many ways can 7 people sit around a round table?",
+          "options": [
+            "5,040",
+            "720",
+            "120",
+            "2,520"
+          ],
+          "answer": 1,
+          "why": "Circular arrangements of n distinct people: (n − 1)! = 6! = 720."
+        },
+        {
+          "type": "mcq",
+          "q": "A committee of 3 men and 2 women is chosen from 7 men and 5 women. The number of ways is:",
+          "options": [
+            "792",
+            "210",
+            "420",
+            "350"
+          ],
+          "answer": 3,
+          "why": "C(7, 3) × C(5, 2) = 35 × 10 = 350."
+        },
+        {
+          "type": "mcq",
+          "q": "How many 4-digit numbers have all digits different?",
+          "options": [
+            "4,536",
+            "4,032",
+            "5,040",
+            "3,024"
+          ],
+          "answer": 0,
+          "why": "First digit 1–9 (9 ways), then 9, 8, 7 choices for the rest (0 now allowed): 9 × 9 × 8 × 7 = 4,536."
+        },
+        {
+          "type": "mcq",
+          "q": "15 interns each shake hands once with every other intern. The number of handshakes is:",
+          "options": [
+            "210",
+            "105",
+            "225",
+            "120"
+          ],
+          "answer": 1,
+          "why": "Each handshake is a pair: C(15, 2) = 15 × 14/2 = 105."
+        },
+        {
+          "type": "mcq",
+          "q": "In how many ways can 8 identical chocolates be shared among 3 children if a child may get none?",
+          "options": [
+            "28",
+            "45",
+            "36",
+            "56"
+          ],
+          "answer": 1,
+          "why": "Stars and bars: C(8 + 3 − 1, 3 − 1) = C(10, 2) = 45."
+        },
+        {
+          "type": "mcq",
+          "q": "A student has 6 different books. In how many ways can she pick at least one to carry?",
+          "options": [
+            "64",
+            "63",
+            "720",
+            "62"
+          ],
+          "answer": 1,
+          "why": "Each book is in or out: 2⁶ = 64 subsets, minus the empty selection = 63."
+        },
+        {
+          "type": "short",
+          "q": "How many diagonals does a 10-sided polygon have?",
+          "answer": "35",
+          "why": "Pairs of vertices minus sides: C(10, 2) − 10 = 45 − 10 = 35. Formula n(n − 3)/2."
+        },
+        {
+          "type": "mcq",
+          "q": "5 boys and 3 girls stand in a row so that no two girls are next to each other. The number of arrangements is:",
+          "options": [
+            "7,200",
+            "4,320",
+            "14,400",
+            "40,320"
+          ],
+          "answer": 2,
+          "why": "Arrange the boys: 5! = 120. They create 6 gaps; place the 3 girls in distinct gaps in P(6, 3) = 120 ways. Total 14,400."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "P(n, r) and C(n, r)",
+          "back": "n!/(n − r)! and n!/[r!(n − r)!]"
+        },
+        {
+          "front": "Arrangements with repeats",
+          "back": "n!/(p! q! …)"
+        },
+        {
+          "front": "Circular arrangements",
+          "back": "(n − 1)!; (n − 1)!/2 if flips are the same"
+        },
+        {
+          "front": "Identical items to r people (zero allowed)",
+          "back": "C(n + r − 1, r − 1)"
+        },
+        {
+          "front": "Diagonals of an n-gon",
+          "back": "n(n − 3)/2"
+        },
+        {
+          "front": "Non-adjacent items",
+          "back": "Arrange the others, then place items in the gaps."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix aptitude",
+          "url": "https://www.indiabix.com/aptitude/questions-and-answers/"
+        },
+        {
+          "label": "Rule of product (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Rule_of_product"
+        }
+      ]
+    },
+    {
+      "id": "probability",
+      "title": "Probability",
+      "section": "Counting & chance",
+      "level": "intermediate",
+      "simple": "Probability measures how likely something is, from 0 (impossible) to 1 (certain). When all outcomes are equally likely, probability = favourable outcomes ÷ total outcomes. Coins, dice, cards and balls in a bag are the standard settings in placement tests.",
+      "deep": [
+        "Classical probability: P(E) = n(E)/n(S) for equally likely outcomes. Know the sample spaces: one coin 2, three coins 8, one die 6, two dice 36, a deck 52 cards (4 suits of 13; 26 red, 26 black; 12 face cards — J, Q, K; 4 aces). Use combinations for draws without regard to order.",
+        "Complement and addition: P(not E) = 1 − P(E). 'At least one' is almost always 1 − P(none). P(A or B) = P(A) + P(B) − P(A and B); for mutually exclusive events the last term is zero.",
+        "Independent events: P(A and B) = P(A) × P(B). Draws with replacement are independent; draws without replacement are not — the second probability uses the reduced bag. 'Problem solved by at least one of A, B, C' = 1 − (1 − pA)(1 − pB)(1 − pC).",
+        "Conditional probability: P(A | B) = P(A and B)/P(B). In practice, shrink the sample space to the outcomes where B happened and count A inside it. Bayes-style questions reverse the condition: P(B | A) = P(A | B)P(B)/P(A).",
+        "Odds: odds in favour a : b means P = a/(a + b); odds against a : b means P = b/(a + b). Expected value = Σ value × probability is occasionally asked in product-company rounds."
+      ],
+      "examples": [
+        {
+          "title": "Doublet on two dice",
+          "body": "Doublets are (1,1) … (6,6): 6 of 36 outcomes, so P = 1/6."
+        },
+        {
+          "title": "At least one six in four rolls",
+          "body": "P(no six) = (5/6)⁴ = 625/1296, so P(at least one six) = 671/1296 ≈ 0.518."
+        },
+        {
+          "title": "Conditional with a bag",
+          "body": "A bag has 3 white and 2 black balls. The first ball drawn (not replaced) is white. P(second is white) = 2/4 = 1/2, because only 4 balls remain and 2 are white."
+        }
+      ],
+      "interview": [
+        {
+          "q": "Why does 'at least one' usually call for the complement?",
+          "a": "'At least one' covers many cases (one, two, three …) but its opposite is the single case 'none'. Computing 1 − P(none) is shorter and less error-prone."
+        },
+        {
+          "q": "What is the difference between mutually exclusive and independent events?",
+          "a": "Mutually exclusive events cannot happen together, so P(A and B) = 0. Independent events do not affect each other, so P(A and B) = P(A)P(B). Two events with non-zero probability cannot be both."
+        },
+        {
+          "q": "How do you handle drawing without replacement?",
+          "a": "Either multiply step-by-step probabilities using the shrinking bag, or use combinations: favourable selections divided by total selections. Both give the same result."
+        }
+      ],
+      "pitfalls": [
+        "Double-counting the overlap in 'king or heart' type questions; subtract P(both).",
+        "Treating draws without replacement as independent.",
+        "Listing BG and GB as one case in two-child problems; ordered outcomes are the equally likely ones.",
+        "Confusing odds a : b with probability a/b."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Two fair dice are thrown. The probability that the sum is 8 is:",
+          "options": [
+            "5/36",
+            "7/36",
+            "1/6",
+            "1/9"
+          ],
+          "answer": 0,
+          "why": "Favourable pairs: (2,6), (3,5), (4,4), (5,3), (6,2) — 5 of 36."
+        },
+        {
+          "type": "mcq",
+          "q": "A card is drawn from a well-shuffled deck of 52. The probability that it is a king or a heart is:",
+          "options": [
+            "4/13",
+            "1/13",
+            "17/52",
+            "1/4"
+          ],
+          "answer": 0,
+          "why": "P(king) + P(heart) − P(king of hearts) = 4/52 + 13/52 − 1/52 = 16/52 = 4/13."
+        },
+        {
+          "type": "mcq",
+          "q": "A coin is tossed three times. The probability of at least one head is:",
+          "options": [
+            "3/4",
+            "1/2",
+            "7/8",
+            "5/8"
+          ],
+          "answer": 2,
+          "why": "Complement: P(no head) = (1/2)³ = 1/8, so P(at least one head) = 7/8."
+        },
+        {
+          "type": "mcq",
+          "q": "A solves a puzzle with probability 2/3 and B, independently, with probability 3/5. The probability that the puzzle gets solved is:",
+          "options": [
+            "13/15",
+            "4/5",
+            "2/5",
+            "11/15"
+          ],
+          "answer": 0,
+          "why": "It stays unsolved only if both fail: (1/3)(2/5) = 2/15. So P(solved) = 13/15."
+        },
+        {
+          "type": "mcq",
+          "q": "A bag has 5 red and 4 blue balls. Two are drawn without replacement. The probability that both are red is:",
+          "options": [
+            "25/81",
+            "10/81",
+            "5/9",
+            "5/18"
+          ],
+          "answer": 3,
+          "why": "C(5, 2)/C(9, 2) = 10/36 = 5/18. Or (5/9)(4/8) = 20/72 = 5/18."
+        },
+        {
+          "type": "mcq",
+          "q": "Two dice are thrown and the sum is 9. The probability that at least one die shows a 6 is:",
+          "options": [
+            "1/4",
+            "1/2",
+            "1/3",
+            "2/3"
+          ],
+          "answer": 1,
+          "why": "Given sum 9, the outcomes are (3,6), (4,5), (5,4), (6,3). Two contain a 6, so the conditional probability is 2/4 = 1/2."
+        },
+        {
+          "type": "mcq",
+          "q": "The probability that a randomly chosen leap year has 53 Sundays is:",
+          "options": [
+            "2/7",
+            "1/7",
+            "53/366",
+            "3/7"
+          ],
+          "answer": 0,
+          "why": "A leap year has 52 weeks and 2 extra days. Of the 7 equally likely extra-day pairs, 2 contain a Sunday (Sat–Sun and Sun–Mon)."
+        },
+        {
+          "type": "mcq",
+          "q": "A family has two children and at least one is a girl. The probability that both are girls is:",
+          "options": [
+            "1/4",
+            "1/2",
+            "2/3",
+            "1/3"
+          ],
+          "answer": 3,
+          "why": "Equally likely cases with at least one girl: BG, GB, GG. Only GG has two girls, so 1/3."
+        },
+        {
+          "type": "short",
+          "q": "A number is picked at random from 1 to 50. What is the probability that it is a multiple of 3 or 5? (Give a fraction.)",
+          "answer": "23/50",
+          "why": "Multiples of 3: 16; of 5: 10; of both (15): 3. Count = 16 + 10 − 3 = 23, so 23/50."
+        },
+        {
+          "type": "mcq",
+          "q": "The odds in favour of an event are 3 : 5. Its probability is:",
+          "options": [
+            "3/8",
+            "2/5",
+            "3/5",
+            "5/8"
+          ],
+          "answer": 0,
+          "why": "Odds in favour a : b mean probability a/(a + b) = 3/8."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "P(A or B)",
+          "back": "P(A) + P(B) − P(A and B)"
+        },
+        {
+          "front": "P(at least one)",
+          "back": "1 − P(none)"
+        },
+        {
+          "front": "Conditional probability",
+          "back": "P(A | B) = P(A and B)/P(B)"
+        },
+        {
+          "front": "Odds in favour a : b",
+          "back": "Probability a/(a + b)"
+        },
+        {
+          "front": "Deck facts",
+          "back": "52 cards, 4 suits × 13, 26 red, 12 face cards, 4 aces"
+        }
+      ],
+      "links": [
+        {
+          "label": "Khan Academy statistics & probability",
+          "url": "https://www.khanacademy.org/math/statistics-probability"
+        },
+        {
+          "label": "Conditional probability (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Conditional_probability"
+        }
+      ]
+    },
+    {
+      "id": "geometry",
+      "title": "Geometry: lines, triangles, circles, polygons",
+      "section": "Geometry & data",
+      "level": "intermediate",
+      "simple": "Placement geometry is about a handful of facts used quickly: angles on a line add to 180°, a triangle's angles add to 180°, Pythagoras for right triangles, similar triangles scale in a fixed ratio, and a few circle and polygon angle rules.",
+      "deep": [
+        "Lines and angles: angles on a straight line sum to 180°, around a point to 360°; vertically opposite angles are equal. With a transversal across parallel lines, corresponding and alternate angles are equal and co-interior angles sum to 180°.",
+        "Triangles: interior angles sum to 180°; an exterior angle equals the sum of the two interior opposite angles; the sum of any two sides exceeds the third. Area = ½ × base × height = √[s(s − a)(s − b)(s − c)] (Heron), with s the semi-perimeter. Pythagorean triples to recognise: 3-4-5, 5-12-13, 7-24-25, 8-15-17, 9-40-41 and their multiples. Equilateral triangle: area √3a²/4, height √3a/2.",
+        "Similarity and congruence: triangles are similar by AA, SAS or SSS similarity; then corresponding sides are in ratio k, areas in ratio k² and volumes (for solids) k³. The basic proportionality theorem: a line parallel to one side divides the other two sides in the same ratio. Centres: centroid divides each median 2 : 1; inradius r = Area/s; circumradius R = abc/(4 × Area), and for a right triangle R = hypotenuse/2.",
+        "Circles: the angle at the centre is twice the angle at the circumference on the same arc; angles in the same segment are equal; the angle in a semicircle is 90°; opposite angles of a cyclic quadrilateral sum to 180°. A tangent is perpendicular to the radius at the point of contact, and two tangents from an external point are equal. A perpendicular from the centre bisects a chord.",
+        "Polygons: the sum of interior angles of an n-gon is (n − 2) × 180°; exterior angles always sum to 360°, so a regular n-gon has exterior angle 360°/n and interior angle 180° − 360°/n. Number of diagonals = n(n − 3)/2."
+      ],
+      "diagram": "        A\n       /|\\           centre angle = 2 x circumference angle\n      / | \\          angle in a semicircle = 90 deg\n     /  |  \\         tangent  _|_  radius\n    /   |h  \\\n   B----D----C       area = 1/2 x BC x h\n  exterior angle at C = angle A + angle B",
+      "examples": [
+        {
+          "title": "Right triangle facts",
+          "body": "Legs 6 and 8: hypotenuse = √(36 + 64) = 10, area = ½ × 6 × 8 = 24, altitude to the hypotenuse = (6 × 8)/10 = 4.8, circumradius = 10/2 = 5."
+        },
+        {
+          "title": "Basic proportionality",
+          "body": "In triangle PQR, a line parallel to QR cuts PQ at X and PR at Y with PX = 8, XQ = 4 and PY = 6. Then PX/XQ = PY/YR gives YR = 6 × 4/8 = 3, so PR = 9 (equivalently PR = 6 × 12/8)."
+        },
+        {
+          "title": "Polygon from its angle",
+          "body": "A regular polygon has interior angle 140°. Exterior = 40°, so it has 360/40 = 9 sides and 9 × 6/2 = 27 diagonals."
+        }
+      ],
+      "interview": [
+        {
+          "q": "Why is the angle in a semicircle 90°?",
+          "a": "The diameter subtends a straight angle of 180° at the centre, and the angle at the circumference is half of that, 90°. It is a special case of the centre-angle theorem."
+        },
+        {
+          "q": "If the sides of two similar triangles are in the ratio 2 : 3, what about their areas and perimeters?",
+          "a": "Perimeters scale like sides, 2 : 3. Areas scale like the square, 4 : 9."
+        },
+        {
+          "q": "How do you get the number of sides of a regular polygon from its interior angle?",
+          "a": "Find the exterior angle as 180° minus the interior angle, then divide 360° by it. Exterior angles of any convex polygon sum to 360°."
+        }
+      ],
+      "pitfalls": [
+        "Using the side ratio instead of its square when comparing areas of similar figures.",
+        "Applying Pythagoras to a triangle that is not right-angled.",
+        "Forgetting that the exterior angle is 180° − interior, not 360° − interior.",
+        "Mixing up the angle at the centre and the angle at the circumference (factor of 2)."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "The angles of a triangle are in the ratio 2 : 3 : 4. The largest angle is:",
+          "options": [
+            "90°",
+            "60°",
+            "80°",
+            "72°"
+          ],
+          "answer": 2,
+          "why": "Total 9 parts = 180°, so one part = 20° and the largest = 4 × 20° = 80°."
+        },
+        {
+          "type": "mcq",
+          "q": "Each interior angle of a regular octagon measures:",
+          "options": [
+            "135°",
+            "120°",
+            "140°",
+            "128°"
+          ],
+          "answer": 0,
+          "why": "Sum of interior angles = (8 − 2) × 180° = 1,080°; each = 1,080/8 = 135°. Or 180° − 360°/8."
+        },
+        {
+          "type": "mcq",
+          "q": "Each interior angle of a regular polygon is 156°. How many sides does it have?",
+          "options": [
+            "14",
+            "18",
+            "15",
+            "12"
+          ],
+          "answer": 2,
+          "why": "Exterior angle = 180° − 156° = 24°. Number of sides = 360/24 = 15."
+        },
+        {
+          "type": "mcq",
+          "q": "Triangles ABC and DEF are similar with AB : DE = 3 : 5. If the area of ABC is 54 cm², the area of DEF is:",
+          "options": [
+            "120 cm²",
+            "90 cm²",
+            "162 cm²",
+            "150 cm²"
+          ],
+          "answer": 3,
+          "why": "Areas of similar triangles are in the ratio of the squares of their sides: 9 : 25. Area DEF = 54 × 25/9 = 150 cm²."
+        },
+        {
+          "type": "mcq",
+          "q": "A 13 m ladder leans against a wall with its foot 5 m from the wall. How high up the wall does it reach?",
+          "options": [
+            "12.5 m",
+            "11 m",
+            "10 m",
+            "12 m"
+          ],
+          "answer": 3,
+          "why": "Pythagoras: √(13² − 5²) = √144 = 12 m."
+        },
+        {
+          "type": "mcq",
+          "q": "An arc of a circle subtends 70° at the centre. The angle it subtends at any point on the remaining part of the circle is:",
+          "options": [
+            "110°",
+            "35°",
+            "140°",
+            "70°"
+          ],
+          "answer": 1,
+          "why": "The angle at the centre is twice the angle at the circumference on the same arc, so 70/2 = 35°."
+        },
+        {
+          "type": "mcq",
+          "q": "From a point 17 cm from the centre of a circle of radius 8 cm, a tangent is drawn. Its length is:",
+          "options": [
+            "15 cm",
+            "16 cm",
+            "12 cm",
+            "9 cm"
+          ],
+          "answer": 0,
+          "why": "The tangent is perpendicular to the radius at the point of contact: √(17² − 8²) = √225 = 15 cm."
+        },
+        {
+          "type": "mcq",
+          "q": "The sum of the interior angles of a hexagon is:",
+          "options": [
+            "900°",
+            "720°",
+            "1,080°",
+            "540°"
+          ],
+          "answer": 1,
+          "why": "(n − 2) × 180° = 4 × 180° = 720°."
+        },
+        {
+          "type": "short",
+          "q": "An exterior angle of a triangle is 115° and one of the interior opposite angles is 48°. Find the other interior opposite angle in degrees.",
+          "answer": "67",
+          "why": "An exterior angle equals the sum of the two interior opposite angles: 115° − 48° = 67°."
+        },
+        {
+          "type": "mcq",
+          "q": "A right triangle has sides 7, 24 and 25 cm. The radius of its incircle is:",
+          "options": [
+            "3 cm",
+            "3.5 cm",
+            "2 cm",
+            "4 cm"
+          ],
+          "answer": 0,
+          "why": "r = Area/s = 84/28 = 3 cm. For right triangles, r = (a + b − c)/2 = (7 + 24 − 25)/2 = 3 as well."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Sum of interior angles of an n-gon",
+          "back": "(n − 2) × 180°"
+        },
+        {
+          "front": "Exterior angle of a triangle",
+          "back": "Equals the sum of the two interior opposite angles."
+        },
+        {
+          "front": "Similar figures with side ratio k",
+          "back": "Areas k², volumes k³"
+        },
+        {
+          "front": "Heron's formula",
+          "back": "√[s(s − a)(s − b)(s − c)], s = (a + b + c)/2"
+        },
+        {
+          "front": "Inradius of a right triangle",
+          "back": "(a + b − c)/2"
+        },
+        {
+          "front": "Tangent and radius",
+          "back": "Perpendicular at the point of contact."
+        }
+      ],
+      "links": [
+        {
+          "label": "Khan Academy geometry",
+          "url": "https://www.khanacademy.org/math/geometry"
+        },
+        {
+          "label": "Further practice: IndiaBix aptitude",
+          "url": "https://www.indiabix.com/aptitude/questions-and-answers/"
+        }
+      ]
+    },
+    {
+      "id": "mensuration",
+      "title": "Mensuration (2D & 3D)",
+      "section": "Geometry & data",
+      "level": "intermediate",
+      "simple": "Mensuration means measuring shapes: perimeter and area for flat figures, and surface area and volume for solids. Questions are formula-driven, so the job is to pick the right formula, keep units consistent and avoid arithmetic slips with π.",
+      "deep": [
+        "2D formulas: rectangle area lb, perimeter 2(l + b), diagonal √(l² + b²); square a², diagonal a√2; triangle ½bh or Heron; equilateral triangle √3a²/4; parallelogram base × height; rhombus ½ d₁d₂; trapezium ½(a + b)h; circle πr² and circumference 2πr; sector (θ/360)πr² with arc length (θ/360)2πr.",
+        "3D formulas: cuboid volume lbh, total surface 2(lb + bh + hl), diagonal √(l² + b² + h²); cube a³, 6a², a√3; cylinder πr²h, curved 2πrh, total 2πr(r + h); cone ⅓πr²h, slant l = √(r² + h²), curved πrl, total πr(l + r); sphere 4/3πr³ and 4πr²; hemisphere 2/3πr³, curved 2πr², total 3πr².",
+        "Melting and recasting keep volume constant: volume of the original = number of new pieces × volume of each piece. Surface area is not conserved. For hollow pipes the volume of metal is π(R² − r²)h.",
+        "Percentage change in dimensions: if every length scales by k, areas scale by k² and volumes by k³. A 10% rise in the radius of a sphere raises its surface area by 21% and its volume by 33.1%. Use the successive-change formula for two different changes, such as length +20% and breadth −10%.",
+        "Practical shortcuts: area of four walls = 2(l + b)h; paths around a rectangle of width w add 2w(l + b) + 4w² outside; with π = 22/7, choose radii that are multiples of 7 to keep numbers whole. Convert units before computing: 1 m³ = 1,000 litres, 1 hectare = 10,000 m²."
+      ],
+      "examples": [
+        {
+          "title": "Closed cylinder",
+          "body": "r = 7 cm, h = 10 cm. Total surface = 2πr² + 2πrh = 2 × 22/7 × 49 + 2 × 22/7 × 70 = 308 + 440 = 748 cm²."
+        },
+        {
+          "title": "Cone volume",
+          "body": "r = 7 cm, h = 24 cm. V = ⅓ × 22/7 × 49 × 24 = 1,232 cm³. Slant height = √(49 + 576) = 25 cm."
+        },
+        {
+          "title": "Cuboid surface",
+          "body": "A box 10 × 8 × 5 cm needs 2(80 + 40 + 50) = 340 cm² of cardboard and holds 400 cm³."
+        }
+      ],
+      "interview": [
+        {
+          "q": "When a solid is melted and recast, what stays the same?",
+          "a": "The volume. The surface area usually changes, which is why many small spheres have far more surface than one large sphere of the same total volume."
+        },
+        {
+          "q": "If the radius of a circle doubles, what happens to the area?",
+          "a": "It becomes four times as large, because area depends on r². The circumference only doubles."
+        },
+        {
+          "q": "How do you find the slant height of a cone?",
+          "a": "The radius, height and slant height form a right triangle, so l = √(r² + h²)."
+        }
+      ],
+      "pitfalls": [
+        "Using the vertical height instead of the slant height in a cone's curved surface area.",
+        "Forgetting to include or exclude the lid and base for open or closed containers.",
+        "Assuming surface area is conserved when a solid is recast.",
+        "Mixing units, such as cm with m, or forgetting that 1 m³ = 1,000 L."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "A rectangular plot measures 24 m by 18 m. The length of its diagonal is:",
+          "options": [
+            "32 m",
+            "30 m",
+            "28 m",
+            "36 m"
+          ],
+          "answer": 1,
+          "why": "Diagonal = √(24² + 18²) = √(576 + 324) = √900 = 30 m."
+        },
+        {
+          "type": "mcq",
+          "q": "The area of a triangle with sides 13 cm, 14 cm and 15 cm is:",
+          "options": [
+            "96 cm²",
+            "91 cm²",
+            "84 cm²",
+            "78 cm²"
+          ],
+          "answer": 2,
+          "why": "s = 21; Heron: √(21 × 8 × 7 × 6) = √7,056 = 84 cm²."
+        },
+        {
+          "type": "mcq",
+          "q": "A circle has circumference 88 cm. Its area is (π = 22/7):",
+          "options": [
+            "154 cm²",
+            "308 cm²",
+            "1,232 cm²",
+            "616 cm²"
+          ],
+          "answer": 3,
+          "why": "2πr = 88 gives r = 14 cm; area = 22/7 × 14 × 14 = 616 cm²."
+        },
+        {
+          "type": "mcq",
+          "q": "The total surface area of a cube of edge 6 cm is:",
+          "options": [
+            "144 cm²",
+            "216 cm²",
+            "180 cm²",
+            "256 cm²"
+          ],
+          "answer": 1,
+          "why": "TSA of a cube = 6a² = 6 × 36 = 216 cm². (Numerically equal to its volume only because a = 6.)"
+        },
+        {
+          "type": "mcq",
+          "q": "The volume of a cylindrical water tank with radius 7 m and height 10 m is (π = 22/7):",
+          "options": [
+            "2,200 m³",
+            "1,540 m³",
+            "1,320 m³",
+            "1,760 m³"
+          ],
+          "answer": 1,
+          "why": "V = πr²h = 22/7 × 49 × 10 = 1,540 m³."
+        },
+        {
+          "type": "mcq",
+          "q": "The curved surface area of a cone of radius 6 cm and height 8 cm is:",
+          "options": [
+            "80π cm²",
+            "60π cm²",
+            "48π cm²",
+            "96π cm²"
+          ],
+          "answer": 1,
+          "why": "Slant height l = √(6² + 8²) = 10. CSA = πrl = 60π cm²."
+        },
+        {
+          "type": "mcq",
+          "q": "The volume of a sphere of radius 21 cm is (π = 22/7):",
+          "options": [
+            "36,808 cm³",
+            "19,404 cm³",
+            "38,808 cm³",
+            "41,580 cm³"
+          ],
+          "answer": 2,
+          "why": "V = 4/3 × 22/7 × 21³ = 4/3 × 22/7 × 9,261 = 38,808 cm³."
+        },
+        {
+          "type": "mcq",
+          "q": "If every side of a square is increased by 20%, its area increases by:",
+          "options": [
+            "48%",
+            "20%",
+            "44%",
+            "40%"
+          ],
+          "answer": 2,
+          "why": "Area factor = 1.2² = 1.44, a 44% increase. Successive-change formula: 20 + 20 + 400/100 = 44."
+        },
+        {
+          "type": "short",
+          "q": "A room is 12 m long, 9 m wide and 4 m high. Find the area of its four walls in m².",
+          "answer": "168",
+          "why": "Area of four walls = 2(l + b)h = 2 × 21 × 4 = 168 m²."
+        },
+        {
+          "type": "mcq",
+          "q": "A metal sphere of radius 6 cm is melted and recast into a cylinder of radius 4 cm. The height of the cylinder is:",
+          "options": [
+            "18 cm",
+            "24 cm",
+            "16 cm",
+            "12 cm"
+          ],
+          "answer": 0,
+          "why": "Volumes are equal: 4/3 π × 216 = π × 16 × h, so h = 288/16 = 18 cm."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Cylinder volume, CSA, TSA",
+          "back": "πr²h; 2πrh; 2πr(r + h)"
+        },
+        {
+          "front": "Cone volume and CSA",
+          "back": "⅓πr²h; πrl with l = √(r² + h²)"
+        },
+        {
+          "front": "Sphere volume and surface",
+          "back": "4/3πr³; 4πr²"
+        },
+        {
+          "front": "Area of four walls",
+          "back": "2(l + b)h"
+        },
+        {
+          "front": "Scale lengths by k",
+          "back": "Area × k², volume × k³"
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix aptitude",
+          "url": "https://www.indiabix.com/aptitude/questions-and-answers/"
+        },
+        {
+          "label": "Khan Academy math courses",
+          "url": "https://www.khanacademy.org/math"
+        }
+      ]
+    },
+    {
+      "id": "data-interpretation",
+      "title": "Data interpretation",
+      "section": "Geometry & data",
+      "level": "intermediate",
+      "simple": "Data-interpretation (DI) sets show a table or chart and ask four to six calculation questions on it. The maths is only percentages, ratios and averages; the skill is reading the right cells quickly and approximating where the options allow.",
+      "deep": [
+        "Read before you compute: note the units (thousands, lakhs, crores, %), the time period and whether the figures are absolute values or percentages of a total. Many wrong answers come from mixing units or treating a percentage share as an absolute number.",
+        "Tables: add a mental 'Total' column or row first; many questions use totals. Year-on-year growth = (current − previous)/previous × 100. Average over years = sum/number of years. For 'which year had the highest growth', compare growth percentages, not absolute increases.",
+        "Bar and line charts: read values off the axis carefully, use the gridlines and write down the numbers you need before computing. A steeper line segment means a larger absolute change; a larger percent change depends on the base too. Stacked bars require subtracting the lower segment.",
+        "Pie charts: a share of p% corresponds to a central angle of 3.6p degrees, and an angle of θ corresponds to θ/360 of the total. Differences between two sectors can be computed directly as (p₁ − p₂)% of the total, which saves a step.",
+        "Speed tactics: compare fractions by cross-multiplying instead of dividing; approximate when options are at least 5% apart; reuse results across questions; and check whether 'percentage of' and 'percentage more than' are being asked — they differ."
+      ],
+      "diagram": "Table: units sold by BrightTech (thousands)\n+------+---------+--------+---------+-------+\n| Year | Laptops | Phones | Tablets | Total |\n+------+---------+--------+---------+-------+\n| 2021 |   120   |  250   |   80    |  450  |\n| 2022 |   150   |  300   |   90    |  540  |\n| 2023 |   180   |  330   |  110    |  620  |\n| 2024 |   210   |  360   |  100    |  670  |\n+------+---------+--------+---------+-------+\n\nChart: Priya's monthly budget, income Rs 60,000\nRent      |###############          30%\nFood      |############             25%\nSavings   |##########               20%\nOthers    |#######                  15%\nTransport |#####                    10%",
+      "examples": [
+        {
+          "title": "Growth comparison",
+          "body": "From the table, phones grew 250 → 300 (+20%) in 2022 and 300 → 330 (+10%) in 2023. Laptops grew 150 → 180 (+20%) in 2023 and 180 → 210 (+16.7%) in 2024. So the same +30 absolute rise gives a smaller percent growth on a larger base."
+        },
+        {
+          "title": "Pie angle",
+          "body": "Rent is 30% of the budget, so its sector is 30 × 3.6 = 108° and its amount is 30% of ₹60,000 = ₹18,000."
+        },
+        {
+          "title": "Share of a total",
+          "body": "Phones in 2024: 360 of 670 thousand, about 53.7%. Quick check by approximation: 360/670 is a little above 360/720 = 50%."
+        }
+      ],
+      "interview": [
+        {
+          "q": "How do you choose when to approximate in a DI set?",
+          "a": "Look at the spread of the options first. If they differ by more than about 5%, round to two significant figures; if they are close, compute exactly the numbers that drive the answer."
+        },
+        {
+          "q": "What is the difference between percentage growth and absolute growth?",
+          "a": "Absolute growth is the change in units; percentage growth divides that change by the starting value. A large company can add more units but still grow by a smaller percentage."
+        },
+        {
+          "q": "How do you convert between pie-chart degrees and percentages?",
+          "a": "Multiply a percentage by 3.6 to get degrees, and divide degrees by 3.6 to get the percentage. The whole circle is 360° = 100%."
+        }
+      ],
+      "pitfalls": [
+        "Ignoring units such as 'in thousands' and reporting raw numbers.",
+        "Computing growth on the later year's value instead of the earlier (base) year.",
+        "Comparing absolute increases when the question asks for the highest percentage increase.",
+        "Reading a stacked bar's top value as the segment value."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "[Use the table] Total phones sold by BrightTech from 2021 to 2024 (in thousands):",
+          "options": [
+            "1,180",
+            "1,280",
+            "1,200",
+            "1,240"
+          ],
+          "answer": 3,
+          "why": "250 + 300 + 330 + 360 = 1,240 thousand."
+        },
+        {
+          "type": "mcq",
+          "q": "[Use the table] By what percent did laptop sales grow from 2021 to 2024?",
+          "options": [
+            "80%",
+            "75%",
+            "90%",
+            "60%"
+          ],
+          "answer": 1,
+          "why": "(210 − 120)/120 × 100 = 90/120 × 100 = 75%."
+        },
+        {
+          "type": "mcq",
+          "q": "[Use the table] The ratio of tablets sold in 2022 to tablets sold in 2024 is:",
+          "options": [
+            "9 : 11",
+            "10 : 11",
+            "9 : 10",
+            "8 : 9"
+          ],
+          "answer": 2,
+          "why": "90 : 100 = 9 : 10."
+        },
+        {
+          "type": "mcq",
+          "q": "[Use the table] Average annual laptop sales over the four years (in thousands):",
+          "options": [
+            "160",
+            "170",
+            "165",
+            "150"
+          ],
+          "answer": 2,
+          "why": "(120 + 150 + 180 + 210)/4 = 660/4 = 165 thousand."
+        },
+        {
+          "type": "mcq",
+          "q": "[Use the table] In 2023, laptops made up approximately what share of total units?",
+          "options": [
+            "27%",
+            "29%",
+            "31%",
+            "25%"
+          ],
+          "answer": 1,
+          "why": "180/620 × 100 ≈ 29.0%."
+        },
+        {
+          "type": "mcq",
+          "q": "[Use the table] In which year did tablet sales fall compared with the previous year?",
+          "options": [
+            "2023",
+            "2024",
+            "2022",
+            "No year"
+          ],
+          "answer": 1,
+          "why": "Tablets went 80 → 90 → 110 → 100. Only 2024 shows a fall, from 110 to 100."
+        },
+        {
+          "type": "mcq",
+          "q": "[Use the chart] If Priya's budget were drawn as a pie chart, the central angle for Food would be:",
+          "options": [
+            "72°",
+            "100°",
+            "80°",
+            "90°"
+          ],
+          "answer": 3,
+          "why": "25% of 360° = 90°."
+        },
+        {
+          "type": "mcq",
+          "q": "[Use the chart] How much more does Priya save than she spends on transport each month?",
+          "options": [
+            "₹6,000",
+            "₹4,000",
+            "₹5,000",
+            "₹8,000"
+          ],
+          "answer": 0,
+          "why": "(20% − 10%) of ₹60,000 = 10% of 60,000 = ₹6,000."
+        },
+        {
+          "type": "short",
+          "q": "[Use the table] By what percent did BrightTech's total sales rise from 2021 to 2022? (Number only.)",
+          "answer": "20",
+          "why": "Totals 450 → 540: (540 − 450)/450 × 100 = 90/450 × 100 = 20%."
+        },
+        {
+          "type": "mcq",
+          "q": "[Use the chart] Priya's food spending rises by 10% and the extra comes out of savings. Her new monthly savings are:",
+          "options": [
+            "₹11,000",
+            "₹11,500",
+            "₹10,000",
+            "₹10,500"
+          ],
+          "answer": 3,
+          "why": "Food = 25% of 60,000 = ₹15,000; a 10% rise adds ₹1,500. Savings fall from ₹12,000 to ₹10,500."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Year-on-year growth",
+          "back": "(current − previous)/previous × 100"
+        },
+        {
+          "front": "Pie chart angle for p%",
+          "back": "3.6 × p degrees"
+        },
+        {
+          "front": "Difference of two sectors",
+          "back": "(p₁ − p₂)% of the total — no need to compute each"
+        },
+        {
+          "front": "When to approximate",
+          "back": "When options are at least ~5% apart."
+        }
+      ],
+      "links": [
+        {
+          "label": "Further practice: IndiaBix data interpretation",
+          "url": "https://www.indiabix.com/data-interpretation/questions-and-answers/"
+        },
+        {
+          "label": "Pie chart (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Pie_chart"
+        }
+      ]
+    }
+  ]
+}

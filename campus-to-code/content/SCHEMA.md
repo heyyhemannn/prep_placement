@@ -1,0 +1,97 @@
+# Content schema
+
+All study content lives in this folder as JSON, one file per module. The React app (`web/`) loads each
+file on demand, so adding a topic means editing JSON only. Run the checks after every edit:
+
+```bash
+node content/check.mjs          # schema, ids, answers, links
+python3 content/check_problems.py   # runs every reference solution against every test
+```
+
+## Module file (`<module>.json`)
+
+```jsonc
+{
+  "id": "dsa",                       // lowercase, a–z 0–9 and '-', unique across modules
+  "title": "Data structures & algorithms",
+  "summary": "One or two sentences shown on the module card.",
+  "icon": "grid",                    // one of the app's icon names (see web/src/components/Icon.jsx)
+  "sections": ["Foundations", "Linear structures"],   // display order of topic sections
+  "roadmap": [                       // optional: ordered tiers that reference topic ids
+    { "tier": "Tier 1 · Foundations", "goal": "…", "topics": ["complexity", "arrays"] }
+  ],
+  "tables": [                        // optional comparison tables
+    { "title": "C vs C++ vs Java vs Python", "columns": ["Aspect", "C", "C++", "Java", "Python"], "rows": [["Typing", "…", "…", "…", "…"]] }
+  ],
+  "furtherPractice": [{ "label": "LeetCode explore", "url": "https://leetcode.com/explore/" }],
+  "topics": [ /* Topic objects, below */ ]
+}
+```
+
+## Topic
+
+```jsonc
+{
+  "id": "arrays",                    // unique inside the module; a–z 0–9 '-'
+  "title": "Arrays",
+  "section": "Linear structures",    // must be one of the module's sections
+  "level": "beginner",               // beginner | intermediate | advanced
+  "simple": "2–4 plain sentences a first-year student understands.",
+  "deep": ["Paragraph 1 …", "Paragraph 2 …"],      // 3–6 paragraphs, precise and interview-grade
+  "diagram": "monospace ASCII diagram (optional, max 70 chars wide)",
+  "examples": [{ "title": "…", "body": "worked example text", "code": "optional", "lang": "python" }],
+  "interview": [{ "q": "Common interview question", "a": "Model answer, 2–5 sentences" }],   // 3–6
+  "pitfalls": ["Specific mistake and why it is wrong"],                                      // 3–5
+  "practice": [                                                                              // 5–10
+    { "type": "mcq", "q": "…", "options": ["A", "B", "C", "D"], "answer": 1, "why": "…" },
+    { "type": "short", "q": "…", "answer": "short expected answer", "why": "…" }
+  ],
+  "flashcards": [{ "front": "…", "back": "…" }],                                             // 3–6
+  "links": [{ "label": "Further practice on …", "url": "https://…" }]                        // 0–4, stable public pages only
+}
+```
+
+Rules: original wording only (never copy text from GeeksforGeeks, LeetCode, IndiaBix or books); link to them as
+further practice. No placeholders or TODO. Every MCQ has exactly 4 distinct options and one correct answer.
+
+## Problem file (`problems/<group>.json`)
+
+```jsonc
+{
+  "group": "arrays-hashing",
+  "problems": [{
+    "id": "pair-with-sum",           // unique across all problem files
+    "title": "Pair with target sum",
+    "topic": "dsa:arrays",           // module:topic it practises
+    "pattern": "Hashing",
+    "difficulty": "easy",            // easy | medium | hard
+    "statement": "Original problem statement.",
+    "input": "Exact stdin format.",
+    "output": "Exact stdout format.",
+    "constraints": ["1 ≤ n ≤ 10^5"],
+    "samples": [{ "input": "4 9\n2 7 11 15\n", "output": "0 1\n", "explain": "…" }],
+    "tests": [{ "input": "…", "output": "…" }],                    // 6–12 hidden tests incl. edge cases
+    "hints": ["…", "…"],
+    "editorial": "Approach, why it is correct, and the trade-off.",
+    "complexity": "O(n) time, O(n) space",
+    "solution": { "python": "reference solution reading stdin, writing stdout" }
+  }]
+}
+```
+
+Programs read all input from stdin and print to stdout. The judge compares output after trimming trailing
+spaces on each line and trailing blank lines.
+
+## Progress records (synced, same store as the rest of the app)
+
+| Field | Key | Value |
+|---|---|---|
+| `topicReviews` | `module:topic` | `{ stage, due, at }` – stage 0–4 over 1/3/7/21-day reviews; `due` is an India day number |
+| `topicQuiz` | `module:topic` | best practice score `{ right, total, at }` |
+| `solved` | problem id | `{ status: "attempted" \| "solved", lang, at, tries }` |
+| `code` | `problemId:lang` | your latest source for that language |
+| `mockRuns` | timestamp | `{ kind, sections:[{name,right,wrong,skipped}], score, negative, seconds, weak:[topic ids] }` |
+| `bookmarks` | `module:topic` or `p:problemId` | `true` |
+| `studyNotes` | `module:topic` or `p:problemId` | note text |
+
+Ids never contain `/` because sync keys are `field/id`.

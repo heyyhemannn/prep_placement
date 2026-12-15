@@ -1,0 +1,2253 @@
+{
+  "id": "engineering",
+  "title": "OOP, system design & engineering tools",
+  "summary": "Object-oriented design, SOLID and patterns, LLD and HLD with worked case studies, API design, testing and CI/CD, Git, Linux, web fundamentals and cloud basics for product-company interviews.",
+  "icon": "mountain",
+  "sections": [
+    "Object-oriented design",
+    "System design",
+    "Software engineering",
+    "Tools",
+    "Web basics"
+  ],
+  "roadmap": [
+    {
+      "tier": "Tier 1 · Everyday tools",
+      "goal": "Use Git, the shell and the web stack confidently in any project or take-home.",
+      "topics": [
+        "git",
+        "linux",
+        "web-basics"
+      ]
+    },
+    {
+      "tier": "Tier 2 · Object-oriented design",
+      "goal": "Explain OOP, SOLID and the common patterns and apply them in an LLD round.",
+      "topics": [
+        "oop-pillars",
+        "solid",
+        "design-patterns",
+        "lld-approach"
+      ]
+    },
+    {
+      "tier": "Tier 3 · Building and shipping",
+      "goal": "Design clean APIs, test them and ship them through CI/CD and containers.",
+      "topics": [
+        "api-design",
+        "sdlc",
+        "cloud-devops-basics"
+      ]
+    },
+    {
+      "tier": "Tier 4 · System design",
+      "goal": "Run a 45-minute HLD interview with estimates, a diagram and trade-offs.",
+      "topics": [
+        "hld-fundamentals",
+        "hld-case-studies"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "title": "Which pattern for which problem",
+      "columns": [
+        "Problem",
+        "Pattern",
+        "Everyday example"
+      ],
+      "rows": [
+        [
+          "Exactly one shared instance",
+          "Singleton (or one injected instance)",
+          "Config, connection pool"
+        ],
+        [
+          "Create an object by kind from input",
+          "Factory",
+          "Notifier for email, SMS or push"
+        ],
+        [
+          "Many optional constructor parameters",
+          "Builder",
+          "HTTP request, pizza order"
+        ],
+        [
+          "Swap algorithms at runtime",
+          "Strategy",
+          "Fare, pricing, sorting rule"
+        ],
+        [
+          "Many parties react to one event",
+          "Observer",
+          "Order placed -> SMS, email, analytics"
+        ],
+        [
+          "Make an incompatible API fit",
+          "Adapter",
+          "Wrapping a vendor payment SDK"
+        ],
+        [
+          "Add behaviour without subclass explosion",
+          "Decorator",
+          "Logging, caching, coffee add-ons"
+        ]
+      ]
+    },
+    {
+      "title": "Undo in Git",
+      "columns": [
+        "Situation",
+        "Command",
+        "Rewrites history?"
+      ],
+      "rows": [
+        [
+          "Discard unstaged edits to a file",
+          "git restore <file>",
+          "No"
+        ],
+        [
+          "Unstage a file, keep edits",
+          "git restore --staged <file>",
+          "No"
+        ],
+        [
+          "Fix the last local commit",
+          "git commit --amend",
+          "Yes"
+        ],
+        [
+          "Undo local commits, keep changes",
+          "git reset --soft or --mixed HEAD~1",
+          "Yes"
+        ],
+        [
+          "Undo a pushed commit",
+          "git revert <hash>",
+          "No"
+        ],
+        [
+          "Find a lost commit",
+          "git reflog",
+          "No"
+        ]
+      ]
+    },
+    {
+      "title": "Browser storage options",
+      "columns": [
+        "Aspect",
+        "Cookie",
+        "localStorage",
+        "sessionStorage"
+      ],
+      "rows": [
+        [
+          "Size",
+          "About 4 KB each",
+          "A few MB per origin",
+          "A few MB per origin"
+        ],
+        [
+          "Sent to server",
+          "Automatically with matching requests",
+          "Never",
+          "Never"
+        ],
+        [
+          "Lifetime",
+          "Session or Expires/Max-Age",
+          "Until cleared",
+          "Until the tab closes"
+        ],
+        [
+          "Readable by JS",
+          "Yes, unless HttpOnly",
+          "Yes",
+          "Yes"
+        ]
+      ]
+    }
+  ],
+  "furtherPractice": [
+    {
+      "label": "System Design Primer (GitHub)",
+      "url": "https://github.com/donnemartin/system-design-primer"
+    },
+    {
+      "label": "Refactoring.Guru design patterns",
+      "url": "https://refactoring.guru/design-patterns"
+    },
+    {
+      "label": "Pro Git book",
+      "url": "https://git-scm.com/book/en/v2"
+    }
+  ],
+  "topics": [
+    {
+      "id": "oop-pillars",
+      "title": "The four pillars of OOP",
+      "section": "Object-oriented design",
+      "level": "beginner",
+      "simple": "Object-oriented programming groups data and the functions that work on it into objects. Encapsulation hides the inside of an object, abstraction shows only what callers need, inheritance lets a class reuse another class, and polymorphism lets one call behave differently depending on the actual object.",
+      "deep": [
+        "Encapsulation means an object owns its state and exposes operations instead of raw fields. A BankAccount should offer deposit and withdraw, not a public balance that anyone can set to any number. The payoff is that invariants (balance never negative, withdrawal within a limit) live in one place, and you can change the internal representation without breaking callers. Java enforces it with private/protected/package/public; Python relies on convention (_name for internal, __name for name mangling) plus properties.",
+        "Abstraction is about the contract rather than the hiding. An interface or abstract class says what an object can do (area(), pay(), send()) and leaves how to the implementations. Encapsulation protects data; abstraction reduces what a reader must understand. Interviewers like this distinction: you can have encapsulation without a useful abstraction (a class with private fields and a dozen getters) and abstraction without strong encapsulation (a Python protocol).",
+        "Inheritance models an is-a relationship and lets a subclass reuse and extend a parent. It is the most overused pillar: deep hierarchies make code fragile because a change in a base class ripples into every child. Prefer composition (has-a) when you only want to reuse behaviour, and keep inheritance for genuine substitutability. Java has single inheritance of classes but multiple inheritance of interfaces; Python allows multiple inheritance and resolves method lookup with the C3 MRO (inspect it with ClassName.__mro__).",
+        "Polymorphism means one interface, many forms. Compile-time (static) polymorphism is method overloading: same name, different parameter lists, chosen by the compiler. Runtime (dynamic) polymorphism is overriding: a parent reference points to a child object and the JVM picks the child's method through dynamic dispatch. Python has no signature-based overloading (a second def with the same name simply replaces the first); it gets polymorphism from overriding and duck typing, where any object with the right method works.",
+        "In interviews, tie every pillar to a benefit: encapsulation protects invariants, abstraction decouples callers from implementations, inheritance enables reuse and substitutability, polymorphism removes if-else chains on type. If you find yourself writing if (shape instanceof Circle) ... else if (shape instanceof Rect), that is a sign a polymorphic method is missing."
+      ],
+      "diagram": "        +-----------------+\n        |   <<abstract>>  |\n        |      Shape      |\n        |-----------------|\n        | - name: String  |\n        | + area(): double|\n        +--------+--------+\n                 ^  is-a (inheritance)\n        +--------+--------+\n        |                 |\n  +-----+------+   +------+-----+\n  |   Circle   |   |    Rect    |\n  | - r        |   | - w, - h   |\n  | + area()   |   | + area()   |\n  +------------+   +------------+\n  Shape s = new Circle(1); s.area()  -> Circle.area()  (runtime)",
+      "examples": [
+        {
+          "title": "All four pillars in Java",
+          "body": "Shape is an abstract class (abstraction) with a private field (encapsulation). Circle and Rect extend it (inheritance) and override area(); the loop calls area() through a Shape reference and the JVM dispatches to the right subclass (runtime polymorphism). The two total methods show overloading.",
+          "code": "abstract class Shape {\n    private final String name;          // encapsulated state\n\n    protected Shape(String name) { this.name = name; }\n\n    public String getName() { return name; }\n\n    public abstract double area();      // abstraction: what, not how\n}\n\nclass Circle extends Shape {            // inheritance\n    private final double r;\n    Circle(double r) { super(\"circle\"); this.r = r; }\n    @Override public double area() { return Math.PI * r * r; }\n}\n\nclass Rect extends Shape {\n    private final double w, h;\n    Rect(double w, double h) { super(\"rect\"); this.w = w; this.h = h; }\n    @Override public double area() { return w * h; }\n}\n\npublic class Shapes {\n    // overloading: same name, different parameter lists (compile time)\n    static double total(Shape a, Shape b) { return a.area() + b.area(); }\n    static double total(Shape[] all) {\n        double sum = 0;\n        for (Shape s : all) sum += s.area();   // overriding: runtime dispatch\n        return sum;\n    }\n\n    public static void main(String[] args) {\n        Shape[] all = { new Circle(1), new Rect(2, 3) };\n        for (Shape s : all) System.out.printf(\"%s %.2f%n\", s.getName(), s.area());\n        System.out.printf(\"total %.2f%n\", total(all));\n    }\n}\n",
+          "lang": "java"
+        },
+        {
+          "title": "Encapsulation and overriding in Python",
+          "body": "The balance is stored in _balance and exposed through a read-only property, so the only way to change it is through deposit and withdraw, which enforce the rules. SavingsAccount overrides withdraw to add a limit and then reuses the parent logic with super().",
+          "code": "class BankAccount:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self._balance = balance          # leading underscore: internal by convention\n\n    @property\n    def balance(self):                   # read-only view of the state\n        return self._balance\n\n    def deposit(self, amount):\n        if amount <= 0:\n            raise ValueError(\"deposit must be positive\")\n        self._balance += amount\n\n    def withdraw(self, amount):\n        if amount > self._balance:\n            raise ValueError(\"insufficient funds\")\n        self._balance -= amount\n\n\nclass SavingsAccount(BankAccount):       # inheritance\n    def __init__(self, owner, balance=0, rate=0.04):\n        super().__init__(owner, balance)\n        self.rate = rate\n\n    def withdraw(self, amount):          # overriding adds a rule\n        if amount > 50_000:\n            raise ValueError(\"limit is 50,000 per withdrawal\")\n        super().withdraw(amount)\n\n\nacc = SavingsAccount(\"Asha\", 1000)\nacc.deposit(500)\nacc.withdraw(200)\nprint(acc.balance)                       # 1300\ntry:\n    acc.balance = 10**9                  # no setter defined\nexcept AttributeError as e:\n    print(\"blocked:\", type(e).__name__)\n",
+          "lang": "python"
+        },
+        {
+          "title": "Duck typing",
+          "body": "Python polymorphism does not need a common parent. Any object that has speak() can be used in the loop. Java would need a shared interface for the same code to compile.",
+          "code": "class Dog:\n    def speak(self):\n        return \"woof\"\n\nclass Robot:\n    def speak(self):\n        return \"beep\"\n\n# No shared base class needed: Python checks behaviour at call time\nfor thing in (Dog(), Robot()):\n    print(thing.speak())\n",
+          "lang": "python"
+        }
+      ],
+      "interview": [
+        {
+          "q": "What is the difference between abstraction and encapsulation?",
+          "a": "Encapsulation bundles state with the methods that modify it and restricts direct access, so invariants are protected. Abstraction exposes a simplified contract (an interface or abstract method) and hides implementation choices from callers. Encapsulation is about protecting data; abstraction is about reducing what the caller must know."
+        },
+        {
+          "q": "Compile-time vs runtime polymorphism?",
+          "a": "Compile-time polymorphism is overloading: the compiler picks among methods with the same name by their parameter types. Runtime polymorphism is overriding: a call through a parent reference is resolved by the actual object's class at runtime via dynamic dispatch. Static, private and final methods in Java are not overridden, so they are resolved at compile time."
+        },
+        {
+          "q": "Why prefer composition over inheritance?",
+          "a": "Inheritance couples the child to the parent's implementation, so base class changes can silently break subclasses, and the hierarchy is fixed at compile time. Composition holds a reference to a collaborator behind an interface, which can be swapped or mocked and keeps classes small. Use inheritance only when the child truly is substitutable for the parent."
+        },
+        {
+          "q": "Abstract class vs interface in Java?",
+          "a": "An abstract class can have state (fields), constructors and both abstract and concrete methods, and a class can extend only one. An interface defines a contract; since Java 8 it can have default and static methods but no instance state, and a class can implement many. Use an interface for a capability (Comparable, Runnable) and an abstract class for a shared base with common state."
+        },
+        {
+          "q": "Does Python support method overloading?",
+          "a": "Not by signature. Defining a method twice with the same name keeps only the last definition. You get similar results with default arguments, *args, or functools.singledispatch, and runtime polymorphism comes from overriding and duck typing."
+        }
+      ],
+      "pitfalls": [
+        "Making every field private and then adding a public getter and setter for each one; that is encapsulation in name only because the invariants still are not enforced.",
+        "Using inheritance just to reuse a few methods (Stack extends ArrayList) and inheriting operations that break the child's rules, such as inserting in the middle of a stack.",
+        "Saying overloading is runtime polymorphism; overload resolution is done by the compiler from the declared parameter types.",
+        "Assuming a double-underscore name in Python is truly private; it is only name-mangled to _ClassName__name and can still be reached.",
+        "Writing instanceof or type() checks to choose behaviour instead of putting the behaviour in an overridden method."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Which pillar is demonstrated when a List reference calls add() and ArrayList's version runs?",
+          "options": [
+            "Encapsulation",
+            "Runtime polymorphism",
+            "Overloading",
+            "Abstraction only"
+          ],
+          "answer": 1,
+          "why": "The call is resolved at runtime by the actual object type through dynamic dispatch, which is runtime polymorphism."
+        },
+        {
+          "type": "mcq",
+          "q": "In Java, which of these can be overridden?",
+          "options": [
+            "A static method",
+            "A private method",
+            "A final method",
+            "A public instance method"
+          ],
+          "answer": 3,
+          "why": "Static methods are hidden, not overridden; private methods are not inherited; final methods cannot be overridden. Public instance methods can be."
+        },
+        {
+          "type": "mcq",
+          "q": "What happens in Python if a class defines def area(self) twice with different parameters?",
+          "options": [
+            "Both are kept and chosen by argument count",
+            "A SyntaxError is raised",
+            "The second definition replaces the first",
+            "The first definition wins"
+          ],
+          "answer": 2,
+          "why": "A class body is executed top to bottom; the second def rebinds the name, so only the last one exists."
+        },
+        {
+          "type": "mcq",
+          "q": "A Car class holds an Engine object and calls engine.start(). This relationship is:",
+          "options": [
+            "Inheritance (is-a)",
+            "Composition (has-a)",
+            "Overloading",
+            "Multiple inheritance"
+          ],
+          "answer": 1,
+          "why": "Car has an Engine; it delegates to it rather than extending it."
+        },
+        {
+          "type": "short",
+          "q": "Which Python attribute shows the method resolution order of a class?",
+          "answer": "__mro__ (or the mro() method)",
+          "why": "Python uses C3 linearisation for multiple inheritance; ClassName.__mro__ lists the lookup order."
+        },
+        {
+          "type": "mcq",
+          "q": "Which statement about Java interfaces (Java 8+) is true?",
+          "options": [
+            "They can hold instance fields",
+            "They can have default methods with a body",
+            "A class can implement only one",
+            "They can have constructors"
+          ],
+          "answer": 1,
+          "why": "Java 8 added default and static methods; interfaces still cannot have instance state or constructors and a class may implement many."
+        },
+        {
+          "type": "short",
+          "q": "Name the principle you violate when a subclass inherits a method it cannot meaningfully support.",
+          "answer": "Liskov Substitution Principle (and it signals composition should be used)",
+          "why": "If the child cannot honour the parent's contract, code that works with the parent breaks when given the child."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Encapsulation",
+          "back": "Bundle state with the methods that change it and restrict direct access so invariants hold in one place."
+        },
+        {
+          "front": "Abstraction",
+          "back": "Expose a contract (what) and hide the implementation (how), e.g. an interface or abstract method."
+        },
+        {
+          "front": "Overloading vs overriding",
+          "back": "Overloading: same name, different parameters, chosen at compile time. Overriding: subclass replaces a parent method, chosen at runtime."
+        },
+        {
+          "front": "Composition over inheritance",
+          "back": "Reuse behaviour by holding a collaborator (has-a) instead of extending a class (is-a); looser coupling, swappable at runtime."
+        },
+        {
+          "front": "Duck typing",
+          "back": "Python accepts any object that has the needed method; no common base class is required."
+        }
+      ],
+      "links": [
+        {
+          "label": "Object-oriented programming (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Object-oriented_programming"
+        }
+      ]
+    },
+    {
+      "id": "solid",
+      "title": "SOLID principles",
+      "section": "Object-oriented design",
+      "level": "intermediate",
+      "simple": "SOLID is five guidelines that keep classes small, easy to change and easy to test. Each one answers a practical question: how much should a class do, how do I add features without editing old code, when is a subclass safe, how big should an interface be, and who should depend on whom.",
+      "deep": [
+        "S, Single Responsibility: a class should have one reason to change, meaning one stakeholder or concern drives its edits. A report class that computes totals, formats CSV and writes files changes when finance rules, the export format or storage changes. Split it so each change touches one small class. SRP is not 'one method per class'; it is about cohesion around one job.",
+        "O, Open/Closed: modules should be open for extension and closed for modification. When adding a new payment method or discount forces you to edit a growing if/elif chain, every change risks breaking old cases. Put the varying behaviour behind an interface and add a new class for each new case. Strategy, factory and decorator are the usual tools.",
+        "L, Liskov Substitution: anywhere the program uses a parent type, a subtype must work without surprising the caller. The subclass may not strengthen preconditions (accept less), weaken postconditions (promise less) or throw new kinds of errors for valid input. The classic violation is Square extends Rectangle with independent setters: code that sets width 5 and height 4 expects area 20 and gets 16.",
+        "I, Interface Segregation: clients should not be forced to depend on methods they do not use. A fat Machine interface with print, scan and fax makes a basic printer implement fax by throwing an exception. Split it into Printer, Scanner and Fax role interfaces; a class implements only the roles it supports.",
+        "D, Dependency Inversion: high-level policy should not depend on low-level details; both should depend on abstractions. An OrderService should receive an OrderRepository interface (constructor injection) instead of creating a MySQL connection itself. This is what makes unit testing possible: pass an in-memory fake in tests and the real database in production. Note the difference between the principle (DIP), the technique (dependency injection) and frameworks that automate it (Spring, Guice)."
+      ],
+      "diagram": "  DIP: depend on the abstraction, inject the detail\n\n  BEFORE                      AFTER\n  +--------------+            +--------------+\n  | OrderService |            | OrderService |\n  +------+-------+            +------+-------+\n         | creates                   | uses\n         v                           v\n  +--------------+          +-----------------+\n  |   MySqlDb    |          | <<interface>>   |\n  +--------------+          |   OrderRepo     |\n                            +--------+--------+\n                                     ^ implements\n                           +---------+---------+\n                           |                   |\n                     +-----+-----+      +------+------+\n                     | MySqlRepo |      | InMemoryRepo|\n                     +-----------+      +-------------+",
+      "examples": [
+        {
+          "title": "S: split a do-everything report",
+          "body": "The before class changes for three unrelated reasons. After the split, a new export format means a new formatter class and the totals logic is untouched.",
+          "code": "# BEFORE: one class does three jobs (data, formatting, storage)\nclass ReportBefore:\n    def __init__(self, rows):\n        self.rows = rows\n    def total(self):\n        return sum(r[\"amount\"] for r in self.rows)\n    def to_csv(self):\n        return \"\\n\".join(f'{r[\"name\"]},{r[\"amount\"]}' for r in self.rows)\n    def save(self, path):\n        with open(path, \"w\") as f:\n            f.write(self.to_csv())\n\n# AFTER: each class has one reason to change\nclass Report:\n    def __init__(self, rows):\n        self.rows = rows\n    def total(self):\n        return sum(r[\"amount\"] for r in self.rows)\n\nclass CsvFormatter:\n    def format(self, report):\n        return \"\\n\".join(f'{r[\"name\"]},{r[\"amount\"]}' for r in report.rows)\n\nclass FileStore:\n    def save(self, path, text):\n        with open(path, \"w\") as f:\n            f.write(text)\n\nrep = Report([{\"name\": \"rent\", \"amount\": 9000}, {\"name\": \"food\", \"amount\": 4500}])\nprint(rep.total())\nprint(CsvFormatter().format(rep))\n",
+          "lang": "python"
+        },
+        {
+          "title": "O: replace an if-chain with polymorphism",
+          "body": "Adding a new discount now means adding a new Discount subclass; price() never changes, so existing behaviour cannot regress.",
+          "code": "from abc import ABC, abstractmethod\n\n# BEFORE: every new discount edits this function\ndef price_before(amount, kind):\n    if kind == \"student\":\n        return amount * 0.8\n    elif kind == \"festival\":\n        return amount * 0.9\n    return amount\n\n# AFTER: open for extension (new classes), closed for modification\nclass Discount(ABC):\n    @abstractmethod\n    def apply(self, amount): ...\n\nclass NoDiscount(Discount):\n    def apply(self, amount): return amount\n\nclass StudentDiscount(Discount):\n    def apply(self, amount): return amount * 0.8\n\nclass FestivalDiscount(Discount):\n    def apply(self, amount): return amount * 0.9\n\ndef price(amount, discount: Discount):\n    return discount.apply(amount)\n\nprint(price(1000, StudentDiscount()), price(1000, FestivalDiscount()))\n",
+          "lang": "python"
+        },
+        {
+          "title": "L: the Square/Rectangle trap",
+          "body": "stretch() works for Rectangle but returns 16 for Square, so Square is not substitutable. The fix drops the mutable is-a relationship and models both as immutable shapes with their own constructors.",
+          "code": "# BEFORE: Square extends Rectangle and breaks callers\nclass Rectangle:\n    def __init__(self, w, h): self.w, self.h = w, h\n    def set_width(self, w): self.w = w\n    def set_height(self, h): self.h = h\n    def area(self): return self.w * self.h\n\nclass Square(Rectangle):\n    def set_width(self, w): self.w = self.h = w\n    def set_height(self, h): self.w = self.h = h\n\ndef stretch(r):\n    r.set_width(5)\n    r.set_height(4)\n    return r.area()          # caller expects 20\n\nprint(stretch(Rectangle(1, 1)), stretch(Square(1, 1)))   # 20 16\n\n# AFTER: no mutable is-a claim; both are immutable shapes\nclass Shape:\n    def area(self): raise NotImplementedError\n\nclass Rect(Shape):\n    def __init__(self, w, h): self.w, self.h = w, h\n    def area(self): return self.w * self.h\n\nclass Sq(Shape):\n    def __init__(self, side): self.side = side\n    def area(self): return self.side ** 2\n\nprint([s.area() for s in (Rect(5, 4), Sq(4))])\n",
+          "lang": "python"
+        },
+        {
+          "title": "I and D: role interfaces and injected dependencies",
+          "body": "BasicPrinter implements only Printer. OrderService depends on the OrderRepo abstraction and receives the concrete repository from outside, so a test can pass InMemoryRepo.",
+          "code": "from abc import ABC, abstractmethod\n\n# ISP BEFORE: one fat interface forces a basic printer to fake fax()\n#   class Machine: print_doc, scan_doc, fax_doc\n# ISP AFTER: small role interfaces\nclass Printer(ABC):\n    @abstractmethod\n    def print_doc(self, text): ...\n\nclass Scanner(ABC):\n    @abstractmethod\n    def scan_doc(self): ...\n\nclass BasicPrinter(Printer):\n    def print_doc(self, text): return f\"printed: {text}\"\n\nclass OfficeMachine(Printer, Scanner):\n    def print_doc(self, text): return f\"office printed: {text}\"\n    def scan_doc(self): return \"scanned page\"\n\n# DIP BEFORE: OrderService creates MySqlDb() itself (depends on a detail)\n# DIP AFTER: both depend on an abstraction injected from outside\nclass OrderRepo(ABC):\n    @abstractmethod\n    def save(self, order): ...\n\nclass InMemoryRepo(OrderRepo):\n    def __init__(self): self.rows = []\n    def save(self, order): self.rows.append(order)\n\nclass OrderService:\n    def __init__(self, repo: OrderRepo):   # constructor injection\n        self.repo = repo\n    def place(self, item, qty):\n        order = {\"item\": item, \"qty\": qty}\n        self.repo.save(order)\n        return order\n\nrepo = InMemoryRepo()\nOrderService(repo).place(\"pen\", 3)\nprint(BasicPrinter().print_doc(\"hi\"), repo.rows)\n",
+          "lang": "python"
+        }
+      ],
+      "interview": [
+        {
+          "q": "Explain the Liskov Substitution Principle with an example.",
+          "a": "A subtype must be usable wherever its parent is expected without changing correctness. If Square extends Rectangle and overrides setWidth to also change height, a caller that sets width and height independently gets the wrong area. The fix is to stop modelling Square as a mutable Rectangle, for example by making shapes immutable or giving them a common Shape parent."
+        },
+        {
+          "q": "What is the difference between dependency inversion and dependency injection?",
+          "a": "Dependency inversion is the design principle that high-level and low-level modules both depend on abstractions. Dependency injection is a technique to achieve it: the dependency is passed in (constructor, setter or parameter) instead of being created inside. A DI container like Spring just automates the wiring."
+        },
+        {
+          "q": "How does SRP help in a real project?",
+          "a": "When one class has one reason to change, edits for different features do not collide, merge conflicts drop, and tests stay focused. For example, changing CSV export to JSON should not risk breaking the tax calculation."
+        },
+        {
+          "q": "How would you make a payment module follow Open/Closed?",
+          "a": "Define a PaymentMethod interface with pay(amount). Implement UpiPayment, CardPayment and WalletPayment. Select the implementation with a factory or a map from type to class. A new method like NetBanking becomes a new class plus one registration line, without editing the checkout flow."
+        },
+        {
+          "q": "Can following SOLID go too far?",
+          "a": "Yes. Creating an interface for every class with one implementation, or splitting code into dozens of tiny classes, adds indirection without benefit. Apply the principles where change is likely or testing needs a seam; keep simple code simple."
+        }
+      ],
+      "pitfalls": [
+        "Reading SRP as 'a class should have only one method'; it means one reason to change, and a cohesive class can have many methods.",
+        "Adding an interface for every class 'for DIP' even when there is exactly one implementation and no test seam is needed.",
+        "Overriding a method in a subclass to throw UnsupportedOperationException; that breaks LSP and usually points to a fat interface (ISP).",
+        "Confusing dependency injection with using a framework; passing an object into a constructor is already DI.",
+        "Applying Open/Closed by predicting every future variation up front, which produces abstractions nobody needs."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "A Bird class has fly(). Penguin extends Bird and throws an error in fly(). Which principle is violated?",
+          "options": [
+            "Single Responsibility",
+            "Open/Closed",
+            "Liskov Substitution",
+            "Dependency Inversion"
+          ],
+          "answer": 2,
+          "why": "Code that works for Bird breaks for Penguin, so Penguin is not substitutable for Bird."
+        },
+        {
+          "type": "mcq",
+          "q": "A class creates new MySqlConnection() inside its constructor. Which change best follows DIP?",
+          "options": [
+            "Make the connection static",
+            "Accept a Database interface through the constructor",
+            "Subclass MySqlConnection",
+            "Use a global variable"
+          ],
+          "answer": 1,
+          "why": "Injecting an abstraction removes the hard dependency on a concrete low-level class and allows test doubles."
+        },
+        {
+          "type": "mcq",
+          "q": "Adding a new shipping provider requires editing a 200-line switch statement. Which principle is being violated most directly?",
+          "options": [
+            "Open/Closed",
+            "Interface Segregation",
+            "Liskov Substitution",
+            "Single Responsibility"
+          ],
+          "answer": 0,
+          "why": "The module is not closed for modification; each extension edits existing code."
+        },
+        {
+          "type": "mcq",
+          "q": "Which is the best fix for an interface with 15 methods where most implementers use 3?",
+          "options": [
+            "Make all methods default no-ops",
+            "Split it into smaller role interfaces",
+            "Use an abstract class instead",
+            "Add a type flag"
+          ],
+          "answer": 1,
+          "why": "Interface Segregation: clients depend only on the methods they use."
+        },
+        {
+          "type": "short",
+          "q": "What does the D in SOLID stand for?",
+          "answer": "Dependency Inversion Principle",
+          "why": "High-level and low-level modules depend on abstractions, not on each other's details."
+        },
+        {
+          "type": "short",
+          "q": "SRP says a class should have one reason to ___.",
+          "answer": "change",
+          "why": "Robert C. Martin phrases responsibility as a reason to change, often tied to one actor or concern."
+        },
+        {
+          "type": "mcq",
+          "q": "Which design pattern most naturally implements Open/Closed for interchangeable algorithms?",
+          "options": [
+            "Singleton",
+            "Strategy",
+            "Adapter",
+            "Builder"
+          ],
+          "answer": 1,
+          "why": "Strategy puts each algorithm behind a common interface so new ones are added as new classes."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "SRP",
+          "back": "One reason to change per class; split by concern, not by method count."
+        },
+        {
+          "front": "OCP",
+          "back": "Open for extension, closed for modification: add new classes behind an interface instead of editing if-chains."
+        },
+        {
+          "front": "LSP",
+          "back": "Subtypes must be substitutable for their base types without breaking callers' expectations."
+        },
+        {
+          "front": "ISP",
+          "back": "Many small role interfaces beat one fat interface; no client should implement methods it does not need."
+        },
+        {
+          "front": "DIP",
+          "back": "High-level and low-level modules depend on abstractions; inject concrete details from outside."
+        }
+      ],
+      "links": [
+        {
+          "label": "SOLID (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/SOLID"
+        }
+      ]
+    },
+    {
+      "id": "design-patterns",
+      "title": "Design patterns you will be asked about",
+      "section": "Object-oriented design",
+      "level": "intermediate",
+      "simple": "Design patterns are named, reusable solutions to design problems that keep coming up. Knowing seven of them well (singleton, factory, builder, strategy, observer, adapter, decorator) lets you explain your LLD choices in one word and lets the interviewer follow your design quickly.",
+      "deep": [
+        "Patterns fall into three families. Creational patterns control how objects are made (singleton, factory, builder). Structural patterns compose objects into larger shapes (adapter, decorator). Behavioural patterns distribute responsibility and communication (strategy, observer). In an interview, name the pattern only after you have described the problem it solves; naming patterns without need is a red flag.",
+        "Singleton guarantees one instance with a global access point: a configuration object, a connection pool, a logger. In Java use an enum or the holder idiom for lazy thread-safe creation; in Python a module is already a singleton. Its downsides are real: hidden global state, harder unit testing and tight coupling, so prefer passing a single instance through dependency injection. Factory hides which concrete class gets created (NotifierFactory.create(\"sms\")) so callers depend on an interface. Builder constructs objects with many optional parameters step by step and validates once in build(), avoiding telescoping constructors.",
+        "Strategy encapsulates interchangeable algorithms behind one interface and lets you swap them at runtime: fare calculation, sorting order, payment method, parking fee. Observer lets a subject notify many subscribers without knowing who they are: UI listeners, event buses, notifications after an order is placed. Watch for memory leaks when observers are never unsubscribed, and for slow listeners blocking the subject (move them to a queue).",
+        "Adapter converts one interface into another that the client expects; it is how you wrap a third-party SDK or legacy API without touching either side. Decorator wraps an object that has the same interface and adds behaviour before or after delegating: logging, caching, retries, compression, toppings on a coffee. Java's BufferedReader(new FileReader(f)) is a decorator chain. Python's @decorator syntax is related (it wraps a function) but the GoF pattern wraps objects.",
+        "Quick selection guide: many optional constructor arguments, use Builder; choose a class from input, use Factory; exactly one shared resource, consider Singleton (or DI); several algorithms for one job, use Strategy; many parties react to one event, use Observer; incompatible interface you cannot change, use Adapter; add responsibilities without subclass explosion, use Decorator."
+      ],
+      "diagram": "  Strategy                     Observer\n  +--------+   uses   +----------------+\n  | Ride   |--------->| <<interface>>  |\n  +--------+          | FareStrategy   |\n                      +-------+--------+\n                        ^           ^\n                   +----+---+  +----+---+\n                   | Normal |  | Surge  |\n                   +--------+  +--------+\n\n  Subject --notify--> [Listener1] [Listener2] [Listener3]\n\n  Decorator: Caramel( Milk( Coffee ) )  each wraps the next\n  Adapter:   our code -> PaiseAdapter -> LegacyPaise API",
+      "examples": [
+        {
+          "title": "Strategy and observer in a ride app",
+          "body": "The fare algorithm is a pluggable strategy that can be swapped at runtime (surge to normal). Listeners subscribe to the ride and are notified when it finishes without the ride knowing whether they send SMS or debit a wallet.",
+          "code": "from abc import ABC, abstractmethod\n\n# Strategy: interchangeable algorithms behind one interface\nclass FareStrategy(ABC):\n    @abstractmethod\n    def fare(self, km): ...\n\nclass Normal(FareStrategy):\n    def fare(self, km): return 30 + 12 * km\n\nclass Surge(FareStrategy):\n    def __init__(self, mult): self.mult = mult\n    def fare(self, km): return round((30 + 12 * km) * self.mult)\n\n# Observer: subscribers are notified when the subject changes\nclass Ride:\n    def __init__(self, strategy: FareStrategy):\n        self.strategy = strategy\n        self._listeners = []\n    def subscribe(self, fn):\n        self._listeners.append(fn)\n    def finish(self, km):\n        amount = self.strategy.fare(km)\n        for fn in self._listeners:\n            fn(km, amount)\n        return amount\n\nride = Ride(Surge(1.5))\nride.subscribe(lambda km, amt: print(f\"SMS: {km} km, Rs {amt}\"))\nride.subscribe(lambda km, amt: print(f\"Wallet debited Rs {amt}\"))\nride.finish(10)\nride.strategy = Normal()                # swap algorithm at runtime\nprint(ride.finish(10))\n",
+          "lang": "python"
+        },
+        {
+          "title": "Singleton, builder and factory in Java",
+          "body": "The holder idiom creates Config lazily and safely because class initialisation is thread-safe in the JVM. The builder gives named, chainable setters and validates in build(). The factory maps a string to a concrete Notifier so callers only know the interface.",
+          "code": "import java.util.HashMap;\nimport java.util.Map;\n\n// Singleton: lazy, thread-safe via the class-holder idiom\nfinal class Config {\n    private final Map<String, String> values = new HashMap<>();\n    private Config() { values.put(\"env\", \"dev\"); }\n    private static class Holder { static final Config INSTANCE = new Config(); }\n    static Config get() { return Holder.INSTANCE; }\n    String value(String key) { return values.get(key); }\n}\n\n// Builder: readable construction of an object with many optional fields\nfinal class HttpRequest {\n    final String url, method; final int timeoutMs; final String body;\n    private HttpRequest(Builder b) {\n        url = b.url; method = b.method; timeoutMs = b.timeoutMs; body = b.body;\n    }\n    static Builder to(String url) { return new Builder(url); }\n    static final class Builder {\n        private final String url;\n        private String method = \"GET\", body = null;\n        private int timeoutMs = 5000;\n        private Builder(String url) { this.url = url; }\n        Builder method(String m) { method = m; return this; }\n        Builder timeout(int ms) { timeoutMs = ms; return this; }\n        Builder body(String b) { body = b; return this; }\n        HttpRequest build() {\n            if (body != null && method.equals(\"GET\"))\n                throw new IllegalStateException(\"GET cannot have a body\");\n            return new HttpRequest(this);\n        }\n    }\n}\n\n// Factory: callers ask for a type by name, not by concrete class\ninterface Notifier { String send(String msg); }\nclass EmailNotifier implements Notifier { public String send(String m) { return \"email:\" + m; } }\nclass SmsNotifier implements Notifier { public String send(String m) { return \"sms:\" + m; } }\nclass NotifierFactory {\n    static Notifier create(String kind) {\n        switch (kind) {\n            case \"email\": return new EmailNotifier();\n            case \"sms\": return new SmsNotifier();\n            default: throw new IllegalArgumentException(\"unknown \" + kind);\n        }\n    }\n}\n\npublic class Patterns {\n    public static void main(String[] args) {\n        System.out.println(Config.get() == Config.get());          // true\n        HttpRequest r = HttpRequest.to(\"https://api.test/x\").method(\"POST\")\n                .body(\"{}\").timeout(2000).build();\n        System.out.println(r.method + \" \" + r.timeoutMs);\n        System.out.println(NotifierFactory.create(\"sms\").send(\"otp 4821\"));\n    }\n}\n",
+          "lang": "java"
+        },
+        {
+          "title": "Adapter and decorator",
+          "body": "PaiseAdapter lets code that thinks in rupees use a legacy gateway that wants paise. Milk and Caramel wrap a Coffee and each adds to cost() and label(), so any combination works without a class per combination.",
+          "code": "# Adapter: make an incompatible class fit the interface we expect\nclass LegacyPaise:                         # third-party API works in paise\n    def charge_paise(self, paise): return f\"charged {paise} paise\"\n\nclass PaymentGateway:                      # what our code expects\n    def pay(self, rupees): raise NotImplementedError\n\nclass PaiseAdapter(PaymentGateway):\n    def __init__(self, legacy): self.legacy = legacy\n    def pay(self, rupees): return self.legacy.charge_paise(int(rupees * 100))\n\n# Decorator (the pattern): wrap an object to add behaviour, same interface\nclass Coffee:\n    def cost(self): return 100\n    def label(self): return \"coffee\"\n\nclass AddOn:\n    def __init__(self, inner): self.inner = inner\n\nclass Milk(AddOn):\n    def cost(self): return self.inner.cost() + 20\n    def label(self): return self.inner.label() + \" + milk\"\n\nclass Caramel(AddOn):\n    def cost(self): return self.inner.cost() + 35\n    def label(self): return self.inner.label() + \" + caramel\"\n\nprint(PaiseAdapter(LegacyPaise()).pay(49.5))\ncup = Caramel(Milk(Coffee()))\nprint(cup.label(), cup.cost())\n",
+          "lang": "python"
+        }
+      ],
+      "interview": [
+        {
+          "q": "How do you make a singleton thread-safe in Java?",
+          "a": "The simplest options are an enum with a single constant or the initialisation-on-demand holder idiom, both of which rely on the JVM's thread-safe class initialisation. Double-checked locking also works but the instance field must be volatile. Also mention that singletons hurt testability, so injecting one shared instance is often better."
+        },
+        {
+          "q": "Decorator vs inheritance for adding features?",
+          "a": "Inheritance fixes behaviour at compile time and leads to a class explosion when features combine (MilkCaramelCoffee, MilkCoffee, and so on). A decorator wraps an object at runtime and can be stacked in any order, each adding one responsibility, while keeping the same interface."
+        },
+        {
+          "q": "Adapter vs decorator vs proxy?",
+          "a": "All three wrap another object. An adapter changes the interface to match what the client expects. A decorator keeps the interface and adds behaviour. A proxy keeps the interface and controls access (lazy loading, caching, permission checks, remote calls)."
+        },
+        {
+          "q": "Where have you seen the observer pattern in real systems?",
+          "a": "UI event listeners, JavaScript addEventListener, pub/sub message brokers like Kafka topics, React state subscriptions and webhooks. In distributed systems the subject publishes events to a queue so slow subscribers do not block it."
+        },
+        {
+          "q": "When would you use builder instead of a constructor?",
+          "a": "When an object has many parameters, several of them optional, or when it must be immutable and validated as a whole. Builder gives named steps, sensible defaults and one validation point in build(), avoiding telescoping constructors and argument-order mistakes."
+        }
+      ],
+      "pitfalls": [
+        "Using a singleton as a convenient global variable; it hides dependencies and makes tests share state.",
+        "Naming patterns in an LLD answer without explaining the problem they solve; interviewers want the reasoning.",
+        "Forgetting to unsubscribe observers, which keeps them alive in memory and makes them fire after they are no longer needed.",
+        "Confusing Python's @decorator function syntax with the decorator design pattern; they are related ideas but not the same thing.",
+        "Writing double-checked locking in Java without volatile, which allows another thread to see a partly constructed object."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "A Pizza has optional cheese, toppings, crust and size with validation rules. Best pattern?",
+          "options": [
+            "Singleton",
+            "Builder",
+            "Observer",
+            "Adapter"
+          ],
+          "answer": 1,
+          "why": "Builder handles many optional parts and validates once before creating the object."
+        },
+        {
+          "type": "mcq",
+          "q": "You must use a vendor SDK whose method names and units differ from your interface. Best pattern?",
+          "options": [
+            "Adapter",
+            "Strategy",
+            "Decorator",
+            "Factory"
+          ],
+          "answer": 0,
+          "why": "Adapter converts one interface into the one the client expects without changing either side."
+        },
+        {
+          "type": "mcq",
+          "q": "Stock price changes must update a chart, send alerts and log to a file. Best pattern?",
+          "options": [
+            "Builder",
+            "Adapter",
+            "Observer",
+            "Singleton"
+          ],
+          "answer": 2,
+          "why": "One subject, many independent subscribers reacting to the same event."
+        },
+        {
+          "type": "mcq",
+          "q": "BufferedReader(new InputStreamReader(System.in)) is an example of:",
+          "options": [
+            "Factory",
+            "Decorator",
+            "Singleton",
+            "Observer"
+          ],
+          "answer": 1,
+          "why": "Each reader wraps another reader with the same family of interface and adds behaviour such as buffering."
+        },
+        {
+          "type": "mcq",
+          "q": "Which pattern lets a navigation app switch between fastest, shortest and toll-free routing at runtime?",
+          "options": [
+            "Strategy",
+            "Builder",
+            "Adapter",
+            "Singleton"
+          ],
+          "answer": 0,
+          "why": "Each routing algorithm is an interchangeable strategy behind one interface."
+        },
+        {
+          "type": "short",
+          "q": "Which Java construct gives the simplest serialization-safe singleton?",
+          "answer": "A single-element enum",
+          "why": "Enum instances are created once by the JVM and are protected against reflection and serialization creating copies."
+        },
+        {
+          "type": "short",
+          "q": "Which family do factory, builder and singleton belong to?",
+          "answer": "Creational patterns",
+          "why": "They are about how objects are created."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Strategy",
+          "back": "Family of interchangeable algorithms behind one interface; swap at runtime."
+        },
+        {
+          "front": "Observer",
+          "back": "Subject keeps a list of subscribers and notifies them on change; basis of event and pub/sub systems."
+        },
+        {
+          "front": "Decorator",
+          "back": "Wrap an object with the same interface to add behaviour; stackable at runtime."
+        },
+        {
+          "front": "Adapter",
+          "back": "Translate an existing interface into the one the client expects."
+        },
+        {
+          "front": "Builder",
+          "back": "Step-by-step construction with defaults and a single validation in build(); avoids telescoping constructors."
+        },
+        {
+          "front": "Factory",
+          "back": "Create objects by kind without the caller naming the concrete class."
+        }
+      ],
+      "links": [
+        {
+          "label": "Refactoring.Guru design pattern catalogue",
+          "url": "https://refactoring.guru/design-patterns"
+        }
+      ]
+    },
+    {
+      "id": "lld-approach",
+      "title": "Low-level design interviews: method and worked parking lot",
+      "section": "Object-oriented design",
+      "level": "advanced",
+      "simple": "A low-level design (LLD) round asks you to turn a vague problem like 'design a parking lot' into classes, relationships and method signatures, and often into working code. The trick is a fixed routine: clarify requirements, list entities, draw the class diagram, define the APIs, then code the core flow.",
+      "deep": [
+        "Step 1, requirements (5 minutes). Ask questions and write down a short scope: actors (customer, attendant, admin), core use cases (park, pay, exit), and constraints (number of floors, vehicle types, pricing model, concurrency). Explicitly park what is out of scope, such as online booking. Interviewers grade whether you narrow the problem before drawing boxes.",
+        "Step 2, entities and relationships. Underline the nouns in your requirements (lot, floor, spot, vehicle, ticket, payment) and decide which are classes, which are enums (SpotSize, VehicleType, PaymentStatus) and which are plain fields. For each relationship decide is-a (inheritance) or has-a (composition), and the multiplicity: a lot has many floors, a floor has many spots, a spot holds at most one vehicle.",
+        "Step 3, class diagram and patterns. Sketch boxes with key fields and methods, then point out where change is expected and protect it with an interface: pricing (strategy), spot allocation (strategy), notifications (observer), creating vehicles from input (factory). Keep one class as the facade the client talks to (ParkingLot) so the API stays small.",
+        "Step 4, APIs and flows. Write the public method signatures, e.g. park(vehicle) -> Ticket, leave(ticketId) -> amount, availability(floor) -> counts, and walk through the main sequence. Then mention concurrency: two cars must not get the same spot, so allocation must be atomic (a lock per floor, or a compare-and-set on the spot). Close by stating edge cases you handle: lot full, lost ticket, paying twice, vehicle bigger than any spot.",
+        "Library system in brief. The key modelling insight is separating a Book (title, author, ISBN) from a BookCopy (barcode, rack, status), because a library holds many copies of one title. Other entities: Member (with a borrowing limit), Loan (copy, member, issue date, due date, return date), Reservation (queue per Book), Fine (computed from overdue days through a FinePolicy strategy). Main APIs: search(query), issue(memberId, barcode), returnCopy(barcode), reserve(memberId, isbn). When a reserved title is returned, an observer notifies the next member in the queue."
+      ],
+      "diagram": "  +-------------+ 1     * +---------+ 1    * +----------+\n  | ParkingLot  |<>------>|  Floor  |<>----->|   Spot   |\n  |-------------|         |---------|        |----------|\n  | park(v)     |         | number  |        | id, size |\n  | leave(tid)  |         | find()  |        | vehicle  |\n  +------+------+         +---------+        +----+-----+\n         | uses                                   | 0..1\n         v                                        v\n  +--------------+  +----------+ * 1  +-------------------+\n  |<<interface>> |  |  Ticket  |----->|      Vehicle      |\n  |  FeePolicy   |  |----------|      |-------------------|\n  | fee(t, exit) |  | id,entry |      | plate, size(enum) |\n  +------+-------+  +----------+      +-------------------+\n         ^\n   +-----+------+\n   | HourlyFee  |\n   +------------+",
+      "examples": [
+        {
+          "title": "Requirements you would write on the board",
+          "body": "Functional: multiple floors; spot sizes BIKE, CAR, LARGE; a smaller vehicle may use a bigger spot; issue a ticket at entry; compute fee per started hour by vehicle size at exit; show free spots per floor. Non-functional: allocation must be safe when two entry gates run concurrently; pricing must be changeable without code edits to the lot. Out of scope: online pre-booking, number-plate recognition."
+        },
+        {
+          "title": "Parking lot core in runnable Python",
+          "body": "ParkingLot is the facade. Floor picks the smallest spot that fits (best-fit keeps large spots for trucks). Pricing is a FeePolicy strategy, so weekend or flat pricing is a new class. Ticket ids come from a counter. In a real multi-gate system the spot assignment inside park() would sit behind a lock or a database row update with a condition, so two gates cannot claim the same spot.",
+          "code": "from abc import ABC, abstractmethod\nfrom enum import Enum\nimport itertools, math\n\nclass Size(Enum):\n    BIKE = 1\n    CAR = 2\n    LARGE = 3\n\nclass Vehicle:\n    def __init__(self, plate, size: Size):\n        self.plate, self.size = plate, size\n\nclass Spot:\n    def __init__(self, spot_id, size: Size):\n        self.id, self.size, self.vehicle = spot_id, size, None\n    def free(self):\n        return self.vehicle is None\n    def fits(self, v):                       # a bike may use a car spot\n        return self.free() and v.size.value <= self.size.value\n\nclass Floor:\n    def __init__(self, number, spots):\n        self.number, self.spots = number, spots\n    def find_spot(self, v):\n        # smallest spot that fits, so large spots stay free for trucks\n        options = [s for s in self.spots if s.fits(v)]\n        return min(options, key=lambda s: s.size.value, default=None)\n\nclass Ticket:\n    _ids = itertools.count(1)\n    def __init__(self, vehicle, spot, entry_hour):\n        self.id = next(Ticket._ids)\n        self.vehicle, self.spot, self.entry = vehicle, spot, entry_hour\n\nclass FeePolicy(ABC):                       # strategy\n    @abstractmethod\n    def fee(self, ticket, exit_hour): ...\n\nclass HourlyFee(FeePolicy):\n    RATE = {Size.BIKE: 10, Size.CAR: 40, Size.LARGE: 80}\n    def fee(self, ticket, exit_hour):\n        hours = max(1, math.ceil(exit_hour - ticket.entry))\n        return hours * self.RATE[ticket.vehicle.size]\n\nclass ParkingLot:\n    def __init__(self, floors, policy: FeePolicy):\n        self.floors, self.policy = floors, policy\n        self.active = {}                      # ticket id -> Ticket\n\n    def park(self, v, now):\n        for floor in self.floors:\n            spot = floor.find_spot(v)\n            if spot:\n                spot.vehicle = v\n                t = Ticket(v, spot, now)\n                self.active[t.id] = t\n                return t\n        raise RuntimeError(\"lot full for \" + v.size.name)\n\n    def leave(self, ticket_id, now):\n        t = self.active.pop(ticket_id)        # KeyError if already paid\n        t.spot.vehicle = None\n        return self.policy.fee(t, now)\n\nlot = ParkingLot(\n    [Floor(0, [Spot(\"0-B1\", Size.BIKE), Spot(\"0-C1\", Size.CAR)]),\n     Floor(1, [Spot(\"1-L1\", Size.LARGE)])],\n    HourlyFee())\nt1 = lot.park(Vehicle(\"KA01AB1234\", Size.CAR), now=9.0)\nt2 = lot.park(Vehicle(\"TS09ZZ0001\", Size.LARGE), now=9.5)\nprint(t1.spot.id, t2.spot.id)               # 0-C1 1-L1\nprint(lot.leave(t1.id, now=11.25))          # 3 hours * 40 = 120\n",
+          "lang": "python"
+        },
+        {
+          "title": "Library system class sketch",
+          "body": "Book(isbn, title, authors) 1..* BookCopy(barcode, status: AVAILABLE|LOANED|RESERVED|LOST). Member(id, name, maxLoans=3) 1..* Loan(copy, issued, due, returned). Reservation(book, member, createdAt) queued per Book. Library facade: search(q), issue(memberId, barcode) checks limit and availability, returnCopy(barcode) closes the Loan, computes fine = FinePolicy.fine(overdueDays) and, if a Reservation exists, marks the copy RESERVED and notifies that member."
+        }
+      ],
+      "interview": [
+        {
+          "q": "How do you start an LLD question like 'design Splitwise'?",
+          "a": "Spend the first few minutes on requirements: who the users are, what operations exist (add expense, split equally or by share, settle up, view balances), and limits. Write them down, agree on scope, then list entities (User, Group, Expense, Split, Balance), draw relationships, pick patterns for the parts that vary (split strategy), and only then write method signatures and code."
+        },
+        {
+          "q": "How do you handle concurrency in a parking lot design?",
+          "a": "Spot allocation is the critical section. In a single process, synchronise per floor or use an atomic compare-and-set on the spot's occupied flag. In a distributed setup, update the spot row with a condition (UPDATE spot SET vehicle=? WHERE id=? AND vehicle IS NULL) and check the affected row count, retrying with another spot if it is zero."
+        },
+        {
+          "q": "Why separate Book and BookCopy in a library design?",
+          "a": "A title has metadata shared by every physical copy, while each copy has its own barcode, location and status. Merging them duplicates metadata and makes it impossible to say three copies exist and two are on loan. Reservations belong to the Book (any copy will do) and loans belong to a specific BookCopy."
+        },
+        {
+          "q": "Which design patterns typically show up in LLD rounds?",
+          "a": "Strategy for pricing, allocation or split rules; factory for creating vehicles, payments or notifications from input; observer for notifications on events; singleton or a single injected instance for the system facade; state pattern for objects with a lifecycle like orders or elevators; builder for complex objects."
+        },
+        {
+          "q": "What do interviewers look for beyond working code?",
+          "a": "Clear requirements, sensible entity boundaries, correct relationships, extensibility at the points of likely change, clean method names, handling of edge cases and concurrency, and the ability to explain trade-offs when they add a new requirement mid-interview."
+        }
+      ],
+      "pitfalls": [
+        "Jumping straight into code without agreeing on requirements, then redesigning when the interviewer adds a vehicle type.",
+        "Creating a subclass for every variant (CarSpot, BikeSpot, TruckSpot) with no different behaviour, where an enum field is enough.",
+        "Putting all logic in one God class (ParkingLot does pricing, allocation, payment and printing), which defeats the point of the exercise.",
+        "Ignoring concurrency; two gates assigning the same spot is the first follow-up question in most parking lot rounds.",
+        "Storing money as floating point; use integer paise or a decimal type."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "What should you do first in an LLD interview?",
+          "options": [
+            "Write the main class",
+            "Clarify requirements and scope",
+            "Choose a database",
+            "Draw the deployment diagram"
+          ],
+          "answer": 1,
+          "why": "Requirements drive every later decision; without them the design is guesswork."
+        },
+        {
+          "type": "mcq",
+          "q": "Pricing in a parking lot may change by vehicle type, weekend or event. Which pattern isolates this?",
+          "options": [
+            "Singleton",
+            "Strategy",
+            "Adapter",
+            "Builder"
+          ],
+          "answer": 1,
+          "why": "Each pricing rule becomes a FeePolicy implementation that can be swapped without editing ParkingLot."
+        },
+        {
+          "type": "mcq",
+          "q": "A Floor has many Spots and the spots do not exist without the floor. This relationship is best described as:",
+          "options": [
+            "Inheritance",
+            "Composition",
+            "Dependency only",
+            "Interface realisation"
+          ],
+          "answer": 1,
+          "why": "Composition is a strong has-a where the part's lifecycle is tied to the whole."
+        },
+        {
+          "type": "mcq",
+          "q": "In a library system, which entity should hold the barcode and loan status?",
+          "options": [
+            "Book",
+            "BookCopy",
+            "Member",
+            "Library"
+          ],
+          "answer": 1,
+          "why": "Each physical copy has its own barcode and status; Book holds shared title metadata."
+        },
+        {
+          "type": "short",
+          "q": "With HourlyFee charging Rs 40 per started hour for a car, what is the fee for entry at 9:00 and exit at 11:15?",
+          "answer": "Rs 120 (3 started hours)",
+          "why": "2.25 hours rounds up to 3 started hours, and 3 x 40 = 120."
+        },
+        {
+          "type": "short",
+          "q": "Give the SQL idea that stops two gates from claiming the same spot.",
+          "answer": "A conditional update: UPDATE spot SET vehicle = ? WHERE id = ? AND vehicle IS NULL, then check that one row changed",
+          "why": "The database applies the condition atomically, so only one gate's update succeeds."
+        },
+        {
+          "type": "mcq",
+          "q": "Which is the weakest reason to create a subclass in an LLD?",
+          "options": [
+            "The child has different behaviour",
+            "The child must be substitutable for the parent",
+            "The child only differs by a label value",
+            "The child adds a new invariant that callers rely on"
+          ],
+          "answer": 2,
+          "why": "A different label is data; use an enum or field instead of a new class."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "LLD routine",
+          "back": "Requirements -> entities -> relationships and class diagram -> patterns at change points -> API signatures -> code core flow -> edge cases and concurrency."
+        },
+        {
+          "front": "Parking lot core classes",
+          "back": "ParkingLot (facade), Floor, Spot, Vehicle, Ticket, FeePolicy strategy, enums for sizes."
+        },
+        {
+          "front": "Library core classes",
+          "back": "Book (title metadata), BookCopy (barcode, status), Member, Loan, Reservation, FinePolicy."
+        },
+        {
+          "front": "Composition vs aggregation",
+          "back": "Composition: part cannot exist without the whole (Floor-Spot). Aggregation: part can exist independently (Team-Player)."
+        }
+      ],
+      "links": [
+        {
+          "label": "Unified Modeling Language (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Unified_Modeling_Language"
+        }
+      ]
+    },
+    {
+      "id": "hld-fundamentals",
+      "title": "High-level design fundamentals",
+      "section": "System design",
+      "level": "advanced",
+      "simple": "High-level design (HLD) is about the big boxes of a system: clients, load balancers, servers, caches, databases and queues, and how data flows between them. You learn a small toolkit (replicate, shard, cache, queue, rate limit) and the trade-offs of each, then combine them to meet a target load.",
+      "deep": [
+        "Scalability means handling more load by adding resources. Vertical scaling buys a bigger machine: simple, but capped and a single point of failure. Horizontal scaling adds more machines behind a load balancer, which requires stateless application servers (session data goes to a shared store such as Redis or into a signed token). Latency is the time one request takes (report p50, p95, p99, not just the average); throughput is how many requests per second the system completes. Batching or queueing often raises throughput while raising latency, so state which one the product cares about.",
+        "Load balancers spread requests across servers using round robin, least connections or a hash of the client or key. Layer 4 balancers route on IP and port and are very fast; layer 7 balancers read HTTP and can route by path, header or cookie and terminate TLS. They also run health checks and remove dead servers. Caching stores hot results closer to the reader: browser cache, CDN at the edge for static files and media, an in-memory cache like Redis in front of the database. Cache-aside (read: check cache, else load from DB and fill; write: update DB then delete the key) is the default; always set a TTL and decide an eviction policy such as LRU.",
+        "Databases scale reads with replication: one primary takes writes, replicas copy its log and serve reads. Asynchronous replication is fast but replicas lag, so a user may not see their own just-written data unless you read your own writes from the primary. Writes and data size scale with sharding (partitioning): split rows by a shard key such as user_id using ranges or a hash. A good key spreads load evenly and keeps a request on one shard; a bad key creates hot shards. Consistent hashing places nodes and keys on a ring so adding a node moves only about 1/N of the keys instead of nearly all of them.",
+        "CAP says that when a network partition happens, a distributed data store must choose between consistency (every read sees the latest write or fails) and availability (every request gets a non-error answer, possibly stale). Partitions are not optional, so the real choice is CP (bank balance, inventory count, leader election) versus AP (likes count, feed, shopping cart that merges later). Outside partitions, the trade-off is latency versus consistency. Strong consistency, read-your-writes and eventual consistency are the levels you should be able to name and apply.",
+        "Message queues (Kafka, RabbitMQ, SQS) decouple producers from consumers: the API accepts work quickly, workers process it at their own pace, spikes are absorbed, and failed jobs are retried. Expect at-least-once delivery, so consumers must be idempotent (dedupe by message id). Rate limiting protects services from abuse and overload: token bucket allows short bursts up to a capacity and refills at a steady rate; leaky bucket smooths output to a fixed rate; fixed and sliding window counters limit requests per time window. Return HTTP 429 with a Retry-After header, and keep counters in a shared store like Redis when there are many API servers."
+      ],
+      "diagram": "  Client --> DNS --> CDN (static, images)\n    |\n    v\n  +---------------+\n  | Load balancer |  health checks, TLS, rate limit\n  +-------+-------+\n     +----+----+---------+\n     v         v         v\n  [App 1]   [App 2]   [App 3]   stateless\n     |  \\      |       / |\n     |   +---> Redis <+  |      cache-aside, TTL\n     v                   v\n  +---------+  async  +---------+\n  | Primary |-------->| Replica |  reads\n  +---------+  repl.  +---------+\n     |\n     +--> Queue --> [Workers] --> email, search index",
+      "examples": [
+        {
+          "title": "Token bucket rate limiter",
+          "body": "Each client gets a bucket. Tokens refill continuously at `rate` per second up to `capacity`; each request spends one. The fake clock makes the output predictable: a burst of 3 is allowed, then requests are rejected until tokens refill. In production the bucket state per client lives in Redis and the update is done atomically (a Lua script or a single INCR-based command).",
+          "code": "import time\n\nclass TokenBucket:\n    \"\"\"Allow bursts up to `capacity`, refill at `rate` tokens per second.\"\"\"\n    def __init__(self, capacity, rate, clock=time.monotonic):\n        self.capacity, self.rate, self.clock = capacity, rate, clock\n        self.tokens = capacity\n        self.last = clock()\n\n    def allow(self):\n        now = self.clock()\n        self.tokens = min(self.capacity, self.tokens + (now - self.last) * self.rate)\n        self.last = now\n        if self.tokens >= 1:\n            self.tokens -= 1\n            return True\n        return False\n\n# fake clock so the demo is deterministic\nt = [0.0]\nbucket = TokenBucket(capacity=3, rate=1, clock=lambda: t[0])\nprint([bucket.allow() for _ in range(5)])   # burst: 3 allowed, then 2 rejected\nt[0] = 2.0                                     # 2 seconds later: 2 tokens back\nprint([bucket.allow() for _ in range(3)])   # [True, True, False]\n",
+          "lang": "python"
+        },
+        {
+          "title": "Why consistent hashing beats hash mod N",
+          "body": "With hash(key) % N, changing N from 3 to 4 remaps about three quarters of the keys, which means a cache stampede or a massive data migration. On a ring with virtual nodes, adding a fourth node moves only about a quarter of the keys (those that now fall in the new node's arcs).",
+          "code": "import bisect, hashlib\n\ndef h(key):\n    return int(hashlib.md5(key.encode()).hexdigest(), 16) % (2**32)\n\nclass Ring:\n    def __init__(self, nodes, vnodes=100):\n        self.ring = sorted((h(f\"{n}#{i}\"), n) for n in nodes for i in range(vnodes))\n        self.keys = [k for k, _ in self.ring]\n\n    def node_for(self, key):\n        i = bisect.bisect(self.keys, h(key)) % len(self.keys)\n        return self.ring[i][1]\n\nkeys = [f\"user:{i}\" for i in range(10_000)]\nbefore = Ring([\"db1\", \"db2\", \"db3\"])\nafter = Ring([\"db1\", \"db2\", \"db3\", \"db4\"])\nmoved = sum(before.node_for(k) != after.node_for(k) for k in keys)\nprint(f\"moved {moved / len(keys):.0%} of keys\")    # roughly a quarter\n\nnaive_moved = sum(hash_mod != new_mod for hash_mod, new_mod in\n                  ((h(k) % 3, h(k) % 4) for k in keys))\nprint(f\"mod-N would move {naive_moved / len(keys):.0%}\")   # about 75%\n",
+          "lang": "python"
+        },
+        {
+          "title": "Choosing CP or AP",
+          "body": "Seat booking on a train: two users must never get the same berth, so the booking write must be strongly consistent (CP); during a partition it is better to show an error than to double-book. Like counts on a post: showing 1,203 instead of 1,205 for a few seconds is harmless, so choose availability and let replicas converge (AP)."
+        }
+      ],
+      "interview": [
+        {
+          "q": "How do you scale a read-heavy service?",
+          "a": "Make the app tier stateless and add servers behind a load balancer, put a CDN in front of static content, add a cache such as Redis in front of the database with cache-aside and TTLs, and add read replicas. Route reads that must see the user's own fresh write to the primary or use a version check."
+        },
+        {
+          "q": "Explain the CAP theorem in practical terms.",
+          "a": "In a distributed store, network partitions will happen. During a partition you either reject some requests to keep every read consistent (CP) or keep answering with possibly stale data (AP). Systems like a bank ledger choose CP; social feeds and counters usually choose AP with eventual consistency."
+        },
+        {
+          "q": "What is a good shard key?",
+          "a": "One with high cardinality and even access, which keeps most queries on a single shard, such as user_id for a per-user app. Poor keys are low-cardinality or time-based ones like country or created_date, which pile writes onto one hot shard. Hashing the key spreads load but makes range queries span shards."
+        },
+        {
+          "q": "What problems do caches introduce?",
+          "a": "Stale data (handle with TTLs and invalidation on write), a cold start after restart, cache stampede when a hot key expires and many requests hit the database together (use request coalescing or a lock, plus jittered TTLs), and memory limits that need an eviction policy like LRU."
+        },
+        {
+          "q": "Why put a queue between the API and a slow task?",
+          "a": "The API can respond immediately while workers process in the background, spikes are buffered instead of overloading downstream services, workers scale independently, and failures can be retried or parked in a dead-letter queue. Consumers must be idempotent because most queues deliver at least once."
+        },
+        {
+          "q": "Latency vs throughput, with an example?",
+          "a": "Latency is the time for one operation; throughput is operations per unit time. A bus has higher throughput than a car but each passenger may wait longer. In systems, batching database writes increases throughput but adds latency to each write."
+        }
+      ],
+      "pitfalls": [
+        "Reporting only average latency; tail latency (p99) is what users with the slowest requests feel and what SLOs are written against.",
+        "Keeping sessions in app server memory and then adding servers behind a round-robin balancer, which logs users out randomly.",
+        "Saying a system can be 'CA' in a distributed setting; partitions cannot be ruled out, so the choice during a partition is C or A.",
+        "Sharding by a low-cardinality or monotonically increasing key, which creates a hot shard.",
+        "Adding a cache without an invalidation plan or TTL, so users see stale prices or permissions."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Which approach lets you add servers without logging users out?",
+          "options": [
+            "Sticky sessions only",
+            "Store sessions in a shared store or signed token",
+            "Bigger servers",
+            "Disable the load balancer"
+          ],
+          "answer": 1,
+          "why": "Stateless app servers with session state in Redis or a signed token let any server handle any request."
+        },
+        {
+          "type": "mcq",
+          "q": "During a network partition, a CP system will:",
+          "options": [
+            "Return stale data",
+            "Reject or block some requests",
+            "Lose committed data",
+            "Switch to a single server"
+          ],
+          "answer": 1,
+          "why": "It prefers consistency, so requests that cannot be served consistently fail or wait."
+        },
+        {
+          "type": "mcq",
+          "q": "Going from 4 to 5 cache nodes with hash(key) % N remaps roughly what share of keys?",
+          "options": [
+            "About 20%",
+            "About 50%",
+            "About 80%",
+            "None"
+          ],
+          "answer": 2,
+          "why": "A key stays put only if hash % 4 equals hash % 5, which holds for about 1 in 5 keys, so roughly 80% move."
+        },
+        {
+          "type": "mcq",
+          "q": "Which rate-limiting algorithm explicitly allows short bursts up to a capacity?",
+          "options": [
+            "Fixed window",
+            "Token bucket",
+            "Leaky bucket",
+            "Round robin"
+          ],
+          "answer": 1,
+          "why": "The bucket can hold up to `capacity` tokens, so a burst can spend them all at once, then the steady refill rate applies."
+        },
+        {
+          "type": "short",
+          "q": "What HTTP status code should a rate-limited request receive?",
+          "answer": "429 Too Many Requests (ideally with Retry-After)",
+          "why": "429 tells clients to back off; Retry-After says when to try again."
+        },
+        {
+          "type": "mcq",
+          "q": "A user updates their profile and the next page still shows the old name. The most likely cause is:",
+          "options": [
+            "DNS caching",
+            "Reading from a lagging async replica or stale cache",
+            "CPU throttling",
+            "TLS handshake"
+          ],
+          "answer": 1,
+          "why": "Asynchronous replication and caches can serve stale data right after a write; read-your-writes routing or invalidation fixes it."
+        },
+        {
+          "type": "short",
+          "q": "What delivery guarantee do most message queues give by default, and what must consumers be?",
+          "answer": "At-least-once delivery; consumers must be idempotent",
+          "why": "Messages can be redelivered after a timeout or crash, so processing the same message twice must be harmless."
+        },
+        {
+          "type": "mcq",
+          "q": "Which load balancer can route /api and /images to different server pools?",
+          "options": [
+            "Layer 4",
+            "Layer 7",
+            "DNS round robin",
+            "A hardware switch only"
+          ],
+          "answer": 1,
+          "why": "Layer 7 balancers understand HTTP and can route by path, host or headers."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Vertical vs horizontal scaling",
+          "back": "Vertical: bigger machine, simple but capped. Horizontal: more machines behind a load balancer; needs stateless servers."
+        },
+        {
+          "front": "Cache-aside",
+          "back": "Read: cache hit or load from DB and fill. Write: update DB, then delete the cache key. Always set a TTL."
+        },
+        {
+          "front": "Replication vs sharding",
+          "back": "Replication copies the same data to scale reads and survive failures. Sharding splits data across nodes to scale writes and storage."
+        },
+        {
+          "front": "CAP in one line",
+          "back": "When the network partitions, choose consistency (reject) or availability (serve possibly stale)."
+        },
+        {
+          "front": "Consistent hashing",
+          "back": "Nodes and keys on a hash ring; adding a node moves about 1/N of keys. Virtual nodes even out load."
+        },
+        {
+          "front": "Token bucket",
+          "back": "Capacity C, refill rate r; each request spends a token; bursts up to C, sustained rate r."
+        }
+      ],
+      "links": [
+        {
+          "label": "System Design Primer (GitHub)",
+          "url": "https://github.com/donnemartin/system-design-primer"
+        },
+        {
+          "label": "CAP theorem (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/CAP_theorem"
+        },
+        {
+          "label": "Consistent hashing (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Consistent_hashing"
+        }
+      ]
+    },
+    {
+      "id": "hld-case-studies",
+      "title": "Worked HLD: URL shortener and chat with notifications",
+      "section": "System design",
+      "level": "advanced",
+      "simple": "The best way to learn system design is to walk through a few classic problems end to end. This topic works a URL shortener and a chat app with notifications, with the arithmetic shown, so you can reuse the same steps for any new question.",
+      "deep": [
+        "A repeatable 45-minute template: (1) functional and non-functional requirements, (2) back-of-the-envelope estimates for traffic, storage and bandwidth, (3) API, (4) data model, (5) high-level diagram, (6) deep dive into the hardest part, (7) bottlenecks, failures and trade-offs. Handy numbers: a day has 86,400 seconds (round to 10^5 for mental maths), a 30-day month about 2.6 million seconds, and peak traffic is often taken as 2 to 3 times the average.",
+        "URL shortener estimates. Assume 100 million new links a month and a read:write ratio of 100:1. Writes: 100,000,000 / 2,592,000 s is about 39 per second (peak about 120). Reads: about 3,900 per second (peak about 12,000). Over 5 years: 100M x 12 x 5 = 6 billion links; at about 500 bytes per record that is 6e9 x 500 B = 3 TB. Key length: 62^6 is about 56.8 billion and 62^7 about 3.5 trillion, so 7 base62 characters give lots of headroom (6 would technically fit 6 billion). Daily reads are about 3,900 x 86,400 = 333 million; caching the hottest 20% at 500 bytes needs about 33 GB of RAM, which fits in a small Redis cluster.",
+        "URL shortener design. API: POST /api/urls {longUrl, customAlias?, expiresAt?} returns 201 with the short code; GET /{code} returns 301 or 302 with a Location header. Use 302 (or 307) if you need to count every click, because browsers cache 301 redirects. Key generation: hashing the long URL and taking 7 characters risks collisions that must be checked; a better option is a unique 64-bit id from a counter service that hands out ranges to each app server (server A gets 1 to 1,000,000, server B the next million), then base62-encode it. Store code -> longUrl in a key-value store (DynamoDB, Cassandra) sharded by code; reads go through Redis. Click analytics are published to a queue and aggregated asynchronously so redirects stay fast.",
+        "Chat estimates. Assume 50 million daily active users sending 40 messages each: 2 billion messages a day, which is 2e9 / 86,400, about 23,000 per second on average and about 70,000 at peak. At 200 bytes per message with metadata that is 400 GB a day, about 146 TB a year before replication (about 440 TB with three replicas). If 20% of DAU are online at peak, that is 10 million open connections; at 50,000 connections per gateway server you need about 200 gateways plus headroom.",
+        "Chat design. Clients hold a persistent WebSocket to a stateless-ish gateway; a presence/session service (Redis) records which gateway each online user is connected to. Sending: client -> gateway -> chat service, which assigns a per-conversation sequence number, writes to a wide-column store partitioned by conversation_id and clustered by sequence (Cassandra/HBase style), then routes the message to the recipient's gateway. If the recipient is offline, an event goes onto a queue for the notification service, which looks up device tokens and calls APNs (iOS) or FCM (Android), respecting user preferences and rate limits. Delivery receipts (sent, delivered, read) are small messages back along the same path; clients dedupe by a client-generated message id so retries are idempotent. Group messages fan out per member; very large groups fan out on read instead."
+      ],
+      "diagram": "  URL shortener\n  Client --POST /api/urls--> [LB] --> [API] --> id range svc\n                                       |  base62(id)\n                                       v\n                                  [KV store] <-- [Redis]\n  Client --GET /aZ3kP9q--> [LB] --> [API] --302 Location-->\n                                       +--> queue --> analytics\n\n  Chat\n  A ==ws==> [Gateway 1]           [Gateway 7] <==ws== B\n                |                     ^\n                v                     | push if online\n           [Chat svc] --where is B?--> [Presence (Redis)]\n                |   \\\n                v    +--offline--> queue --> [Notify] --> FCM\n         [Messages DB]                                  /APNs\n         key: (conversation_id, seq)",
+      "examples": [
+        {
+          "title": "The estimates as a script",
+          "body": "Running the numbers in code is a good way to check your mental arithmetic before an interview. These match the figures in the explanation.",
+          "code": "SEC_PER_DAY = 86_400\nSEC_PER_MONTH = 30 * SEC_PER_DAY\n\n# URL shortener\nnew_per_month = 100_000_000\nwrites = new_per_month / SEC_PER_MONTH\nreads = writes * 100\nurls_5y = new_per_month * 12 * 5\nstorage_tb = urls_5y * 500 / 1e12\nprint(f\"writes {writes:.1f}/s, reads {reads:,.0f}/s\")\nprint(f\"5y URLs {urls_5y:,}  storage {storage_tb:.1f} TB\")\ndaily_reads = reads * SEC_PER_DAY\nprint(f\"cache for 20% of daily reads: {daily_reads * 0.2 * 500 / 1e9:.0f} GB\")\n\n# Chat\ndau, msgs = 50_000_000, 40\nper_day = dau * msgs\nprint(f\"chat {per_day / SEC_PER_DAY:,.0f} msg/s avg, {3 * per_day / SEC_PER_DAY:,.0f} peak\")\nprint(f\"storage {per_day * 200 / 1e9:.0f} GB/day, {per_day * 200 * 365 / 1e12:.0f} TB/yr\")\nonline = dau * 0.2\nprint(f\"{online:,.0f} sockets -> {online / 50_000:.0f} gateway servers\")\n",
+          "lang": "python"
+        },
+        {
+          "title": "Base62 encoding for short codes",
+          "body": "Digits plus lower and upper case letters give 62 symbols. A unique numeric id from the range allocator is encoded into a short, URL-safe code and can be decoded back. Seven characters cover about 3.5 trillion ids.",
+          "code": "import string\n\nALPHABET = string.digits + string.ascii_lowercase + string.ascii_uppercase  # 62\n\ndef encode(n):\n    if n == 0:\n        return ALPHABET[0]\n    out = []\n    while n:\n        n, r = divmod(n, 62)\n        out.append(ALPHABET[r])\n    return \"\".join(reversed(out))\n\ndef decode(s):\n    n = 0\n    for ch in s:\n        n = n * 62 + ALPHABET.index(ch)\n    return n\n\nprint(62 ** 6, 62 ** 7)                 # 56800235584 3521614606208\ncode = encode(125_000_000_000 % 62 ** 7)\nprint(code, decode(code))\nprint(encode(1), encode(61), encode(62))   # 1 Z 10\n",
+          "lang": "python"
+        },
+        {
+          "title": "Data models",
+          "body": "URL shortener: urls(code PK, long_url, user_id, created_at, expires_at), plus clicks aggregated per code per day in an analytics store. Chat: messages partitioned by conversation_id, clustered by seq descending so 'last 50 messages' is one sequential read; conversations(conversation_id, members, last_seq); user_inbox(user_id, conversation_id, last_read_seq, unread_count) for the chat list screen; devices(user_id, platform, push_token)."
+        }
+      ],
+      "interview": [
+        {
+          "q": "301 or 302 for a URL shortener redirect?",
+          "a": "A 301 is permanent, so browsers and proxies may cache it and skip your server on later clicks, which saves load but loses analytics and makes changing the target hard. A 302 (or 307) is temporary, so every click reaches you. Most shorteners that show click stats use 302."
+        },
+        {
+          "q": "How do you generate unique short codes across many servers?",
+          "a": "Avoid a single global counter as a bottleneck: a coordinator (ZooKeeper, a database sequence) hands each app server a block of ids, which it uses locally and then requests the next block. Base62-encode the id. Alternatives are random codes with a uniqueness check on insert, or hashing with collision handling; both cost an extra read per write."
+        },
+        {
+          "q": "How does a chat server know where to deliver a message?",
+          "a": "Each user's live connection is registered in a presence store mapping user_id to gateway id. The chat service looks up the recipient, forwards the message to that gateway over an internal channel (RPC or pub/sub) and the gateway pushes it down the WebSocket. If no entry exists the user is offline, so the message is stored and a push notification is queued."
+        },
+        {
+          "q": "How do you keep message order in a conversation?",
+          "a": "Give each conversation a monotonically increasing sequence number assigned by the service that owns the conversation's partition, and sort by it rather than by client timestamps, whose clocks drift. Clients use the sequence to detect gaps and fetch missed messages after reconnecting."
+        },
+        {
+          "q": "Why WebSockets instead of polling for chat?",
+          "a": "Polling either wastes requests or adds delay, and long polling still reconnects after every message. A WebSocket is one persistent, full-duplex TCP connection, so the server can push instantly with little overhead. Fall back to long polling only for networks that block WebSockets."
+        }
+      ],
+      "pitfalls": [
+        "Skipping estimates or doing them silently; interviewers want to see the arithmetic and how it shapes choices like cache size and number of servers.",
+        "Taking the first 7 characters of an MD5 of the URL without handling collisions.",
+        "Using one auto-increment column in a single SQL database as the id source at scale, which becomes a write bottleneck and single point of failure.",
+        "Ordering chat messages by device timestamps, which breaks when phone clocks are wrong.",
+        "Sending a push notification for every message in a busy group instead of collapsing and rate-limiting them per user."
+      ],
+      "practice": [
+        {
+          "type": "short",
+          "q": "At 100 million new short links per month, roughly how many writes per second is that on average?",
+          "answer": "About 39 per second (100,000,000 / 2,592,000)",
+          "why": "A 30-day month has 2,592,000 seconds."
+        },
+        {
+          "type": "mcq",
+          "q": "How many distinct 7-character base62 codes exist?",
+          "options": [
+            "About 56.8 billion",
+            "About 3.5 trillion",
+            "About 62 million",
+            "About 7 billion"
+          ],
+          "answer": 1,
+          "why": "62^7 = 3,521,614,606,208, roughly 3.5 trillion."
+        },
+        {
+          "type": "mcq",
+          "q": "Which redirect code lets the shortener count every click reliably?",
+          "options": [
+            "301",
+            "302",
+            "200",
+            "404"
+          ],
+          "answer": 1,
+          "why": "Browsers can cache 301s and skip the server; 302 is temporary so each click returns to the service."
+        },
+        {
+          "type": "short",
+          "q": "50M DAU each send 40 messages a day. Average messages per second?",
+          "answer": "About 23,000 per second (2 billion / 86,400)",
+          "why": "50M x 40 = 2e9 per day; divide by 86,400 seconds."
+        },
+        {
+          "type": "mcq",
+          "q": "A chat recipient is offline. What should the system do?",
+          "options": [
+            "Drop the message",
+            "Store it and send a push notification via APNs/FCM",
+            "Retry the WebSocket forever",
+            "Email the sender"
+          ],
+          "answer": 1,
+          "why": "Persist first so nothing is lost, then notify; the client syncs missed messages on reconnect."
+        },
+        {
+          "type": "mcq",
+          "q": "Which is the best partition key for a messages table in chat?",
+          "options": [
+            "message_id only",
+            "conversation_id",
+            "sender country",
+            "created_date"
+          ],
+          "answer": 1,
+          "why": "Partitioning by conversation keeps a conversation's history together for fast sequential reads; date would create hot partitions."
+        },
+        {
+          "type": "short",
+          "q": "At 200 bytes per message and 2 billion messages a day, how much raw storage per day?",
+          "answer": "400 GB per day",
+          "why": "2e9 x 200 B = 4e11 B = 400 GB, before replication."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "HLD template",
+          "back": "Requirements, estimates, API, data model, diagram, deep dive, bottlenecks and trade-offs."
+        },
+        {
+          "front": "Seconds in a day and a month",
+          "back": "86,400 per day (round to 1e5); about 2.6 million per 30-day month."
+        },
+        {
+          "front": "Shortener key generation",
+          "back": "Range-allocated unique ids per server, base62-encoded; 7 chars give about 3.5 trillion codes."
+        },
+        {
+          "front": "Chat delivery path",
+          "back": "WebSocket gateway -> chat service (seq number, store) -> presence lookup -> recipient gateway, or queue -> push service if offline."
+        },
+        {
+          "front": "Idempotent messaging",
+          "back": "Client generates a message id; server dedupes so retries never create duplicates."
+        }
+      ],
+      "links": [
+        {
+          "label": "System Design Primer (GitHub)",
+          "url": "https://github.com/donnemartin/system-design-primer"
+        },
+        {
+          "label": "URL shortening (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/URL_shortening"
+        },
+        {
+          "label": "WebSockets API (MDN)",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+        }
+      ]
+    },
+    {
+      "id": "api-design",
+      "title": "API design: REST, idempotency, pagination, auth",
+      "section": "System design",
+      "level": "intermediate",
+      "simple": "An API is the contract between a client and a server. Good REST APIs use nouns for resources, HTTP methods for actions, clear status codes, safe retries, pages for big lists, versions for breaking changes and tokens for authentication.",
+      "deep": [
+        "REST models the system as resources with URLs (/users/42/orders) and uses HTTP methods for intent: GET reads, POST creates or triggers, PUT replaces, PATCH partially updates, DELETE removes. Requests are stateless: each one carries everything needed (including the auth token), which lets any server handle it. Use plural nouns, nest only one level for ownership, filter and sort with query parameters (?status=paid&sort=-created_at), and return consistent JSON error bodies with a machine-readable code and a human message.",
+        "Safe methods (GET, HEAD, OPTIONS) do not change state. Idempotent methods produce the same server state whether called once or many times: GET, PUT and DELETE are idempotent, POST is not, and PATCH is not guaranteed to be. Because networks fail after the server has acted, clients retry; for non-idempotent operations like payments, the client sends an Idempotency-Key header (a UUID), and the server stores the first response for that key and replays it on retries instead of charging twice.",
+        "Pagination stops one request from returning a million rows. Offset pagination (?limit=20&offset=40) is simple and allows jumping to page N, but gets slow on deep pages (the database still scans the skipped rows) and can skip or repeat items when rows are inserted. Cursor or keyset pagination (?limit=20&after=<last id or timestamp>) uses an indexed WHERE id > ? clause, stays fast and stable, and suits infinite scroll; it cannot jump to an arbitrary page. Return the next cursor in the body or a Link header.",
+        "Versioning protects existing clients from breaking changes (removing or renaming a field, changing types or meaning). Common choices are a path prefix (/v1/orders, most visible), a header (Accept: application/vnd.app.v2+json) or a query parameter. Additive changes such as new optional fields do not need a new version. Authentication proves who the caller is; authorisation decides what they may do. Typical setups: an access token sent as Authorization: Bearer <token>, short-lived (minutes), with a longer-lived refresh token to obtain new ones; JWTs are signed (not encrypted) so they can be verified without a database lookup but cannot easily be revoked before expiry. OAuth 2.0 is the delegation framework behind 'Sign in with Google'; API keys identify an application rather than a user. Always use HTTPS.",
+        "Status codes to know cold: 200 OK, 201 Created (with Location header), 204 No Content, 301/302/304 redirects and not modified, 400 Bad Request (malformed), 401 Unauthorized (not authenticated: missing or bad token), 403 Forbidden (authenticated but not allowed), 404 Not Found, 405 Method Not Allowed, 409 Conflict (version or uniqueness clash), 422 Unprocessable Content (valid syntax, failed validation), 429 Too Many Requests, 500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable, 504 Gateway Timeout. 4xx means the client should change something; 5xx means the server failed and a retry may help."
+      ],
+      "diagram": "  Client                                   Server\n    | POST /v1/payments                       |\n    | Idempotency-Key: 7f3a...                |\n    |---------------------------------------->| charge, store\n    |        (response lost: timeout)    X----| result by key\n    | retry, same key                         |\n    |---------------------------------------->| key seen:\n    |<---------------- 201 (same body) -------| replay, no\n    |                                         | second charge",
+      "examples": [
+        {
+          "title": "Idempotent create and cursor pagination",
+          "body": "create_order stores the first response per Idempotency-Key, so a network retry returns the same 201 and does not create a second order. list_orders uses a cursor (the last id seen) instead of an offset. In a real service the idempotency store is a database table with a unique key and an expiry.",
+          "code": "import json\n\norders, idem_cache = {}, {}\n\ndef create_order(body, idempotency_key):\n    \"\"\"POST /v1/orders  ->  (status, headers, json body)\"\"\"\n    if idempotency_key in idem_cache:              # retry: replay stored result\n        return idem_cache[idempotency_key]\n    if body.get(\"qty\", 0) <= 0:\n        return 422, {}, {\"error\": \"qty must be positive\"}\n    oid = f\"ord_{len(orders) + 1}\"\n    orders[oid] = {\"id\": oid, **body}\n    result = (201, {\"Location\": f\"/v1/orders/{oid}\"}, orders[oid])\n    idem_cache[idempotency_key] = result\n    return result\n\ndef list_orders(limit=2, after=None):\n    \"\"\"GET /v1/orders?limit=2&after=<cursor> (keyset pagination)\"\"\"\n    ids = sorted(orders)\n    if after:\n        ids = [i for i in ids if i > after]\n    page = ids[:limit]\n    nxt = page[-1] if len(ids) > limit else None\n    return 200, {}, {\"data\": [orders[i] for i in page], \"next_cursor\": nxt}\n\nkey = \"client-retry-7f3a\"\nfirst = create_order({\"item\": \"pen\", \"qty\": 2}, key)\nagain = create_order({\"item\": \"pen\", \"qty\": 2}, key)   # network retry\nprint(first[0], first == again, len(orders))          # 201 True 1\ncreate_order({\"item\": \"ink\", \"qty\": 1}, \"k2\")\ncreate_order({\"item\": \"pad\", \"qty\": 5}, \"k3\")\nstatus, _, page1 = list_orders()\nprint(json.dumps([o[\"item\"] for o in page1[\"data\"]]), page1[\"next_cursor\"] is not None)\n",
+          "lang": "python"
+        },
+        {
+          "title": "A small, consistent resource design",
+          "body": "GET /v1/users/42/orders?status=paid&limit=20&after=ord_9x -> 200 {data:[...], next_cursor}. POST /v1/orders with JSON body -> 201 + Location: /v1/orders/ord_a1. PATCH /v1/orders/ord_a1 {\"address\": ...} -> 200. DELETE /v1/orders/ord_a1 -> 204. Error shape everywhere: {\"error\": {\"code\": \"OUT_OF_STOCK\", \"message\": \"Only 2 left\"}}."
+        },
+        {
+          "title": "Token flow",
+          "body": "Login: POST /auth/token with credentials -> {access_token (15 min), refresh_token (30 days, stored as an HttpOnly cookie or in secure device storage)}. Calls: Authorization: Bearer <access_token>. On 401 due to expiry the client calls POST /auth/refresh once and retries; logout revokes the refresh token on the server."
+        }
+      ],
+      "interview": [
+        {
+          "q": "Which HTTP methods are idempotent and why does it matter?",
+          "a": "GET, HEAD, PUT, DELETE and OPTIONS are idempotent: repeating them leaves the server in the same state. POST is not, and PATCH may not be. It matters because clients and proxies retry after timeouts; for POST operations like payments you add an Idempotency-Key so retries are safe."
+        },
+        {
+          "q": "401 vs 403?",
+          "a": "401 means the request lacks valid authentication: no token, an expired token or a bad signature, and the client should authenticate. 403 means the server knows who you are but you are not allowed to perform this action, so re-authenticating will not help."
+        },
+        {
+          "q": "Offset vs cursor pagination?",
+          "a": "Offset is easy and supports page numbers but gets slower as offset grows and can duplicate or skip rows when data changes. Cursor pagination filters with an indexed key greater than the last seen value, so it is fast and stable under inserts, but you can only move forward or back, not jump to page 500."
+        },
+        {
+          "q": "PUT vs PATCH?",
+          "a": "PUT replaces the whole resource with the representation sent, so it is idempotent and missing fields may be reset. PATCH sends only the changes; whether it is idempotent depends on the operation (setting a field is, incrementing a counter is not)."
+        },
+        {
+          "q": "How would you version a public API?",
+          "a": "Use a major version in the path such as /v1 for clarity, only bump it for breaking changes, make additive changes in place, publish a deprecation timeline with Deprecation and Sunset headers, and run old and new versions side by side until traffic moves."
+        }
+      ],
+      "pitfalls": [
+        "Using verbs in URLs (/getUser, /createOrder) instead of resources plus HTTP methods.",
+        "Returning 200 with an error message in the body, which breaks clients, caches and monitoring that rely on status codes.",
+        "Putting secrets or tokens in query strings, where they end up in server logs and browser history.",
+        "Treating a JWT as encrypted; its payload is only base64url-encoded and anyone can read it.",
+        "Using offset pagination on a fast-changing feed and showing duplicates when new items arrive."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Which method is NOT idempotent by definition?",
+          "options": [
+            "PUT",
+            "DELETE",
+            "POST",
+            "GET"
+          ],
+          "answer": 2,
+          "why": "Each POST may create a new resource or trigger a new action."
+        },
+        {
+          "type": "mcq",
+          "q": "The client sends a well-formed JSON body but the email field is invalid. Best status?",
+          "options": [
+            "400",
+            "404",
+            "422",
+            "500"
+          ],
+          "answer": 2,
+          "why": "422 signals that the syntax was fine but semantic validation failed; many APIs also use 400, but 422 is more precise."
+        },
+        {
+          "type": "mcq",
+          "q": "A logged-in user tries to delete another user's post. Best status?",
+          "options": [
+            "401",
+            "403",
+            "404",
+            "409"
+          ],
+          "answer": 1,
+          "why": "They are authenticated but not authorised for this action."
+        },
+        {
+          "type": "mcq",
+          "q": "What header should a 201 Created response usually include?",
+          "options": [
+            "Location",
+            "Retry-After",
+            "ETag only",
+            "Set-Cookie"
+          ],
+          "answer": 0,
+          "why": "Location points to the URL of the newly created resource."
+        },
+        {
+          "type": "short",
+          "q": "Which request header lets a payment API safely deduplicate client retries of a POST?",
+          "answer": "Idempotency-Key",
+          "why": "The server stores the result for the key and replays it on retries."
+        },
+        {
+          "type": "mcq",
+          "q": "Why does offset pagination get slow for deep pages?",
+          "options": [
+            "Indexes stop working",
+            "The database still has to walk past all skipped rows",
+            "HTTP limits URLs",
+            "JSON parsing"
+          ],
+          "answer": 1,
+          "why": "OFFSET 100000 makes the database find and discard 100,000 rows before returning the page."
+        },
+        {
+          "type": "short",
+          "q": "Which status code means the server is temporarily overloaded or under maintenance?",
+          "answer": "503 Service Unavailable",
+          "why": "Clients may retry later, often guided by a Retry-After header."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Idempotent methods",
+          "back": "GET, HEAD, OPTIONS, PUT, DELETE. POST is not; PATCH not guaranteed."
+        },
+        {
+          "front": "401 vs 403",
+          "back": "401: who are you? (authenticate). 403: I know you, but no."
+        },
+        {
+          "front": "Cursor pagination",
+          "back": "WHERE id > :last ORDER BY id LIMIT n; fast and stable, no page jumping."
+        },
+        {
+          "front": "Access + refresh tokens",
+          "back": "Short-lived access token in Authorization: Bearer; long-lived refresh token to get new ones; revoke refresh on logout."
+        },
+        {
+          "front": "4xx vs 5xx",
+          "back": "4xx: client must change the request. 5xx: server failed; a retry might succeed."
+        }
+      ],
+      "links": [
+        {
+          "label": "HTTP response status codes (MDN)",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"
+        },
+        {
+          "label": "HTTP request methods (MDN)",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods"
+        }
+      ]
+    },
+    {
+      "id": "sdlc",
+      "title": "SDLC, agile and testing",
+      "section": "Software engineering",
+      "level": "beginner",
+      "simple": "The software development life cycle (SDLC) is the path from idea to running software: requirements, design, build, test, release and maintain. Teams organise this path differently (waterfall or agile), and testing happens at several levels, from a single function up to the customer's acceptance.",
+      "deep": [
+        "Waterfall runs the phases once, in order: requirements, design, implementation, verification, maintenance, with sign-off between phases. It suits fixed, well-understood requirements and regulated work, but feedback arrives late and changes are expensive. The V-model pairs each development phase with a test level (requirements with acceptance tests, design with integration tests). Agile instead delivers in short iterations, welcomes changing requirements and values working software and customer collaboration over heavy documentation.",
+        "Scrum is the most common agile framework. Roles: Product Owner (owns and orders the product backlog), Scrum Master (coaches the process, removes blockers) and the Developers. Events: sprint (a fixed timebox of up to a month, often two weeks), sprint planning, daily scrum (15 minutes), sprint review (demo to stakeholders) and retrospective (improve the process). Artifacts: product backlog, sprint backlog and the increment that meets the Definition of Done. Kanban is a lighter alternative: continuous flow on a board with work-in-progress limits instead of sprints.",
+        "Testing levels: unit tests check one function or class in isolation, with dependencies replaced by mocks or fakes; integration tests check that modules work together (service plus real database, two services over HTTP); system tests check the whole deployed application against requirements, including non-functional ones such as performance and security; acceptance tests (UAT) confirm with the customer or product owner that it solves their problem. The test pyramid says to write many fast unit tests, fewer integration tests and only a few slow end-to-end tests. Regression testing re-runs existing tests after a change; smoke testing is a quick check that a build basically works.",
+        "Black-box testing designs cases from the specification without looking at code: equivalence partitioning (one value per class of inputs) and boundary value analysis (test at and around edges such as 39, 40, 89, 90). White-box testing uses the code structure: statement, branch and path coverage. Coverage shows what was executed, not that the assertions are meaningful. TDD follows red, green, refactor: write a failing test, write the minimum code to pass it, then clean up with the tests as a safety net. It produces testable designs and a regression suite as a side effect.",
+        "Continuous Integration means every developer merges small changes into the main branch often, and each push triggers an automated build and test run, so breakages are found within minutes. Continuous Delivery keeps main always releasable, with deployment to production one manual approval away; Continuous Deployment removes that manual step and ships every green commit. A typical pipeline: lint, unit tests, build artifact or container image, integration tests, deploy to staging, smoke tests, deploy to production with a canary or blue-green rollout, and monitor."
+      ],
+      "diagram": "  Waterfall:  Req -> Design -> Build -> Test -> Deploy -> Maintain\n\n  Scrum sprint (e.g. 2 weeks)\n  [Product backlog] -> planning -> [Sprint backlog]\n          ^                              |\n          |    daily scrum  <------------+\n          |                              v\n   retrospective <- review <- [Increment, Done]\n\n  Test pyramid            CI/CD pipeline\n        /\\  E2E           push -> lint -> unit -> build\n       /--\\ integration      -> integ -> staging -> prod\n      /----\\ unit (many)",
+      "examples": [
+        {
+          "title": "TDD with boundary values",
+          "body": "The tests were written first and failed (red). The grade function is the minimum code to pass them (green); refactoring can then happen safely. Note the boundary cases 89/90 and 39/40, which is where off-by-one bugs live. Run with python grade.py.",
+          "code": "import unittest\n\n# Step 2 (green): the simplest code that makes the tests pass\ndef grade(marks):\n    if not 0 <= marks <= 100:\n        raise ValueError(\"marks out of range\")\n    if marks >= 90:\n        return \"A\"\n    if marks >= 75:\n        return \"B\"\n    if marks >= 40:\n        return \"C\"\n    return \"F\"\n\n# Step 1 (red): written first, these failed before grade() existed\nclass GradeTest(unittest.TestCase):\n    def test_boundaries(self):                   # boundary value analysis\n        self.assertEqual(grade(90), \"A\")\n        self.assertEqual(grade(89), \"B\")\n        self.assertEqual(grade(40), \"C\")\n        self.assertEqual(grade(39), \"F\")\n\n    def test_invalid(self):\n        with self.assertRaises(ValueError):\n            grade(101)\n\nif __name__ == \"__main__\":\n    unittest.main(verbosity=2)\n",
+          "lang": "python"
+        },
+        {
+          "title": "A minimal CI pipeline",
+          "body": "This GitHub Actions workflow checks out the code, installs dependencies and runs the test suite on every push and pull request. Branch protection can then block merging until it passes.",
+          "code": "# .github/workflows/ci.yml - runs on every push and pull request\nname: ci\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: \"3.12\"\n      - run: pip install -r requirements.txt\n      - run: python -m pytest -q\n",
+          "lang": "yaml"
+        },
+        {
+          "title": "Choosing a process",
+          "body": "A government payroll system with a legally fixed specification and a single delivery date fits waterfall or the V-model. A startup's student app whose features change after every user interview fits Scrum or Kanban, releasing small increments and measuring usage."
+        }
+      ],
+      "interview": [
+        {
+          "q": "Difference between unit and integration testing?",
+          "a": "A unit test checks one small piece of code in isolation, replacing collaborators with mocks, and runs in milliseconds. An integration test checks that real components work together, such as a repository class against an actual database or two services over HTTP, and catches wiring, configuration and contract errors that unit tests miss."
+        },
+        {
+          "q": "Black-box vs white-box testing?",
+          "a": "Black-box testing derives cases from requirements without seeing the code, using techniques like equivalence partitioning and boundary values; it is often done by QA. White-box testing uses knowledge of the code to exercise statements, branches and paths, usually by developers, and is measured with coverage."
+        },
+        {
+          "q": "Explain the Scrum roles and ceremonies.",
+          "a": "The Product Owner owns and prioritises the backlog, the Scrum Master facilitates and removes impediments, and the Developers build the increment. Each sprint has planning, a daily scrum, a review where stakeholders see the work, and a retrospective where the team improves its process."
+        },
+        {
+          "q": "Continuous delivery vs continuous deployment?",
+          "a": "Both build and test every change automatically and keep the main branch releasable. In continuous delivery a human approves the production release; in continuous deployment every change that passes the pipeline goes to production automatically."
+        },
+        {
+          "q": "What is TDD and what are its benefits?",
+          "a": "Test-driven development writes a failing test before the code, then the minimal code to pass, then refactors. It forces small, testable units with clear interfaces, documents behaviour through tests and leaves a regression suite that makes refactoring safe."
+        }
+      ],
+      "pitfalls": [
+        "Equating 100% line coverage with correctness; tests without meaningful assertions can execute every line and still miss bugs.",
+        "Calling a test that talks to a real database a unit test; it is slower and flakier and belongs in the integration layer.",
+        "Treating agile as 'no planning and no documentation'; it plans continuously and documents what is valuable.",
+        "Building an inverted pyramid of mostly end-to-end UI tests, which makes the suite slow and flaky.",
+        "Letting the CI build stay red; once people ignore failures, CI stops protecting the main branch."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Testing marks = 39, 40, 89 and 90 for a grading rule is an example of:",
+          "options": [
+            "Path coverage",
+            "Boundary value analysis",
+            "Regression testing",
+            "Load testing"
+          ],
+          "answer": 1,
+          "why": "Boundary value analysis tests at and around the edges of input ranges."
+        },
+        {
+          "type": "mcq",
+          "q": "Who prioritises the product backlog in Scrum?",
+          "options": [
+            "Scrum Master",
+            "Product Owner",
+            "Tech lead",
+            "QA team"
+          ],
+          "answer": 1,
+          "why": "The Product Owner owns the backlog and its ordering."
+        },
+        {
+          "type": "mcq",
+          "q": "Which testing level is performed with the customer to confirm the software meets business needs?",
+          "options": [
+            "Unit",
+            "Integration",
+            "System",
+            "Acceptance"
+          ],
+          "answer": 3,
+          "why": "User acceptance testing validates the product against the customer's needs."
+        },
+        {
+          "type": "mcq",
+          "q": "Which practice ships every commit that passes the pipeline to production without manual approval?",
+          "options": [
+            "Continuous integration",
+            "Continuous delivery",
+            "Continuous deployment",
+            "Waterfall"
+          ],
+          "answer": 2,
+          "why": "Continuous deployment automates the final release step too."
+        },
+        {
+          "type": "short",
+          "q": "Name the three steps of the TDD cycle.",
+          "answer": "Red, green, refactor",
+          "why": "Write a failing test, make it pass with minimal code, then improve the code while staying green."
+        },
+        {
+          "type": "mcq",
+          "q": "Which is a white-box technique?",
+          "options": [
+            "Equivalence partitioning",
+            "Branch coverage",
+            "Boundary value analysis",
+            "User acceptance testing"
+          ],
+          "answer": 1,
+          "why": "Branch coverage needs knowledge of the code's decision points."
+        },
+        {
+          "type": "short",
+          "q": "What does the test pyramid recommend?",
+          "answer": "Many fast unit tests, fewer integration tests, very few end-to-end tests",
+          "why": "Lower layers are fast and precise; upper layers are slow and broad."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Testing levels",
+          "back": "Unit -> integration -> system -> acceptance."
+        },
+        {
+          "front": "Black box vs white box",
+          "back": "Black box: from the spec, code unseen. White box: from the code structure, measured by coverage."
+        },
+        {
+          "front": "Scrum events",
+          "back": "Sprint, sprint planning, daily scrum, sprint review, sprint retrospective."
+        },
+        {
+          "front": "CI vs CD",
+          "back": "CI: merge often, auto build and test. Delivery: always releasable, manual go. Deployment: auto release to production."
+        },
+        {
+          "front": "Regression vs smoke test",
+          "back": "Regression: re-run existing tests after a change. Smoke: quick check that a build basically works."
+        }
+      ],
+      "links": [
+        {
+          "label": "Scrum (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Scrum_(software_development)"
+        },
+        {
+          "label": "Test-driven development (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Test-driven_development"
+        }
+      ]
+    },
+    {
+      "id": "cloud-devops-basics",
+      "title": "Cloud and DevOps basics",
+      "section": "Tools",
+      "level": "intermediate",
+      "simple": "Cloud computing means renting computers, storage and ready-made services over the internet instead of buying hardware. Containers package an app with everything it needs so it runs the same everywhere, Kubernetes runs many containers for you, and logs and metrics tell you whether it is healthy.",
+      "deep": [
+        "Service models describe how much the provider manages. IaaS (Infrastructure as a Service) rents virtual machines, disks and networks, and you manage the OS and everything above it (AWS EC2, Azure VMs, Google Compute Engine). PaaS (Platform as a Service) runs your code or containers while the provider handles OS, patching and scaling (Heroku, Google App Engine, AWS Elastic Beanstalk, Vercel). SaaS (Software as a Service) is a finished application you simply use (Gmail, Slack, Salesforce). Serverless functions (AWS Lambda) push further: you upload a function, pay per invocation and accept cold starts and time limits. Deployment models are public, private and hybrid cloud.",
+        "A virtual machine emulates a whole computer on a hypervisor and runs its own guest operating system kernel, so it is strongly isolated but heavy (gigabytes, boots in tens of seconds to minutes). A container is an isolated process on the host that shares the host's kernel, separated with namespaces (what it can see) and cgroups (what it can use), so it is small (megabytes) and starts in about a second, with weaker isolation than a VM. In practice clouds run containers inside VMs.",
+        "Docker vocabulary: a Dockerfile is the recipe; docker build produces an image, a read-only stack of layers where each instruction adds one and unchanged layers are cached (copy requirements and install them before copying source code so code edits do not reinstall dependencies); docker run starts a container, a running instance of an image with a thin writable layer; a registry (Docker Hub, ECR, GHCR) stores images by name:tag; volumes persist data beyond a container's life; -p host:container publishes ports; Docker Compose describes multi-container apps (API plus database plus Redis) in one YAML file.",
+        "Kubernetes orchestrates containers across a cluster. The control plane (API server, etcd key-value store, scheduler, controller manager) stores the desired state and continuously drives the actual state toward it; each worker node runs a kubelet and a container runtime. Core objects: Pod (one or more containers sharing a network namespace; the smallest unit), Deployment (keeps N replicas of a pod running and performs rolling updates), Service (stable virtual IP and DNS name that load-balances across matching pods), Ingress (HTTP routing from outside), ConfigMap and Secret (configuration), plus liveness and readiness probes and the HorizontalPodAutoscaler for scaling on CPU or custom metrics.",
+        "Environment configuration follows the twelve-factor rule: the same build artifact moves through dev, staging and production, and only configuration changes, supplied through environment variables or mounted config, never hard-coded and never committed (secrets go in a secret manager or Kubernetes Secrets). Observability has three pillars: logs (structured JSON lines with request ids, written to stdout and shipped to a central store such as ELK or Loki), metrics (numeric time series such as request rate, error rate and latency percentiles, scraped by Prometheus and graphed in Grafana) and traces (one request's path across services, e.g. OpenTelemetry). Alert on user-facing symptoms like error rate or p99 latency breaching an SLO, not on every CPU spike."
+      ],
+      "diagram": "   Virtual machines              Containers\n  +-------+-------+          +------+------+------+\n  | App A | App B |          | App A| App B| App C|\n  | libs  | libs  |          | libs | libs | libs |\n  |Guest OS|Guest OS|        +------+------+------+\n  +-------+-------+          |  Container runtime |\n  |   Hypervisor  |          +--------------------+\n  +---------------+          |  Host OS (1 kernel)|\n  |  Host / HW    |          +--------------------+\n  +---------------+          |  Host / HW         |\n                             +--------------------+\n  Kubernetes: Deployment -> ReplicaSet -> Pods <- Service <- Ingress",
+      "examples": [
+        {
+          "title": "A Dockerfile with good layer order",
+          "body": "Dependencies are installed before the source is copied, so changing code reuses the cached pip layer. The container runs as a non-root user, and configuration comes from an env file at run time instead of being baked into the image.",
+          "code": "# Dockerfile for a small Python API\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt   # cached layer\nCOPY . .\nENV PORT=8000\nEXPOSE 8000\nUSER nobody\nCMD [\"python\", \"-m\", \"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\n\n# build and run\n# docker build -t placement-api:1.0 .\n# docker run -d --name api -p 8000:8000 --env-file .env placement-api:1.0\n# docker ps                 running containers\n# docker logs -f api        follow logs\n# docker exec -it api sh    shell inside the container\n# docker stop api && docker rm api\n",
+          "lang": "dockerfile"
+        },
+        {
+          "title": "Kubernetes Deployment and Service",
+          "body": "The Deployment keeps three replicas running and replaces them gradually on a new image; the readiness probe keeps traffic away from pods that are not ready yet. The Service gives them one stable name and port inside the cluster.",
+          "code": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: api\nspec:\n  replicas: 3\n  selector:\n    matchLabels: {app: api}\n  template:\n    metadata:\n      labels: {app: api}\n    spec:\n      containers:\n        - name: api\n          image: placement-api:1.0\n          ports: [{containerPort: 8000}]\n          envFrom: [{configMapRef: {name: api-config}}]\n          readinessProbe:\n            httpGet: {path: /health, port: 8000}\n          resources:\n            requests: {cpu: 100m, memory: 128Mi}\n            limits: {memory: 256Mi}\n---\napiVersion: v1\nkind: Service\nmetadata:\n  name: api\nspec:\n  selector: {app: api}\n  ports: [{port: 80, targetPort: 8000}]\n# kubectl apply -f api.yaml ; kubectl get pods ; kubectl logs <pod>\n",
+          "lang": "yaml"
+        },
+        {
+          "title": "Structured logs configured by environment",
+          "body": "The log level comes from an environment variable, and each line is JSON on stdout so a log shipper can parse fields like order_id and latency. Running it prints one JSON line; the debug line appears only when LOG_LEVEL=DEBUG.",
+          "code": "import json, logging, os, sys, time\n\nLEVEL = os.environ.get(\"LOG_LEVEL\", \"INFO\")         # config from env\n\nclass JsonFormatter(logging.Formatter):\n    def format(self, record):\n        return json.dumps({\n            \"ts\": round(time.time(), 3),\n            \"level\": record.levelname,\n            \"msg\": record.getMessage(),\n            **getattr(record, \"ctx\", {}),\n        })\n\nhandler = logging.StreamHandler(sys.stdout)           # logs go to stdout\nhandler.setFormatter(JsonFormatter())\nlog = logging.getLogger(\"api\")\nlog.addHandler(handler)\nlog.setLevel(LEVEL)\n\nlog.info(\"order placed\", extra={\"ctx\": {\"order_id\": \"ord_42\", \"ms\": 37}})\nlog.debug(\"hidden unless LOG_LEVEL=DEBUG\")\n",
+          "lang": "python"
+        }
+      ],
+      "interview": [
+        {
+          "q": "Containers vs virtual machines?",
+          "a": "A VM virtualises hardware and runs a full guest OS on a hypervisor, giving strong isolation at the cost of size and boot time. A container is an isolated process sharing the host kernel through namespaces and cgroups, so it is lightweight and starts fast but isolation is weaker and it must match the host kernel type (Linux containers need a Linux kernel)."
+        },
+        {
+          "q": "Image vs container?",
+          "a": "An image is an immutable, layered template built from a Dockerfile and stored in a registry. A container is a running (or stopped) instance of an image with its own writable layer, process and network settings. Many containers can run from one image."
+        },
+        {
+          "q": "What do Pod, Deployment and Service mean in Kubernetes?",
+          "a": "A Pod is the smallest deployable unit, one or more containers that share network and storage. A Deployment declares how many identical pods to run and handles rolling updates and rollbacks. A Service provides a stable IP and DNS name that load-balances to the current healthy pods, whose own IPs change as they are replaced."
+        },
+        {
+          "q": "IaaS vs PaaS vs SaaS with examples?",
+          "a": "IaaS gives raw VMs and networks where you manage the OS and runtime, such as EC2. PaaS runs your application while the provider manages the platform, such as App Engine or Heroku. SaaS is a complete application for end users, such as Gmail or Zoom."
+        },
+        {
+          "q": "How should configuration differ between dev and production?",
+          "a": "Use one build artifact for every environment and inject environment-specific values (database URLs, feature flags, log levels) through environment variables or config maps, with secrets from a secret manager. Nothing environment-specific or secret should be committed to the repository or baked into the image."
+        }
+      ],
+      "pitfalls": [
+        "Storing data inside a container's writable layer; it disappears when the container is removed, so use volumes or a managed database.",
+        "Copying the whole source before installing dependencies in a Dockerfile, which defeats layer caching and slows every build.",
+        "Baking secrets into images or committing .env files; anyone who can pull the image or clone the repo can read them.",
+        "Using the latest tag in production; deployments become unrepeatable and rollbacks unclear.",
+        "Logging unstructured text to files inside containers instead of structured lines to stdout for the platform to collect."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Google Docs is an example of:",
+          "options": [
+            "IaaS",
+            "PaaS",
+            "SaaS",
+            "On-premises"
+          ],
+          "answer": 2,
+          "why": "It is a complete application delivered over the internet."
+        },
+        {
+          "type": "mcq",
+          "q": "Containers on one host share:",
+          "options": [
+            "Nothing at all",
+            "The host OS kernel",
+            "A guest OS each",
+            "The same filesystem root without isolation"
+          ],
+          "answer": 1,
+          "why": "Containers are isolated processes on the host kernel; VMs each bring their own kernel."
+        },
+        {
+          "type": "mcq",
+          "q": "Which Kubernetes object gives pods a stable virtual IP and DNS name?",
+          "options": [
+            "Pod",
+            "Service",
+            "ConfigMap",
+            "Node"
+          ],
+          "answer": 1,
+          "why": "Pods come and go with new IPs; a Service selects them by label and load-balances."
+        },
+        {
+          "type": "mcq",
+          "q": "Which Dockerfile ordering makes rebuilds faster when only source code changes?",
+          "options": [
+            "COPY . . then RUN pip install",
+            "COPY requirements.txt, RUN pip install, then COPY . .",
+            "RUN pip install after CMD",
+            "Order never matters"
+          ],
+          "answer": 1,
+          "why": "The dependency layer stays cached as long as requirements.txt is unchanged."
+        },
+        {
+          "type": "short",
+          "q": "Which docker command shows the logs of a running container named api and keeps following them?",
+          "answer": "docker logs -f api",
+          "why": "-f streams new log lines as they are written."
+        },
+        {
+          "type": "short",
+          "q": "Name the three pillars of observability.",
+          "answer": "Logs, metrics and traces",
+          "why": "Logs record events, metrics give numeric trends and traces show a request's path across services."
+        },
+        {
+          "type": "mcq",
+          "q": "Which Kubernetes component stores the cluster's desired state?",
+          "options": [
+            "kubelet",
+            "etcd",
+            "kube-proxy",
+            "container runtime"
+          ],
+          "answer": 1,
+          "why": "etcd is the consistent key-value store behind the API server."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "IaaS / PaaS / SaaS",
+          "back": "You manage OS and up / you manage code only / you just use the app."
+        },
+        {
+          "front": "Container vs VM",
+          "back": "Container: process with namespaces and cgroups on a shared kernel. VM: full guest OS on a hypervisor."
+        },
+        {
+          "front": "Image vs container",
+          "back": "Image: immutable layered template. Container: running instance with a writable layer."
+        },
+        {
+          "front": "Pod, Deployment, Service",
+          "back": "Pod: smallest unit. Deployment: N replicas plus rolling updates. Service: stable name and load balancing."
+        },
+        {
+          "front": "Twelve-factor config",
+          "back": "Same artifact everywhere; environment-specific values and secrets come from the environment, not the code."
+        }
+      ],
+      "links": [
+        {
+          "label": "Docker get started",
+          "url": "https://docs.docker.com/get-started/"
+        },
+        {
+          "label": "Dockerfile reference",
+          "url": "https://docs.docker.com/reference/dockerfile/"
+        },
+        {
+          "label": "Kubernetes overview",
+          "url": "https://kubernetes.io/docs/concepts/overview/"
+        }
+      ]
+    },
+    {
+      "id": "git",
+      "title": "Git: model, branching and undoing safely",
+      "section": "Tools",
+      "level": "intermediate",
+      "simple": "Git keeps snapshots of your project called commits. You edit files in the working tree, choose what goes into the next snapshot in the staging area (index), and commit it. Branches are just movable labels on commits, which is why creating and switching branches is cheap.",
+      "deep": [
+        "Three areas: the working tree (files on disk), the index or staging area (the exact snapshot the next commit will contain) and the repository (commits stored in .git). A commit records a full snapshot of the tree, the author, a message and one or more parent commits, and is named by a hash of that content. A branch is a file holding one commit hash that moves forward when you commit; HEAD points at the branch you are on (or directly at a commit in 'detached HEAD' state). Remote-tracking branches like origin/main record where the remote's branches were at your last fetch.",
+        "Merging combines two lines of work. If your branch has no new commits since it split, git merge simply moves the pointer forward (fast-forward). Otherwise it creates a merge commit with two parents, preserving the true history. Rebasing replays your commits one by one on top of another branch, creating new commits with new hashes and a linear history. Golden rule: rebase only commits that you have not shared; rewriting pushed history forces everyone else to reconcile. Teams often rebase a local feature branch onto main before opening a pull request, then merge or squash-merge it.",
+        "Conflicts happen when both sides changed the same lines (or one edited and the other deleted a file). Git stops, marks the file with <<<<<<<, ======= and >>>>>>> sections, and waits. Decide the correct final content (often a combination, not one side), remove the markers, run the tests, git add the file and git commit (or git rebase --continue). git merge --abort or git rebase --abort returns you to the state before you started.",
+        "Undoing safely depends on whether the commit is shared. Local only: git commit --amend edits the last commit; git reset moves the branch pointer back with --soft (keep changes staged), --mixed (the default; keep changes in the working tree) or --hard (discard them). Already pushed: use git revert, which adds a new commit that undoes the old one without rewriting history. git restore discards working-tree edits or unstages files, git stash shelves unfinished work, and git reflog lists every position HEAD has had, which lets you recover commits after a bad reset or rebase for a while (unreachable entries are kept for 30 days by default). If you must force-push your own branch after a rebase, use --force-with-lease, which refuses if someone else pushed in the meantime.",
+        "fetch vs pull: git fetch downloads new commits and updates origin/* without touching your branch; git pull is fetch followed by merge (or rebase with --rebase or pull.rebase=true). A .gitignore lists files never to track (build output, virtual environments, .env secrets). Use git switch and git restore (since Git 2.23) instead of the overloaded git checkout. Good commits are small, focused and have an imperative subject line like 'Fix null check in login'."
+      ],
+      "diagram": "  working tree --git add--> index --git commit--> repository\n       ^                                         |\n       +--------------git restore----------------+\n\n  Before: feature split from main at B\n     A---B---C---D        main\n              \\\n               E---F      feature\n\n  git merge feature (on main):\n     A---B---C---D---M    main  (M has parents D and F)\n              \\     /\n               E---F\n\n  git rebase main (on feature):\n     A---B---C---D        main\n                  \\\n                   E'--F' feature  (new hashes)",
+      "examples": [
+        {
+          "title": "A day of normal work",
+          "body": "Create a branch, stage and commit focused changes, update from main with a rebase while the branch is still private, push and inspect the graph.",
+          "code": "git clone https://github.com/you/project.git\ncd project\ngit switch -c feature/login        # new branch from current HEAD\n# ...edit files...\ngit status                         # what changed, what is staged\ngit diff                           # unstaged changes\ngit add src/login.py               # stage a file (git add -p: pick hunks)\ngit diff --staged                  # what will be committed\ngit commit -m \"Add login form validation\"\ngit fetch origin\ngit rebase origin/main             # replay my commits on latest main\ngit push -u origin feature/login   # first push sets upstream\ngit log --oneline --graph --all    # see the commit graph\n",
+          "lang": "bash"
+        },
+        {
+          "title": "Resolving a merge conflict",
+          "body": "Between <<<<<<< HEAD and ======= is your current branch's version; between ======= and >>>>>>> is the incoming branch's version. Edit to the intended final content, remove all markers, stage the file and commit.",
+          "code": "$ git merge feature/discount\nAuto-merging price.py\nCONFLICT (content): Merge conflict in price.py\nAutomatic merge failed; fix conflicts and then commit the result.\n\n$ cat price.py\n<<<<<<< HEAD\nRATE = 0.10\n=======\nRATE = 0.15\n>>>>>>> feature/discount\n\n# 1. edit the file to the correct final content, remove the markers\n# 2. git add price.py\n# 3. git commit            (or: git rebase --continue during a rebase)\n# give up instead: git merge --abort  /  git rebase --abort\n",
+          "lang": "bash"
+        },
+        {
+          "title": "Undo cheat sheet",
+          "body": "Use reset and amend only for commits nobody else has; use revert for anything pushed to a shared branch. Reflog is your safety net after a bad reset or rebase.",
+          "code": "git restore notes.txt              # discard unstaged edits to a file\ngit restore --staged notes.txt     # unstage, keep the edits\ngit commit --amend -m \"Better msg\" # fix the last commit (not yet pushed)\ngit reset --soft HEAD~1            # undo last commit, keep changes staged\ngit reset HEAD~1                   # (--mixed) undo commit, keep edits unstaged\ngit reset --hard HEAD~1            # undo commit AND throw away its changes\ngit revert a1b2c3d                 # new commit that undoes a pushed commit\ngit stash push -m \"wip\"            # shelve work; later: git stash pop\ngit reflog                         # every place HEAD has been\ngit branch rescue 9f8e7d6          # recover a \"lost\" commit from reflog\ngit push --force-with-lease        # safer force push after a rebase\n",
+          "lang": "bash"
+        }
+      ],
+      "interview": [
+        {
+          "q": "Merge vs rebase?",
+          "a": "Merge joins two histories with a merge commit (or a fast-forward) and preserves exactly what happened, including when branches diverged. Rebase rewrites your commits on top of another base, giving a linear history that is easier to read, but the commits get new hashes. Rebase private branches; never rebase commits others have already pulled."
+        },
+        {
+          "q": "git reset vs git revert?",
+          "a": "reset moves the current branch pointer to an earlier commit, optionally changing the index and working tree; it rewrites history, so it is for local commits. revert creates a new commit that applies the inverse of a given commit, leaving history intact, so it is safe on shared branches."
+        },
+        {
+          "q": "What is the staging area for?",
+          "a": "It lets you build the next commit deliberately: stage only related changes (even individual hunks with git add -p) and leave other edits for a separate commit. git diff shows unstaged changes and git diff --staged shows what will be committed."
+        },
+        {
+          "q": "How do you recover a commit after git reset --hard?",
+          "a": "Run git reflog to find the hash HEAD pointed to before the reset, then git reset --hard <hash> or create a branch at it with git branch rescue <hash>. Reflog entries are local and expire eventually, so act soon."
+        },
+        {
+          "q": "git fetch vs git pull?",
+          "a": "fetch only downloads new objects and updates remote-tracking branches such as origin/main, letting you inspect before integrating. pull runs fetch and then merges (or rebases) the upstream branch into your current branch."
+        }
+      ],
+      "pitfalls": [
+        "Rebasing or amending commits that are already on a shared branch, forcing teammates to untangle duplicated history.",
+        "Using git push --force instead of --force-with-lease and overwriting someone else's commits.",
+        "Running git reset --hard with uncommitted work you wanted; uncommitted changes are not in the reflog and cannot be recovered by Git.",
+        "Committing secrets such as .env files; deleting them in a later commit leaves them in history, so rotate the secret.",
+        "Leaving conflict markers in a file and committing it because git add does not check for them."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Which command undoes a commit already pushed to a shared main branch without rewriting history?",
+          "options": [
+            "git reset --hard HEAD~1",
+            "git revert <hash>",
+            "git commit --amend",
+            "git rebase -i"
+          ],
+          "answer": 1,
+          "why": "revert adds a new inverse commit, which is safe for shared history."
+        },
+        {
+          "type": "mcq",
+          "q": "git reset --soft HEAD~1 does what?",
+          "options": [
+            "Deletes the last commit and its changes",
+            "Moves the branch back one commit and keeps the changes staged",
+            "Unstages all files",
+            "Creates a revert commit"
+          ],
+          "answer": 1,
+          "why": "--soft moves only the branch pointer; index and working tree keep the changes."
+        },
+        {
+          "type": "mcq",
+          "q": "What is a branch in Git?",
+          "options": [
+            "A full copy of the repository",
+            "A movable pointer to a commit",
+            "A folder of changed files",
+            "A tag that never moves"
+          ],
+          "answer": 1,
+          "why": "A branch is a lightweight reference to a commit hash that advances as you commit."
+        },
+        {
+          "type": "mcq",
+          "q": "After a rebase, why do commits have new hashes?",
+          "options": [
+            "Git compresses them",
+            "Their parent and content snapshot changed",
+            "Rebase deletes the author",
+            "Hashes are random"
+          ],
+          "answer": 1,
+          "why": "A commit hash depends on its tree, parents and metadata; replaying onto a new base changes the parent."
+        },
+        {
+          "type": "short",
+          "q": "Which command lists previous positions of HEAD so you can recover lost commits?",
+          "answer": "git reflog",
+          "why": "The reflog records where HEAD and branches pointed, including after resets and rebases."
+        },
+        {
+          "type": "short",
+          "q": "Which command shows changes that are staged for the next commit?",
+          "answer": "git diff --staged (or --cached)",
+          "why": "Plain git diff shows only unstaged changes."
+        },
+        {
+          "type": "mcq",
+          "q": "Which is the safest way to force-push your own rebased feature branch?",
+          "options": [
+            "git push --force",
+            "git push --force-with-lease",
+            "git push --all",
+            "git push --tags"
+          ],
+          "answer": 1,
+          "why": "--force-with-lease refuses to overwrite remote commits you have not seen."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Three areas",
+          "back": "Working tree -> (git add) index -> (git commit) repository."
+        },
+        {
+          "front": "reset modes",
+          "back": "--soft: keep staged. --mixed (default): keep in working tree. --hard: discard."
+        },
+        {
+          "front": "revert",
+          "back": "Creates a new commit that undoes an earlier one; safe on shared branches."
+        },
+        {
+          "front": "Golden rule of rebase",
+          "back": "Never rebase commits that others have already pulled."
+        },
+        {
+          "front": "fetch vs pull",
+          "back": "fetch: download and update origin/*. pull: fetch plus merge or rebase into the current branch."
+        }
+      ],
+      "links": [
+        {
+          "label": "Pro Git book",
+          "url": "https://git-scm.com/book/en/v2"
+        },
+        {
+          "label": "git-rebase reference",
+          "url": "https://git-scm.com/docs/git-rebase"
+        },
+        {
+          "label": "git-reset reference",
+          "url": "https://git-scm.com/docs/git-reset"
+        }
+      ]
+    },
+    {
+      "id": "linux",
+      "title": "Linux and shell essentials",
+      "section": "Tools",
+      "level": "beginner",
+      "simple": "Most servers run Linux, and you control them through a shell by typing commands. You need to find your way around the filesystem, read and change permissions, look after processes, connect small commands with pipes, search text with grep, find, sed and awk, and log in to remote machines with ssh.",
+      "deep": [
+        "Everything hangs off one root directory /. Key places: /bin and /usr/bin for programs, /sbin for admin tools, /etc for configuration, /home/<user> for user files and /root for the superuser, /var for changing data such as /var/log, /tmp for temporary files, /opt for add-on software, /dev for device files, and /proc and /sys for virtual files exposing kernel and process information. Absolute paths start with /; relative paths start from the current directory (.), with .. as the parent and ~ as your home.",
+        "Permissions: ls -l shows a string like -rwxr-x---, the type followed by read, write and execute bits for owner, group and others. In octal r=4, w=2, x=1, so 750 is rwxr-x--- and 644 is rw-r--r--. chmod changes them (chmod 754 run.sh or chmod u+x,g-w file), chown changes owner and group, and umask sets defaults for new files (umask 022 gives 644 files and 755 directories). On a directory, r lets you list names, w lets you create or delete entries and x lets you enter it. sudo runs one command with root privileges.",
+        "A process is a running program with a PID, a parent, an owner and a state. ps aux lists processes, top or htop shows live usage, and kill sends signals: SIGTERM (15, the default) asks a process to clean up and exit, SIGKILL (9) forces it and cannot be caught, SIGINT (2) is Ctrl+C. Append & to run in the background, use jobs, fg and bg to manage shell jobs, and nohup or a service manager (systemctl) to keep processes alive after logout. Every process starts with three streams: stdin (0), stdout (1) and stderr (2).",
+        "Pipes and redirection connect small tools. cmd1 | cmd2 sends stdout of one into stdin of the next. > overwrites a file, >> appends, < reads from a file, 2> redirects errors, and 2>&1 sends stderr wherever stdout currently goes (order matters: cmd > out.log 2>&1 captures both; cmd 2>&1 > out.log leaves errors on the terminal). grep searches lines by pattern (-i ignore case, -r recursive, -n line numbers, -v invert, -c count, -E extended regex). find walks directories by name, type, size or time. sed edits streams (substitute with s/old/new/g, print ranges with -n '10,20p'). awk splits lines into fields $1, $2 and can filter and sum. sort | uniq -c | sort -rn is the classic frequency count.",
+        "ssh user@host opens an encrypted shell on a remote machine. Key-based login is standard: ssh-keygen creates a private key (keep it secret, permission 600) and a public key, which goes into ~/.ssh/authorized_keys on the server (ssh-copy-id does this). scp and rsync copy files over SSH, and ~/.ssh/config can store host aliases. Interview favourites: df -h (disk), du -sh (folder size), free -h (memory), uptime (load), lsof -i :PORT or ss -ltnp (who listens on a port), tail -f (follow a log), chmod, curl -I (headers), and the difference between a hard link (another name for the same inode) and a soft link (a pointer to a path)."
+      ],
+      "diagram": "  ls -l run.sh\n  -rwxr-xr--  1 asha dev  120 run.sh\n  | |  |  |\n  | |  |  +-- others: r--  = 4      -> 4\n  | |  +----- group:  r-x  = 4+1    -> 5\n  | +-------- owner:  rwx  = 4+2+1  -> 7      => chmod 754\n  +---------- type: - file, d dir, l link\n\n  cat access.log | grep 500 | wc -l  > count.txt\n   stdout -> stdin -> stdin -> file",
+      "examples": [
+        {
+          "title": "Text processing on an access log",
+          "body": "These commands assume the common log format, where field 1 is the client IP, field 7 the path, field 9 the status code and field 10 the bytes sent. The sort | uniq -c | sort -rn chain counts and ranks values. All of them were run against a sample log.",
+          "code": "# count HTTP status codes in an access log (field 9), most common first\nawk '{print $9}' access.log | sort | uniq -c | sort -rn\n\n# top 10 client IPs\nawk '{print $1}' access.log | sort | uniq -c | sort -rn | head -10\n\n# requests that returned 5xx: print IP and path\nawk '$9 >= 500 {print $1, $7}' access.log\n\n# total bytes served (field 10)\nawk '{bytes += $10} END {print bytes}' access.log\n\ngrep -rn \"TimeoutError\" --include=\"*.py\" src/   # recursive, with line numbers\ngrep -v \"200\" access.log | wc -l                # lines NOT containing 200\ngrep -c \"POST\" access.log                       # count matching lines\nsed -n '10,20p' app.log                         # print lines 10 to 20\nsed -i.bak 's/^port=.*/port=8080/' app.conf     # in-place edit with backup\nfind . -type f -name \"*.log\" -mtime +7          # logs older than 7 days\nfind / -type f -size +100M 2>/dev/null          # big files, hide errors\n",
+          "lang": "bash"
+        },
+        {
+          "title": "Processes, disks, ports and ssh",
+          "body": "Try SIGTERM before SIGKILL so the program can flush files and close connections. Redirect both stdout and stderr when backgrounding a long job so you can read its errors later.",
+          "code": "ps aux | grep java            # find a process (or: pgrep -fl java)\ntop                           # live CPU/memory per process (or htop)\nkill 4821                     # SIGTERM (15): ask to exit cleanly\nkill -9 4821                  # SIGKILL: forced, cannot be caught\npython3 train.py > out.log 2>&1 &   # background, stdout+stderr to file\njobs; fg %1; bg %1            # manage shell jobs\nnohup ./server.sh &           # keep running after logout\ndf -h                         # disk space per filesystem\ndu -sh *                      # size of each item here\nfree -h                       # memory\nlsof -i :8080                 # who is using port 8080 (or: ss -ltnp)\ntail -f /var/log/syslog       # follow a log as it grows\nssh -i ~/.ssh/id_ed25519 user@10.0.0.5\nscp report.csv user@10.0.0.5:/tmp/\nssh-keygen -t ed25519         # create a key pair\n",
+          "lang": "bash"
+        },
+        {
+          "title": "Permission arithmetic",
+          "body": "A deploy script should be runnable by its owner and group but not editable by the group: owner rwx (7), group r-x (5), others none (0), so chmod 750 deploy.sh, or symbolically chmod u=rwx,g=rx,o= deploy.sh. A private SSH key must be chmod 600 or ssh refuses to use it."
+        }
+      ],
+      "interview": [
+        {
+          "q": "What does chmod 755 mean?",
+          "a": "Owner gets read, write and execute (4+2+1 = 7); group and others get read and execute (4+1 = 5). It is typical for scripts and directories that everyone may run or enter but only the owner may change."
+        },
+        {
+          "q": "kill vs kill -9?",
+          "a": "kill sends SIGTERM by default, which a process can catch to save state, close connections and exit cleanly. kill -9 sends SIGKILL, which the kernel enforces immediately and cannot be caught, so cleanup code never runs. Use -9 only when a process ignores SIGTERM."
+        },
+        {
+          "q": "How do you find which process is using port 8080?",
+          "a": "Run lsof -i :8080 or ss -ltnp | grep 8080 (netstat -tulpn on older systems). Both show the PID and program name; then inspect it with ps -p <pid> -f or stop it with kill."
+        },
+        {
+          "q": "What does 2>&1 do?",
+          "a": "It redirects file descriptor 2 (stderr) to wherever descriptor 1 (stdout) currently points. In cmd > out.log 2>&1, stdout goes to the file first and then stderr follows it, so both are captured."
+        },
+        {
+          "q": "Hard link vs soft link?",
+          "a": "A hard link is another directory entry for the same inode, so the data survives deleting the original name; it cannot cross filesystems or point to directories. A soft (symbolic) link stores a path; it can cross filesystems and point to directories, but breaks if the target is moved or deleted."
+        },
+        {
+          "q": "How would you find the 10 most frequent IPs in a log?",
+          "a": "awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -10. awk extracts the IP field, sort groups equal values so uniq -c can count them, and the second sort orders by count descending."
+        }
+      ],
+      "pitfalls": [
+        "Using uniq without sort first; uniq only collapses adjacent duplicate lines.",
+        "Fixing a permission problem with chmod 777, which lets every user modify or replace the file.",
+        "Writing cmd 2>&1 > file and expecting errors in the file; redirections apply left to right.",
+        "Reaching for kill -9 first, which skips cleanup and can leave corrupted files or stale locks.",
+        "Running sed -i on macOS without a suffix argument; BSD sed needs -i '' (or -i.bak), unlike GNU sed."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "What permission string does chmod 640 give a file?",
+          "options": [
+            "rw-r-----",
+            "rwxr-----",
+            "rw-rw----",
+            "r--r-----"
+          ],
+          "answer": 0,
+          "why": "6 = rw-, 4 = r--, 0 = ---."
+        },
+        {
+          "type": "mcq",
+          "q": "Which directory holds system-wide configuration files?",
+          "options": [
+            "/var",
+            "/etc",
+            "/opt",
+            "/usr"
+          ],
+          "answer": 1,
+          "why": "/etc holds configuration such as /etc/hosts and /etc/ssh/sshd_config."
+        },
+        {
+          "type": "mcq",
+          "q": "Which signal cannot be caught or ignored by a process?",
+          "options": [
+            "SIGTERM",
+            "SIGINT",
+            "SIGKILL",
+            "SIGHUP"
+          ],
+          "answer": 2,
+          "why": "SIGKILL (9) is handled by the kernel directly."
+        },
+        {
+          "type": "mcq",
+          "q": "Which command appends output to a file instead of overwriting it?",
+          "options": [
+            "cmd > f",
+            "cmd >> f",
+            "cmd < f",
+            "cmd | f"
+          ],
+          "answer": 1,
+          "why": ">> appends; > truncates the file first."
+        },
+        {
+          "type": "short",
+          "q": "Write a pipeline that counts lines containing 'ERROR' in app.log.",
+          "answer": "grep -c ERROR app.log (or grep ERROR app.log | wc -l)",
+          "why": "grep -c counts matching lines directly."
+        },
+        {
+          "type": "short",
+          "q": "Which awk program prints the sum of the third column of data.txt?",
+          "answer": "awk '{s += $3} END {print s}' data.txt",
+          "why": "The main block accumulates per line and END runs once after the last line."
+        },
+        {
+          "type": "mcq",
+          "q": "Which command shows free disk space per mounted filesystem in human-readable units?",
+          "options": [
+            "du -sh",
+            "df -h",
+            "free -h",
+            "ls -lh"
+          ],
+          "answer": 1,
+          "why": "df reports filesystems; du reports sizes of files and directories."
+        },
+        {
+          "type": "short",
+          "q": "What file on the server lists the public keys allowed to log in as a user?",
+          "answer": "~/.ssh/authorized_keys",
+          "why": "ssh-copy-id appends your public key there."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Octal permissions",
+          "back": "r=4, w=2, x=1 per owner/group/others; 755 = rwxr-xr-x, 644 = rw-r--r--."
+        },
+        {
+          "front": "Streams",
+          "back": "stdin 0, stdout 1, stderr 2; > overwrite, >> append, 2>&1 merge stderr into stdout."
+        },
+        {
+          "front": "Frequency count idiom",
+          "back": "sort | uniq -c | sort -rn | head"
+        },
+        {
+          "front": "SIGTERM vs SIGKILL",
+          "back": "15: polite, catchable, allows cleanup. 9: forced, uncatchable."
+        },
+        {
+          "front": "Port owner",
+          "back": "lsof -i :8080 or ss -ltnp"
+        },
+        {
+          "front": "FHS quick map",
+          "back": "/etc config, /var/log logs, /home users, /tmp temp, /proc process info, /usr/bin programs."
+        }
+      ],
+      "links": [
+        {
+          "label": "chmod (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Chmod"
+        },
+        {
+          "label": "Filesystem Hierarchy Standard (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard"
+        }
+      ]
+    },
+    {
+      "id": "web-basics",
+      "title": "How the web works",
+      "section": "Web basics",
+      "level": "beginner",
+      "simple": "A browser asks a server for a page over HTTP, gets back HTML, CSS and JavaScript, and turns them into pixels. HTML gives structure, CSS gives looks and JavaScript gives behaviour. Data moves as JSON, small bits of state live in cookies or browser storage, and CORS decides which other websites may read a server's responses.",
+      "deep": [
+        "What happens when you type a URL: the browser resolves the domain through DNS, opens a TCP connection (or QUIC for HTTP/3), performs a TLS handshake for HTTPS, sends an HTTP request and receives a response with a status code, headers and a body. Rendering: HTML is parsed into the DOM tree, CSS into the CSSOM, the two combine into the render tree of visible elements, layout computes sizes and positions, paint fills in pixels and compositing assembles layers on the GPU. A plain <script> blocks HTML parsing while it downloads and runs; defer runs scripts in order after parsing, async runs them as soon as they arrive. CSS blocks rendering, which is why it goes in the head.",
+        "The DOM is the browser's live object tree for the page; JavaScript reads and changes it (document.querySelector, element.textContent, classList, addEventListener). Changing geometry triggers layout (reflow), which is expensive, while changing colour only repaints, and transform/opacity animations can be done by the compositor alone. Events travel from the window down to the target (capture) and back up (bubble), which enables event delegation: one listener on a parent handles clicks on many children.",
+        "Client vs server: client-side code runs in the user's browser (rendering, form checks, UI state) and can be inspected and modified by the user, so it can never be trusted for security. Server-side code runs on your machines (authentication, business rules, database access) and must re-validate everything. Server-side rendering sends ready HTML (fast first paint, good for SEO); client-side rendering sends a JavaScript app that builds the page (smooth interactions after load); modern frameworks mix both.",
+        "State storage: cookies are small (about 4 KB) name-value pairs set by the server with Set-Cookie and sent automatically with every matching request; flags matter: HttpOnly hides them from JavaScript (mitigates XSS token theft), Secure sends them only over HTTPS, SameSite=Lax or Strict limits cross-site sending (mitigates CSRF). localStorage stores a few megabytes per origin, persists until cleared, is readable by any script on the page and is never sent automatically. sessionStorage is the same but per tab and cleared when the tab closes. A server session keeps the data on the server and gives the browser only a random session id in a cookie. JSON (JavaScript Object Notation) is the text format for data exchange: objects, arrays, strings in double quotes, numbers, true, false, null; no comments, no trailing commas, no dates (use ISO 8601 strings); JSON.stringify and JSON.parse convert in JavaScript.",
+        "The same-origin policy stops a page from reading responses from another origin (scheme + host + port must all match). CORS is the controlled exception: the server returns Access-Control-Allow-Origin to say which origins may read its responses. For non-simple requests (JSON content type, custom headers such as Authorization, methods like PUT or DELETE) the browser first sends an OPTIONS preflight. CORS is enforced by browsers only; curl and servers ignore it, so it is not an authentication mechanism, and a CORS error is fixed on the server (or by a same-origin proxy), not in the frontend code."
+      ],
+      "diagram": "  URL -> DNS -> TCP/TLS -> HTTP request -> response\n                                           |\n        +----------------------------------+\n        v\n  HTML --parse--> DOM ----+\n                          +--> render tree -> layout -> paint\n  CSS  --parse--> CSSOM --+                        -> composite\n        ^\n  JS can read and change both (blocking unless defer/async)\n\n  Origin = scheme://host:port\n  https://app.x.com  vs  https://api.x.com   -> different, CORS",
+      "examples": [
+        {
+          "title": "HTML, CSS and JS each doing their job",
+          "body": "HTML defines the heading and button, CSS styles the .done class, and the deferred script updates the DOM, persists the count in localStorage and posts it to the server as JSON. Because /api/progress is on the same origin, CORS does not apply.",
+          "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Counter</title>\n  <style>\n    .done { color: green; font-weight: bold; }\n  </style>\n  <script src=\"app.js\" defer></script>  <!-- runs after parsing -->\n</head>\n<body>\n  <h1 id=\"title\">Problems solved: <span id=\"count\">0</span></h1>\n  <button id=\"add\">Solved one</button>\n</body>\n</html>\n\n// app.js\nconst countEl = document.getElementById(\"count\");\nlet solved = Number(localStorage.getItem(\"solved\") || 0);\ncountEl.textContent = solved;\n\ndocument.getElementById(\"add\").addEventListener(\"click\", async () => {\n  solved += 1;\n  countEl.textContent = solved;                 // DOM update -> repaint\n  localStorage.setItem(\"solved\", String(solved));\n  if (solved >= 5) document.getElementById(\"title\").classList.add(\"done\");\n  await fetch(\"/api/progress\", {                // same-origin: no CORS\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify({ solved }),\n  });\n});\n",
+          "lang": "html"
+        },
+        {
+          "title": "A CORS preflight",
+          "body": "The JSON content type and Authorization header make this a non-simple request, so the browser asks permission with OPTIONS first. The server's Access-Control-Allow-* headers decide whether the real request is sent and whether the page may read the response.",
+          "code": "# Browser on https://app.example.com calls https://api.example.com\n# with a JSON body, so it first sends a preflight request:\n\nOPTIONS /v1/orders HTTP/1.1\nOrigin: https://app.example.com\nAccess-Control-Request-Method: POST\nAccess-Control-Request-Headers: content-type, authorization\n\nHTTP/1.1 204 No Content\nAccess-Control-Allow-Origin: https://app.example.com\nAccess-Control-Allow-Methods: GET, POST\nAccess-Control-Allow-Headers: content-type, authorization\nAccess-Control-Max-Age: 600\n\n# Only if the preflight allows it does the real POST go out.\n# Cookies also need: fetch(..., {credentials: \"include\"}) and\n# Access-Control-Allow-Credentials: true (and no \"*\" origin).\n",
+          "lang": "http"
+        },
+        {
+          "title": "Where to keep a login token",
+          "body": "Safest default for a web app: the server sets the session id or refresh token in a cookie with HttpOnly; Secure; SameSite=Lax, so scripts cannot read it and other sites cannot easily send it. Storing tokens in localStorage is simpler but any injected script (XSS) can steal them."
+        }
+      ],
+      "interview": [
+        {
+          "q": "What happens when you type a URL and press Enter?",
+          "a": "The browser checks its caches, resolves the domain via DNS, opens a TCP connection and performs a TLS handshake, then sends an HTTP GET. The server responds with HTML; the browser parses it into the DOM, fetches CSS, JS and images, builds the CSSOM and render tree, computes layout, paints and composites, and runs scripts that may change the DOM further."
+        },
+        {
+          "q": "Cookies vs localStorage vs sessionStorage?",
+          "a": "Cookies are small, sent with every matching request, and can be made HttpOnly, Secure and SameSite, which suits session ids. localStorage holds a few MB per origin, persists across restarts, is accessible only to JavaScript and is never sent automatically. sessionStorage is like localStorage but scoped to one tab and cleared when it closes."
+        },
+        {
+          "q": "What is CORS and why do I get a CORS error?",
+          "a": "Browsers block a page from reading responses from a different origin unless the server opts in with Access-Control-Allow-Origin (and, for non-simple requests, a successful OPTIONS preflight). The error means the server did not send the right headers for your origin, method or headers; fix it in the server or proxy configuration."
+        },
+        {
+          "q": "defer vs async on script tags?",
+          "a": "Both download without blocking the parser. defer scripts run in document order after the HTML is parsed, ideal for code that touches the DOM. async scripts run as soon as they download, in any order, suitable for independent scripts like analytics."
+        },
+        {
+          "q": "What is the DOM?",
+          "a": "The Document Object Model is the in-memory tree of objects the browser builds from HTML, one node per element, attribute and text. JavaScript manipulates the page through it, and the browser re-renders when it changes."
+        }
+      ],
+      "pitfalls": [
+        "Trying to fix a CORS error in frontend code or with a browser extension; the server must send the headers.",
+        "Using Access-Control-Allow-Origin: * together with credentials; browsers reject that combination.",
+        "Storing passwords or long-lived tokens in localStorage, where any injected script can read them.",
+        "Trusting client-side validation alone; users can bypass it, so the server must validate again.",
+        "Writing JSON with single quotes, trailing commas or comments; strict parsers reject all three."
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "q": "Which pair is same-origin with https://shop.in:443/cart?",
+          "options": [
+            "http://shop.in/cart",
+            "https://api.shop.in/cart",
+            "https://shop.in/orders",
+            "https://shop.in:8443/cart"
+          ],
+          "answer": 2,
+          "why": "Scheme, host and port must match; the path does not matter, and 443 is the default HTTPS port."
+        },
+        {
+          "type": "mcq",
+          "q": "Which cookie flag stops JavaScript from reading the cookie?",
+          "options": [
+            "Secure",
+            "HttpOnly",
+            "SameSite",
+            "Path"
+          ],
+          "answer": 1,
+          "why": "HttpOnly hides it from document.cookie, limiting damage from XSS."
+        },
+        {
+          "type": "mcq",
+          "q": "Who enforces CORS?",
+          "options": [
+            "The server",
+            "The browser",
+            "DNS",
+            "The database"
+          ],
+          "answer": 1,
+          "why": "The server only declares the policy; browsers enforce it. Non-browser clients ignore it."
+        },
+        {
+          "type": "mcq",
+          "q": "Which storage is cleared when the tab is closed?",
+          "options": [
+            "localStorage",
+            "sessionStorage",
+            "Cookies with Expires",
+            "IndexedDB"
+          ],
+          "answer": 1,
+          "why": "sessionStorage is scoped to one tab's session."
+        },
+        {
+          "type": "short",
+          "q": "Which HTTP method does a browser use for a CORS preflight?",
+          "answer": "OPTIONS",
+          "why": "It asks the server whether the actual method and headers are allowed."
+        },
+        {
+          "type": "mcq",
+          "q": "Which is valid JSON?",
+          "options": [
+            "{'a': 1}",
+            "{\"a\": 1,}",
+            "{\"a\": [1, 2], \"b\": null}",
+            "{a: 1}"
+          ],
+          "answer": 2,
+          "why": "JSON needs double-quoted keys and strings and forbids trailing commas."
+        },
+        {
+          "type": "short",
+          "q": "Which script attribute runs scripts in order after the HTML has been parsed?",
+          "answer": "defer",
+          "why": "async runs scripts as soon as they load, in any order."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Critical rendering path",
+          "back": "HTML -> DOM, CSS -> CSSOM, render tree, layout, paint, composite."
+        },
+        {
+          "front": "Origin",
+          "back": "scheme + host + port; all three must match for same-origin."
+        },
+        {
+          "front": "Cookie flags",
+          "back": "HttpOnly (no JS access), Secure (HTTPS only), SameSite (limit cross-site sending)."
+        },
+        {
+          "front": "Preflight",
+          "back": "OPTIONS request the browser sends before non-simple cross-origin requests."
+        },
+        {
+          "front": "JSON types",
+          "back": "object, array, string (double quotes), number, true, false, null."
+        }
+      ],
+      "links": [
+        {
+          "label": "How browsers work (MDN)",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work"
+        },
+        {
+          "label": "Cross-Origin Resource Sharing (MDN)",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS"
+        },
+        {
+          "label": "Using HTTP cookies (MDN)",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies"
+        },
+        {
+          "label": "Introduction to the DOM (MDN)",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model"
+        }
+      ]
+    }
+  ]
+}
