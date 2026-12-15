@@ -64,3 +64,17 @@ Run on a 390 px phone (Chrome device mode or a real phone) and a desktop, in lig
 5. **Smarter plan** — use mastery and mock mistakes to reorder the 90-day plan automatically.
 6. **Voice mock interview** — browser speech recognition for HR answers with a STAR checklist.
 7. **Smaller first load** — load the Supabase client after first paint to cut the initial bundle further.
+
+## Exam tracks (TCS NQT, Deloitte NLA)
+
+- [ ] `#/exams` lists both tracks with question counts, minutes and "no negative marking".
+- [ ] `#/exams/deloitte-nla`: set a date about 9 weeks away. The plan says how many days are left, lists Tier A topics first, keeps the last 3 days free, and fits inside the window.
+- [ ] Readiness stays "—" until 20 exam questions are answered; after that it shows the formula (40% coverage + 40% accuracy + 20% speed).
+- [ ] Foundation mock: the section timer counts down, answering fills the palette, Mark for review adds a blue underline, and Submit section moves on and locks the section. Finish shows per-section pace against exam pace.
+- [ ] Deloitte mock with "Adaptive difficulty" on: a wrong answer brings an easier question, a right answer a harder one.
+- [ ] A full TCS mock reaches the Advanced coding section and opens two judge-ready problems.
+- [ ] `#/daily` serves 10 quant, 10 reasoning, 5 verbal and 5 technical questions plus one coding problem; it stays the same all day; replaying adds no XP beyond the best run.
+- [ ] A topic page with drills shows a "Timed drill · N" button; `#/drill/<module>:<topic>` serves 15 questions.
+- [ ] Module pages show Tier A/B/C badges and filter by tier.
+- [ ] Content edits: `node content/check.mjs`, `python3 content/check_problems.py`, then `node content/make-meta.mjs` when topics change.
+
