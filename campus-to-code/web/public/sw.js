@@ -23,6 +23,20 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   if (url.origin !== location.origin) return;
+  // The page itself: network first, so a new version shows on the next open; the cached copy is the offline fallback.
+  if (e.request.mode === 'navigate') {
+    e.respondWith((async () => {
+      const cache = await caches.open(VERSION);
+      try {
+        const res = await fetch(e.request, { cache: 'no-store' });
+        if (res.ok) cache.put('./index.html', res.clone());
+        return res;
+      } catch {
+        return (await cache.match('./index.html')) || (await cache.match(e.request, { ignoreSearch: true })) || Response.error();
+      }
+    })());
+    return;
+  }
   e.respondWith((async () => {
     const cache = await caches.open(VERSION);
     const hit = await cache.match(e.request, { ignoreSearch: true });
