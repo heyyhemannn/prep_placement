@@ -1,0 +1,207 @@
+{
+  "updated": "2026-12-15",
+  "note": "Test patterns change from one hiring cycle to the next, so check the official registration page and your admit-card instructions before the exam.",
+  "exams": [
+    {
+      "id": "tcs-nqt",
+      "title": "TCS NQT",
+      "officialUrl": "https://www.tcsion.com/hub/national-qualifier-test/",
+      "summary": "A single integrated test on TCS iON that places freshers into Ninja, Digital or Prime interviews based on the score. The Foundation part covers verbal, reasoning and numerical ability, and the Advanced part adds harder aptitude and coding for Digital and Prime.",
+      "negativeMarking": false,
+      "adaptive": false,
+      "sectionLocked": true,
+      "languages": [
+        "C",
+        "C++",
+        "Java",
+        "Python"
+      ],
+      "parts": [
+        {
+          "id": "tcs-foundation",
+          "title": "Foundation",
+          "purpose": "Taken by every candidate. On its own it is the route to Ninja (systems engineer) interviews.",
+          "sections": [
+            {
+              "id": "verbal",
+              "title": "Verbal ability",
+              "questions": 25,
+              "minutes": 25,
+              "kind": "mcq",
+              "areas": [
+                "reading comprehension",
+                "grammar and error spotting",
+                "sentence completion",
+                "vocabulary in context",
+                "para-jumbles"
+              ],
+              "confidence": "medium",
+              "notes": "Most 2026 sources give 25 questions; an older PrepInsta table gives 26 and FACE Prep's verbal page gives 24. One PrepInsta table gives 26 minutes instead of 25."
+            },
+            {
+              "id": "reasoning",
+              "title": "Reasoning ability",
+              "questions": 20,
+              "minutes": 25,
+              "kind": "mcq",
+              "areas": [
+                "number and letter series",
+                "coding-decoding",
+                "blood relations",
+                "seating arrangement",
+                "syllogisms and statements",
+                "visual and spatial reasoning"
+              ],
+              "confidence": "high"
+            },
+            {
+              "id": "quant",
+              "title": "Numerical ability",
+              "questions": 20,
+              "minutes": 25,
+              "kind": "mcq",
+              "areas": [
+                "number system",
+                "percentages, profit and loss",
+                "ratio and averages",
+                "time, speed and work",
+                "elementary statistics",
+                "data interpretation"
+              ],
+              "confidence": "high"
+            }
+          ]
+        },
+        {
+          "id": "tcs-advanced",
+          "title": "Advanced",
+          "purpose": "Required for anyone aiming at a Digital or Prime offer (Foundation alone leads to Ninja); TCS encourages everyone to attempt it.",
+          "sections": [
+            {
+              "id": "adv-quant-reasoning",
+              "title": "Advanced quantitative and reasoning",
+              "questions": 15,
+              "minutes": 25,
+              "kind": "mcq",
+              "areas": [
+                "advanced arithmetic and algebra",
+                "probability and combinatorics",
+                "data sufficiency",
+                "complex arrangements and puzzles"
+              ],
+              "confidence": "medium",
+              "notes": "All sources agree on one shared 25-minute timer. Counts vary: 15 (GeeksforGeeks), 10 quant + 5 reasoning (FACE Prep, PlacementPreparation), 14-16 (PrepInsta)."
+            },
+            {
+              "id": "adv-coding",
+              "title": "Advanced coding",
+              "questions": 2,
+              "minutes": 90,
+              "kind": "coding",
+              "areas": [
+                "arrays and strings",
+                "greedy and sorting",
+                "hashing",
+                "dynamic programming",
+                "graphs and recursion"
+              ],
+              "confidence": "low",
+              "notes": "90 minutes is consistent. Problem count conflicts: 2 (PrepInsta 2026, GeeksforGeeks) versus 3 (FACE Prep 2026, PlacementPreparation). With 3 problems the whole test totals 83 questions; with 2 it totals 82. Some sources also list C# (one lists Perl) as coding languages."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deloitte-nla",
+      "title": "Deloitte NLA",
+      "officialUrl": "https://usijobs.deloitte.com/",
+      "summary": "Deloitte US-India's National Level Assessment, the online test that screens freshers for Analyst and Associate Analyst roles before interviews. Prep sites consistently report 67 questions in 90 minutes with no negative marking; Deloitte publishes no official section sheet.",
+      "negativeMarking": false,
+      "adaptive": false,
+      "sectionLocked": true,
+      "languages": [
+        "C",
+        "C++",
+        "Java",
+        "Python"
+      ],
+      "parts": [
+        {
+          "id": "deloitte-nla",
+          "title": "Online assessment",
+          "purpose": "Taken by every NLA applicant for Analyst or Associate Analyst roles; clearing it leads to the interview rounds.",
+          "sections": [
+            {
+              "id": "english",
+              "title": "English language",
+              "questions": 13,
+              "minutes": 10,
+              "kind": "mcq",
+              "areas": [
+                "reading comprehension",
+                "grammar and error spotting",
+                "fill in the blanks",
+                "synonyms and antonyms"
+              ],
+              "confidence": "medium",
+              "notes": "13 questions (10 MCQ + 3 fill-in-the-blanks) is widely reported. The 10-minute limit comes from a single source; others give only the 90-minute total."
+            },
+            {
+              "id": "quant-logical",
+              "title": "Quantitative and logical reasoning",
+              "questions": 22,
+              "minutes": 25,
+              "kind": "mcq",
+              "areas": [
+                "percentages and ratios",
+                "time, speed and work",
+                "probability",
+                "series and patterns",
+                "blood relations and directions",
+                "arrangements and puzzles"
+              ],
+              "confidence": "medium",
+              "notes": "Usually split as 10 quant + 12 logical. Only PlacementPreparation gives a per-section timer (25 minutes, shared)."
+            },
+            {
+              "id": "technical",
+              "title": "Technical (computer fundamentals)",
+              "questions": 30,
+              "minutes": 25,
+              "kind": "mcq",
+              "areas": [
+                "programming fundamentals and OOP",
+                "output prediction",
+                "error finding in code",
+                "time complexity",
+                "DBMS and SQL queries",
+                "operating systems",
+                "computer networks and security",
+                "cloud and software testing basics"
+              ],
+              "confidence": "medium",
+              "notes": "30 questions is widely reported; the 25-minute limit is from a single source. The question styles (theory, output prediction, error finding, complexity, query analysis) are listed by one blog, and a PrepInsta candidate account mentions error finding."
+            },
+            {
+              "id": "coding",
+              "title": "Coding",
+              "questions": 2,
+              "minutes": 30,
+              "kind": "coding",
+              "areas": [
+                "arrays and strings",
+                "sorting and searching",
+                "hashing",
+                "recursion",
+                "dynamic programming"
+              ],
+              "confidence": "medium",
+              "notes": "Two problems is consistent: an easier coding nugget and a harder live programming question. The 30-minute limit is from a single source; PrepInsta suggests about 35 minutes. Some sources also list C#."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

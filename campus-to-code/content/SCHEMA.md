@@ -95,3 +95,47 @@ spaces on each line and trailing blank lines.
 | `studyNotes` | `module:topic` or `p:problemId` | note text |
 
 Ids never contain `/` because sync keys are `field/id`.
+
+## Drill bank (`drills/<file>.json`) — timed, exam-style MCQs
+
+Drills are the Tier A question banks used by the daily mix, exam-style mocks and readiness analytics. Each item
+is a single timed MCQ written in the style of the target exam (original questions, never copied papers).
+
+```jsonc
+{
+  "file": "quant-1",
+  "drills": [{
+    "topic": "aptitude:percentages",   // module:topic it practises (must exist)
+    "type": "mcq",
+    "q": "Question text (plain text; use \n for line breaks).",
+    "code": "optional code snippet shown in monospace (output/error questions)",
+    "passage": "optional reading passage, 120–300 words (rc questions; repeat the same text for each question on it)",
+    "options": ["A", "B", "C", "D"],  // exactly 4 distinct
+    "answer": 2,                       // index 0–3
+    "why": "Short worked solution or reason (1–3 sentences).",
+    "level": "easy",                   // easy | medium | hard (drives adaptive mocks)
+    "style": "calc",                   // concept | calc | output | error | complexity | sql | rc | vocab | grammar | arrangement
+    "exams": ["tcs-foundation", "deloitte-nla"],   // tcs-foundation | tcs-advanced | deloitte-nla
+    "seconds": 60                      // realistic time budget, 15–300
+  }]
+}
+```
+
+Answer positions must be spread across A–D. Numbers in calculation questions must be computed by script.
+Code in output/error questions must be compiled or run to confirm the answer.
+
+## Incoming topic batch (`_incoming/<name>.json`)
+
+New topics for an existing module are written here first, checked, then merged into the module by the maintainer:
+`{ "module": "c-cpp", "topics": [Topic, …], "roadmapAdd": [{ "tier": "<existing tier name>", "add": ["topic-id"] }] }`.
+Topic objects follow the Topic schema above and their `section` must be one of the module's sections.
+
+## Topic metadata (`meta.json`)
+
+`{ "topics": { "module:topic": { "tier": "A", "exams": ["tcs-foundation"], "weight": "high", "hours": 3, "prereqs": ["module:topic"] } } }`
+— tier A exam-critical, B strong conceptual, C interview depth. Weights and hours are editorial estimates (see docs/SOURCES.md).
+
+## Exam patterns (`exams.json`)
+
+Section counts and timings for TCS NQT and Deloitte NLA, with sources in docs/SOURCES.md. The app reads this file,
+so a pattern change is a JSON edit.
