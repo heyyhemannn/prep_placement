@@ -711,3 +711,21 @@ textarea.input { resize: vertical; line-height: 1.5; }
 @keyframes c2c-spin { to { transform: rotate(360deg); } }
 .spin { animation: c2c-spin 1s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+/* Phones: memory cells wrap into separate boxes instead of running off the card */
+@media (max-width: 640px) {
+  .vz-cells { flex-wrap: wrap; gap: 8px 4px; overflow: visible; }
+  .vz-cell { min-width: 44px; }
+  .vz-cell b, .vz-cell:first-child b, .vz-cell:last-child b { border-left-width: 1px; border-radius: 8px; min-height: 40px; }
+}
+/* Phones: one-column hero; the picture and goal meter share a row above the title */
+@media (max-width: 700px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-side { order: -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; justify-items: stretch; gap: 12px; }
+  .hero-side .hero-art { max-height: 110px; width: 100%; }
+  .hero-side .goal-meter { width: 100%; }
+}
+@media (max-width: 700px) { .hero-side .goal-meter-head { flex-direction: column; align-items: flex-start; gap: 2px; } }
+/* Phones: a blurred top bar would trap the fixed More sheet inside it, so it stays solid there */
+@media (max-width: 860px) { .topbar { background: var(--nav); backdrop-filter: none; -webkit-backdrop-filter: none; } }
+/* Session length and date on the hero use the hero's own light grey */
+.hero .meta { color: var(--hero-muted); }
