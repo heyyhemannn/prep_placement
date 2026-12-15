@@ -1,0 +1,1044 @@
+{
+ "module": "networks-coa",
+ "visuals": {
+  "network-models": [
+   {
+    "type": "layers",
+    "title": "OSI layers and their TCP/IP match",
+    "layers": [
+     {
+      "label": "7 Application",
+      "note": "HTTP, DNS, SMTP; TCP/IP folds 5–7 into Application"
+     },
+     {
+      "label": "6 Presentation",
+      "note": "Encoding, compression, encryption (TLS sits here loosely)"
+     },
+     {
+      "label": "5 Session",
+      "note": "Opening, keeping and closing a dialogue"
+     },
+     {
+      "label": "4 Transport",
+      "note": "TCP, UDP; PDU = segment; ports pick the process"
+     },
+     {
+      "label": "3 Network",
+      "note": "IP, routing; PDU = packet; router (TCP/IP: Internet)"
+     },
+     {
+      "label": "2 Data link",
+      "note": "Ethernet, Wi-Fi, MAC; PDU = frame; switch"
+     },
+     {
+      "label": "1 Physical",
+      "note": "Bits on copper, fibre or radio; hub, repeater"
+     }
+    ],
+    "caption": "TCP/IP has four layers: Application (OSI 5–7), Transport, Internet and Link (OSI 1–2)."
+   },
+   {
+    "type": "flow",
+    "title": "Encapsulation on the way down",
+    "steps": [
+     {
+      "label": "Application data",
+      "note": "The message, e.g. an HTTP request"
+     },
+     {
+      "label": "+ TCP header = segment",
+      "note": "Adds source and destination ports, sequence numbers"
+     },
+     {
+      "label": "+ IP header = packet",
+      "note": "Adds source and destination IP addresses"
+     },
+     {
+      "label": "+ Ethernet header, FCS",
+      "note": "Frame: adds MACs in front and a checksum at the end"
+     },
+     {
+      "label": "Bits on the wire",
+      "note": "The receiver strips each header in reverse order"
+     }
+    ],
+    "caption": "Each layer only reads its own header, so one layer can change without touching the others."
+   }
+  ],
+  "physical-datalink": [
+   {
+    "type": "cells",
+    "title": "Ethernet II frame, field sizes in bytes",
+    "cells": [
+     {
+      "value": "7",
+      "label": "Preamble"
+     },
+     {
+      "value": "1",
+      "label": "SFD"
+     },
+     {
+      "value": "6",
+      "label": "Dst MAC"
+     },
+     {
+      "value": "6",
+      "label": "Src MAC"
+     },
+     {
+      "value": "2",
+      "label": "Type"
+     },
+     {
+      "value": "46–1500",
+      "label": "Payload"
+     },
+     {
+      "value": "4",
+      "label": "FCS"
+     }
+    ],
+    "note": "Type 0x0800 means IPv4 and 0x0806 means ARP. The FCS is a CRC the receiver uses to detect corrupted frames."
+   },
+   {
+    "type": "flow",
+    "title": "ARP: finding the MAC for an IP on the LAN",
+    "steps": [
+     {
+      "label": "Host A needs a MAC",
+      "note": "It wants to send to 10.0.0.5 but knows only the IP"
+     },
+     {
+      "label": "Broadcast ARP request",
+      "note": "\"Who has 10.0.0.5? Tell 10.0.0.2\" to FF:FF:FF:FF:FF:FF"
+     },
+     {
+      "label": "Switch floods it",
+      "note": "Broadcasts go out of every port in the VLAN"
+     },
+     {
+      "label": "Host B replies unicast",
+      "note": "\"10.0.0.5 is at AA:BB:CC:00:11:22\""
+     },
+     {
+      "label": "A caches and sends",
+      "note": "The ARP cache entry saves asking again for a while"
+     }
+    ]
+   }
+  ],
+  "ip-addressing": [
+   {
+    "type": "cells",
+    "title": "192.168.10.77/26 in binary",
+    "cells": [
+     {
+      "value": "11000000",
+      "label": "192"
+     },
+     {
+      "value": "10101000",
+      "label": "168"
+     },
+     {
+      "value": "00001010",
+      "label": "10"
+     },
+     {
+      "value": "01001101",
+      "label": "77"
+     }
+    ],
+    "note": "The first 26 bits are the network: all of the first three octets plus the top 2 bits of .77. Mask 255.255.255.192, network .64, broadcast .127."
+   },
+   {
+    "type": "flow",
+    "title": "PAT: many private hosts share one public IP",
+    "steps": [
+     {
+      "label": "Private host sends",
+      "note": "192.168.1.20:5123 to 142.250.1.1:443"
+     },
+     {
+      "label": "Router rewrites source",
+      "note": "Becomes 49.36.10.5:40001 and is noted in the PAT table"
+     },
+     {
+      "label": "Server replies",
+      "note": "Reply goes to 49.36.10.5:40001, the only address it saw"
+     },
+     {
+      "label": "Router translates back",
+      "note": "Table lookup sends it to 192.168.1.20:5123"
+     }
+    ],
+    "caption": "A second host using the same inside port gets a different outside port (40002), so replies never mix."
+   }
+  ],
+  "subnetting": [
+   {
+    "type": "cells",
+    "title": "192.168.10.0/24 cut into four /26 blocks",
+    "cells": [
+     {
+      "value": ".0–63",
+      "label": "subnet 1"
+     },
+     {
+      "value": ".64–127",
+      "label": "subnet 2"
+     },
+     {
+      "value": ".128–191",
+      "label": "subnet 3"
+     },
+     {
+      "value": ".192–255",
+      "label": "subnet 4"
+     }
+    ],
+    "note": "Block size 64. In each block the first address is the network and the last the broadcast, so .64–127 has hosts .65 to .126 (62 hosts)."
+   },
+   {
+    "type": "formula",
+    "title": "Subnet maths and a VLSM plan",
+    "items": [
+     {
+      "expr": "usable hosts = 2^h − 2",
+      "meaning": "h = host bits; network and broadcast are not usable"
+     },
+     {
+      "expr": "/26: h = 6 → 64 − 2 = 62 hosts",
+      "meaning": "Block size 2^6 = 64 = 256 − 192 (last mask octet)"
+     },
+     {
+      "expr": "100 hosts → h = 7 → /25 (126)",
+      "meaning": "VLSM: give the largest LAN its block first, at .0"
+     },
+     {
+      "expr": "50 → /26 (62),  25 → /27 (30)",
+      "meaning": "Next blocks start at .128 and .192"
+     },
+     {
+      "expr": "2-host WAN link → /30",
+      "meaning": "2^2 − 2 = 2 usable; here .224 to .227"
+     }
+    ]
+   }
+  ],
+  "routing": [
+   {
+    "type": "flow",
+    "title": "Longest prefix match for 10.1.4.77",
+    "steps": [
+     {
+      "label": "Read destination IP",
+      "note": "10.1.4.77 from the packet header"
+     },
+     {
+      "label": "Find every matching entry",
+      "note": "10.0.0.0/8, 10.1.0.0/16, 10.1.4.0/24 and 0.0.0.0/0"
+     },
+     {
+      "label": "Pick the longest prefix",
+      "note": "/24 is the most specific, so it wins"
+     },
+     {
+      "label": "Forward to next hop",
+      "note": "192.0.2.9 out of eth3"
+     }
+    ],
+    "caption": "A packet to 8.8.8.8 matches only 0.0.0.0/0, so it takes the default route."
+   },
+   {
+    "type": "compare",
+    "title": "Distance vector vs link state",
+    "columns": [
+     {
+      "title": "Distance vector (RIP)",
+      "points": [
+       "Shares its whole table with neighbours periodically",
+       "Bellman-Ford on neighbours' distances",
+       "Knows only distance and direction",
+       "Slow to converge; count-to-infinity",
+       "RIP limit: 15 hops"
+      ]
+     },
+     {
+      "title": "Link state (OSPF, IS-IS)",
+      "points": [
+       "Floods link state advertisements",
+       "Every router builds the full map",
+       "Runs Dijkstra's shortest path",
+       "Converges fast; scales with areas"
+      ]
+     },
+     {
+      "title": "Path vector (BGP)",
+      "points": [
+       "Runs between organisations (ASes)",
+       "The exterior protocol of the internet"
+      ]
+     }
+    ]
+   }
+  ],
+  "tcp-udp": [
+   {
+    "type": "flow",
+    "title": "TCP three-way handshake",
+    "steps": [
+     {
+      "label": "Client: SYN",
+      "note": "seq = x; client moves to SYN_SENT"
+     },
+     {
+      "label": "Server: SYN + ACK",
+      "note": "seq = y, ack = x + 1; server in SYN_RCVD"
+     },
+     {
+      "label": "Client: ACK",
+      "note": "seq = x + 1, ack = y + 1; both ESTABLISHED"
+     },
+     {
+      "label": "Data flows both ways",
+      "note": "Each byte is numbered and acknowledged"
+     }
+    ],
+    "caption": "Closing uses FIN and ACK in each direction; the side that closes first waits in TIME_WAIT for 2 × MSL."
+   },
+   {
+    "type": "compare",
+    "title": "TCP vs UDP",
+    "columns": [
+     {
+      "title": "TCP",
+      "points": [
+       "Connection set up with a handshake",
+       "Reliable, ordered byte stream",
+       "Flow and congestion control",
+       "20–60 byte header",
+       "HTTP/1.1, HTTP/2, SSH, SMTP"
+      ]
+     },
+     {
+      "title": "UDP",
+      "points": [
+       "No connection, no handshake",
+       "Datagrams may be lost or reordered",
+       "No flow or congestion control",
+       "8 byte header",
+       "DNS, DHCP, VoIP, gaming, QUIC"
+      ]
+     }
+    ]
+   }
+  ],
+  "flow-congestion-control": [
+   {
+    "type": "cells",
+    "title": "TCP Reno cwnd per round (ssthresh starts at 16)",
+    "cells": [
+     {
+      "value": "1",
+      "label": "R1"
+     },
+     {
+      "value": "2",
+      "label": "R2"
+     },
+     {
+      "value": "4",
+      "label": "R3"
+     },
+     {
+      "value": "8",
+      "label": "R4"
+     },
+     {
+      "value": "16",
+      "label": "R5"
+     },
+     {
+      "value": "17",
+      "label": "R6"
+     },
+     {
+      "value": "18",
+      "label": "R7"
+     },
+     {
+      "value": "19",
+      "label": "R8"
+     },
+     {
+      "value": "20",
+      "label": "R9"
+     },
+     {
+      "value": "1",
+      "label": "R10"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "ssthresh",
+      "at": 4
+     },
+     {
+      "name": "timeout",
+      "at": 9
+     }
+    ],
+    "note": "Slow start doubles cwnd each round up to 16, then +1 per round. A timeout at 20 sets ssthresh = 10 and cwnd = 1."
+   },
+   {
+    "type": "formula",
+    "title": "Windows and limits",
+    "items": [
+     {
+      "expr": "send window = min(rwnd, cwnd)",
+      "meaning": "rwnd is flow control (receiver), cwnd is congestion control"
+     },
+     {
+      "expr": "BDP = bandwidth × RTT",
+      "meaning": "100 Mbps × 40 ms = 4,000,000 bits = 500,000 bytes"
+     },
+     {
+      "expr": "throughput ≤ window / RTT",
+      "meaning": "65,535 B × 8 / 0.04 s ≈ 13.1 Mbps, so window scaling is needed"
+     },
+     {
+      "expr": "timeout: ssthresh = cwnd/2, cwnd = 1",
+      "meaning": "3 dup ACKs (Reno): ssthresh = cwnd/2, skip slow start"
+     },
+     {
+      "expr": "GBN ≤ 2^m − 1, SR ≤ 2^(m−1)",
+      "meaning": "With m = 3 bits: Go-Back-N window 7, Selective Repeat 4"
+     }
+    ]
+   }
+  ],
+  "dns": [
+   {
+    "type": "flow",
+    "title": "Resolving www.example.com with a cold cache",
+    "steps": [
+     {
+      "label": "Stub asks the resolver",
+      "note": "One recursive query to the ISP or 1.1.1.1 resolver"
+     },
+     {
+      "label": "Resolver asks a root server",
+      "note": "Reply is a referral: ask the .com TLD servers"
+     },
+     {
+      "label": "Resolver asks .com TLD",
+      "note": "Referral: ask ns1.example.com"
+     },
+     {
+      "label": "Resolver asks authoritative",
+      "note": "Answer: A 93.184.215.14, TTL 3600"
+     },
+     {
+      "label": "Resolver caches and replies",
+      "note": "Repeat lookups within 3600 s skip steps 2–4"
+     }
+    ],
+    "caption": "The stub's query is recursive; the resolver's queries to root, TLD and authoritative servers are iterative."
+   },
+   {
+    "type": "tree",
+    "title": "Common DNS record types",
+    "root": "DNS records",
+    "children": [
+     {
+      "label": "Addresses",
+      "children": [
+       "A: name → IPv4",
+       "AAAA: name → IPv6",
+       "PTR: IP → name (reverse)"
+      ]
+     },
+     {
+      "label": "Aliases",
+      "children": [
+       "CNAME: alias to another name",
+       "No other records at a CNAME"
+      ]
+     },
+     {
+      "label": "Delegation",
+      "children": [
+       "NS: authoritative servers",
+       "SOA: zone serial, negative TTL"
+      ]
+     },
+     {
+      "label": "Services",
+      "children": [
+       "MX: mail server + priority",
+       "SRV: service host and port",
+       "TXT: SPF, DKIM, verification"
+      ]
+     }
+    ],
+    "caption": "Every record carries a TTL in seconds that says how long caches may reuse it."
+   }
+  ],
+  "http-https": [
+   {
+    "type": "flow",
+    "title": "Typing https://shop.example.in/cart",
+    "steps": [
+     {
+      "label": "Parse URL, check caches",
+      "note": "Browser checks HSTS and its own caches"
+     },
+     {
+      "label": "DNS lookup",
+      "note": "Caches, then resolver, give 203.0.113.10"
+     },
+     {
+      "label": "TCP handshake to :443",
+      "note": "One round trip"
+     },
+     {
+      "label": "TLS 1.3 handshake",
+      "note": "One round trip; certificate and hostname checked"
+     },
+     {
+      "label": "GET /cart → 200 OK",
+      "note": "Load balancer, app server, database or cache"
+     },
+     {
+      "label": "Render the page",
+      "note": "Build DOM and CSSOM, fetch assets, layout, paint, run JS"
+     }
+    ]
+   },
+   {
+    "type": "compare",
+    "title": "HTTP/1.1 vs HTTP/2 vs HTTP/3",
+    "columns": [
+     {
+      "title": "HTTP/1.1",
+      "points": [
+       "Text messages over TCP",
+       "One request at a time per connection",
+       "Browsers open several connections",
+       "Head-of-line blocking"
+      ]
+     },
+     {
+      "title": "HTTP/2",
+      "points": [
+       "Binary framing over TCP",
+       "Many streams on one connection",
+       "HPACK header compression",
+       "A lost TCP packet stalls all streams"
+      ]
+     },
+     {
+      "title": "HTTP/3",
+      "points": [
+       "Runs over QUIC on UDP",
+       "Streams independent at transport level",
+       "TLS 1.3 built in, fewer round trips",
+       "Survives a Wi-Fi to mobile switch"
+      ]
+     }
+    ]
+   }
+  ],
+  "network-security": [
+   {
+    "type": "layers",
+    "title": "Defence in depth for a web app",
+    "layers": [
+     {
+      "label": "DDoS protection / CDN",
+      "note": "Absorbs floods and serves cached content"
+     },
+     {
+      "label": "Firewall: allow 443 only",
+      "note": "Default deny; everything else is dropped"
+     },
+     {
+      "label": "WAF",
+      "note": "Inspects HTTP for known attack patterns"
+     },
+     {
+      "label": "Application",
+      "note": "TLS, authentication, CSRF tokens, output encoding"
+     },
+     {
+      "label": "Firewall: app → DB port",
+      "note": "Segmentation keeps a breach away from the database"
+     },
+     {
+      "label": "Database",
+      "note": "Least-privilege account, parameterised queries"
+     }
+    ],
+    "caption": "Each layer assumes the one above it can fail."
+   },
+   {
+    "type": "compare",
+    "title": "Attack and the fix",
+    "columns": [
+     {
+      "title": "Injection and XSS",
+      "points": [
+       "SQL injection: input becomes query code",
+       "Fix: parameterised queries everywhere",
+       "XSS: input runs as script in a browser",
+       "Fix: output encoding, CSP, no raw HTML"
+      ]
+     },
+     {
+      "title": "CSRF and MITM",
+      "points": [
+       "CSRF: browser sends trusted cookies",
+       "Fix: SameSite cookies, anti-CSRF tokens",
+       "MITM: attacker sits in the path",
+       "Fix: TLS with cert checks, plus HSTS"
+      ]
+     },
+     {
+      "title": "Denial of service",
+      "points": [
+       "Floods bandwidth or connection tables",
+       "SYN flood fills half-open connections",
+       "Fix: rate limits, SYN cookies, CDN"
+      ]
+     }
+    ]
+   }
+  ],
+  "number-representation": [
+   {
+    "type": "cells",
+    "title": "−45 in 8-bit two's complement",
+    "cells": [
+     {
+      "value": "1",
+      "label": "−128"
+     },
+     {
+      "value": "1",
+      "label": "64"
+     },
+     {
+      "value": "0",
+      "label": "32"
+     },
+     {
+      "value": "1",
+      "label": "16"
+     },
+     {
+      "value": "0",
+      "label": "8"
+     },
+     {
+      "value": "0",
+      "label": "4"
+     },
+     {
+      "value": "1",
+      "label": "2"
+     },
+     {
+      "value": "1",
+      "label": "1"
+     }
+    ],
+    "note": "45 = 00101101. Flip the bits (11010010) and add 1: 11010011. Check: −128 + 64 + 16 + 2 + 1 = −45."
+   },
+   {
+    "type": "formula",
+    "title": "Ranges and IEEE 754",
+    "items": [
+     {
+      "expr": "n-bit unsigned: 0 to 2^n − 1",
+      "meaning": "8 bits: 0 to 255"
+     },
+     {
+      "expr": "n-bit signed: −2^(n−1) to 2^(n−1) − 1",
+      "meaning": "8 bits: −128 to 127, with a single zero"
+     },
+     {
+      "expr": "100 + 50 → 10010110 = −106",
+      "meaning": "Signed overflow: two positives gave a negative"
+     },
+     {
+      "expr": "value = (−1)^S × 1.F × 2^(E − 127)",
+      "meaning": "Single precision: 1 sign, 8 exponent, 23 fraction bits"
+     },
+     {
+      "expr": "−6.75 = −1.1011₂ × 2^2 → 0xC0D80000",
+      "meaning": "S = 1, E = 129 = 10000001, F = 1011 then zeros"
+     }
+    ]
+   }
+  ],
+  "cpu-architecture": [
+   {
+    "type": "cycle",
+    "title": "The instruction cycle",
+    "steps": [
+     {
+      "label": "Fetch",
+      "note": "MAR ← PC, memory → MDR, IR ← MDR, PC ← PC + size"
+     },
+     {
+      "label": "Decode",
+      "note": "Find the opcode and operands, read registers"
+     },
+     {
+      "label": "Execute",
+      "note": "ALU operation or address calculation"
+     },
+     {
+      "label": "Memory access",
+      "note": "Load or store, only if the instruction needs it"
+     },
+     {
+      "label": "Write back",
+      "note": "Result goes to the destination register"
+     }
+    ],
+    "caption": "Interrupts are checked between instructions, then the cycle repeats."
+   },
+   {
+    "type": "compare",
+    "title": "RISC vs CISC",
+    "columns": [
+     {
+      "title": "RISC (ARM, RISC-V, MIPS)",
+      "points": [
+       "Fixed-length instructions",
+       "Load-store: only loads/stores touch memory",
+       "Many general-purpose registers",
+       "About one cycle per instruction",
+       "Hardwired control, easy to pipeline"
+      ]
+     },
+     {
+      "title": "CISC (x86)",
+      "points": [
+       "Variable-length instructions",
+       "Operations can work directly on memory",
+       "Complex addressing modes",
+       "Denser code",
+       "Decoded into RISC-like micro-ops today"
+      ]
+     }
+    ],
+    "caption": "CPU time = instruction count × CPI × clock period."
+   }
+  ],
+  "pipelining": [
+   {
+    "type": "cells",
+    "title": "5-stage pipeline at clock cycle 5",
+    "cells": [
+     {
+      "value": "I5",
+      "label": "IF"
+     },
+     {
+      "value": "I4",
+      "label": "ID"
+     },
+     {
+      "value": "I3",
+      "label": "EX"
+     },
+     {
+      "value": "I2",
+      "label": "MEM"
+     },
+     {
+      "value": "I1",
+      "label": "WB"
+     }
+    ],
+    "note": "Each stage works on a different instruction. I1 finishes at cycle 5 and one instruction finishes every cycle after that."
+   },
+   {
+    "type": "formula",
+    "title": "Pipeline timing",
+    "items": [
+     {
+      "expr": "pipelined cycles = k + n − 1",
+      "meaning": "k stages, n instructions"
+     },
+     {
+      "expr": "non-pipelined cycles = n × k",
+      "meaning": "Same stage time, one instruction at a time"
+     },
+     {
+      "expr": "speedup = nk / (k + n − 1)",
+      "meaning": "k = 5, n = 100: 500 / 104 ≈ 4.81, close to 5"
+     },
+     {
+      "expr": "load-use hazard: 1 bubble",
+      "meaning": "Even with forwarding, lw then add using x1 stalls once"
+     }
+    ],
+    "caption": "Speedup approaches the stage count k only for long runs with no stalls."
+   }
+  ],
+  "memory-hierarchy": [
+   {
+    "type": "layers",
+    "title": "Memory hierarchy: faster and smaller at the top",
+    "layers": [
+     {
+      "label": "Registers",
+      "note": "< 1 ns, about 1 KB"
+     },
+     {
+      "label": "L1 cache",
+      "note": "~1 ns, 32–64 KB per core"
+     },
+     {
+      "label": "L2 cache",
+      "note": "~4 ns, 256 KB – 2 MB"
+     },
+     {
+      "label": "L3 cache",
+      "note": "~10–20 ns, 8–64 MB shared"
+     },
+     {
+      "label": "DRAM",
+      "note": "~60–100 ns, gigabytes"
+     },
+     {
+      "label": "SSD",
+      "note": "~100 µs, terabytes"
+     }
+    ],
+    "caption": "Locality makes it work: recently used and nearby data is likely to be used again soon."
+   },
+   {
+    "type": "formula",
+    "title": "Address split and AMAT",
+    "items": [
+     {
+      "expr": "offset = log2(block), index = log2(sets)",
+      "meaning": "Tag = address bits − index − offset"
+     },
+     {
+      "expr": "32 KB, 64 B blocks, direct: 17 | 9 | 6",
+      "meaning": "512 lines → 9 index bits; 32 − 9 − 6 = 17 tag bits"
+     },
+     {
+      "expr": "4-way: 19 | 7 | 6,  fully assoc: 26 | 6",
+      "meaning": "128 sets → 7 index bits; no index when fully associative"
+     },
+     {
+      "expr": "AMAT = hit time + miss rate × penalty",
+      "meaning": "2 ns hit, 10% miss, 50 ns memory: 2 + 0.1 × 50 = 7 ns"
+     },
+     {
+      "expr": "L1 penalty = L2 AMAT: 10 + 0.2 × 100 = 30",
+      "meaning": "Two levels: AMAT = 1 + 0.05 × 30 = 2.5 ns"
+     }
+    ]
+   }
+  ],
+  "io-interrupts": [
+   {
+    "type": "compare",
+    "title": "Three ways to read a disk block",
+    "columns": [
+     {
+      "title": "Polling",
+      "points": [
+       "CPU loops asking: ready?",
+       "Simple, wastes cycles while waiting",
+       "Fine for slow devices like a mouse"
+      ]
+     },
+     {
+      "title": "Interrupts",
+      "points": [
+       "Device raises an IRQ when ready",
+       "CPU does other work meanwhile",
+       "One interrupt per word or unit"
+      ]
+     },
+     {
+      "title": "DMA",
+      "points": [
+       "CPU programs the DMA controller",
+       "Controller moves the whole block",
+       "One interrupt at the end"
+      ]
+     }
+    ],
+    "caption": "For a 4 MB/s disk: 250,000 interrupts per second per 16-byte unit, versus about 977 with 4 KB DMA blocks."
+   },
+   {
+    "type": "flow",
+    "title": "Handling an interrupt",
+    "steps": [
+     {
+      "label": "Device raises IRQ",
+      "note": "Signal arrives while the CPU is running a program"
+     },
+     {
+      "label": "Finish current instruction",
+      "note": "Interrupts are taken between instructions"
+     },
+     {
+      "label": "Save PC and flags",
+      "note": "So the interrupted program can resume exactly"
+     },
+     {
+      "label": "Vector table lookup",
+      "note": "The IRQ number selects the ISR address"
+     },
+     {
+      "label": "Run the ISR",
+      "note": "Acknowledge the device and move the data"
+     },
+     {
+      "label": "Restore and return",
+      "note": "Return-from-interrupt reloads PC and flags"
+     }
+    ]
+   }
+  ],
+  "compiler-phases": [
+   {
+    "type": "flow",
+    "title": "Phases of a compiler",
+    "steps": [
+     {
+      "label": "Lexical analysis",
+      "note": "Characters → tokens; whitespace and comments dropped"
+     },
+     {
+      "label": "Syntax analysis",
+      "note": "Tokens → parse tree or AST, checked against grammar"
+     },
+     {
+      "label": "Semantic analysis",
+      "note": "Types, declarations and conversions checked"
+     },
+     {
+      "label": "Intermediate code",
+      "note": "Three-address code, e.g. t1 = tax * 2.0"
+     },
+     {
+      "label": "Optimisation",
+      "note": "Same behaviour, faster: tax * 2 → tax + tax"
+     },
+     {
+      "label": "Code generation",
+      "note": "Target instructions: load, add, store"
+     }
+    ],
+    "caption": "The symbol table is shared by every phase."
+   },
+   {
+    "type": "cells",
+    "title": "Tokens for: total = price + tax * 2 ;",
+    "cells": [
+     {
+      "value": "total",
+      "label": "id"
+     },
+     {
+      "value": "=",
+      "label": "assign"
+     },
+     {
+      "value": "price",
+      "label": "id"
+     },
+     {
+      "value": "+",
+      "label": "op"
+     },
+     {
+      "value": "tax",
+      "label": "id"
+     },
+     {
+      "value": "*",
+      "label": "op"
+     },
+     {
+      "value": "2",
+      "label": "num"
+     },
+     {
+      "value": ";",
+      "label": "punct"
+     }
+    ],
+    "note": "The scanner drops spaces and emits 8 tokens. The parser then sees id = id + id * num ; and builds the tree with * below +."
+   }
+  ],
+  "parsing-basics": [
+   {
+    "type": "compare",
+    "title": "Top-down vs bottom-up parsing",
+    "columns": [
+     {
+      "title": "Top-down (LL)",
+      "points": [
+       "Builds the tree from the root",
+       "Recursive descent or LL(1) table",
+       "Picks a rule with 1 token of lookahead",
+       "No left recursion; left-factor shared prefixes",
+       "Used by hand-written GCC and Clang parsers"
+      ]
+     },
+     {
+      "title": "Bottom-up (LR)",
+      "points": [
+       "Builds the tree from the leaves",
+       "Shift tokens, reduce a handle to a rule",
+       "SLR, LALR(1), canonical LR(1)",
+       "Handles left recursion; more grammars",
+       "Yacc and bison generate LALR(1)"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "formula",
+    "title": "FIRST and FOLLOW for E → T E', T → F T', F → (E) | id",
+    "items": [
+     {
+      "expr": "FIRST(E) = FIRST(T) = FIRST(F) = { (, id }",
+      "meaning": "Every expression starts with ( or id"
+     },
+     {
+      "expr": "FIRST(E') = { +, ε },  FIRST(T') = { *, ε }",
+      "meaning": "E' → + T E' | ε and T' → * F T' | ε"
+     },
+     {
+      "expr": "FOLLOW(E) = FOLLOW(E') = { ), $ }",
+      "meaning": "E is the start symbol and appears before ) in F → ( E )"
+     },
+     {
+      "expr": "FOLLOW(T) = FOLLOW(T') = { +, ), $ }",
+      "meaning": "FIRST(E') minus ε, plus FOLLOW(E')"
+     },
+     {
+      "expr": "FOLLOW(F) = { *, +, ), $ }",
+      "meaning": "FIRST(T') minus ε, plus FOLLOW(T)"
+     }
+    ]
+   }
+  ]
+ }
+}

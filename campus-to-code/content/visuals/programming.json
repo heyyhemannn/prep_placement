@@ -1,0 +1,149 @@
+{
+  "module": "programming",
+  "visuals": {
+    "intro": [
+      { "type": "flow", "title": "From source code to a running program", "steps": [
+        { "label": "Write source code", "note": "hello.c, Main.java or app.py in an editor" },
+        { "label": "Translate", "note": "Compiler (C), bytecode + JVM (Java) or interpreter (Python)" },
+        { "label": "Machine instructions", "note": "Simple CPU operations: load, add, compare, jump" },
+        { "label": "Run", "note": "The OS loads it into memory and the CPU executes it" },
+        { "label": "Output", "note": "Text on screen, a file, or a network reply" }
+      ], "caption": "Every language follows this path; they differ in when the translation happens." },
+      { "type": "compare", "title": "Compiled vs interpreted", "columns": [
+        { "title": "Compiled (C)", "points": ["Whole program translated before it runs", "Errors found at compile time", "Fast native machine code", "Rebuild for each platform"] },
+        { "title": "Interpreted (Python)", "points": ["Translated line by line while running", "Some errors appear only at run time", "Slower, but quick to try ideas", "Same script runs anywhere Python is installed"] },
+        { "title": "Hybrid (Java)", "points": ["Compiled to bytecode once", "JVM runs the bytecode on any OS", "JIT turns hot code into machine code"] }
+      ] }
+    ],
+    "io": [
+      { "type": "flow", "title": "How a coding-round program handles data", "steps": [
+        { "label": "Read stdin", "note": "Input arrives as text, line by line" },
+        { "label": "Parse", "note": "Split on spaces, convert to int or float" },
+        { "label": "Compute", "note": "Your algorithm works on the parsed values" },
+        { "label": "Format", "note": "Exact spacing, decimals and line breaks" },
+        { "label": "Write stdout", "note": "The judge compares it with the expected text" }
+      ], "caption": "Most wrong answers on correct logic come from parsing or formatting, not the algorithm." },
+      { "type": "compare", "title": "Fast input in each language", "columns": [
+        { "title": "C", "points": ["scanf / printf with format specifiers", "%lld for long long values", "fgets to read a whole line"] },
+        { "title": "Java", "points": ["BufferedReader over Scanner", "StringTokenizer to split", "One StringBuilder for output"] },
+        { "title": "Python", "points": ["sys.stdin.readline or read().split()", "map(int, ...) to convert", "Join output once with \\n"] }
+      ] }
+    ],
+    "data-types": [
+      { "type": "cells", "title": "A variable is a named box in memory", "cells": [
+        { "value": "42", "label": "age" }, { "value": "3.14", "label": "pi" }, { "value": "'A'", "label": "grade" }, { "value": "true", "label": "passed" }, { "value": "\"Ravi\"", "label": "name" }
+      ], "note": "The type decides how many bytes the box uses and which operations are allowed: int, float, char, bool and string." },
+      { "type": "tree", "title": "Families of data types", "root": "Data types", "children": [
+        { "label": "Integers", "note": "Whole numbers", "children": ["byte, short", "int (often 4 bytes)", "long (8 bytes)"] },
+        { "label": "Floating point", "note": "Decimals, approximate", "children": ["float (~7 digits)", "double (~15 digits)"] },
+        { "label": "Characters & text", "children": ["char", "string"] },
+        { "label": "Boolean", "children": ["true / false"] },
+        { "label": "Composite", "note": "Built from others", "children": ["array", "struct / class", "list, dict"] }
+      ] }
+    ],
+    "operators": [
+      { "type": "layers", "title": "Precedence: higher rows bind first", "layers": [
+        { "label": "( ) and [ ]", "note": "Grouping, calls, indexing" },
+        { "label": "Unary  ! - ++ --", "note": "Applied to one value" },
+        { "label": "*  /  %", "note": "Multiply, divide, remainder" },
+        { "label": "+  -", "note": "Add, subtract" },
+        { "label": "<  <=  >  >=  ==  !=", "note": "Comparisons give true or false" },
+        { "label": "&&  then  ||", "note": "Logical, short-circuit" },
+        { "label": "=  +=  -=", "note": "Assignment runs last" }
+      ], "caption": "Example: 2 + 3 * 4 is 14, because * sits above +. Add brackets whenever you are unsure." },
+      { "type": "formula", "title": "Results that catch people out", "items": [
+        { "expr": "7 / 2  →  3", "meaning": "Integer division drops the fraction in C and Java" },
+        { "expr": "7 // 2  →  3,  -7 // 2  →  -4", "meaning": "Python floors toward minus infinity" },
+        { "expr": "-7 % 3  →  -1 (C, Java)", "meaning": "Remainder takes the sign of the dividend" },
+        { "expr": "-7 % 3  →  2 (Python)", "meaning": "Remainder takes the sign of the divisor" }
+      ] }
+    ],
+    "control-flow": [
+      { "type": "flow", "title": "Anatomy of a for loop", "steps": [
+        { "label": "Initialise", "note": "int i = 0 runs once" },
+        { "label": "Check condition", "note": "i < n? If false, leave the loop" },
+        { "label": "Run the body", "note": "The repeated work" },
+        { "label": "Update", "note": "i++ then go back to the check" }
+      ], "caption": "while loops have the same four parts; they are just written in different places." },
+      { "type": "compare", "title": "Which loop to reach for", "columns": [
+        { "title": "for", "points": ["Count is known in advance", "Iterating an array or range", "Pattern printing rows and columns"] },
+        { "title": "while", "points": ["Repeat until a condition changes", "Reading input until it ends", "Digit problems: while (n > 0)"] },
+        { "title": "do-while", "points": ["Body must run at least once", "Menus and retry prompts", "Not available in Python"] }
+      ] }
+    ],
+    "functions": [
+      { "type": "flow", "title": "What happens on a function call", "steps": [
+        { "label": "Caller passes arguments", "note": "Values (or references) are copied in" },
+        { "label": "New stack frame", "note": "Holds parameters and local variables" },
+        { "label": "Body runs", "note": "Locals are visible only inside" },
+        { "label": "return value", "note": "Sent back to the caller" },
+        { "label": "Frame removed", "note": "Locals disappear; caller continues" }
+      ] },
+      { "type": "layers", "title": "Scope: where a name is looked up", "layers": [
+        { "label": "Local", "note": "Inside the current function" },
+        { "label": "Enclosing", "note": "An outer function (closures)" },
+        { "label": "Global / module", "note": "Top of the file" },
+        { "label": "Built-in", "note": "print, len, Math and friends" }
+      ], "caption": "The search starts at the top row and stops at the first match (Python calls this LEGB)." }
+    ],
+    "recursion": [
+      { "type": "cells", "title": "Call stack for factorial(4)", "cells": [
+        { "value": "f(4)", "label": "4*f(3)" }, { "value": "f(3)", "label": "3*f(2)" }, { "value": "f(2)", "label": "2*f(1)" }, { "value": "f(1)", "label": "base: 1" }
+      ], "pointers": [{ "name": "top", "at": 3 }], "note": "Calls push frames left to right until the base case; answers then return right to left: 1, 2, 6, 24." },
+      { "type": "flow", "title": "Writing any recursive function", "steps": [
+        { "label": "Base case", "note": "The smallest input, answered directly" },
+        { "label": "Shrink the problem", "note": "n-1, half the array, the rest of the list" },
+        { "label": "Trust the call", "note": "Assume it returns the right answer" },
+        { "label": "Combine", "note": "Build this level's answer from it" }
+      ], "caption": "Missing or unreachable base case means infinite calls and a stack overflow." }
+    ],
+    "pointers-references": [
+      { "type": "cells", "title": "int a[4] = {10, 20, 30, 40};  int *p = a;", "cells": [
+        { "value": "10", "label": "1000" }, { "value": "20", "label": "1004" }, { "value": "30", "label": "1008" }, { "value": "40", "label": "1012" }
+      ], "pointers": [{ "name": "p", "at": 0 }, { "name": "p+2", "at": 2 }], "note": "Addresses assume 4-byte int. p + 2 moves two elements (8 bytes), so *(p + 2) is 30, the same as a[2]." },
+      { "type": "compare", "title": "Pointer vs reference", "columns": [
+        { "title": "Pointer (C)", "points": ["Stores an address", "Can be NULL and can be re-pointed", "Needs * to reach the value", "Supports arithmetic"] },
+        { "title": "Reference (Java, Python)", "points": ["A name bound to an object", "a = b re-binds; no object is copied", "Can be null (Java) or None (Python)", "No arithmetic; GC frees the object"] }
+      ] }
+    ],
+    "memory-model": [
+      { "type": "layers", "title": "Memory layout of a running program", "layers": [
+        { "label": "Stack", "note": "Call frames and locals; grows and shrinks automatically" },
+        { "label": "Free space", "note": "Stack and heap grow toward each other" },
+        { "label": "Heap", "note": "malloc / new / objects; lives until freed or collected" },
+        { "label": "Data (globals, statics)", "note": "Exists for the whole run" },
+        { "label": "Code (text)", "note": "Machine instructions, read-only" }
+      ] },
+      { "type": "compare", "title": "Stack vs heap", "columns": [
+        { "title": "Stack", "points": ["Very fast, automatic", "Size fixed at compile time", "Freed when the function returns", "Small: deep recursion overflows it"] },
+        { "title": "Heap", "points": ["Slower, requested at run time", "Any size, decided while running", "Freed by you (C) or a garbage collector", "Leaks if never freed"] }
+      ] }
+    ],
+    "error-handling": [
+      { "type": "flow", "title": "try / catch / finally in order", "steps": [
+        { "label": "try", "note": "Run code that might fail" },
+        { "label": "Exception thrown", "note": "Normal flow stops at that line" },
+        { "label": "Matching catch", "note": "First handler whose type matches" },
+        { "label": "finally", "note": "Always runs: close files, release locks" },
+        { "label": "Continue or rethrow", "note": "No match: it travels up to the caller" }
+      ] },
+      { "type": "tree", "title": "Kinds of problems a program meets", "root": "Errors", "children": [
+        { "label": "Compile-time", "note": "Caught before running", "children": ["syntax error", "type mismatch"] },
+        { "label": "Runtime exceptions", "note": "Can be handled", "children": ["divide by zero", "index out of range", "file not found"] },
+        { "label": "Logic errors", "note": "Runs, wrong answer", "children": ["off-by-one", "wrong condition"] }
+      ] }
+    ],
+    "file-handling": [
+      { "type": "flow", "title": "Working with a file safely", "steps": [
+        { "label": "Open with a mode", "note": "r read · w overwrite · a append · b binary" },
+        { "label": "Read or write", "note": "Line by line for big files" },
+        { "label": "Handle errors", "note": "Missing file, no permission" },
+        { "label": "Close", "note": "with / try-with-resources does it for you" }
+      ] },
+      { "type": "compare", "title": "Text vs binary files", "columns": [
+        { "title": "Text", "points": ["Characters with an encoding (UTF-8)", "Readable in any editor", "CSV, JSON, logs", "Line endings may be converted"] },
+        { "title": "Binary", "points": ["Raw bytes, no encoding", "Exact layout preserved", "Images, audio, saved models", "Open with 'b' mode"] }
+      ] }
+    ]
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "module": "os-dbms",
+  "visuals": {
+    "os-intro": [
+      { "type": "layers", "title": "Where the operating system sits", "layers": [
+        { "label": "Applications", "note": "Your programs, running in user mode (ring 3)" },
+        { "label": "System libraries", "note": "glibc, stdio: wrappers that issue system calls" },
+        { "label": "System call interface", "note": "The only door into the kernel: trap, mode switch" },
+        { "label": "Kernel", "note": "Scheduler, virtual memory, file systems, networking" },
+        { "label": "Device drivers", "note": "Kernel code that talks to each piece of hardware" },
+        { "label": "Hardware", "note": "CPU, RAM, disk, network card" }
+      ], "caption": "Only the kernel runs in kernel mode (ring 0); everything above the system call interface must ask it for help." },
+      { "type": "flow", "title": "One write() system call, step by step", "steps": [
+        { "label": "Library wrapper", "note": "Puts the call number and arguments in registers" },
+        { "label": "Trap instruction", "note": "syscall on x86-64 switches the CPU to kernel mode" },
+        { "label": "Trap table handler", "note": "Kernel jumps to the handler fixed at boot" },
+        { "label": "Validate and work", "note": "Checks every argument, then writes the bytes" },
+        { "label": "Return to user mode", "note": "sysret drops privilege; the program continues" }
+      ], "caption": "This round trip costs far more than a function call, which is why stdio buffers many small writes into one." }
+    ],
+    "processes": [
+      { "type": "cycle", "title": "The life of a runnable process", "steps": [
+        { "label": "Ready", "note": "In the ready queue, waiting for a CPU" },
+        { "label": "Running", "note": "Dispatched; timer preemption sends it back to Ready" },
+        { "label": "Waiting", "note": "Blocked on I/O or an event; cannot use the CPU" },
+        { "label": "Event completes", "note": "Back to Ready, never straight to Running" }
+      ], "caption": "New enters at Ready (admit) and Terminated leaves from Running (exit). The PCB records the state at every step." },
+      { "type": "flow", "title": "How a shell runs  ls > out.txt", "steps": [
+        { "label": "fork()", "note": "Shell makes a child: a copy of itself" },
+        { "label": "Child opens out.txt", "note": "dup2 makes that file descriptor become fd 1" },
+        { "label": "Child calls exec(ls)", "note": "Same process, now running ls; fd 1 is the file" },
+        { "label": "Parent calls wait()", "note": "Shell sleeps until the child exits" },
+        { "label": "Prompt again", "note": "Parent collects the exit status and continues" }
+      ], "caption": "Redirection happens between fork and exec, which is why Unix keeps the two calls separate." }
+    ],
+    "threads": [
+      { "type": "compare", "title": "What threads of one process share", "columns": [
+        { "title": "Shared by all threads", "points": ["Code", "Global variables", "Heap", "Open file descriptors", "Address space"] },
+        { "title": "Private to each thread", "points": ["Program counter", "CPU registers", "Stack", "Thread-local storage"] }
+      ] },
+      { "type": "tree", "title": "Mapping user threads to kernel threads", "root": "Threading models", "children": [
+        { "label": "Many-to-one", "note": "All user threads on one kernel thread", "children": ["Old green threads", "No parallelism", "One blocking call stops all"] },
+        { "label": "One-to-one", "note": "Each user thread is a kernel thread", "children": ["Linux NPTL, Windows", "Java platform threads", "Parallel, but kernel cost each"] },
+        { "label": "Many-to-many (M:N)", "note": "Many user threads over a small pool", "children": ["Go goroutines", "Java virtual threads", "Hundreds of thousands of tasks"] }
+      ] }
+    ],
+    "cpu-scheduling": [
+      { "type": "cells", "title": "SRTF Gantt chart for the topic's workload", "cells": [
+        { "value": "P1", "label": "0–2" }, { "value": "P2", "label": "2–4" }, { "value": "P3", "label": "4–5" },
+        { "value": "P2", "label": "5–7" }, { "value": "P4", "label": "7–11" }, { "value": "P1", "label": "11–16" }
+      ], "note": "P1 (0, 7), P2 (2, 4), P3 (4, 1), P4 (5, 4). At each arrival the job with the least remaining time runs. Completions: P3 5, P2 7, P4 11, P1 16." },
+      { "type": "formula", "title": "Scheduling metrics, checked on the same workload", "items": [
+        { "expr": "TAT = CT − AT", "meaning": "Turnaround: completion time minus arrival time" },
+        { "expr": "WT = TAT − BT", "meaning": "Waiting: time spent in the ready queue" },
+        { "expr": "RT = first run − AT", "meaning": "Response: how long until the job first gets the CPU" },
+        { "expr": "FCFS avg WT = (0+5+7+7)/4 = 4.75", "meaning": "Convoy effect: short jobs wait behind P1's burst of 7" },
+        { "expr": "SRTF avg WT = (9+1+0+2)/4 = 3", "meaning": "Preempting for the shortest remaining job cuts the average" }
+      ] }
+    ],
+    "synchronization": [
+      { "type": "flow", "title": "How count++ loses an update", "steps": [
+        { "label": "T1 loads count = 5", "note": "count++ is really load, add, store" },
+        { "label": "T2 loads count = 5", "note": "T1 has not stored yet, so T2 sees the old value" },
+        { "label": "T1 stores 6" },
+        { "label": "T2 stores 6", "note": "Overwrites T1's result" },
+        { "label": "Final value 6, not 7", "note": "A mutex around the increment prevents this" }
+      ], "caption": "A race condition: the result depends on the interleaving. The increment is a critical section." },
+      { "type": "compare", "title": "Mutex vs semaphore vs monitor", "columns": [
+        { "title": "Mutex / spinlock", "points": ["Lock with an owner", "Spinlock busy-waits; mutex sleeps", "Built on test-and-set or CAS", "Only the owner unlocks"] },
+        { "title": "Semaphore", "points": ["Integer with wait (P) and signal (V)", "Counting: N identical resources", "No owner: any thread may signal", "Good for ordering, easy to misuse"] },
+        { "title": "Monitor", "points": ["Data plus procedures, one thread inside", "Condition variables: wait, signal", "Mesa semantics: re-check in a while loop", "Java synchronized, pthread mutex + condvar"] }
+      ] }
+    ],
+    "deadlocks": [
+      { "type": "tree", "title": "Deadlock needs all four Coffman conditions", "root": "Deadlock", "children": [
+        { "label": "Mutual exclusion", "note": "One holder per resource", "children": ["Usually cannot be removed"] },
+        { "label": "Hold and wait", "note": "Hold one, wait for another", "children": ["Fix: request all up front"] },
+        { "label": "No preemption", "note": "Resources cannot be taken away", "children": ["Fix: release all and retry"] },
+        { "label": "Circular wait", "note": "P1 waits on P2 ... waits on P1", "children": ["Fix: global lock order", "Most practical prevention"] }
+      ] },
+      { "type": "formula", "title": "Banker's safety check on the topic's table", "items": [
+        { "expr": "Need = Max − Allocation", "meaning": "P0 (4,3,3) − (1,1,2) = (3,2,1)" },
+        { "expr": "Available = Total − ΣAllocation", "meaning": "(10,6,8) − (7,4,6) = (3,2,2)" },
+        { "expr": "Pick Pi with Need ≤ Work", "meaning": "P0 needs (3,2,1) ≤ (3,2,2), so P0 can finish first" },
+        { "expr": "Work = Work + Allocation(Pi)", "meaning": "Work grows (4,3,4) → (6,4,4) → (9,4,5) → (9,6,6) → (10,6,8)" },
+        { "expr": "Safe: P0 → P1 → P2 → P3 → P4", "meaning": "Every process can finish, so the state is safe" }
+      ] }
+    ],
+    "memory-management": [
+      { "type": "flow", "title": "Translating logical 0x3A7F with 4 KB pages", "steps": [
+        { "label": "Split the address", "note": "Low 12 bits are the offset: page 3, offset 0xA7F" },
+        { "label": "Check the TLB", "note": "A hit gives the frame at once" },
+        { "label": "On a miss: page table", "note": "Entry 3 maps to frame 7" },
+        { "label": "Build physical address", "note": "7 × 4096 + 0xA7F = 0x7A7F" }
+      ], "caption": "Page 2 is not present in this table, so touching it would raise a page fault." },
+      { "type": "compare", "title": "Paging vs segmentation", "columns": [
+        { "title": "Paging", "points": ["Fixed-size pages and frames (often 4 KB)", "Address = (page, offset)", "No external fragmentation", "Internal waste in the last page", "Invisible to the programmer"] },
+        { "title": "Segmentation", "points": ["Variable-size code, data, stack, heap", "Address = (segment, offset)", "Offset ≥ limit raises a protection fault", "Brings back external fragmentation", "Matches the programmer's view"] }
+      ] }
+    ],
+    "virtual-memory": [
+      { "type": "flow", "title": "What happens on a page fault", "steps": [
+        { "label": "Trap on invalid page", "note": "The page-table entry's present bit is 0" },
+        { "label": "Check the address", "note": "Illegal address: the process gets SIGSEGV" },
+        { "label": "Find a frame", "note": "Evict a victim; write it back if dirty" },
+        { "label": "Read page from disk", "note": "Milliseconds on disk versus ~100 ns for RAM" },
+        { "label": "Update page table", "note": "Mark the entry present with its new frame" },
+        { "label": "Restart instruction", "note": "It now finds the page in memory" }
+      ], "caption": "Because a fault costs so much, even 1 fault in 1000 accesses slows memory about 80 times." },
+      { "type": "cells", "title": "LRU with 3 frames: first 10 references", "cells": [
+        { "value": "1", "label": "fault" }, { "value": "3", "label": "fault" }, { "value": "0", "label": "fault" },
+        { "value": "3", "label": "hit" }, { "value": "5", "label": "fault" }, { "value": "6", "label": "fault" },
+        { "value": "3", "label": "hit" }, { "value": "1", "label": "fault" }, { "value": "0", "label": "fault" },
+        { "value": "5", "label": "fault" }
+      ], "note": "At 5, page 1 is least recently used and leaves; at 6, page 0 leaves. Over the full string 1 3 0 3 5 6 3 1 0 5 1 6: FIFO 10, LRU 9, OPT 7 faults." }
+    ],
+    "file-systems": [
+      { "type": "flow", "title": "From a file name to its bytes", "steps": [
+        { "label": "Path name", "note": "For example /home/asha/notes.txt" },
+        { "label": "Directory lookup", "note": "A directory maps names to inode numbers" },
+        { "label": "Inode", "note": "Size, owner, permissions, links and block pointers" },
+        { "label": "Data blocks", "note": "Found through direct or indirect pointers" }
+      ], "caption": "The name lives in the directory, not the inode, so a hard link is just a second name for the same inode." },
+      { "type": "formula", "title": "Maximum file size from one inode", "items": [
+        { "expr": "4 KB block ÷ 4 B pointer = 1024 pointers", "meaning": "How many block addresses one indirect block holds" },
+        { "expr": "12 direct × 4 KB = 48 KB", "meaning": "Small files need no indirection at all" },
+        { "expr": "Single indirect: 1024 × 4 KB = 4 MB", "meaning": "One extra block read to find the data" },
+        { "expr": "Double indirect: 1024² × 4 KB = 4 GB", "meaning": "Two index blocks on the way to the data" },
+        { "expr": "Triple indirect: 1024³ × 4 KB = 4 TB", "meaning": "Total is about 4 TB + 4 GB + 4 MB + 48 KB" }
+      ] }
+    ],
+    "disk-scheduling": [
+      { "type": "cells", "title": "SSTF service order from head 60", "cells": [
+        { "value": "62", "label": "+2" }, { "value": "64", "label": "+2" }, { "value": "34", "label": "+30" },
+        { "value": "11", "label": "+23" }, { "value": "95", "label": "+84" }, { "value": "119", "label": "+24" },
+        { "value": "123", "label": "+4" }, { "value": "180", "label": "+57" }
+      ], "pointers": [ { "name": "start", "at": 0 } ],
+      "note": "Labels show cylinders moved for each request. At 64 the nearest is 34 (30 away) rather than 95 (31), so the arm goes down first. Total 226." },
+      { "type": "formula", "title": "Head movement for queue 95 180 34 119 11 123 62 64", "items": [
+        { "expr": "FCFS = 634", "meaning": "Arrival order makes the arm zig-zag across the disk" },
+        { "expr": "SSTF = 226", "meaning": "Greedy nearest request; can starve far requests" },
+        { "expr": "SCAN = 139 + 188 = 327", "meaning": "Sweep up to cylinder 199, then back down to 11" },
+        { "expr": "LOOK = 120 + 169 = 289", "meaning": "Turn back at 180, the last pending request" },
+        { "expr": "Access = seek + rotation + transfer", "meaning": "Seek dominates random I/O, so schedulers cut arm travel" }
+      ] }
+    ],
+    "dbms-intro": [
+      { "type": "layers", "title": "Three-schema architecture", "layers": [
+        { "label": "External level", "note": "Views per user group, e.g. one that hides salary" },
+        { "label": "Logical independence", "note": "Change tables without breaking views (harder)" },
+        { "label": "Conceptual level", "note": "All tables, keys, relationships and constraints" },
+        { "label": "Physical independence", "note": "Add an index or move a file; schema unchanged" },
+        { "label": "Internal level", "note": "Files, pages, B+ tree indexes, compression" }
+      ], "caption": "Mappings between levels are what let storage and tables change without rewriting every application." },
+      { "type": "compare", "title": "Plain files vs a DBMS", "columns": [
+        { "title": "Separate files per app", "points": ["Same data copied, copies drift apart", "New question means new parsing code", "Rules buried inside programs", "Concurrent writes can overwrite", "Crash mid-write corrupts data"] },
+        { "title": "DBMS", "points": ["Each fact stored once", "Declarative queries in SQL", "Constraints enforced centrally", "Transactions with concurrency control", "Recovery from a write-ahead log"] }
+      ] }
+    ],
+    "er-model": [
+      { "type": "compare", "title": "Cardinality ratios and where the key goes", "columns": [
+        { "title": "One-to-one", "points": ["A student has one hostel locker", "FK on the total-participation side", "Or merge the two tables"] },
+        { "title": "One-to-many", "points": ["A department has many students", "Each student has one department", "FK on the N side: student.dept_id"] },
+        { "title": "Many-to-many", "points": ["Students and courses", "Junction table enrolment(roll, code)", "Holds relationship attributes: grade"] }
+      ] },
+      { "type": "tree", "title": "How each piece of the ER sketch maps to a table", "root": "ER to tables", "children": [
+        { "label": "department", "note": "Strong entity", "children": ["PK dept_id"] },
+        { "label": "student", "note": "Strong entity, N side of 1:N", "children": ["PK roll", "FK dept_id"] },
+        { "label": "enrolment", "note": "M:N junction table", "children": ["PK (roll, code)", "grade lives here"] },
+        { "label": "student_phone", "note": "Multivalued attribute", "children": ["PK (roll, phone)"] },
+        { "label": "dependent", "note": "Weak entity", "children": ["PK (roll, name)", "FK roll, ON DELETE CASCADE"] }
+      ], "caption": "course maps like department (PK code), giving six tables in all. Derived age is not stored; it is computed from dob." }
+    ],
+    "relational-model": [
+      { "type": "layers", "title": "Keys, from widest to narrowest", "layers": [
+        { "label": "Super keys", "note": "Any attribute set that identifies a row: {roll, name}" },
+        { "label": "Candidate keys", "note": "Minimal super keys: {roll}, {email}, {phone}" },
+        { "label": "Primary key", "note": "The one candidate key chosen: roll" },
+        { "label": "Alternate keys", "note": "The other candidates, declared UNIQUE" }
+      ], "caption": "A foreign key such as student.dept_id must match a key in dept or be NULL." },
+      { "type": "formula", "title": "Relational algebra in one look", "items": [
+        { "expr": "σ cgpa > 8 (student)", "meaning": "Selection keeps the rows that satisfy a condition" },
+        { "expr": "π name (student)", "meaning": "Projection keeps columns and removes duplicate rows" },
+        { "expr": "student ⋈ dept", "meaning": "Natural join on the common attribute dept_id" },
+        { "expr": "R ∪ S,  R − S,  R × S", "meaning": "Union and difference need union-compatible relations" },
+        { "expr": "R(A,B,C,D), key A: 2³ = 8 super keys", "meaning": "Any set containing A works; B, C, D each in or out" }
+      ] }
+    ],
+    "normalization": [
+      { "type": "flow", "title": "Normalizing the Enrol table", "steps": [
+        { "label": "UNF", "note": "Repeating group of courses inside one student row" },
+        { "label": "1NF", "note": "One course per row; key {roll, course_id}" },
+        { "label": "2NF", "note": "Drop partial deps: roll → name, course_id → title" },
+        { "label": "3NF", "note": "Drop transitive dep: instructor → office" },
+        { "label": "BCNF", "note": "Every determinant is now a key" }
+      ], "caption": "Result: Student, Course, Instructor and Enrol, each fact stored once, so update, insert and delete anomalies go away." },
+      { "type": "formula", "title": "Rules for reasoning about dependencies", "items": [
+        { "expr": "Y ⊆ X  ⇒  X → Y", "meaning": "Reflexivity" },
+        { "expr": "X → Y  ⇒  XZ → YZ", "meaning": "Augmentation" },
+        { "expr": "X → Y, Y → Z  ⇒  X → Z", "meaning": "Transitivity: the source of 3NF violations" },
+        { "expr": "{roll, course_id}+ = all attributes", "meaning": "X is a super key exactly when its closure is everything" },
+        { "expr": "Lossless if R1 ∩ R2 → R1 or R2", "meaning": "The shared columns must be a key of one piece" }
+      ] }
+    ],
+    "sql-basics": [
+      { "type": "flow", "title": "The order SQL actually evaluates a SELECT", "steps": [
+        { "label": "FROM and joins", "note": "Build the rows to work with" },
+        { "label": "WHERE", "note": "Filter rows; aggregates do not exist yet" },
+        { "label": "GROUP BY", "note": "Collapse rows into groups" },
+        { "label": "HAVING", "note": "Filter groups using aggregates" },
+        { "label": "SELECT, DISTINCT", "note": "Compute expressions and aliases" },
+        { "label": "ORDER BY, LIMIT", "note": "Sort (aliases allowed here) and page" }
+      ], "caption": "On the sample data, GROUP BY dept_id HAVING COUNT(*) >= 2 keeps dept 1 (avg 8.15) and dept 2 (avg 7.95)." },
+      { "type": "compare", "title": "DELETE vs TRUNCATE vs DROP", "columns": [
+        { "title": "DELETE", "points": ["DML: removes chosen rows", "WHERE decides which rows", "No WHERE means every row", "Table and structure stay"] },
+        { "title": "TRUNCATE", "points": ["Empties the whole table quickly", "No WHERE clause", "Table structure stays"] },
+        { "title": "DROP", "points": ["DDL: removes the table itself", "Data and definition both gone", "Must CREATE again to reuse"] }
+      ] }
+    ],
+    "sql-joins": [
+      { "type": "tree", "title": "Join types and row counts on the sample tables", "root": "student ⋈ dept", "children": [
+        { "label": "INNER JOIN", "note": "Matching pairs only", "children": ["5 rows", "Divya and MECH drop out"] },
+        { "label": "LEFT JOIN", "note": "All students", "children": ["6 rows", "Divya with NULL dept"] },
+        { "label": "RIGHT JOIN", "note": "All departments", "children": ["6 rows", "MECH with NULL student"] },
+        { "label": "FULL OUTER JOIN", "note": "Both unmatched sides", "children": ["7 rows"] },
+        { "label": "CROSS JOIN", "note": "No condition", "children": ["6 × 4 = 24 rows"] }
+      ] },
+      { "type": "cells", "title": "LEFT JOIN result: student name → dept", "cells": [
+        { "value": "CSE", "label": "Asha" }, { "value": "CSE", "label": "Ravi" }, { "value": "DS", "label": "Meena" },
+        { "value": "DS", "label": "Kiran" }, { "value": "ECE", "label": "Farhan" }, { "value": "NULL", "label": "Divya" }
+      ], "pointers": [ { "name": "no match", "at": 5 } ],
+      "note": "Every left row survives. Divya's dept_id is NULL, and NULL = 1 is never true, so her right-side columns are filled with NULL." }
+    ],
+    "sql-advanced": [
+      { "type": "compare", "title": "GROUP BY vs a window function", "columns": [
+        { "title": "AVG(cgpa) ... GROUP BY", "points": ["One row per group", "Dept 1 → 8.15, dept 2 → 7.95", "Individual names are gone"] },
+        { "title": "AVG(cgpa) OVER (...)", "points": ["Every row is kept", "Each row gets its group's value", "Asha 8.9 sits beside dept avg 8.15", "Evaluated after WHERE and GROUP BY"] }
+      ] },
+      { "type": "formula", "title": "Ranking scores 9, 8, 8, 7 three ways", "items": [
+        { "expr": "ROW_NUMBER → 1, 2, 3, 4", "meaning": "Always unique; ties are broken arbitrarily" },
+        { "expr": "RANK → 1, 2, 2, 4", "meaning": "Ties share a rank and leave a gap after" },
+        { "expr": "DENSE_RANK → 1, 2, 2, 3", "meaning": "Ties share a rank with no gap" },
+        { "expr": "AVG(cgpa) = 48.3 / 6 = 8.05", "meaning": "Scalar subquery value: Meena, Asha and Divya are above it" }
+      ] }
+    ],
+    "indexing": [
+      { "type": "tree", "title": "A B+ tree of order 4", "root": "[ 30 | 60 ]", "children": [
+        { "label": "[ 10 | 20 ]", "note": "Keys below 30", "children": ["leaf 5 8", "leaf 10 15", "leaf 20 25"] },
+        { "label": "[ 40 | 50 ]", "note": "Keys 30 to 59", "children": ["leaf 30 35", "leaf 40 45", "leaf 50 55"] },
+        { "label": "[ 70 | 80 | 90 ]", "note": "Keys 60 and above", "children": ["leaf 60 65 ... leaf 90 95"] }
+      ], "caption": "Only leaves hold keys with row pointers, and leaves are linked left to right, so a range scan is one walk along the bottom." },
+      { "type": "compare", "title": "Choosing an index structure", "columns": [
+        { "title": "B+ tree", "points": ["Equality and range lookups", "Serves ORDER BY and LIKE 'abc%'", "A few page reads for millions of rows", "Default in most databases"] },
+        { "title": "Hash index", "points": ["O(1) equality lookups", "No ranges, no ordering", "Good for exact-key access"] },
+        { "title": "Clustered vs secondary", "points": ["Clustered: leaves are the rows, only one", "Secondary: key plus row pointer, many", "Covering index: no table access needed"] }
+      ] }
+    ],
+    "transactions": [
+      { "type": "formula", "title": "ACID in one line each", "items": [
+        { "expr": "Atomicity", "meaning": "All operations take effect or none; the undo log rolls back partial work" },
+        { "expr": "Consistency", "meaning": "Each transaction moves the database from one valid state to another" },
+        { "expr": "Isolation", "meaning": "Concurrent transactions behave as if run one at a time" },
+        { "expr": "Durability", "meaning": "After COMMIT returns, changes survive a crash (WAL forced to disk)" }
+      ] },
+      { "type": "flow", "title": "Life of a transfer transaction", "steps": [
+        { "label": "Active", "note": "BEGIN; debit account 1, credit account 2" },
+        { "label": "Partially committed", "note": "Last statement done, changes not yet durable" },
+        { "label": "Commit record forced", "note": "Write-ahead log reaches disk first" },
+        { "label": "Committed", "note": "COMMIT returns; survives any later crash" }
+      ], "caption": "An error before the commit record is durable moves it to Failed, then Aborted after rollback, so money is never created or lost." }
+    ],
+    "concurrency-control": [
+      { "type": "compare", "title": "Three ways to keep transactions apart", "columns": [
+        { "title": "Two-phase locking", "points": ["S locks to read, X locks to write", "Grow phase, then shrink phase", "Strict 2PL holds X locks to commit", "Can deadlock: needs detection"] },
+        { "title": "Timestamp ordering", "points": ["Older timestamp goes first", "Late read or write aborts and restarts", "Never deadlocks", "May restart transactions often"] },
+        { "title": "MVCC", "points": ["Several versions of each row", "Readers see a snapshot", "Readers and writers never block", "Old versions cleaned up later"] }
+      ] },
+      { "type": "layers", "title": "SQL isolation levels, weakest first", "layers": [
+        { "label": "READ UNCOMMITTED", "note": "Allows dirty, non-repeatable and phantom reads" },
+        { "label": "READ COMMITTED", "note": "Stops dirty reads; default in PostgreSQL, Oracle" },
+        { "label": "REPEATABLE READ", "note": "Also stops non-repeatable reads; MySQL default" },
+        { "label": "SERIALIZABLE", "note": "Stops phantoms too: same result as a serial run" }
+      ], "caption": "These are the SQL standard's minimums; PostgreSQL's REPEATABLE READ is snapshot isolation and already blocks phantoms." }
+    ],
+    "nosql": [
+      { "type": "tree", "title": "Four NoSQL families", "root": "NoSQL", "children": [
+        { "label": "Key-value", "note": "get / put by key only", "children": ["Redis, DynamoDB, etcd", "Caches, sessions, flags"] },
+        { "label": "Document", "note": "JSON with nested fields", "children": ["MongoDB, Firestore", "Product with its variants"] },
+        { "label": "Wide-column", "note": "Partition + clustering key", "children": ["Cassandra, HBase", "Time series, event logs"] },
+        { "label": "Graph", "note": "Nodes and edges", "children": ["Neo4j, Neptune", "Social graphs, fraud rings"] }
+      ] },
+      { "type": "compare", "title": "SQL vs NoSQL: when to pick which", "columns": [
+        { "title": "Relational (SQL)", "points": ["Joins and ad-hoc queries", "Strong integrity, multi-row ACID", "Payments, orders, placement records", "PostgreSQL is the usual default"] },
+        { "title": "NoSQL", "points": ["Simple, known access patterns", "Scale or writes beyond one node", "Schema varies per record", "Often BASE: eventually consistent"] }
+      ] }
+    ]
+  }
+}

@@ -1,0 +1,1581 @@
+{
+ "module": "dsa",
+ "visuals": {
+  "complexity": [
+   {
+    "type": "layers",
+    "title": "Growth classes, slowest first (n = 1,000)",
+    "layers": [
+     {
+      "label": "O(1)",
+      "note": "about 1 step: index lookup, hash get"
+     },
+     {
+      "label": "O(log n)",
+      "note": "about 10 steps: binary search, heap push"
+     },
+     {
+      "label": "O(n)",
+      "note": "about 1,000 steps: one pass over the input"
+     },
+     {
+      "label": "O(n log n)",
+      "note": "about 10,000 steps: sorting, n heap operations"
+     },
+     {
+      "label": "O(n^2)",
+      "note": "about 1,000,000 steps: two nested loops"
+     },
+     {
+      "label": "O(2^n)",
+      "note": "a 302-digit count: only works for n up to about 20"
+     }
+    ],
+    "caption": "Keep only the fastest-growing term and drop constants: 3n^2 + 5n + 2 is O(n^2)."
+   },
+   {
+    "type": "formula",
+    "title": "Read the constraint, pick the target",
+    "items": [
+     {
+      "expr": "n ≤ 20  →  O(2^n) or O(n · 2^n)",
+      "meaning": "Try every subset or use bitmask DP"
+     },
+     {
+      "expr": "n ≤ 5,000  →  O(n^2)",
+      "meaning": "Nested loops or a 2D DP table fit in time"
+     },
+     {
+      "expr": "n ≤ 10^6  →  O(n log n) or O(n)",
+      "meaning": "Sort, hash, two pointers, prefix sums"
+     },
+     {
+      "expr": "nested loops multiply, sequential add",
+      "meaning": "O(n) then O(n^2) is O(n^2); loop in loop is O(n · m)"
+     },
+     {
+      "expr": "space = extra memory + call stack",
+      "meaning": "Recursion depth d costs O(d) even with no arrays"
+     }
+    ]
+   }
+  ],
+  "recursion": [
+   {
+    "type": "tree",
+    "title": "Call tree of fib(5) without memo",
+    "root": "fib(5)",
+    "children": [
+     {
+      "label": "fib(4)",
+      "note": "9 calls in this branch",
+      "children": [
+       "fib(3) → fib(2), fib(1)",
+       "fib(2) → fib(1), fib(0)"
+      ]
+     },
+     {
+      "label": "fib(3)",
+      "note": "computed again: 5 calls",
+      "children": [
+       "fib(2) → fib(1), fib(0)",
+       "fib(1) = 1 (base case)"
+      ]
+     }
+    ],
+    "caption": "15 calls in total for fib(5) = 5. fib(3) and fib(2) are solved more than once, which is the waste memoisation removes."
+   },
+   {
+    "type": "formula",
+    "title": "Cost of a recursion",
+    "items": [
+     {
+      "expr": "T(n) = T(n-1) + T(n-2) + O(1)",
+      "meaning": "Plain fib: two calls per level, about O(2^n) calls"
+     },
+     {
+      "expr": "memo: n + 1 states × O(1)",
+      "meaning": "Each fib(k) computed once, so O(n) time"
+     },
+     {
+      "expr": "stack space = O(max depth)",
+      "meaning": "fib(n) goes n frames deep, so O(n) space"
+     },
+     {
+      "expr": "T(n) = 2T(n/2) + O(n)  →  O(n log n)",
+      "meaning": "Divide and conquer such as merge sort"
+     },
+     {
+      "expr": "no base case  →  stack overflow",
+      "meaning": "Python stops at about 1,000 frames by default"
+     }
+    ]
+   }
+  ],
+  "number-theory": [
+   {
+    "type": "flow",
+    "title": "Euclid's algorithm: gcd(48, 18)",
+    "steps": [
+     {
+      "label": "gcd(48, 18)",
+      "note": "48 mod 18 = 12"
+     },
+     {
+      "label": "gcd(18, 12)",
+      "note": "18 mod 12 = 6"
+     },
+     {
+      "label": "gcd(12, 6)",
+      "note": "12 mod 6 = 0"
+     },
+     {
+      "label": "gcd(6, 0)",
+      "note": "b is 0, so the answer is a"
+     },
+     {
+      "label": "Result 6",
+      "note": "lcm = 48 / 6 × 18 = 144"
+     }
+    ],
+    "caption": "Each step replaces (a, b) with (b, a mod b), so it finishes in O(log min(a, b)) steps."
+   },
+   {
+    "type": "formula",
+    "title": "The number-theory toolkit",
+    "items": [
+     {
+      "expr": "lcm(a, b) = a / gcd(a, b) * b",
+      "meaning": "Divide first so the product does not overflow"
+     },
+     {
+      "expr": "(a · b) mod m = ((a mod m)(b mod m)) mod m",
+      "meaning": "Reduce after every multiply; same for + and -"
+     },
+     {
+      "expr": "pow(a, e, m) in O(log e)",
+      "meaning": "Fast exponentiation by squaring the base"
+     },
+     {
+      "expr": "a^(-1) ≡ a^(m-2) (mod m), m prime",
+      "meaning": "Fermat's little theorem gives the modular inverse"
+     },
+     {
+      "expr": "sieve up to n: O(n log log n)",
+      "meaning": "Each prime p crosses out p·p, p·p + p, ... "
+     }
+    ]
+   }
+  ],
+  "bit-manipulation": [
+   {
+    "type": "cells",
+    "title": "x = 44 in binary",
+    "cells": [
+     {
+      "value": "1",
+      "label": "bit 5"
+     },
+     {
+      "value": "0",
+      "label": "bit 4"
+     },
+     {
+      "value": "1",
+      "label": "bit 3"
+     },
+     {
+      "value": "1",
+      "label": "bit 2"
+     },
+     {
+      "value": "0",
+      "label": "bit 1"
+     },
+     {
+      "value": "0",
+      "label": "bit 0"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "lowest 1",
+      "at": 3
+     }
+    ],
+    "note": "44 = 32 + 8 + 4. x & (x - 1) = 40 (0b101000) clears bit 2; x & -x = 4 (0b100) isolates it."
+   },
+   {
+    "type": "formula",
+    "title": "One-line bit operations",
+    "items": [
+     {
+      "expr": "(x >> i) & 1",
+      "meaning": "Test bit i"
+     },
+     {
+      "expr": "x | (1 << i)   /   x & ~(1 << i)",
+      "meaning": "Set bit i / clear bit i"
+     },
+     {
+      "expr": "x ^ (1 << i)",
+      "meaning": "Toggle bit i"
+     },
+     {
+      "expr": "x & (x - 1) == 0  (x > 0)",
+      "meaning": "x is a power of two: it has exactly one set bit"
+     },
+     {
+      "expr": "a ^ a = 0,  a ^ 0 = a",
+      "meaning": "XOR of all values cancels pairs and leaves the single one"
+     }
+    ]
+   }
+  ],
+  "arrays": [
+   {
+    "type": "cells",
+    "title": "Contiguous cells, any index in one step",
+    "cells": [
+     {
+      "value": "4",
+      "label": "i=0"
+     },
+     {
+      "value": "-1",
+      "label": "i=1"
+     },
+     {
+      "value": "2",
+      "label": "i=2"
+     },
+     {
+      "value": "1",
+      "label": "i=3"
+     },
+     {
+      "value": "-5",
+      "label": "i=4"
+     },
+     {
+      "value": "4",
+      "label": "i=5"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "a[2]",
+      "at": 2
+     }
+    ],
+    "note": "With 8-byte items a[i] lives at base + 8 × i, so a[2] is base + 16. Inserting at index 2 shifts items 2..5 one place right."
+   },
+   {
+    "type": "formula",
+    "title": "Cost of array operations",
+    "items": [
+     {
+      "expr": "a[i] read or write: O(1)",
+      "meaning": "Address arithmetic, no walking"
+     },
+     {
+      "expr": "append: amortised O(1)",
+      "meaning": "Capacity grows by a factor, so copies are rare"
+     },
+     {
+      "expr": "insert or delete at i: O(n - i)",
+      "meaning": "Every later item shifts by one place"
+     },
+     {
+      "expr": "search unsorted: O(n)",
+      "meaning": "Sorted lets you binary search in O(log n)"
+     },
+     {
+      "expr": "slice a[l:r]: O(r - l)",
+      "meaning": "Python copies the slice into a new list"
+     }
+    ]
+   }
+  ],
+  "strings": [
+   {
+    "type": "cells",
+    "title": "KMP prefix function of \"ababcabab\"",
+    "cells": [
+     {
+      "value": "a",
+      "label": "pi=0"
+     },
+     {
+      "value": "b",
+      "label": "pi=0"
+     },
+     {
+      "value": "a",
+      "label": "pi=1"
+     },
+     {
+      "value": "b",
+      "label": "pi=2"
+     },
+     {
+      "value": "c",
+      "label": "pi=0"
+     },
+     {
+      "value": "a",
+      "label": "pi=1"
+     },
+     {
+      "value": "b",
+      "label": "pi=2"
+     },
+     {
+      "value": "a",
+      "label": "pi=3"
+     },
+     {
+      "value": "b",
+      "label": "pi=4"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "pi=4",
+      "at": 8
+     }
+    ],
+    "note": "pi[i] is the longest proper prefix that is also a suffix of p[0..i]. pi[8] = 4: \"abab\" both starts and ends the pattern."
+   },
+   {
+    "type": "compare",
+    "title": "Building a string in Python",
+    "columns": [
+     {
+      "title": "s += c in a loop",
+      "points": [
+       "Each += may copy the whole string",
+       "Worst case O(n^2) for n characters",
+       "Fine for a handful of pieces"
+      ]
+     },
+     {
+      "title": "parts list + join",
+      "points": [
+       "parts.append(c) is amortised O(1)",
+       "''.join(parts) copies once at the end",
+       "O(n) total: the standard choice"
+      ]
+     }
+    ]
+   }
+  ],
+  "hashing": [
+   {
+    "type": "cells",
+    "title": "Chaining: keys land in buckets",
+    "cells": [
+     {
+      "value": "·",
+      "label": "b0"
+     },
+     {
+      "value": "·",
+      "label": "b1"
+     },
+     {
+      "value": "·",
+      "label": "b2"
+     },
+     {
+      "value": "cat→ant",
+      "label": "b3"
+     },
+     {
+      "value": "·",
+      "label": "b4"
+     },
+     {
+      "value": "·",
+      "label": "b5"
+     },
+     {
+      "value": "dog",
+      "label": "b6"
+     },
+     {
+      "value": "·",
+      "label": "b7"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "collision",
+      "at": 3
+     }
+    ],
+    "note": "Capacity 8, example hashes: cat and ant both give 3, so bucket 3 holds a short chain. A lookup checks only one bucket."
+   },
+   {
+    "type": "compare",
+    "title": "Collision handling",
+    "columns": [
+     {
+      "title": "Separate chaining",
+      "points": [
+       "Each bucket holds a small list",
+       "Collisions grow the chain",
+       "Java HashMap; long chains become trees"
+      ]
+     },
+     {
+      "title": "Open addressing",
+      "points": [
+       "All keys live in the array itself",
+       "On collision, probe the next slot",
+       "CPython dict and set use this",
+       "Needs a lower load factor to stay fast"
+      ]
+     }
+    ]
+   }
+  ],
+  "two-pointers": [
+   {
+    "type": "cells",
+    "title": "Pair sum on a sorted array, target 10",
+    "cells": [
+     {
+      "value": "1",
+      "label": "i=0"
+     },
+     {
+      "value": "3",
+      "label": "i=1"
+     },
+     {
+      "value": "4",
+      "label": "i=2"
+     },
+     {
+      "value": "6",
+      "label": "i=3"
+     },
+     {
+      "value": "9",
+      "label": "i=4"
+     },
+     {
+      "value": "12",
+      "label": "i=5"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "l",
+      "at": 0
+     },
+     {
+      "name": "r",
+      "at": 4
+     }
+    ],
+    "note": "First 1 + 12 = 13 > 10, so r moves left. Now 1 + 9 = 10: found at (0, 4)."
+   },
+   {
+    "type": "flow",
+    "title": "The pair-sum decision at every step",
+    "steps": [
+     {
+      "label": "Start l = 0, r = n - 1",
+      "note": "Ends of the sorted array"
+     },
+     {
+      "label": "sum = a[l] + a[r]"
+     },
+     {
+      "label": "sum == target",
+      "note": "Return (l, r)"
+     },
+     {
+      "label": "sum < target → l += 1",
+      "note": "Only a bigger left value can raise the sum"
+     },
+     {
+      "label": "sum > target → r -= 1",
+      "note": "Only a smaller right value can lower it"
+     },
+     {
+      "label": "Stop when l meets r",
+      "note": "At most n moves, so O(n) time, O(1) space"
+     }
+    ],
+    "caption": "Each move rules out one index for good, which is why the scan never needs to look back."
+   }
+  ],
+  "sliding-window": [
+   {
+    "type": "cells",
+    "title": "Longest substring without repeats in \"abcabcbb\"",
+    "cells": [
+     {
+      "value": "a",
+      "label": "i=0"
+     },
+     {
+      "value": "b",
+      "label": "i=1"
+     },
+     {
+      "value": "c",
+      "label": "i=2"
+     },
+     {
+      "value": "a",
+      "label": "i=3"
+     },
+     {
+      "value": "b",
+      "label": "i=4"
+     },
+     {
+      "value": "c",
+      "label": "i=5"
+     },
+     {
+      "value": "b",
+      "label": "i=6"
+     },
+     {
+      "value": "b",
+      "label": "i=7"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "l",
+      "at": 2
+     },
+     {
+      "name": "r",
+      "at": 4
+     }
+    ],
+    "note": "At r = 4 the window is \"cab\". Each time r adds a repeat, l jumps past its last copy. Best length stays 3."
+   },
+   {
+    "type": "flow",
+    "title": "Variable-size window template",
+    "steps": [
+     {
+      "label": "Grow: r += 1",
+      "note": "Add a[r] to the window summary"
+     },
+     {
+      "label": "Check validity",
+      "note": "e.g. a character count above 1"
+     },
+     {
+      "label": "Shrink while invalid",
+      "note": "Remove a[l] and move l right"
+     },
+     {
+      "label": "Record the answer",
+      "note": "best = max(best, r - l + 1)"
+     },
+     {
+      "label": "Repeat until r = n - 1",
+      "note": "Each index enters and leaves once: O(n)"
+     }
+    ]
+   }
+  ],
+  "prefix-sums": [
+   {
+    "type": "cells",
+    "title": "Prefix sums of a = [3, 1, 4, 1, 5]",
+    "cells": [
+     {
+      "value": "0",
+      "label": "P[0]"
+     },
+     {
+      "value": "3",
+      "label": "P[1]"
+     },
+     {
+      "value": "4",
+      "label": "P[2]"
+     },
+     {
+      "value": "8",
+      "label": "P[3]"
+     },
+     {
+      "value": "9",
+      "label": "P[4]"
+     },
+     {
+      "value": "14",
+      "label": "P[5]"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "P[l]",
+      "at": 1
+     },
+     {
+      "name": "P[r+1]",
+      "at": 4
+     }
+    ],
+    "note": "sum(a[1..3]) = P[4] - P[1] = 9 - 3 = 6, which is 1 + 4 + 1. Any range sum is one subtraction."
+   },
+   {
+    "type": "formula",
+    "title": "Prefix and difference rules",
+    "items": [
+     {
+      "expr": "P[0] = 0,  P[i + 1] = P[i] + a[i]",
+      "meaning": "Build once in O(n); the leading 0 removes edge cases"
+     },
+     {
+      "expr": "sum(a[l..r]) = P[r + 1] - P[l]",
+      "meaning": "Each range query in O(1)"
+     },
+     {
+      "expr": "add v to a[l..r]: D[l] += v, D[r + 1] -= v",
+      "meaning": "Range update in O(1); a prefix pass over D rebuilds a"
+     },
+     {
+      "expr": "count of P[j] - P[i] = k",
+      "meaning": "Store seen prefix sums in a hash map: subarray sum = k"
+     }
+    ]
+   }
+  ],
+  "linked-lists": [
+   {
+    "type": "cells",
+    "title": "A singly linked list",
+    "cells": [
+     {
+      "value": "1 →",
+      "label": "node"
+     },
+     {
+      "value": "2 →",
+      "label": "node"
+     },
+     {
+      "value": "3 →",
+      "label": "node"
+     },
+     {
+      "value": "4 →",
+      "label": "node"
+     },
+     {
+      "value": "None",
+      "label": "end"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "head",
+      "at": 0
+     }
+    ],
+    "note": "Each node stores a value and a pointer to the next node. Reaching the 3rd node means following two pointers from head."
+   },
+   {
+    "type": "compare",
+    "title": "Array vs linked list",
+    "columns": [
+     {
+      "title": "Array",
+      "points": [
+       "a[i] in O(1)",
+       "Insert or delete in the middle: O(n) shift",
+       "Contiguous, cache friendly",
+       "Append is amortised O(1)"
+      ]
+     },
+     {
+      "title": "Linked list",
+      "points": [
+       "Reach node i in O(n)",
+       "Insert or delete after a known node: O(1)",
+       "Nodes scattered in memory",
+       "Extra memory for each pointer"
+      ]
+     }
+    ]
+   }
+  ],
+  "stacks": [
+   {
+    "type": "cells",
+    "title": "Next greater element of [2, 1, 2, 4, 3]",
+    "cells": [
+     {
+      "value": "4",
+      "label": "x=2"
+     },
+     {
+      "value": "2",
+      "label": "x=1"
+     },
+     {
+      "value": "4",
+      "label": "x=2"
+     },
+     {
+      "value": "-1",
+      "label": "x=4"
+     },
+     {
+      "value": "-1",
+      "label": "x=3"
+     }
+    ],
+    "note": "Each cell is the answer for the input value in its label. A value pops off the stack the moment a larger one arrives."
+   },
+   {
+    "type": "flow",
+    "title": "Monotonic stack trace",
+    "steps": [
+     {
+      "label": "x=2, x=1: push both",
+      "note": "Stack [2, 1], still decreasing"
+     },
+     {
+      "label": "x=2: pop 1",
+      "note": "Answer for 1 is 2; stack [2, 2]"
+     },
+     {
+      "label": "x=4: pop 2 and 2",
+      "note": "Both answers are 4; stack [4]"
+     },
+     {
+      "label": "x=3: push",
+      "note": "Stack [4, 3]"
+     },
+     {
+      "label": "End: leftovers get -1",
+      "note": "Result [4, 2, 4, -1, -1]"
+     }
+    ],
+    "caption": "Every index is pushed once and popped at most once, so the pass is O(n)."
+   }
+  ],
+  "queues": [
+   {
+    "type": "cells",
+    "title": "Circular buffer queue, capacity 5",
+    "cells": [
+     {
+      "value": "e",
+      "label": "i=0"
+     },
+     {
+      "value": "·",
+      "label": "i=1"
+     },
+     {
+      "value": "·",
+      "label": "i=2"
+     },
+     {
+      "value": "c",
+      "label": "i=3"
+     },
+     {
+      "value": "d",
+      "label": "i=4"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "tail",
+      "at": 1
+     },
+     {
+      "name": "head",
+      "at": 3
+     }
+    ],
+    "note": "Items leave from head and join at tail, both moving with (i + 1) % 5. Order out of this queue: c, d, e."
+   },
+   {
+    "type": "compare",
+    "title": "Queue choices in Python",
+    "columns": [
+     {
+      "title": "list.pop(0)",
+      "points": [
+       "Removes the front item",
+       "Shifts every remaining item: O(n)",
+       "BFS becomes O(V^2) on big graphs"
+      ]
+     },
+     {
+      "title": "collections.deque",
+      "points": [
+       "append / popleft are O(1)",
+       "appendleft / pop at the other end too",
+       "Standard queue for BFS"
+      ]
+     },
+     {
+      "title": "heapq",
+      "points": [
+       "Pops the smallest, not the oldest",
+       "push and pop are O(log n)",
+       "Use when order is by priority"
+      ]
+     }
+    ]
+   }
+  ],
+  "sorting": [
+   {
+    "type": "tree",
+    "title": "Merge sort splits, then merges",
+    "root": "[5 2 4 1 3]",
+    "children": [
+     {
+      "label": "[5 2]",
+      "note": "merges to [2 5]",
+      "children": [
+       "[5]",
+       "[2]"
+      ]
+     },
+     {
+      "label": "[4 1 3]",
+      "note": "merges to [1 3 4]",
+      "children": [
+       "[4]",
+       "[1 3]"
+      ]
+     }
+    ],
+    "caption": "Merging [2 5] and [1 3 4] gives [1 2 3 4 5]. There are about log n levels and each does O(n) merge work."
+   },
+   {
+    "type": "compare",
+    "title": "Three sorts to know",
+    "columns": [
+     {
+      "title": "Merge sort",
+      "points": [
+       "O(n log n) in every case",
+       "O(n) extra space",
+       "Stable"
+      ]
+     },
+     {
+      "title": "Quicksort",
+      "points": [
+       "O(n log n) average",
+       "O(n^2) worst on bad pivots",
+       "In place, not stable"
+      ]
+     },
+     {
+      "title": "Heapsort",
+      "points": [
+       "O(n log n) in every case",
+       "O(1) extra space",
+       "Not stable"
+      ]
+     }
+    ]
+   }
+  ],
+  "binary-search": [
+   {
+    "type": "cells",
+    "title": "First index with a[i] >= 6",
+    "cells": [
+     {
+      "value": "1",
+      "label": "F"
+     },
+     {
+      "value": "3",
+      "label": "F"
+     },
+     {
+      "value": "3",
+      "label": "F"
+     },
+     {
+      "value": "5",
+      "label": "F"
+     },
+     {
+      "value": "6",
+      "label": "T"
+     },
+     {
+      "value": "8",
+      "label": "T"
+     },
+     {
+      "value": "9",
+      "label": "T"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "lo",
+      "at": 4
+     },
+     {
+      "name": "mid",
+      "at": 5
+     }
+    ],
+    "note": "Labels show ok(i) = a[i] >= 6. Second step shown: lo = 4, hi = 7, mid = 5 is true, so hi becomes 5."
+   },
+   {
+    "type": "flow",
+    "title": "Trace of the search (hi is exclusive)",
+    "steps": [
+     {
+      "label": "lo=0, hi=7, mid=3",
+      "note": "a[3] = 5 is false, so lo = 4"
+     },
+     {
+      "label": "lo=4, hi=7, mid=5",
+      "note": "a[5] = 8 is true, so hi = 5"
+     },
+     {
+      "label": "lo=4, hi=5, mid=4",
+      "note": "a[4] = 6 is true, so hi = 4"
+     },
+     {
+      "label": "lo = hi = 4",
+      "note": "Answer: index 4"
+     }
+    ],
+    "caption": "Three checks for 7 items: the range halves each time, about log2(n) steps."
+   }
+  ],
+  "trees": [
+   {
+    "type": "tree",
+    "title": "Binary tree [3, 9, 20, None, None, 15, 7]",
+    "root": "3 (depth 0)",
+    "children": [
+     {
+      "label": "9",
+      "note": "a leaf, depth 1"
+     },
+     {
+      "label": "20",
+      "note": "depth 1",
+      "children": [
+       "15 (leaf, depth 2)",
+       "7 (leaf, depth 2)"
+      ]
+     }
+    ],
+    "caption": "5 nodes and 4 edges. The height is 3 levels: 3, then 9 and 20, then 15 and 7."
+   },
+   {
+    "type": "formula",
+    "title": "Traversal orders of the same tree",
+    "items": [
+     {
+      "expr": "pre-order:  3 9 20 15 7",
+      "meaning": "Node, then left, then right"
+     },
+     {
+      "expr": "in-order:   9 3 15 20 7",
+      "meaning": "Left, then node, then right"
+     },
+     {
+      "expr": "post-order: 9 15 7 20 3",
+      "meaning": "Left, right, then node: children before parent"
+     },
+     {
+      "expr": "level-order: [3] [9 20] [15 7]",
+      "meaning": "BFS with a queue, one level at a time"
+     }
+    ]
+   }
+  ],
+  "bst": [
+   {
+    "type": "tree",
+    "title": "BST after inserting 8, 3, 10, 1, 6, 14, 4, 7, 13",
+    "root": "8",
+    "children": [
+     {
+      "label": "3",
+      "note": "everything here is < 8",
+      "children": [
+       "1",
+       "6 (children 4 and 7)"
+      ]
+     },
+     {
+      "label": "10",
+      "note": "everything here is > 8",
+      "children": [
+       "14 (left child 13)"
+      ]
+     }
+    ],
+    "caption": "In-order traversal gives 1 3 4 6 7 8 10 13 14: a BST always lists its keys in sorted order."
+   },
+   {
+    "type": "flow",
+    "title": "Searching for 7",
+    "steps": [
+     {
+      "label": "At 8",
+      "note": "7 < 8, go left"
+     },
+     {
+      "label": "At 3",
+      "note": "7 > 3, go right"
+     },
+     {
+      "label": "At 6",
+      "note": "7 > 6, go right"
+     },
+     {
+      "label": "At 7",
+      "note": "Found after one root-to-leaf path"
+     }
+    ],
+    "caption": "Cost is O(h): O(log n) if balanced, O(n) if the tree degenerates into a chain."
+   }
+  ],
+  "heaps": [
+   {
+    "type": "cells",
+    "title": "Min-heap stored in an array",
+    "cells": [
+     {
+      "value": "1",
+      "label": "i=0"
+     },
+     {
+      "value": "3",
+      "label": "i=1"
+     },
+     {
+      "value": "2",
+      "label": "i=2"
+     },
+     {
+      "value": "7",
+      "label": "i=3"
+     },
+     {
+      "value": "4",
+      "label": "i=4"
+     },
+     {
+      "value": "5",
+      "label": "i=5"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "min",
+      "at": 0
+     }
+    ],
+    "note": "Children of i are 2i + 1 and 2i + 2; parent is (i - 1) // 2. So 3 (i=1) has children 7 and 4, and every parent ≤ its children."
+   },
+   {
+    "type": "flow",
+    "title": "push(0): sift up",
+    "steps": [
+     {
+      "label": "Append 0 at i = 6",
+      "note": "[1, 3, 2, 7, 4, 5, 0]"
+     },
+     {
+      "label": "Parent i = 2 holds 2",
+      "note": "0 < 2, swap: [1, 3, 0, 7, 4, 5, 2]"
+     },
+     {
+      "label": "Parent i = 0 holds 1",
+      "note": "0 < 1, swap: [0, 3, 1, 7, 4, 5, 2]"
+     },
+     {
+      "label": "At the root, stop",
+      "note": "O(log n) swaps at most"
+     }
+    ],
+    "caption": "pop works the other way: move the last item to the root and sift it down."
+   }
+  ],
+  "tries": [
+   {
+    "type": "tree",
+    "title": "Trie for car, cat, cart, dog",
+    "root": "(root)",
+    "children": [
+     {
+      "label": "c",
+      "note": "shared by car, cat, cart",
+      "children": [
+       "a → r* → t*",
+       "a → t*"
+      ]
+     },
+     {
+      "label": "d",
+      "children": [
+       "o → g*"
+      ]
+     }
+    ],
+    "caption": "* marks the end of a word. The prefix \"ca\" reaches one node, and the 3 words below it are its completions."
+   },
+   {
+    "type": "formula",
+    "title": "Trie costs (word length L)",
+    "items": [
+     {
+      "expr": "insert(word): O(L)",
+      "meaning": "Walk or create one node per character"
+     },
+     {
+      "expr": "search(word): O(L)",
+      "meaning": "Path must exist and end on an end-of-word mark"
+     },
+     {
+      "expr": "startsWith(prefix): O(L)",
+      "meaning": "Path only has to exist"
+     },
+     {
+      "expr": "space: O(total characters)",
+      "meaning": "Shared prefixes are stored once"
+     }
+    ]
+   }
+  ],
+  "graphs": [
+   {
+    "type": "compare",
+    "title": "BFS vs DFS",
+    "columns": [
+     {
+      "title": "BFS (queue)",
+      "points": [
+       "Explores in rings of distance",
+       "Shortest path when edges are unweighted",
+       "Memory grows with the widest level",
+       "O(V + E)"
+      ]
+     },
+     {
+      "title": "DFS (stack / recursion)",
+      "points": [
+       "Goes deep, then backtracks",
+       "Cycles, components, topological order",
+       "Memory grows with the deepest path",
+       "O(V + E)"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "flow",
+    "title": "Kahn's topological sort on 0→1, 0→2, 1→3, 2→3",
+    "steps": [
+     {
+      "label": "Count in-degrees",
+      "note": "0:0  1:1  2:1  3:2"
+     },
+     {
+      "label": "Queue zero in-degree",
+      "note": "queue [0]"
+     },
+     {
+      "label": "Pop 0",
+      "note": "1 and 2 drop to 0: queue [1, 2]"
+     },
+     {
+      "label": "Pop 1, then 2",
+      "note": "3 drops to 1, then 0: queue [3]"
+     },
+     {
+      "label": "Pop 3",
+      "note": "Order 0, 1, 2, 3"
+     },
+     {
+      "label": "Check the count",
+      "note": "Fewer than V nodes output means a cycle"
+     }
+    ]
+   }
+  ],
+  "shortest-paths": [
+   {
+    "type": "tree",
+    "title": "Choose the shortest-path algorithm",
+    "root": "Edge weights?",
+    "children": [
+     {
+      "label": "All equal",
+      "children": [
+       "BFS, O(V + E)"
+      ]
+     },
+     {
+      "label": "Only 0 or 1",
+      "children": [
+       "0-1 BFS with a deque"
+      ]
+     },
+     {
+      "label": "Non-negative",
+      "children": [
+       "Dijkstra, O((V + E) log V)"
+      ]
+     },
+     {
+      "label": "Some negative",
+      "children": [
+       "Bellman-Ford, O(V · E)",
+       "Also detects negative cycles"
+      ]
+     },
+     {
+      "label": "All pairs, small V",
+      "children": [
+       "Floyd-Warshall, O(V^3)"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "cells",
+    "title": "Dijkstra from A: final distances",
+    "cells": [
+     {
+      "value": "0",
+      "label": "A"
+     },
+     {
+      "value": "1",
+      "label": "C"
+     },
+     {
+      "value": "3",
+      "label": "D"
+     },
+     {
+      "value": "4",
+      "label": "B"
+     },
+     {
+      "value": "8",
+      "label": "E"
+     }
+    ],
+    "note": "Edges A→B 4, A→C 1, B→D 1, C→D 2, D→E 5, C→E 8. Cells are in settle order; E is 1 + 2 + 5 = 8, beating 1 + 8 = 9."
+   }
+  ],
+  "union-find": [
+   {
+    "type": "cells",
+    "title": "parent array after four unions",
+    "cells": [
+     {
+      "value": "0",
+      "label": "i=0"
+     },
+     {
+      "value": "0",
+      "label": "i=1"
+     },
+     {
+      "value": "0",
+      "label": "i=2"
+     },
+     {
+      "value": "2",
+      "label": "i=3"
+     },
+     {
+      "value": "4",
+      "label": "i=4"
+     },
+     {
+      "value": "4",
+      "label": "i=5"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "root",
+      "at": 0
+     },
+     {
+      "name": "root",
+      "at": 4
+     }
+    ],
+    "note": "After union(0,1), union(2,3), union(1,3), union(4,5): roots are 0 and 4, so 2 components: {0,1,2,3} and {4,5}."
+   },
+   {
+    "type": "flow",
+    "title": "find(3) with path compression",
+    "steps": [
+     {
+      "label": "Start at 3",
+      "note": "parent[3] = 2"
+     },
+     {
+      "label": "Move to 2",
+      "note": "parent[2] = 0"
+     },
+     {
+      "label": "Reach 0",
+      "note": "parent[0] = 0, so 0 is the root"
+     },
+     {
+      "label": "Compress",
+      "note": "Set parent[3] = 0 for faster later finds"
+     }
+    ],
+    "caption": "With union by size as well, each operation costs nearly O(1) (inverse Ackermann)."
+   }
+  ],
+  "greedy": [
+   {
+    "type": "flow",
+    "title": "Interval scheduling: sort by end time",
+    "steps": [
+     {
+      "label": "A [0,2]",
+      "note": "Take; last end = 2"
+     },
+     {
+      "label": "B [1,4]",
+      "note": "Skip: starts at 1, before 2"
+     },
+     {
+      "label": "C [2,4]",
+      "note": "Take; last end = 4"
+     },
+     {
+      "label": "D [4,7]",
+      "note": "Take; last end = 7"
+     },
+     {
+      "label": "E [6,8]",
+      "note": "Skip: starts at 6, before 7"
+     },
+     {
+      "label": "Result",
+      "note": "3 intervals kept: A, C, D"
+     }
+    ],
+    "caption": "Finishing earliest leaves the most room for the rest; an exchange argument proves it is safe."
+   },
+   {
+    "type": "compare",
+    "title": "Greedy vs DP: coins {1, 3, 4}, amount 6",
+    "columns": [
+     {
+      "title": "Greedy (largest coin first)",
+      "points": [
+       "Takes 4, then 1, then 1",
+       "3 coins: not optimal here",
+       "Fast, but needs a proof for each problem"
+      ]
+     },
+     {
+      "title": "Dynamic programming",
+      "points": [
+       "dp[x] = min(dp[x - c] + 1)",
+       "dp[6] = 2 using 3 + 3",
+       "O(amount × coins), always correct"
+      ]
+     }
+    ]
+   }
+  ],
+  "backtracking": [
+   {
+    "type": "tree",
+    "title": "Subsets of [1, 2, 3]: take or skip",
+    "root": "[]",
+    "children": [
+     {
+      "label": "take 1",
+      "note": "subsets that contain 1",
+      "children": [
+       "[1, 2, 3]",
+       "[1, 2]",
+       "[1, 3]",
+       "[1]"
+      ]
+     },
+     {
+      "label": "skip 1",
+      "note": "subsets without 1",
+      "children": [
+       "[2, 3]",
+       "[2]",
+       "[3]",
+       "[]"
+      ]
+     }
+    ],
+    "caption": "Each level decides one element, so there are 2^3 = 8 leaves. Branches for 2 and 3 are folded into the leaf lists."
+   },
+   {
+    "type": "cycle",
+    "title": "Choose, explore, unchoose",
+    "steps": [
+     {
+      "label": "Choose",
+      "note": "Add a candidate to the path"
+     },
+     {
+      "label": "Prune",
+      "note": "Stop if the path cannot lead to an answer"
+     },
+     {
+      "label": "Explore",
+      "note": "Recurse to the next level"
+     },
+     {
+      "label": "Unchoose",
+      "note": "Pop the candidate, try the next one"
+     }
+    ],
+    "caption": "Undoing the choice restores the state, so one shared list serves the whole search."
+   }
+  ],
+  "dynamic-programming": [
+   {
+    "type": "flow",
+    "title": "The DP recipe",
+    "steps": [
+     {
+      "label": "Define the state",
+      "note": "e.g. dp[i][j] = LCS of a[:i] and b[:j]"
+     },
+     {
+      "label": "Write the transition",
+      "note": "Match: dp[i-1][j-1] + 1, else max of top and left"
+     },
+     {
+      "label": "Set base cases",
+      "note": "Row and column for empty strings are 0"
+     },
+     {
+      "label": "Fill in order",
+      "note": "Dependencies must already be computed"
+     },
+     {
+      "label": "Read the answer",
+      "note": "dp[n][m]; cost = states × transitions"
+     }
+    ]
+   },
+   {
+    "type": "cells",
+    "title": "Last row of the LCS table: \"ABCBDAB\" vs \"BDCAB\"",
+    "cells": [
+     {
+      "value": "0",
+      "label": "\"\""
+     },
+     {
+      "value": "1",
+      "label": "B"
+     },
+     {
+      "value": "2",
+      "label": "D"
+     },
+     {
+      "value": "2",
+      "label": "C"
+     },
+     {
+      "value": "3",
+      "label": "A"
+     },
+     {
+      "value": "4",
+      "label": "B"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "answer",
+      "at": 5
+     }
+    ],
+    "note": "Row for the full string \"ABCBDAB\". The bottom-right cell is 4: an LCS such as \"BCAB\". O(n · m) time."
+   }
+  ],
+  "segment-tree": [
+   {
+    "type": "tree",
+    "title": "Sum segment tree over [5, 8, 6, 3]",
+    "root": "[0..3] = 22",
+    "children": [
+     {
+      "label": "[0..1] = 13",
+      "children": [
+       "[0] = 5",
+       "[1] = 8"
+      ]
+     },
+     {
+      "label": "[2..3] = 9",
+      "children": [
+       "[2] = 6",
+       "[3] = 3"
+      ]
+     }
+    ],
+    "caption": "sum(1..3) = [1] + [2..3] = 8 + 9 = 17 from two nodes. Updating a[2] changes only [2], [2..3] and [0..3]."
+   },
+   {
+    "type": "formula",
+    "title": "Range structures at a glance",
+    "items": [
+     {
+      "expr": "segment tree: update and query O(log n)",
+      "meaning": "Any associative operation: sum, min, max, gcd"
+     },
+     {
+      "expr": "nodes: about 2n to 4n",
+      "meaning": "Leaves hold elements, parents combine children"
+     },
+     {
+      "expr": "Fenwick update: i += i & -i",
+      "meaning": "Prefix sums with n + 1 slots, O(log n)"
+     },
+     {
+      "expr": "Fenwick query: i -= i & -i",
+      "meaning": "Range sum = prefix(r) - prefix(l - 1)"
+     },
+     {
+      "expr": "static array: prefix sums, O(1) query",
+      "meaning": "Use a tree only when values change"
+     }
+    ]
+   }
+  ]
+ }
+}

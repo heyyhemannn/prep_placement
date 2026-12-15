@@ -1,0 +1,1069 @@
+{
+ "module": "aiml",
+ "visuals": {
+  "descriptive-stats": [
+   {
+    "type": "cells",
+    "title": "Nine values, sorted",
+    "cells": [
+     {
+      "value": "3",
+      "label": "min"
+     },
+     {
+      "value": "4"
+     },
+     {
+      "value": "5",
+      "label": "Q1"
+     },
+     {
+      "value": "5"
+     },
+     {
+      "value": "6",
+      "label": "median"
+     },
+     {
+      "value": "8"
+     },
+     {
+      "value": "8",
+      "label": "Q3"
+     },
+     {
+      "value": "8",
+      "label": "mode"
+     },
+     {
+      "value": "9",
+      "label": "max"
+     }
+    ],
+    "note": "Mean = 56 / 9 = 6.22, a little above the median of 6. Range = 9 - 3 = 6 and IQR = Q3 - Q1 = 8 - 5 = 3."
+   },
+   {
+    "type": "formula",
+    "title": "Spread of 3 4 5 5 6 8 8 8 9",
+    "items": [
+     {
+      "expr": "mean = Σx / n = 56 / 9 = 6.22",
+      "meaning": "The balance point of the values"
+     },
+     {
+      "expr": "pop. variance = Σ(x - mean)² / n = 3.95",
+      "meaning": "Average squared distance from the mean"
+     },
+     {
+      "expr": "sample variance = Σ(x - mean)² / (n - 1) = 4.44",
+      "meaning": "Divide by n - 1 when the data is a sample"
+     },
+     {
+      "expr": "std = √variance → 1.99 (pop), 2.11 (sample)",
+      "meaning": "Spread back in the original units"
+     },
+     {
+      "expr": "outlier fences: 5 - 4.5 = 0.5, 8 + 4.5 = 12.5",
+      "meaning": "Q1 - 1.5·IQR and Q3 + 1.5·IQR; no value lies outside"
+     }
+    ]
+   }
+  ],
+  "probability-distributions": [
+   {
+    "type": "flow",
+    "title": "Bayes with 10,000 people",
+    "steps": [
+     {
+      "label": "1% are ill",
+      "note": "100 ill, 9,900 healthy"
+     },
+     {
+      "label": "95% of ill test +",
+      "note": "95 true positives"
+     },
+     {
+      "label": "5% of healthy test +",
+      "note": "495 false positives"
+     },
+     {
+      "label": "590 positives in total",
+      "note": "95 + 495"
+     },
+     {
+      "label": "P(ill | +) = 95 / 590",
+      "note": "About 0.161, only 16%"
+     }
+    ],
+    "caption": "A rare condition plus a small false-positive rate means most positive tests are false alarms."
+   },
+   {
+    "type": "tree",
+    "title": "Common distributions",
+    "root": "Distributions",
+    "children": [
+     {
+      "label": "Discrete",
+      "note": "Countable outcomes",
+      "children": [
+       "Bernoulli: one yes/no trial",
+       "Binomial: successes in n trials",
+       "Poisson: events per interval"
+      ]
+     },
+     {
+      "label": "Continuous",
+      "note": "Any value in a range",
+      "children": [
+       "Uniform: all values equally likely",
+       "Normal: bell curve, mean and std",
+       "Exponential: waiting time"
+      ]
+     }
+    ]
+   }
+  ],
+  "inferential-stats": [
+   {
+    "type": "flow",
+    "title": "An A/B test from start to decision",
+    "steps": [
+     {
+      "label": "State the hypothesis",
+      "note": "One primary metric, chosen before the test"
+     },
+     {
+      "label": "Size the sample",
+      "note": "From baseline rate, effect size and power"
+     },
+     {
+      "label": "Split users randomly",
+      "note": "Control A and treatment B"
+     },
+     {
+      "label": "Measure",
+      "note": "Difference, confidence interval, p-value"
+     },
+     {
+      "label": "Decide",
+      "note": "Ship, iterate or stop; check guardrail metrics"
+     }
+    ]
+   },
+   {
+    "type": "formula",
+    "title": "Worked test: 10% vs 12% conversion",
+    "items": [
+     {
+      "expr": "A: 200 / 2000 = 10%,  B: 240 / 2000 = 12%",
+      "meaning": "Observed lift of 2 percentage points"
+     },
+     {
+      "expr": "pooled p = 440 / 4000 = 0.11",
+      "meaning": "Shared rate assumed under the null hypothesis"
+     },
+     {
+      "expr": "z = 0.02 / √(0.11·0.89·(2/2000)) = 2.02",
+      "meaning": "Difference measured in standard errors"
+     },
+     {
+      "expr": "p-value ≈ 0.043 (two-sided)",
+      "meaning": "Below 0.05, so significant at the 5% level"
+     },
+     {
+      "expr": "95% CI for B - A: 0.06% to 3.94%",
+      "meaning": "Excludes 0, but the true lift could be tiny"
+     }
+    ]
+   }
+  ],
+  "linear-algebra-calculus": [
+   {
+    "type": "formula",
+    "title": "The operations ML uses most",
+    "items": [
+     {
+      "expr": "[1,2,3] · [4,5,6] = 4 + 10 + 18 = 32",
+      "meaning": "Dot product: multiply pairs, then add"
+     },
+     {
+      "expr": "(n×d) @ (d×1) → (n×1)",
+      "meaning": "Inner sizes must match; outer sizes give the result"
+     },
+     {
+      "expr": "d/dw (w - 1)² = 2(w - 1)",
+      "meaning": "The derivative says which way the loss rises"
+     },
+     {
+      "expr": "dL/dw = dL/dy · dy/dw",
+      "meaning": "Chain rule: multiply local slopes along the path"
+     }
+    ]
+   },
+   {
+    "type": "cycle",
+    "title": "Gradient descent on L(w) = (w - 1)²",
+    "steps": [
+     {
+      "label": "Start at w = 3",
+      "note": "Loss = 4"
+     },
+     {
+      "label": "Gradient 2(w - 1) = 4",
+      "note": "Positive, so the loss rises to the right"
+     },
+     {
+      "label": "Step w - 0.1·4 = 2.6",
+      "note": "Learning rate 0.1"
+     },
+     {
+      "label": "Repeat",
+      "note": "Next: gradient 3.2, w = 2.28, heading to 1"
+     }
+    ],
+    "caption": "Each step moves the weight against the slope; it slows as it nears the minimum at w = 1."
+   }
+  ],
+  "numpy": [
+   {
+    "type": "compare",
+    "title": "Python loop vs NumPy vectorisation",
+    "columns": [
+     {
+      "title": "Python list + loop",
+      "points": [
+       "Each item is a separate Python object",
+       "Interpreter runs every iteration",
+       "Mixed types allowed",
+       "for v in xs: out.append(v * 2)"
+      ]
+     },
+     {
+      "title": "NumPy array",
+      "points": [
+       "One block of memory, one dtype",
+       "Loop runs in compiled C code",
+       "Usually 10–100x faster on big data",
+       "out = xs * 2"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "formula",
+    "title": "Broadcasting rules, checked from the right",
+    "items": [
+     {
+      "expr": "(4,3) - (3,) → (4,3)",
+      "meaning": "3 matches 3; the missing axis becomes 1, then stretches to 4"
+     },
+     {
+      "expr": "(4,3) + (4,1) → (4,3)",
+      "meaning": "Size 1 stretches to 3"
+     },
+     {
+      "expr": "(4,3) + (4,) → error",
+      "meaning": "4 vs 3 on the last axis: neither is 1"
+     },
+     {
+      "expr": "X - X.mean(axis=0)",
+      "meaning": "Centres each column: means have shape (3,)"
+     }
+    ]
+   }
+  ],
+  "pandas": [
+   {
+    "type": "flow",
+    "title": "groupby: split, apply, combine",
+    "steps": [
+     {
+      "label": "Split by city",
+      "note": "Pune: 500, 300 · Delhi: 200 · Goa: 900, 100"
+     },
+     {
+      "label": "Apply sum",
+      "note": "Pune 800 · Delhi 200 · Goa 1000"
+     },
+     {
+      "label": "Combine",
+      "note": "One row per city"
+     },
+     {
+      "label": "Sort",
+      "note": "df.groupby('city')['amt'].sum().sort_values()"
+     }
+    ]
+   },
+   {
+    "type": "compare",
+    "title": "Everyday pandas moves",
+    "columns": [
+     {
+      "title": "Select and filter",
+      "points": [
+       "df[['city','amt']] picks columns",
+       "df[df.amt > 250] filters rows",
+       "df.loc[rows, cols] by label",
+       "df.iloc[0:3] by position"
+      ]
+     },
+     {
+      "title": "Reshape and combine",
+      "points": [
+       "groupby().agg() summarises",
+       "merge(how='left') joins tables",
+       "pivot_table for cross-tabs",
+       "concat stacks frames"
+      ]
+     },
+     {
+      "title": "Clean",
+      "points": [
+       "isna().sum() counts gaps",
+       "fillna or dropna",
+       "astype fixes types",
+       "drop_duplicates removes repeats"
+      ]
+     }
+    ]
+   }
+  ],
+  "sql-analytics": [
+   {
+    "type": "layers",
+    "title": "Logical order a query runs in",
+    "layers": [
+     {
+      "label": "FROM / JOIN",
+      "note": "Pick and combine tables"
+     },
+     {
+      "label": "WHERE",
+      "note": "Filter rows"
+     },
+     {
+      "label": "GROUP BY",
+      "note": "Form groups"
+     },
+     {
+      "label": "HAVING",
+      "note": "Filter groups"
+     },
+     {
+      "label": "SELECT + windows",
+      "note": "Compute columns, window functions"
+     },
+     {
+      "label": "ORDER BY",
+      "note": "Sort"
+     },
+     {
+      "label": "LIMIT",
+      "note": "Keep the first rows"
+     }
+    ],
+    "caption": "This is why WHERE cannot use an aggregate or a SELECT alias, but HAVING can filter on SUM()."
+   },
+   {
+    "type": "cells",
+    "title": "Running total with a window function",
+    "cells": [
+     {
+      "value": "10",
+      "label": "day 1"
+     },
+     {
+      "value": "22",
+      "label": "day 2"
+     },
+     {
+      "value": "33",
+      "label": "day 3"
+     },
+     {
+      "value": "48",
+      "label": "day 4"
+     },
+     {
+      "value": "65",
+      "label": "day 5"
+     },
+     {
+      "value": "81",
+      "label": "day 6"
+     }
+    ],
+    "note": "Daily sales 10, 12, 11, 15, 17, 16 → SUM(sales) OVER (ORDER BY day). Every row is kept, unlike GROUP BY."
+   }
+  ],
+  "ml-workflow": [
+   {
+    "type": "flow",
+    "title": "The ML workflow",
+    "steps": [
+     {
+      "label": "Frame the question",
+      "note": "Target, metric and the decision it supports"
+     },
+     {
+      "label": "Split the data",
+      "note": "Train 70% · validation 15% · test 15%"
+     },
+     {
+      "label": "Baseline",
+      "note": "Predict the mean or majority class first"
+     },
+     {
+      "label": "Train and tune",
+      "note": "Fit on train, choose settings on validation"
+     },
+     {
+      "label": "Test once",
+      "note": "Report the held-out score honestly"
+     },
+     {
+      "label": "Deploy and monitor",
+      "note": "Watch for drift"
+     }
+    ]
+   },
+   {
+    "type": "cells",
+    "title": "5-fold cross-validation, fold 2",
+    "cells": [
+     {
+      "value": "T",
+      "label": "fold 1"
+     },
+     {
+      "value": "V",
+      "label": "fold 2"
+     },
+     {
+      "value": "T",
+      "label": "fold 3"
+     },
+     {
+      "value": "T",
+      "label": "fold 4"
+     },
+     {
+      "value": "T",
+      "label": "fold 5"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "validate",
+      "at": 1
+     }
+    ],
+    "note": "Each fold takes one turn as validation (V) while the other four train (T). Average the 5 scores; the test set stays untouched."
+   }
+  ],
+  "regression": [
+   {
+    "type": "formula",
+    "title": "Fitting a line to (1,2) (2,4) (3,5) (4,8)",
+    "items": [
+     {
+      "expr": "ŷ = w·x + b",
+      "meaning": "Prediction is a weighted sum plus an intercept"
+     },
+     {
+      "expr": "best fit: w = 1.9, b = 0",
+      "meaning": "Least squares on these four points"
+     },
+     {
+      "expr": "MSE = mean((y - ŷ)²) = 0.175",
+      "meaning": "Residuals 0.1, 0.2, -0.7, 0.4 squared and averaged"
+     },
+     {
+      "expr": "Ridge: MSE + λ·Σw²",
+      "meaning": "L2 penalty shrinks weights smoothly"
+     },
+     {
+      "expr": "Lasso: MSE + λ·Σ|w|",
+      "meaning": "L1 penalty can set weights exactly to 0"
+     }
+    ]
+   },
+   {
+    "type": "compare",
+    "title": "Ridge (L2) vs Lasso (L1)",
+    "columns": [
+     {
+      "title": "Ridge (L2)",
+      "points": [
+       "Circle-shaped constraint, no corners",
+       "Weights shrink but stay non-zero",
+       "Handles correlated features well",
+       "Good default when all features help"
+      ]
+     },
+     {
+      "title": "Lasso (L1)",
+      "points": [
+       "Diamond constraint with corners on the axes",
+       "Some weights become exactly 0",
+       "Acts as feature selection",
+       "Picks one of a correlated group"
+      ]
+     }
+    ],
+    "caption": "Elastic Net mixes both penalties. Scale features first, or the penalty treats them unfairly."
+   }
+  ],
+  "classification": [
+   {
+    "type": "cells",
+    "title": "Sigmoid turns a score into a probability",
+    "cells": [
+     {
+      "value": "0.119",
+      "label": "z = -2"
+     },
+     {
+      "value": "0.269",
+      "label": "z = -1"
+     },
+     {
+      "value": "0.5",
+      "label": "z = 0"
+     },
+     {
+      "value": "0.731",
+      "label": "z = 1"
+     },
+     {
+      "value": "0.881",
+      "label": "z = 2"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "boundary",
+      "at": 2
+     }
+    ],
+    "note": "p = 1 / (1 + e^-z). With a 0.5 threshold the decision boundary is z = 0, where the weighted score changes sign."
+   },
+   {
+    "type": "compare",
+    "title": "Four classic classifiers",
+    "columns": [
+     {
+      "title": "Logistic regression / NB",
+      "points": [
+       "LR: linear score → sigmoid probability",
+       "Fast, interpretable weights",
+       "Naive Bayes: counts evidence per class",
+       "NB assumes features independent"
+      ]
+     },
+     {
+      "title": "k-nearest neighbours",
+      "points": [
+       "No training: stores the data",
+       "Votes among the k closest points",
+       "Needs scaled features",
+       "Slow to predict on large data"
+      ]
+     },
+     {
+      "title": "SVM",
+      "points": [
+       "Widest margin between classes",
+       "Support vectors define the boundary",
+       "Kernels allow curved boundaries",
+       "Scale features; tune C"
+      ]
+     }
+    ]
+   }
+  ],
+  "trees-ensembles": [
+   {
+    "type": "tree",
+    "title": "A tiny loan tree",
+    "root": "income > 50k?",
+    "children": [
+     {
+      "label": "Yes: debt ratio > 0.4?",
+      "children": [
+       "yes → reject",
+       "no → approve"
+      ]
+     },
+     {
+      "label": "No: has guarantor?",
+      "children": [
+       "yes → approve",
+       "no → reject"
+      ]
+     }
+    ],
+    "caption": "Each split is chosen to make the groups below purer. Gini for a 6/4 node: 1 - 0.6² - 0.4² = 0.48."
+   },
+   {
+    "type": "compare",
+    "title": "Bagging vs boosting",
+    "columns": [
+     {
+      "title": "Random forest (bagging)",
+      "points": [
+       "Trees trained in parallel",
+       "Each on a bootstrap sample + random features",
+       "Average the votes",
+       "Mainly reduces variance",
+       "Hard to overfit by adding trees"
+      ]
+     },
+     {
+      "title": "Gradient boosting",
+      "points": [
+       "Trees trained one after another",
+       "Each fits the errors left so far",
+       "Sum of small trees, scaled by learning rate",
+       "Mainly reduces bias",
+       "Can overfit: use early stopping"
+      ]
+     }
+    ]
+   }
+  ],
+  "unsupervised": [
+   {
+    "type": "cycle",
+    "title": "The k-means loop",
+    "steps": [
+     {
+      "label": "Place k centroids",
+      "note": "Random or k-means++ start"
+     },
+     {
+      "label": "Assign points",
+      "note": "Each goes to its nearest centroid"
+     },
+     {
+      "label": "Move centroids",
+      "note": "To the mean of their points"
+     },
+     {
+      "label": "Check",
+      "note": "Stop when assignments no longer change"
+     }
+    ],
+    "caption": "Each pass can only lower the within-cluster squared distance, so the loop always ends, though maybe at a local best."
+   },
+   {
+    "type": "tree",
+    "title": "Unsupervised methods",
+    "root": "No labels",
+    "children": [
+     {
+      "label": "Clustering",
+      "children": [
+       "k-means: spherical groups, pick k",
+       "DBSCAN: density, finds noise",
+       "Hierarchical: dendrogram"
+      ]
+     },
+     {
+      "label": "Dimension reduction",
+      "children": [
+       "PCA: linear, keeps most variance",
+       "t-SNE / UMAP: 2-D pictures"
+      ]
+     },
+     {
+      "label": "Anomaly detection",
+      "children": [
+       "Isolation forest",
+       "Distance from cluster centres"
+      ]
+     }
+    ]
+   }
+  ],
+  "model-evaluation": [
+   {
+    "type": "cells",
+    "title": "Confusion matrix for 1,000 cases",
+    "cells": [
+     {
+      "value": "80",
+      "label": "TP"
+     },
+     {
+      "value": "20",
+      "label": "FN"
+     },
+     {
+      "value": "40",
+      "label": "FP"
+     },
+     {
+      "value": "860",
+      "label": "TN"
+     }
+    ],
+    "note": "Rows: 100 actual positives (TP + FN) and 900 actual negatives (FP + TN). 120 cases were predicted positive (TP + FP)."
+   },
+   {
+    "type": "formula",
+    "title": "Metrics from that matrix",
+    "items": [
+     {
+      "expr": "precision = TP / (TP + FP) = 80/120 = 0.667",
+      "meaning": "Of the flagged cases, how many were real"
+     },
+     {
+      "expr": "recall = TP / (TP + FN) = 80/100 = 0.80",
+      "meaning": "Of the real positives, how many we caught"
+     },
+     {
+      "expr": "F1 = 2PR / (P + R) = 0.727",
+      "meaning": "Harmonic mean; low if either is low"
+     },
+     {
+      "expr": "accuracy = (80 + 860) / 1000 = 0.94",
+      "meaning": "Looks high because negatives dominate"
+     },
+     {
+      "expr": "FPR = FP / (FP + TN) = 40/900 = 0.044",
+      "meaning": "x-axis of the ROC curve"
+     }
+    ]
+   }
+  ],
+  "neural-networks": [
+   {
+    "type": "formula",
+    "title": "One neuron, worked",
+    "items": [
+     {
+      "expr": "z = w·x + b",
+      "meaning": "Weighted sum of inputs plus a bias"
+     },
+     {
+      "expr": "w = [0.5, -1], x = [2, 1], b = 0.2 → z = 0.2",
+      "meaning": "1 - 1 + 0.2"
+     },
+     {
+      "expr": "ReLU(z) = max(0, z) = 0.2",
+      "meaning": "Non-linearity; negative scores become 0"
+     },
+     {
+      "expr": "w ← w - lr · ∂L/∂w",
+      "meaning": "Backprop supplies the gradient for every weight"
+     }
+    ]
+   },
+   {
+    "type": "layers",
+    "title": "A 2-2-1 network, input at the bottom",
+    "layers": [
+     {
+      "label": "Loss",
+      "note": "Compares ŷ with the true label"
+     },
+     {
+      "label": "Output: 1 unit, sigmoid",
+      "note": "Probability ŷ"
+     },
+     {
+      "label": "Hidden: 2 units, ReLU",
+      "note": "6 weights + biases from 2 inputs (4 w, 2 b)"
+     },
+     {
+      "label": "Input: x1, x2",
+      "note": "Raw features, scaled"
+     }
+    ],
+    "caption": "Forward pass goes up the stack; backpropagation sends gradients back down. Total parameters: 6 + 3 = 9."
+   }
+  ],
+  "cnn-rnn": [
+   {
+    "type": "compare",
+    "title": "CNN vs RNN",
+    "columns": [
+     {
+      "title": "CNN",
+      "points": [
+       "Small filters slide over a grid",
+       "Same weights reused at every position",
+       "Pooling shrinks the map",
+       "Images, spectrograms, local patterns"
+      ]
+     },
+     {
+      "title": "RNN / LSTM",
+      "points": [
+       "Reads a sequence one step at a time",
+       "Hidden state carries memory forward",
+       "LSTM gates keep memory longer",
+       "Text, time series, speech"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "flow",
+    "title": "Shapes through a small image CNN",
+    "steps": [
+     {
+      "label": "Input 32×32×3",
+      "note": "RGB image"
+     },
+     {
+      "label": "Conv 3×3, 16 filters",
+      "note": "Padding 1 keeps 32×32 → 32×32×16"
+     },
+     {
+      "label": "Max-pool 2×2",
+      "note": "Halves width and height → 16×16×16"
+     },
+     {
+      "label": "Conv 3×3 + pool",
+      "note": "16×16×32, then 8×8×32"
+     },
+     {
+      "label": "Flatten + dense",
+      "note": "8·8·32 = 2048 values → 10 class scores"
+     }
+    ],
+    "caption": "Output size = (W - K + 2P) / S + 1, so (32 - 3 + 2) / 1 + 1 = 32."
+   }
+  ],
+  "nlp-basics": [
+   {
+    "type": "cells",
+    "title": "Text becomes tokens, tokens become ids",
+    "cells": [
+     {
+      "value": "the",
+      "label": "id 4"
+     },
+     {
+      "value": "cat",
+      "label": "id 17"
+     },
+     {
+      "value": "sat",
+      "label": "id 9"
+     },
+     {
+      "value": "on",
+      "label": "id 6"
+     },
+     {
+      "value": "the",
+      "label": "id 4"
+     },
+     {
+      "value": "mat",
+      "label": "id 21"
+     }
+    ],
+    "note": "Repeated words share one id. Bag of words keeps counts (the = 2) and loses order; embeddings map each id to a dense learned vector."
+   },
+   {
+    "type": "formula",
+    "title": "TF-IDF, worked",
+    "items": [
+     {
+      "expr": "tf = count in doc / words in doc",
+      "meaning": "How often the term appears here"
+     },
+     {
+      "expr": "idf = ln(N / docs containing term)",
+      "meaning": "Rare terms score higher"
+     },
+     {
+      "expr": "'the' in 3 of 3 docs: ln(3/3) = 0",
+      "meaning": "Words in every document carry no weight"
+     },
+     {
+      "expr": "'cat' in 2 of 3: (1/3) × ln 1.5 = 0.135",
+      "meaning": "Docs: the cat sat · the dog sat · the cat ran"
+     },
+     {
+      "expr": "'dog' in 1 of 3: (1/3) × ln 3 = 0.366",
+      "meaning": "The most distinctive word of the second doc"
+     }
+    ]
+   }
+  ],
+  "transformers-llms": [
+   {
+    "type": "formula",
+    "title": "Attention weights from scores",
+    "items": [
+     {
+      "expr": "Attention(Q,K,V) = softmax(QKᵀ / √d_k) · V",
+      "meaning": "Each token mixes the values it attends to"
+     },
+     {
+      "expr": "scores [2, 1, 0.1] → softmax",
+      "meaning": "Scaled dot products for one query"
+     },
+     {
+      "expr": "weights [0.659, 0.242, 0.099]",
+      "meaning": "e^s / Σe^s; they sum to 1"
+     },
+     {
+      "expr": "output = 0.659·v1 + 0.242·v2 + 0.099·v3",
+      "meaning": "Weighted mix of value vectors"
+     }
+    ]
+   },
+   {
+    "type": "layers",
+    "title": "Inside a decoder block, top first",
+    "layers": [
+     {
+      "label": "Next-token probabilities",
+      "note": "Linear + softmax over the vocabulary"
+     },
+     {
+      "label": "Add & norm",
+      "note": "Residual connection"
+     },
+     {
+      "label": "Feed-forward network",
+      "note": "Applied to each token separately"
+     },
+     {
+      "label": "Add & norm",
+      "note": "Residual connection"
+     },
+     {
+      "label": "Masked self-attention",
+      "note": "Token t sees only positions ≤ t"
+     },
+     {
+      "label": "Embeddings + positions",
+      "note": "Token ids become vectors"
+     }
+    ],
+    "caption": "An LLM stacks dozens of these blocks; the same block shape repeats with different weights."
+   }
+  ],
+  "rag-and-agents": [
+   {
+    "type": "flow",
+    "title": "RAG: answer from your own documents",
+    "steps": [
+     {
+      "label": "Chunk and embed docs",
+      "note": "Offline: store vectors in an index"
+     },
+     {
+      "label": "Embed the question",
+      "note": "Same embedding model"
+     },
+     {
+      "label": "Retrieve top-k",
+      "note": "Nearest chunks by similarity"
+     },
+     {
+      "label": "Rerank",
+      "note": "Keep the most relevant few"
+     },
+     {
+      "label": "Prompt the LLM",
+      "note": "Rules + chunks + question"
+     },
+     {
+      "label": "Answer with citations",
+      "note": "Say 'not found' if chunks lack it"
+     }
+    ]
+   },
+   {
+    "type": "cycle",
+    "title": "The agent loop",
+    "steps": [
+     {
+      "label": "Read goal and context",
+      "note": "Task, history, tool results"
+     },
+     {
+      "label": "Decide",
+      "note": "Answer now or call a tool"
+     },
+     {
+      "label": "Call a tool",
+      "note": "Search, database, calculator, API"
+     },
+     {
+      "label": "Observe",
+      "note": "Add the result to the context"
+     }
+    ],
+    "caption": "Cap the number of steps, validate tool arguments and require approval for actions with side effects."
+   }
+  ],
+  "ml-in-production": [
+   {
+    "type": "cycle",
+    "title": "The production ML loop",
+    "steps": [
+     {
+      "label": "Data pipeline",
+      "note": "Same features for training and serving"
+     },
+     {
+      "label": "Train and register",
+      "note": "Versioned model in a registry"
+     },
+     {
+      "label": "Deploy and serve",
+      "note": "API or batch scoring"
+     },
+     {
+      "label": "Monitor",
+      "note": "Drift, quality, latency, fairness"
+     },
+     {
+      "label": "Collect labels",
+      "note": "Feedback triggers retraining"
+     }
+    ]
+   },
+   {
+    "type": "compare",
+    "title": "What can go wrong after launch",
+    "columns": [
+     {
+      "title": "Data drift",
+      "points": [
+       "Input distribution changes",
+       "e.g. new user age mix",
+       "Detect: compare feature histograms"
+      ]
+     },
+     {
+      "title": "Concept drift",
+      "points": [
+       "Same inputs, new right answer",
+       "e.g. fraud patterns shift",
+       "Detect: falling accuracy on fresh labels"
+      ]
+     },
+     {
+      "title": "Fairness and privacy",
+      "points": [
+       "Error rates differ across groups",
+       "Personal data leaks or is over-kept",
+       "Check per-group metrics; minimise data"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

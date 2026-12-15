@@ -1,0 +1,143 @@
+{
+  "module": "interview",
+  "visuals": {
+    "hr-questions": [
+      { "type": "flow", "title": "Tell me about yourself in 60 to 90 seconds", "steps": [
+        { "label": "Present", "note": "Who you are now: degree, branch, focus area" },
+        { "label": "Past", "note": "Two or three proof points with numbers" },
+        { "label": "Future", "note": "Why this role is the logical next step" }
+      ], "caption": "Skip family, hometown and school marks unless asked; they use time without showing fit." },
+      { "type": "compare", "title": "The question behind the question", "columns": [
+        { "title": "They ask", "points": ["Tell me about yourself", "Why should we hire you?", "Where do you see yourself in 5 years?", "What are your weaknesses?"] },
+        { "title": "They want to know", "points": ["Can you summarise what matters?", "Do you understand the role?", "Will you stay and grow here?", "Are you self-aware and improving?"] }
+      ] }
+    ],
+    "star-stories": [
+      { "type": "flow", "title": "A STAR answer and where the time goes", "steps": [
+        { "label": "Situation", "note": "Context in one or two lines, about 10%" },
+        { "label": "Task", "note": "Your responsibility or goal, about 5%" },
+        { "label": "Action", "note": "What you did and why, in the first person, about 60%" },
+        { "label": "Result", "note": "Numbers, outcome and learning, about 25%" }
+      ], "caption": "Most freshers invert this: long background, vague actions and no result." },
+      { "type": "compare", "title": "Weak vs strong action", "columns": [
+        { "title": "Weak", "points": ["\"We built a dashboard\"", "Hides your own contribution", "No reasoning or alternatives", "Ends without a result"] },
+        { "title": "Strong", "points": ["\"I wrote the API that aggregated the data\"", "Names the part you owned", "Says which options you weighed and why", "Ends with a measurable or observable result"] }
+      ], "caption": "Keep six to eight stories and tag each with the themes it can answer: lead, conflict, failure, deadline." }
+    ],
+    "resume": [
+      { "type": "formula", "title": "The resume bullet formula", "items": [
+        { "expr": "Action verb + what + tools + result", "meaning": "Every bullet shows something you did and what changed" },
+        { "expr": "Built + Flask REST API + JWT, PostgreSQL", "meaning": "Strong verb, what you built and how" },
+        { "expr": "+ handled 800+ complaints in a semester", "meaning": "A number makes the claim believable" },
+        { "expr": "2–4 bullets per project", "meaning": "If you cannot explain a line in depth, remove it" }
+      ] },
+      { "type": "layers", "title": "One-page fresher layout, top first", "layers": [
+        { "label": "Header", "note": "Name, phone, email, LinkedIn, GitHub" },
+        { "label": "Education", "note": "Degree, college, CGPA, graduation year" },
+        { "label": "Technical skills", "note": "Grouped: languages, web, data, tools" },
+        { "label": "Projects", "note": "2–3 projects with impact bullets" },
+        { "label": "Experience", "note": "Internships, freelance, research" },
+        { "label": "Achievements", "note": "Contest ranks, hackathons, real certifications" },
+        { "label": "Responsibility", "note": "Club or team roles with outcomes" }
+      ], "caption": "One column, standard headings, real text and PDF export keep it readable by ATS software." }
+    ],
+    "project-explanation": [
+      { "type": "flow", "title": "A two-minute project explanation", "steps": [
+        { "label": "Problem and user", "note": "One sentence" },
+        { "label": "Solution", "note": "One sentence" },
+        { "label": "Architecture", "note": "Main components and how data flows" },
+        { "label": "Your role", "note": "The modules you personally wrote" },
+        { "label": "Hard problem", "note": "Options considered, choice made and why" },
+        { "label": "Result and next", "note": "Numbers, then what you would improve" }
+      ], "caption": "Stop after two minutes and let the interviewer choose where to dig." },
+      { "type": "layers", "title": "Be ready to draw these boxes", "layers": [
+        { "label": "Client", "note": "Web or mobile front end" },
+        { "label": "API layer", "note": "Routes, authentication, validation" },
+        { "label": "Worker or model service", "note": "Background jobs or ML inference" },
+        { "label": "Database", "note": "Know why you chose it, e.g. joins and transactions" },
+        { "label": "External APIs", "note": "Email, payments, maps or other services" }
+      ], "caption": "For each box, have a one-line answer to 'why is this here?'" }
+    ],
+    "behavioural": [
+      { "type": "tree", "title": "Behavioural themes and what they test", "root": "Behavioural", "children": [
+        { "label": "Failure", "note": "Ownership and learning", "children": ["your part", "a concrete habit change"] },
+        { "label": "Conflict", "note": "Respect and judgement", "children": ["listen first", "settle with data", "keep the relationship"] },
+        { "label": "Leadership", "note": "Initiative and impact", "children": ["set direction", "unblock others", "show the result"] },
+        { "label": "Feedback", "note": "Coachability", "children": ["no defensiveness", "what you changed"] }
+      ] },
+      { "type": "compare", "title": "Failure stories: weak vs strong lesson", "columns": [
+        { "title": "Weak", "points": ["A disaster, or a failure caused by others", "Long description of what went wrong", "\"I learned to communicate better\""] },
+        { "title": "Strong", "points": ["Modest stakes, and you were responsible", "Brief failure, more on what you did next", "\"I now share a written status every Friday\""] }
+      ] }
+    ],
+    "service-companies": [
+      { "type": "flow", "title": "Typical service-company pipeline", "steps": [
+        { "label": "Register", "note": "On the official careers portal" },
+        { "label": "Online test", "note": "Aptitude, reasoning, verbal and coding" },
+        { "label": "Technical interview", "note": "Score may decide the track or role" },
+        { "label": "HR interview", "note": "Sometimes merged with the technical panel" },
+        { "label": "Offer and joining", "note": "Document verification, then onboarding" }
+      ], "caption": "Patterns change every year; confirm the current one on the official careers page." },
+      { "type": "tree", "title": "What the online test usually covers", "root": "Online test", "children": [
+        { "label": "Quantitative", "children": ["percentages, ratios", "time and work", "probability"] },
+        { "label": "Logical reasoning", "children": ["series", "arrangements", "coding-decoding"] },
+        { "label": "Verbal", "children": ["reading comprehension", "grammar", "sentence completion"] },
+        { "label": "Programming", "children": ["coding questions", "pseudocode output", "basic CS MCQs"] }
+      ], "caption": "Sectional timing is common: once a section ends you cannot return to it." }
+    ],
+    "product-companies": [
+      { "type": "flow", "title": "Typical new-grad loop", "steps": [
+        { "label": "Resume screen" },
+        { "label": "Online assessment", "note": "One to three coding problems" },
+        { "label": "Coding interviews", "note": "DSA and talking through your approach" },
+        { "label": "Behavioural / HM", "note": "Values, projects, past situations" },
+        { "label": "Decision", "note": "Rounds vary by company, role and year" }
+      ] },
+      { "type": "compare", "title": "Service vs product hiring", "columns": [
+        { "title": "Service companies", "points": ["Large batches, standard pipeline", "Aptitude, reasoning and verbal weigh a lot", "Often one technical and one HR round", "Test score can decide the role track"] },
+        { "title": "Product companies", "points": ["Smaller intake, resume screen first", "Coding OA, then mostly DSA interviews", "Often three to five interview rounds", "Behavioural rounds probe values and projects"] }
+      ], "caption": "Broad, publicly described shapes; check each company's official hiring page for the current process." }
+    ],
+    "online-assessments": [
+      { "type": "flow", "title": "A 90-minute OA with three problems", "steps": [
+        { "label": "Read all problems", "note": "About 5 minutes; note constraints" },
+        { "label": "Solve the easiest", "note": "About 20 minutes; pass every test" },
+        { "label": "Next problem", "note": "About 30 minutes; brute force first if stuck" },
+        { "label": "Hardest problem", "note": "About 30 minutes; aim for partial marks" },
+        { "label": "Check", "note": "About 5 minutes; edge cases and output format" }
+      ] },
+      { "type": "formula", "title": "Constraint to target complexity", "items": [
+        { "expr": "n ≤ 20  →  O(2^n)", "meaning": "Search over all subsets is fine" },
+        { "expr": "n ≤ 500  →  O(n^3)", "meaning": "Triple loops fit" },
+        { "expr": "n ≤ 5000  →  O(n^2)", "meaning": "Double loops fit" },
+        { "expr": "n ≤ 10^6  →  O(n log n) or O(n)", "meaning": "Sorting, hashing, two pointers" },
+        { "expr": "about 10^8 simple ops per second", "meaning": "A safe mental budget for checking a plan" }
+      ] }
+    ],
+    "group-discussion": [
+      { "type": "flow", "title": "A structure for any GD point", "steps": [
+        { "label": "Frame the topic", "note": "Define or interpret it clearly" },
+        { "label": "Two or three points", "note": "Economic, social, tech, ethical or legal angles" },
+        { "label": "Way forward", "note": "Propose a solution or summarise the group" }
+      ], "caption": "You do not need to speak the most; add useful points, listen and move the group forward." },
+      { "type": "tree", "title": "What evaluators watch", "root": "GD evaluation", "children": [
+        { "label": "Content", "children": ["relevant facts", "sound arguments"] },
+        { "label": "Communication", "children": ["clarity", "structure", "audibility"] },
+        { "label": "Group behaviour", "children": ["listening", "building on others", "inviting quiet members"] },
+        { "label": "Leadership", "children": ["initiating", "steering back on topic", "summarising"] }
+      ] }
+    ],
+    "offers": [
+      { "type": "compare", "title": "CTC vs in-hand pay", "columns": [
+        { "title": "CTC (cost to company)", "points": ["Total the employer spends on you per year", "Includes employer PF, gratuity, insurance", "May include variable pay and one-time bonuses", "May include stock that vests over years"] },
+        { "title": "In-hand (monthly)", "points": ["What reaches your bank account", "Fixed pay only", "Minus employee PF, professional tax, income tax", "Often well below CTC divided by 12"] }
+      ] },
+      { "type": "formula", "title": "Working out monthly in-hand pay", "items": [
+        { "expr": "Fixed = basic + HRA + allowances", "meaning": "The guaranteed part of the package" },
+        { "expr": "In-hand/yr = fixed − employee PF − PT − tax", "meaning": "Deductions taken from your fixed pay" },
+        { "expr": "In-hand/month = in-hand/yr ÷ 12", "meaning": "Compare this, not CTC ÷ 12, with your expenses" },
+        { "expr": "Variable, joining bonus: not monthly", "meaning": "Conditional or one-time; read the clawback terms" }
+      ] }
+    ]
+  }
+}

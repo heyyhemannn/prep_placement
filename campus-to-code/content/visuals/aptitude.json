@@ -1,0 +1,259 @@
+{
+  "module": "aptitude",
+  "visuals": {
+    "number-system": [
+      { "type": "formula", "title": "Number-system rules worth memorising", "items": [
+        { "expr": "HCF × LCM = a × b", "meaning": "Two numbers only: 42 × 252 = 84 × 126 = 10,584" },
+        { "expr": "N = pᵃ qᵇ rᶜ  →  (a+1)(b+1)(c+1) factors", "meaning": "1800 = 2³ × 3² × 5² has 4 × 3 × 3 = 36 factors" },
+        { "expr": "HCF: lowest powers; LCM: highest powers", "meaning": "Of every prime in the factorisations" },
+        { "expr": "Smallest number leaving remainder r = LCM + r", "meaning": "Same remainder r from every divisor" },
+        { "expr": "Unit digit of xⁿ: use n mod 4", "meaning": "Cycles of 2, 3, 7, 8 repeat every 4 powers (remainder 0 → 4th entry)" }
+      ] },
+      { "type": "cells", "title": "Unit digit of 3^87 from the cycle of 3", "cells": [
+        { "value": "3", "label": "n mod 4=1" }, { "value": "9", "label": "n mod 4=2" }, { "value": "7", "label": "n mod 4=3" }, { "value": "1", "label": "n mod 4=0" }
+      ], "pointers": [ { "name": "3^87", "at": 2 } ], "note": "87 = 4 × 21 + 3, so 3^87 ends like 3³ = 27: the unit digit is 7. The cycle of 2 is 2, 4, 8, 6 and of 7 is 7, 9, 3, 1." }
+    ],
+    "simplification": [
+      { "type": "layers", "title": "BODMAS: higher rows are done first", "layers": [
+        { "label": "Brackets", "note": "Innermost pair first; 'of' binds like ×" },
+        { "label": "Orders", "note": "Powers and roots: 2³ = 8, √49 = 7" },
+        { "label": "÷ and ×", "note": "Equal rank, left to right: 24 ÷ 4 × 3 = 18" },
+        { "label": "+ and −", "note": "Equal rank, left to right" }
+      ], "caption": "36 − 12 ÷ 4 × 3 + 2³: power 8, then 12 ÷ 4 × 3 = 9, then 36 − 9 + 8 = 35." },
+      { "type": "formula", "title": "Index laws that shrink expressions", "items": [
+        { "expr": "aᵐ × aⁿ = aᵐ⁺ⁿ,  aᵐ ÷ aⁿ = aᵐ⁻ⁿ", "meaning": "Same base: add or subtract the powers" },
+        { "expr": "(aᵐ)ⁿ = aᵐⁿ,  a⁰ = 1,  a⁻ⁿ = 1/aⁿ", "meaning": "Power of a power multiplies; a negative power is a reciprocal" },
+        { "expr": "a^(p/q) = (q-th root of a)^p", "meaning": "16^(3/4) = (⁴√16)³ = 2³ = 8; take the root first" },
+        { "expr": "19.98% of 2501.3 ≈ 20% of 2500 = 500", "meaning": "Round only when the options are far apart" }
+      ] }
+    ],
+    "progressions": [
+      { "type": "formula", "title": "AP and GP formulas", "items": [
+        { "expr": "AP: Tₙ = a + (n − 1)d", "meaning": "a = first term, d = common difference" },
+        { "expr": "AP: Sₙ = n/2 × (first + last)", "meaning": "Same as n/2 × [2a + (n − 1)d]" },
+        { "expr": "GP: Tₙ = a·rⁿ⁻¹,  Sₙ = a(rⁿ − 1)/(r − 1)", "meaning": "r = common ratio, r ≠ 1" },
+        { "expr": "GP: S∞ = a/(1 − r)", "meaning": "Only when |r| < 1" },
+        { "expr": "1 + 2 + … + n = n(n + 1)/2", "meaning": "First n odd numbers add to n²" }
+      ] },
+      { "type": "compare", "title": "AP vs GP with worked examples", "columns": [
+        { "title": "Arithmetic (add d)", "points": ["Seats per row: 20, 22, 24, … (d = 2)", "Row 25: 20 + 24 × 2 = 68 seats", "Total: 25/2 × (20 + 68) = 1100 seats", "Three terms: a − d, a, a + d"] },
+        { "title": "Geometric (multiply by r)", "points": ["Rebounds: 5, 2.5, 1.25, … m (r = 1/2)", "Sum of rebounds: 5/(1 − 1/2) = 10 m", "Total path: 10 + 2 × 10 = 30 m", "Three terms: a/r, a, ar"] }
+      ] }
+    ],
+    "logarithms-equations": [
+      { "type": "formula", "title": "Log rules (positive arguments, base ≠ 1)", "items": [
+        { "expr": "log(mn) = log m + log n", "meaning": "And log(m/n) = log m − log n; log(m + n) has no rule" },
+        { "expr": "log mᵏ = k log m", "meaning": "Powers come down as multipliers" },
+        { "expr": "log_b a = log a / log b", "meaning": "Change of base; also log_b a × log_a b = 1" },
+        { "expr": "Digits of N = ⌊log N⌋ + 1", "meaning": "Base 10; log 2 ≈ 0.3010, log 3 ≈ 0.4771" },
+        { "expr": "ax² + bx + c = 0: sum −b/a, product c/a", "meaning": "D = b² − 4ac decides real, equal or no real roots" }
+      ] },
+      { "type": "flow", "title": "Solving log₂ x + log₂ (x − 2) = 3", "steps": [
+        { "label": "Combine the logs", "note": "log₂ [x(x − 2)] = 3" },
+        { "label": "Remove the log", "note": "x(x − 2) = 2³ = 8" },
+        { "label": "Solve the quadratic", "note": "x² − 2x − 8 = 0, so x = 4 or x = −2" },
+        { "label": "Reject bad roots", "note": "Arguments must be positive, so x = −2 fails" },
+        { "label": "Check", "note": "log₂ 4 + log₂ 2 = 2 + 1 = 3, so x = 4" }
+      ] }
+    ],
+    "problems-on-ages": [
+      { "type": "formula", "title": "What changes and what stays fixed", "items": [
+        { "expr": "Age n years ago = x − n;  m years on = x + m", "meaning": "Everyone moves by the same number of years" },
+        { "expr": "Difference of two ages: constant", "meaning": "A father 25 years older stays 25 years older" },
+        { "expr": "Sum of two ages changes by 2t in t years", "meaning": "One year per person per year" },
+        { "expr": "ax : bx → c : d after t: x = t(c − d)/(ad − bc)", "meaning": "4x : 5x, then 5 : 6 after 6 years → x = 6 (ages 24, 30)" }
+      ], "caption": "Ratios drift towards 1 as time passes; a later ratio further from 1 means 'ago' was read as 'hence'." },
+      { "type": "cells", "title": "Timeline: Tara and her brother", "cells": [
+        { "value": "10", "label": "B −5 yrs" }, { "value": "15", "label": "B now" }, { "value": "20", "label": "B +5 yrs" },
+        { "value": "30", "label": "T −5 yrs" }, { "value": "35", "label": "T now" }, { "value": "40", "label": "T +5 yrs" }
+      ], "note": "Let brother = b now. T − 5 = 3(b − 5) and T + 5 = 2(b + 5) give b = 15, T = 35. Check: 30 = 3 × 10, 40 = 2 × 20; the gap stays 20." }
+    ],
+    "percentages": [
+      { "type": "formula", "title": "Percentage shortcuts", "items": [
+        { "expr": "Successive a% and b%: a + b + ab/100", "meaning": "Use negatives for falls: +5% then −8% → −3.4%" },
+        { "expr": "x% up then x% down: −x²/100 %", "meaning": "Always a net loss: +10% then −10% → −1%" },
+        { "expr": "A is r% more than B → B is r/(100 + r) × 100% less", "meaning": "₹160 → ₹200 is +25%, but ₹200 → ₹160 is −20%" },
+        { "expr": "x% of y = y% of x", "meaning": "15% of 240 = 240% of 15 = 36" },
+        { "expr": "Rise of 15% = × 1.15;  fall of 15% = × 0.85", "meaning": "Multiplying factors chain: 1.05 × 0.92 = 0.966" }
+      ] },
+      { "type": "cells", "title": "Fractions as percentages", "cells": [
+        { "value": "50%", "label": "1/2" }, { "value": "33.33%", "label": "1/3" }, { "value": "25%", "label": "1/4" }, { "value": "20%", "label": "1/5" }, { "value": "16.67%", "label": "1/6" },
+        { "value": "14.29%", "label": "1/7" }, { "value": "12.5%", "label": "1/8" }, { "value": "11.11%", "label": "1/9" }, { "value": "9.09%", "label": "1/11" }, { "value": "8.33%", "label": "1/12" }
+      ], "note": "Values for 1/3, 1/6, 1/7, 1/9, 1/11 and 1/12 are rounded to two decimals. 37.5% is 3/8 and 62.5% is 5/8." }
+    ],
+    "profit-loss": [
+      { "type": "formula", "title": "Profit, loss and discount formulas", "items": [
+        { "expr": "Profit% = (SP − CP)/CP × 100", "meaning": "Always on cost price: ₹800 → ₹1,000 is 25%, not 20%" },
+        { "expr": "Discount% = (MP − SP)/MP × 100", "meaning": "Always on marked price" },
+        { "expr": "MP = CP × (100 + p)/(100 − d)", "meaning": "Mark-up needed for profit p% after discount d%" },
+        { "expr": "Discounts a%, b% → a + b − ab/100", "meaning": "15% then 10% = single 23.5%" },
+        { "expr": "Same SP, x% profit and x% loss → x²/100 % loss", "meaning": "Net is always a loss on the total cost" }
+      ] },
+      { "type": "flow", "title": "Marking a price for a target profit", "steps": [
+        { "label": "Cost price ₹600", "note": "What the shopkeeper paid" },
+        { "label": "Target SP ₹750", "note": "25% profit: 600 × 1.25" },
+        { "label": "Allow for discount", "note": "SP is 80% of MP after a 20% discount" },
+        { "label": "Marked price ₹937.50", "note": "750 ÷ 0.80 = 600 × 125/80" },
+        { "label": "Check", "note": "937.50 × 0.80 = 750, and 150/600 = 25% profit" }
+      ] }
+    ],
+    "ratio-proportion": [
+      { "type": "formula", "title": "Ratio and proportion rules", "items": [
+        { "expr": "Share S in a : b : c → S × a/(a + b + c)", "meaning": "Find one part, then multiply by each term" },
+        { "expr": "a : b = c : d  ⇔  ad = bc", "meaning": "Product of extremes = product of means" },
+        { "expr": "Fourth proportional of a, b, c = bc/a", "meaning": "Third proportional of a, b = b²/a: 9, 12 → 16" },
+        { "expr": "Mean proportional of a, b = √(ab)", "meaning": "Of 4 and 9 it is 6" },
+        { "expr": "Direct y = kx;  inverse xy = k", "meaning": "More workers, fewer days is inverse" }
+      ] },
+      { "type": "flow", "title": "Joining A : B and B : C into one ratio", "steps": [
+        { "label": "Given", "note": "A : B = 2 : 3 and B : C = 4 : 5" },
+        { "label": "Match the common term", "note": "LCM of B's terms 3 and 4 is 12" },
+        { "label": "Scale each ratio", "note": "A : B = 8 : 12 and B : C = 12 : 15" },
+        { "label": "Join", "note": "A : B : C = 8 : 12 : 15" },
+        { "label": "Use it", "note": "Share ₹7,000: one part = 7,000/35 = ₹200 → 1,600, 2,400, 3,000" }
+      ] }
+    ],
+    "averages": [
+      { "type": "formula", "title": "Work with totals, not averages", "items": [
+        { "expr": "Sum = average × count", "meaning": "Convert first, adjust the total, divide again" },
+        { "expr": "Weighted: (n₁a₁ + n₂a₂)/(n₁ + n₂)", "meaning": "3 at 60, 5 at 70, 2 at 80 → 690/10 = 69" },
+        { "expr": "Replace one, average moves d → new = old ± n × d", "meaning": "n = group size; use + for a rise" },
+        { "expr": "One joins, avg up d → new = old avg + (n + 1)d", "meaning": "n = size before joining" },
+        { "expr": "AP average = (first + last)/2", "meaning": "For consecutive numbers it is the middle term" }
+      ] },
+      { "type": "cells", "title": "Overlap: the sixth of eleven results", "cells": [
+        { "value": "550", "label": "11 × 50" }, { "value": "294", "label": "6 × 49" }, { "value": "312", "label": "6 × 52" }, { "value": "56", "label": "6th" }
+      ], "pointers": [ { "name": "answer", "at": 3 } ], "note": "The first six and last six share the sixth result, so it is counted twice: 294 + 312 − 550 = 56." }
+    ],
+    "mixtures-alligation": [
+      { "type": "formula", "title": "Alligation and replacement", "items": [
+        { "expr": "Cheaper : dearer = (d − m) : (m − c)", "meaning": "c < m < d; c cheap, d dear, m the target mean" },
+        { "expr": "Mean = (q₁c + q₂d)/(q₁ + q₂)", "meaning": "Alligation is this weighted average rearranged" },
+        { "expr": "Left after n replacements = x(1 − y/x)ⁿ", "meaning": "x litres, y litres replaced each time: 100 × 0.9² = 81 L" },
+        { "expr": "Blend cost = SP/(1 + profit%)", "meaning": "Convert a selling price to cost before alligating" }
+      ] },
+      { "type": "cells", "title": "Alligation grid: cashew blend", "cells": [
+        { "value": "₹600", "label": "cheaper" }, { "value": "₹900", "label": "dearer" }, { "value": "₹700", "label": "mean" },
+        { "value": "200", "label": "900 − 700" }, { "value": "100", "label": "700 − 600" }, { "value": "2 : 1", "label": "ratio" }
+      ], "note": "Subtract diagonally: the gap 200 belongs to the cheaper grade. So 20 kg at ₹600 with 10 kg at ₹900 costs ₹700/kg." }
+    ],
+    "interest": [
+      { "type": "formula", "title": "Simple and compound interest", "items": [
+        { "expr": "SI = P × R × T/100", "meaning": "Same interest every year; A = P + SI" },
+        { "expr": "A = P(1 + R/100)ᵀ,  CI = A − P", "meaning": "Half-yearly: R/2 per period, 2T periods" },
+        { "expr": "2 years: CI − SI = P(R/100)²", "meaning": "₹50,000 at 7%: 50,000 × 0.0049 = ₹245" },
+        { "expr": "3 years: CI − SI = P(R/100)²(3 + R/100)", "meaning": "₹20,000 at 10%: 20,000 × 0.01 × 3.1 = ₹620" },
+        { "expr": "SI doubles a sum in 100/R years", "meaning": "n times in (n − 1) × 100/R years" }
+      ] },
+      { "type": "compare", "title": "₹50,000 at 7% for 2 years", "columns": [
+        { "title": "Simple interest", "points": ["Year 1: 7% of 50,000 = ₹3,500", "Year 2: 7% of 50,000 = ₹3,500", "Total ₹7,000; amount ₹57,000", "Grows by equal rupees each year"] },
+        { "title": "Compound interest", "points": ["Year 1: 7% of 50,000 = ₹3,500", "Year 2: 7% of 53,500 = ₹3,745", "Total ₹7,245; amount ₹57,245", "Extra ₹245 = 7% of year 1's ₹3,500"] }
+      ] }
+    ],
+    "partnership": [
+      { "type": "formula", "title": "How partnership profit is split", "items": [
+        { "expr": "Share ∝ capital × months", "meaning": "Equal periods → share in the ratio of capitals alone" },
+        { "expr": "Joined after k months → 12 − k months", "meaning": "For a one-year business" },
+        { "expr": "Capital changes: C₁t₁ + C₂t₂", "meaning": "₹40,000 × 6 + ₹70,000 × 6 = 6,60,000 capital-months" },
+        { "expr": "Salary or commission first, then split", "meaning": "Only the remaining profit follows the capital ratio" }
+      ] },
+      { "type": "cells", "title": "Rahul and Sneha split ₹45,000", "cells": [
+        { "value": "7.2 L", "label": "Rahul C×m" }, { "value": "6.3 L", "label": "Sneha C×m" }, { "value": "8 : 7", "label": "ratio" },
+        { "value": "₹24,000", "label": "Rahul" }, { "value": "₹21,000", "label": "Sneha" }
+      ], "note": "Rahul: ₹60,000 × 12 months. Sneha joins after 5 months: ₹90,000 × 7. 72 : 63 = 8 : 7, so 45,000 splits as 8/15 and 7/15." }
+    ],
+    "time-work": [
+      { "type": "formula", "title": "Rates make work problems add up", "items": [
+        { "expr": "Done in a days → rate 1/a per day", "meaning": "Work = rate × time" },
+        { "expr": "A and B together: ab/(a + b) days", "meaning": "20 min and 30 min printers → 600/50 = 12 min" },
+        { "expr": "Fill pipe minus leak: 1/a − 1/b", "meaning": "1/6 − 1/18 = 1/9, so the leak empties the tank in 9 h" },
+        { "expr": "M₁D₁H₁/W₁ = M₂D₂H₂/W₂", "meaning": "10 × 12 × 8 = 8 × 12 × 10 = 960 man-hours" },
+        { "expr": "Wages split by work done", "meaning": "For equal time that is the ratio of rates, not days" }
+      ] },
+      { "type": "cells", "title": "LCM method: A, B and C together", "cells": [
+        { "value": "60", "label": "total" }, { "value": "6", "label": "A: 10 d" }, { "value": "5", "label": "B: 12 d" }, { "value": "4", "label": "C: 15 d" },
+        { "value": "15", "label": "A+B+C" }, { "value": "4 days", "label": "60 ÷ 15" }
+      ], "note": "Take the work as LCM(10, 12, 15) = 60 units. Each rate is 60 ÷ days, rates add to 15 units a day, so the job takes 4 days." }
+    ],
+    "time-speed-distance": [
+      { "type": "formula", "title": "Speed formulas", "items": [
+        { "expr": "km/h × 5/18 = m/s", "meaning": "90 km/h = 25 m/s; m/s × 18/5 = km/h" },
+        { "expr": "Relative speed: u + v opposite, u − v same", "meaning": "Use it when both objects move" },
+        { "expr": "Crossing time = (L₁ + L₂)/relative speed", "meaning": "200 m train, 250 m bridge, 25 m/s → 18 s; a pole has L₂ = 0" },
+        { "expr": "Equal distances: average = 2ab/(a + b)", "meaning": "30 and 20 km/h → 24 km/h, not 25" }
+      ] },
+      { "type": "compare", "title": "Boat: downstream vs upstream", "columns": [
+        { "title": "Downstream", "points": ["Stream helps: b + s", "15 + 3 = 18 km/h", "36 km takes 2 h"] },
+        { "title": "Upstream", "points": ["Stream opposes: b − s", "15 − 3 = 12 km/h", "36 km takes 3 h"] },
+        { "title": "Back to the parts", "points": ["Boat b = (down + up)/2 = 15 km/h", "Stream s = (down − up)/2 = 3 km/h"] }
+      ] }
+    ],
+    "permutations-combinations": [
+      { "type": "formula", "title": "Counting formulas", "items": [
+        { "expr": "nPr = n!/(n − r)!", "meaning": "Arrangements: order matters" },
+        { "expr": "nCr = n!/[r!(n − r)!]", "meaning": "Selections: order does not matter; nCr = nPr/r!" },
+        { "expr": "Repeats: n!/(p! q! …)", "meaning": "APPLE: 5!/2! = 60 arrangements" },
+        { "expr": "Circular: (n − 1)!", "meaning": "Rotations of the same seating count once" },
+        { "expr": "n identical into r groups: (n+r−1)C(r−1)", "meaning": "8 pens, 3 students, zero allowed: 10C2 = 45" }
+      ] },
+      { "type": "compare", "title": "Picking 2 from A, B, C", "columns": [
+        { "title": "Permutation: 3P2 = 6", "points": ["AB, BA, AC, CA, BC, CB", "AB and BA are different", "Use for seats, ranks, passwords"] },
+        { "title": "Combination: 3C2 = 3", "points": ["AB, AC, BC", "AB and BA are the same group", "Use for teams, committees, hands"] }
+      ], "caption": "Each group of 2 can be ordered in 2! = 2 ways, which is why 6 = 3 × 2." }
+    ],
+    "probability": [
+      { "type": "formula", "title": "Probability rules", "items": [
+        { "expr": "P(E) = favourable / total", "meaning": "Equally likely outcomes; doublet on two dice: 6/36 = 1/6" },
+        { "expr": "P(at least one) = 1 − P(none)", "meaning": "One or more sixes in 4 rolls: 1 − (5/6)⁴ = 671/1296" },
+        { "expr": "P(A or B) = P(A) + P(B) − P(A and B)", "meaning": "Last term is 0 for mutually exclusive events" },
+        { "expr": "P(A | B) = P(A and B)/P(B)", "meaning": "Shrink the sample space to outcomes where B happened" }
+      ] },
+      { "type": "tree", "title": "Kinds of events", "root": "Events A and B", "children": [
+        { "label": "Mutually exclusive", "note": "Cannot happen together", "children": ["P(A and B) = 0", "Die shows 2 / die shows 5"] },
+        { "label": "Independent", "note": "One does not change the other", "children": ["P(A and B) = P(A) × P(B)", "Draws with replacement"] },
+        { "label": "Dependent", "note": "The first result changes the second", "children": ["Draws without replacement", "3W 2B, white out: P(white) = 2/4"] },
+        { "label": "Complementary", "note": "Exactly one of E, not E happens", "children": ["P(not E) = 1 − P(E)"] }
+      ] }
+    ],
+    "geometry": [
+      { "type": "tree", "title": "Geometry facts by figure", "root": "Geometry", "children": [
+        { "label": "Lines and angles", "children": ["Straight line 180°, around a point 360°", "Alternate, corresponding angles equal", "Co-interior angles sum to 180°"] },
+        { "label": "Triangles", "children": ["Angles sum to 180°", "Exterior = sum of two opposite interior", "Triples: 3-4-5, 5-12-13, 8-15-17", "Similar: sides k, areas k²"] },
+        { "label": "Circles", "children": ["Centre angle = 2 × circumference angle", "Angle in a semicircle = 90°", "Tangent ⊥ radius at the contact point"] },
+        { "label": "Regular polygons", "children": ["Exterior angles sum to 360°", "Interior = 180° − 360°/n", "Diagonals = n(n − 3)/2"] }
+      ] },
+      { "type": "flow", "title": "A regular polygon from its interior angle", "steps": [
+        { "label": "Interior angle 140°", "note": "Given" },
+        { "label": "Exterior angle 40°", "note": "180° − 140°" },
+        { "label": "Sides n = 9", "note": "Exterior angles sum to 360°: 360 ÷ 40" },
+        { "label": "Diagonals 27", "note": "n(n − 3)/2 = 9 × 6/2" },
+        { "label": "Check", "note": "(9 − 2) × 180°/9 = 140°" }
+      ] }
+    ],
+    "mensuration": [
+      { "type": "formula", "title": "2D areas and the scaling rule", "items": [
+        { "expr": "Circle: πr², circumference 2πr", "meaning": "Sector of θ°: (θ/360)πr², arc (θ/360)2πr" },
+        { "expr": "Trapezium ½(a + b)h;  rhombus ½d₁d₂", "meaning": "a, b parallel sides; d₁, d₂ diagonals" },
+        { "expr": "Rectangle diagonal √(l² + b²); square a√2", "meaning": "Cuboid diagonal √(l² + b² + h²)" },
+        { "expr": "Lengths × k → areas × k², volumes × k³", "meaning": "A 10% rise in radius raises area by 21%" },
+        { "expr": "Melting and recasting: volume is kept", "meaning": "Old volume = pieces × volume of each; surface area changes" }
+      ] },
+      { "type": "compare", "title": "Cylinder, cone and sphere", "columns": [
+        { "title": "Cylinder", "points": ["Volume πr²h", "Curved 2πrh, total 2πr(r + h)", "r 7, h 10: total 308 + 440 = 748 cm²"] },
+        { "title": "Cone", "points": ["Volume ⅓πr²h; slant l = √(r² + h²)", "Curved πrl, total πr(l + r)", "r 7, h 24: l = 25, volume 1,232 cm³"] },
+        { "title": "Sphere", "points": ["Volume 4/3 πr³", "Surface 4πr²", "Hemisphere: 2/3 πr³, total 3πr²"] }
+      ], "caption": "Worked values use π = 22/7." }
+    ],
+    "data-interpretation": [
+      { "type": "formula", "title": "The few calculations DI needs", "items": [
+        { "expr": "Growth % = (current − previous)/previous × 100", "meaning": "Phones 250 → 300 thousand: +20%" },
+        { "expr": "Share % = part/total × 100", "meaning": "Phones 2024: 360/670 ≈ 53.7%" },
+        { "expr": "Pie angle = 3.6 × p°", "meaning": "Rent at 30% of the budget is a 108° sector" },
+        { "expr": "Average over years = sum/years", "meaning": "Read units (thousands, lakhs, %) before adding" }
+      ] },
+      { "type": "cells", "title": "Same rise, smaller growth: phone sales", "cells": [
+        { "value": "250", "label": "2021" }, { "value": "300", "label": "2022" }, { "value": "330", "label": "2023" }, { "value": "360", "label": "2024" }
+      ], "note": "Units in thousands. Growth: +50 is 20%, then +30 is 10%, then +30 is only about 9.1% because the base grew to 330." }
+    ]
+  }
+}

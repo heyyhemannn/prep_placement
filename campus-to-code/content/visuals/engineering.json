@@ -1,0 +1,166 @@
+{
+  "module": "engineering",
+  "visuals": {
+    "oop-pillars": [
+      { "type": "tree", "title": "The four pillars of OOP", "root": "OOP", "children": [
+        { "label": "Encapsulation", "note": "Hide state, expose operations", "children": ["private balance", "deposit(), withdraw()"] },
+        { "label": "Abstraction", "note": "Show the contract, not the how", "children": ["interface / abstract class", "Shape.area()"] },
+        { "label": "Inheritance", "note": "is-a reuse of a parent class", "children": ["Circle extends Shape", "Rect extends Shape"] },
+        { "label": "Polymorphism", "note": "One call, behaviour picked by object", "children": ["Overriding (runtime)", "Overloading (compile time)"] }
+      ] },
+      { "type": "compare", "title": "Encapsulation vs abstraction", "columns": [
+        { "title": "Encapsulation", "points": ["Protects data inside one object", "Uses access modifiers: private, protected", "Keeps invariants in one place (balance >= 0)", "Lets you change internals without breaking callers"] },
+        { "title": "Abstraction", "points": ["Reduces what a reader must understand", "Uses interfaces and abstract classes", "States what an object can do: pay(), send()", "Lets many implementations share one contract"] }
+      ], "caption": "A class with private fields but a confusing API has encapsulation without a useful abstraction." }
+    ],
+    "solid": [
+      { "type": "formula", "title": "SOLID in one line each", "items": [
+        { "expr": "S: one reason to change", "meaning": "Split totals, formatting and storage into separate classes" },
+        { "expr": "O: extend, don't modify", "meaning": "Add a new class behind an interface instead of another if/elif branch" },
+        { "expr": "L: subtypes must substitute", "meaning": "Square extends Rectangle breaks code that sets width and height" },
+        { "expr": "I: small role interfaces", "meaning": "Printer, Scanner, Fax instead of one fat Machine interface" },
+        { "expr": "D: depend on abstractions", "meaning": "OrderService takes an OrderRepo interface, not a MySQL connection" }
+      ] },
+      { "type": "compare", "title": "Dependency inversion: before and after", "columns": [
+        { "title": "Before", "points": ["OrderService creates MySqlDb itself", "High-level policy depends on a detail", "Unit tests need a real database", "Switching databases means editing the service"] },
+        { "title": "After", "points": ["OrderService receives an OrderRepo interface", "MySqlRepo and InMemoryRepo implement it", "Tests pass the in-memory fake", "Constructor injection wires the real one"] }
+      ], "caption": "DIP is the principle, dependency injection the technique, Spring or Guice a framework that automates it." }
+    ],
+    "design-patterns": [
+      { "type": "tree", "title": "Three families of design patterns", "root": "Design patterns", "children": [
+        { "label": "Creational", "note": "How objects are made", "children": ["Singleton", "Factory", "Builder"] },
+        { "label": "Structural", "note": "How objects compose", "children": ["Adapter", "Decorator"] },
+        { "label": "Behavioural", "note": "Who does what, who talks to whom", "children": ["Strategy", "Observer"] }
+      ] },
+      { "type": "compare", "title": "Strategy vs observer", "columns": [
+        { "title": "Strategy", "points": ["Swap one algorithm behind an interface", "Ride holds a FareStrategy: Normal or Surge", "Can change at runtime", "Replaces a growing if/else on type"] },
+        { "title": "Observer", "points": ["One subject, many subscribers", "Ride finishes, listeners are notified", "Subject does not know what listeners do", "Used for events: SMS, wallet, analytics"] }
+      ], "caption": "Name a pattern only after describing the problem it solves." }
+    ],
+    "lld-approach": [
+      { "type": "flow", "title": "A fixed routine for any LLD round", "steps": [
+        { "label": "Clarify requirements", "note": "Actors, use cases, constraints; state what is out of scope" },
+        { "label": "List entities", "note": "Nouns become classes, enums or plain fields" },
+        { "label": "Draw the class diagram", "note": "is-a vs has-a, multiplicity, where change is expected" },
+        { "label": "Define APIs", "note": "Method signatures such as park(vehicle) and leave(ticketId)" },
+        { "label": "Code the core flow", "note": "Park, pay and exit first; extras only if time allows" }
+      ], "caption": "Interviewers grade whether you narrow the problem before drawing boxes." },
+      { "type": "tree", "title": "Parking lot: what owns what", "root": "ParkingLot", "children": [
+        { "label": "Floor (1 to many)", "children": ["number", "find free spot"] },
+        { "label": "Spot (many per floor)", "note": "Holds at most one vehicle", "children": ["id", "SpotSize: BIKE, CAR, LARGE"] },
+        { "label": "Ticket", "note": "Issued at entry", "children": ["spot, vehicle", "entry time"] },
+        { "label": "Pricing strategy", "note": "Fee per started hour by size", "children": ["swappable without editing the lot"] }
+      ] }
+    ],
+    "hld-fundamentals": [
+      { "type": "layers", "title": "A typical web system, request side first", "layers": [
+        { "label": "Client", "note": "Browser or app; DNS resolves the domain" },
+        { "label": "CDN", "note": "Serves static files and images near the user" },
+        { "label": "Load balancer", "note": "Health checks, TLS, spreads requests" },
+        { "label": "App servers", "note": "Stateless so any server can take any request" },
+        { "label": "Cache (Redis)", "note": "Cache-aside with a TTL for hot reads" },
+        { "label": "Database", "note": "Primary for writes, replicas for reads" },
+        { "label": "Queue + workers", "note": "Slow work done asynchronously" }
+      ] },
+      { "type": "compare", "title": "Vertical vs horizontal scaling", "columns": [
+        { "title": "Vertical (scale up)", "points": ["Buy a bigger machine", "Simple: no code changes", "Capped by the largest machine", "Single point of failure"] },
+        { "title": "Horizontal (scale out)", "points": ["Add more machines behind a load balancer", "Needs stateless app servers", "Sessions move to Redis or a signed token", "Survives the loss of one server"] }
+      ], "caption": "Report latency as p50, p95 and p99; throughput is requests completed per second." }
+    ],
+    "hld-case-studies": [
+      { "type": "flow", "title": "A 45-minute HLD template", "steps": [
+        { "label": "Requirements", "note": "Functional and non-functional" },
+        { "label": "Estimates", "note": "Traffic, storage, bandwidth" },
+        { "label": "API and data model", "note": "Endpoints, keys, how data is partitioned" },
+        { "label": "High-level diagram", "note": "Boxes and data flow" },
+        { "label": "Deep dive", "note": "The hardest part, e.g. key generation" },
+        { "label": "Bottlenecks", "note": "Failures, scaling limits and trade-offs" }
+      ] },
+      { "type": "formula", "title": "URL shortener: the arithmetic", "items": [
+        { "expr": "100M / 2,592,000 s ≈ 39 writes/s", "meaning": "100 million new links a month; peak about 120 per second" },
+        { "expr": "39 × 100 ≈ 3,900 reads/s", "meaning": "Read:write ratio of 100:1; peak about 12,000 per second" },
+        { "expr": "100M × 12 × 5 = 6 billion links", "meaning": "Five years of links" },
+        { "expr": "6e9 × 500 B = 3 TB", "meaning": "Storage at about 500 bytes per record" },
+        { "expr": "62^7 ≈ 3.5 trillion codes", "meaning": "7 base62 characters leave plenty of headroom (62^6 ≈ 56.8 billion)" }
+      ] }
+    ],
+    "api-design": [
+      { "type": "tree", "title": "HTTP status classes", "root": "Status codes", "children": [
+        { "label": "2xx Success", "children": ["200 OK", "201 Created", "204 No Content"] },
+        { "label": "3xx Redirect", "children": ["301 Moved Permanently", "302 Found", "304 Not Modified"] },
+        { "label": "4xx Client error", "note": "Client should change the request", "children": ["400 Bad Request", "401 not authenticated", "403 authenticated, not allowed", "404 Not Found, 429 Too Many"] },
+        { "label": "5xx Server error", "note": "Server failed; a retry may help", "children": ["500 Internal Server Error", "502 Bad Gateway", "503 Service Unavailable", "504 Gateway Timeout"] }
+      ] },
+      { "type": "compare", "title": "HTTP methods: safe and idempotent", "columns": [
+        { "title": "Safe and idempotent", "points": ["GET reads", "HEAD and OPTIONS", "Never change server state"] },
+        { "title": "Idempotent, not safe", "points": ["PUT replaces the whole resource", "DELETE removes it", "Repeating gives the same final state"] },
+        { "title": "Not idempotent", "points": ["POST creates or triggers", "PATCH is not guaranteed to be", "Retries need an Idempotency-Key"] }
+      ], "caption": "With an Idempotency-Key the server stores the first response and replays it, so a retried payment is not charged twice." }
+    ],
+    "sdlc": [
+      { "type": "cycle", "title": "A Scrum sprint", "steps": [
+        { "label": "Sprint planning", "note": "Pick items from the product backlog" },
+        { "label": "Build", "note": "Daily scrum of 15 minutes" },
+        { "label": "Increment", "note": "Meets the Definition of Done" },
+        { "label": "Sprint review", "note": "Demo to stakeholders" },
+        { "label": "Retrospective", "note": "Improve how the team works" }
+      ], "caption": "A sprint is a fixed timebox of up to a month, often two weeks. Waterfall runs its phases once instead." },
+      { "type": "layers", "title": "The test pyramid, top to bottom", "layers": [
+        { "label": "End-to-end / system", "note": "Few: slow, test the whole deployed app" },
+        { "label": "Integration", "note": "Some: modules together, e.g. service plus real DB" },
+        { "label": "Unit", "note": "Many: one function or class, fast, mocks for deps" }
+      ], "caption": "Acceptance tests (UAT) sit beside the pyramid: the customer confirms the software solves their problem." }
+    ],
+    "cloud-devops-basics": [
+      { "type": "layers", "title": "Who manages what: IaaS, PaaS, SaaS", "layers": [
+        { "label": "SaaS", "note": "Finished app you just use: Gmail, Slack" },
+        { "label": "PaaS", "note": "You bring code; provider runs OS, patching, scaling" },
+        { "label": "IaaS", "note": "You rent VMs, disks, networks; you manage the OS up" },
+        { "label": "On-premises", "note": "You buy and run everything, hardware included" }
+      ], "caption": "Higher rows hand more of the stack to the provider. Serverless functions go further: pay per invocation." },
+      { "type": "compare", "title": "Virtual machines vs containers", "columns": [
+        { "title": "Virtual machine", "points": ["Runs on a hypervisor", "Has its own guest OS kernel", "Strong isolation", "Gigabytes; boots in tens of seconds or more"] },
+        { "title": "Container", "points": ["Runs on a container runtime", "Shares the host kernel", "Process-level isolation", "Megabytes; starts in about a second or less"] }
+      ], "caption": "Kubernetes schedules and restarts many containers across machines." }
+    ],
+    "git": [
+      { "type": "flow", "title": "From an edit to the remote", "steps": [
+        { "label": "Working tree", "note": "Edit files on disk" },
+        { "label": "git add", "note": "Stage the exact snapshot for the next commit" },
+        { "label": "git commit", "note": "Save the snapshot with a message and parent" },
+        { "label": "git push", "note": "Send commits to the remote, e.g. origin/main" }
+      ], "caption": "git restore discards working-tree edits or unstages; git fetch downloads without touching your branch." },
+      { "type": "compare", "title": "Undoing: local vs already pushed", "columns": [
+        { "title": "Not yet pushed", "points": ["git commit --amend edits the last commit", "git reset --soft: keep changes staged", "git reset --mixed (default): keep in files", "git reset --hard: discard changes"] },
+        { "title": "Already pushed", "points": ["git revert adds a commit that undoes one", "History is not rewritten", "Rebase only commits you have not shared", "If you must force-push, use --force-with-lease"] }
+      ], "caption": "git reflog lists where HEAD has been, so a bad reset or rebase can usually be recovered." }
+    ],
+    "linux": [
+      { "type": "cells", "title": "chmod 754 run.sh, bit by bit", "cells": [
+        { "value": "r", "label": "owner 4" }, { "value": "w", "label": "owner 2" }, { "value": "x", "label": "owner 1" },
+        { "value": "r", "label": "group 4" }, { "value": "-", "label": "group 0" }, { "value": "x", "label": "group 1" },
+        { "value": "r", "label": "others 4" }, { "value": "-", "label": "others 0" }, { "value": "-", "label": "others 0" }
+      ], "pointers": [{ "name": "7", "at": 0 }, { "name": "5", "at": 3 }, { "name": "4", "at": 6 }], "note": "Owner 4+2+1 = 7, group 4+1 = 5, others 4 = 4. ls -l shows -rwxr-xr--." },
+      { "type": "formula", "title": "Permission arithmetic", "items": [
+        { "expr": "r = 4,  w = 2,  x = 1", "meaning": "Add them for each of owner, group and others" },
+        { "expr": "750  →  rwxr-x---", "meaning": "Owner full, group read and execute, others nothing" },
+        { "expr": "644  →  rw-r--r--", "meaning": "Typical file: owner reads and writes, everyone else reads" },
+        { "expr": "umask 022  →  files 644, dirs 755", "meaning": "umask removes bits from 666 for files and 777 for directories" }
+      ] }
+    ],
+    "web-basics": [
+      { "type": "flow", "title": "From a typed URL to a page", "steps": [
+        { "label": "DNS lookup", "note": "Domain name becomes an IP address" },
+        { "label": "TCP + TLS", "note": "Connection and encryption (QUIC for HTTP/3)" },
+        { "label": "HTTP request", "note": "Method, path, headers" },
+        { "label": "Response", "note": "Status code, headers, HTML body" },
+        { "label": "Render", "note": "DOM + CSSOM, layout, paint, composite" }
+      ] },
+      { "type": "compare", "title": "Loading a script: plain, defer, async", "columns": [
+        { "title": "<script>", "points": ["Blocks HTML parsing while it downloads", "Runs immediately when fetched", "Delays the first paint"] },
+        { "title": "<script defer>", "points": ["Downloads during parsing", "Runs after parsing finishes", "Keeps document order"] },
+        { "title": "<script async>", "points": ["Downloads during parsing", "Runs as soon as it arrives", "Order between scripts not guaranteed"] }
+      ], "caption": "CSS blocks rendering, which is why stylesheets go in the head." }
+    ]
+  }
+}

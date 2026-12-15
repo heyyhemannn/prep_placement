@@ -1,0 +1,1880 @@
+{
+  "module": "java-python",
+  "visuals": {
+    "java-basics": [
+      {
+        "type": "flow",
+        "title": "From Hello.java to a running program",
+        "steps": [
+          {
+            "label": "Write Hello.java",
+            "note": "A class with public static void main(String[] args)"
+          },
+          {
+            "label": "javac compiles",
+            "note": "Produces Hello.class containing bytecode"
+          },
+          {
+            "label": "JVM loads and verifies",
+            "note": "Class loader reads the .class; verifier checks it is safe"
+          },
+          {
+            "label": "Interpret, then JIT",
+            "note": "Hot methods are compiled to native machine code"
+          },
+          {
+            "label": "Same .class, any OS",
+            "note": "Only the JVM itself is platform specific"
+          }
+        ],
+        "caption": "Write once, run anywhere refers to the bytecode, not to the JVM."
+      },
+      {
+        "type": "layers",
+        "title": "JDK contains JRE contains JVM",
+        "layers": [
+          {
+            "label": "JDK: developer tools",
+            "note": "javac, jar, javadoc, jshell, jdb"
+          },
+          {
+            "label": "JRE: core class libraries",
+            "note": "java.lang, java.util, java.io: what programs need to run"
+          },
+          {
+            "label": "JVM: runtime engine",
+            "note": "Class loader, verifier, interpreter, JIT compiler, GC"
+          }
+        ],
+        "caption": "JDK = JRE + tools and JRE = JVM + libraries. Since Java 11 there is no separate JRE download; jlink builds a trimmed runtime."
+      }
+    ],
+    "java-oop": [
+      {
+        "type": "compare",
+        "title": "Class, abstract class or interface",
+        "columns": [
+          {
+            "title": "Concrete class",
+            "points": [
+              "Created with new",
+              "Has fields, constructors and full methods",
+              "extends at most one class"
+            ]
+          },
+          {
+            "title": "Abstract class",
+            "points": [
+              "Cannot be instantiated",
+              "May hold state and constructors",
+              "Mixes abstract and concrete methods",
+              "A class extends only one"
+            ]
+          },
+          {
+            "title": "Interface",
+            "points": [
+              "A contract of abstract methods",
+              "Fields are public static final",
+              "default and static methods since Java 8",
+              "A class implements many"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "layers",
+        "title": "Who can see a member: widest first",
+        "layers": [
+          {
+            "label": "public",
+            "note": "Any class in any package"
+          },
+          {
+            "label": "protected",
+            "note": "Same package, plus subclasses in other packages"
+          },
+          {
+            "label": "package-private (no keyword)",
+            "note": "Classes in the same package only"
+          },
+          {
+            "label": "private",
+            "note": "Only inside the declaring class"
+          }
+        ],
+        "caption": "Rule of thumb: make fields private and widen access only when a caller truly needs it."
+      }
+    ],
+    "java-strings": [
+      {
+        "type": "formula",
+        "title": "String pool: == compares references",
+        "items": [
+          {
+            "expr": "s1 = \"java\"; s2 = \"java\"",
+            "meaning": "Both literals point to one pooled object"
+          },
+          {
+            "expr": "s1 == s2  →  true",
+            "meaning": "Same reference"
+          },
+          {
+            "expr": "s3 = new String(\"java\"); s1 == s3  →  false",
+            "meaning": "new always makes a separate heap object"
+          },
+          {
+            "expr": "s1.equals(s3)  →  true",
+            "meaning": "equals compares the characters"
+          },
+          {
+            "expr": "s3.intern() == s1  →  true",
+            "meaning": "intern returns the pooled copy"
+          }
+        ]
+      },
+      {
+        "type": "compare",
+        "title": "String, StringBuilder or StringBuffer",
+        "columns": [
+          {
+            "title": "String",
+            "points": [
+              "Immutable: every change makes a new object",
+              "Safe to share and to use as a map key",
+              "+ in a loop copies text again and again"
+            ]
+          },
+          {
+            "title": "StringBuilder",
+            "points": [
+              "Mutable buffer, append in place",
+              "Not synchronized, fastest",
+              "Use it to build text in loops"
+            ]
+          },
+          {
+            "title": "StringBuffer",
+            "points": [
+              "Mutable like StringBuilder",
+              "Methods are synchronized",
+              "Legacy; rarely needed today"
+            ]
+          }
+        ]
+      }
+    ],
+    "java-collections": [
+      {
+        "type": "tree",
+        "title": "The collections family",
+        "root": "Collections framework",
+        "children": [
+          {
+            "label": "List",
+            "note": "Ordered, duplicates allowed",
+            "children": [
+              "ArrayList",
+              "LinkedList"
+            ]
+          },
+          {
+            "label": "Set",
+            "note": "No duplicates",
+            "children": [
+              "HashSet",
+              "LinkedHashSet (insertion order)",
+              "TreeSet (sorted)"
+            ]
+          },
+          {
+            "label": "Queue / Deque",
+            "note": "Hands out in a chosen order",
+            "children": [
+              "ArrayDeque",
+              "PriorityQueue (smallest first)",
+              "LinkedList"
+            ]
+          },
+          {
+            "label": "Map",
+            "note": "Key to value; not a Collection",
+            "children": [
+              "HashMap",
+              "LinkedHashMap",
+              "TreeMap (sorted keys)"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "formula",
+        "title": "Costs that decide your choice",
+        "items": [
+          {
+            "expr": "ArrayList get(i) O(1), add at end O(1)*",
+            "meaning": "* amortised; insert or remove in the middle is O(n)"
+          },
+          {
+            "expr": "LinkedList get(i)  O(n)",
+            "meaning": "Must walk node by node; ends are O(1)"
+          },
+          {
+            "expr": "HashMap / HashSet get, put, contains O(1)",
+            "meaning": "Average case; needs good hashCode and equals"
+          },
+          {
+            "expr": "TreeMap / TreeSet get, put  O(log n)",
+            "meaning": "Red-black tree keeps keys sorted"
+          },
+          {
+            "expr": "PriorityQueue offer, poll O(log n), peek O(1)",
+            "meaning": "Binary heap; not sorted when iterated"
+          }
+        ]
+      }
+    ],
+    "java-classes-constructors": [
+      {
+        "type": "flow",
+        "title": "What runs for new Child() the first time",
+        "steps": [
+          {
+            "label": "1 Parent static blocks",
+            "note": "Class initialisation, once per class"
+          },
+          {
+            "label": "2 Child static blocks",
+            "note": "Also once; skipped on later new calls"
+          },
+          {
+            "label": "3 Parent instance blocks",
+            "note": "Instance initialisers and field values"
+          },
+          {
+            "label": "4 Parent constructor body"
+          },
+          {
+            "label": "5 Child instance blocks"
+          },
+          {
+            "label": "6 Child constructor body",
+            "note": "A second new Child() repeats only steps 3 to 6"
+          }
+        ],
+        "caption": "Verified by running it: static parts run once, parent before child; object parts run on every new."
+      },
+      {
+        "type": "compare",
+        "title": "static vs instance members",
+        "columns": [
+          {
+            "title": "static",
+            "points": [
+              "Belongs to the class, one copy shared",
+              "Call as ClassName.member",
+              "Cannot use this or instance fields directly",
+              "Initialised when the class is first used"
+            ]
+          },
+          {
+            "title": "instance",
+            "points": [
+              "One copy per object",
+              "Needs an object: obj.member",
+              "Can use this and static members",
+              "Initialised on every new"
+            ]
+          }
+        ]
+      }
+    ],
+    "java-inheritance-polymorphism": [
+      {
+        "type": "compare",
+        "title": "Overloading vs overriding",
+        "columns": [
+          {
+            "title": "Overloading",
+            "points": [
+              "Same name, different parameter list",
+              "Chosen at compile time",
+              "Uses the declared type of arguments",
+              "Return type alone cannot differ"
+            ]
+          },
+          {
+            "title": "Overriding",
+            "points": [
+              "Subclass redefines the same signature",
+              "Chosen at runtime by the actual object",
+              "Cannot reduce visibility",
+              "static, private and final are not overridden"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "formula",
+        "title": "Animal a = new Dog(); what actually runs",
+        "items": [
+          {
+            "expr": "a.speak()  →  Dog.speak()",
+            "meaning": "Overridden instance method: runtime object decides"
+          },
+          {
+            "expr": "a.legs  →  Animal's field",
+            "meaning": "Fields are not polymorphic; the declared type decides"
+          },
+          {
+            "expr": "a.info()  →  Animal.info()",
+            "meaning": "static methods are hidden, chosen by declared type"
+          },
+          {
+            "expr": "f(a)  →  f(Animal), not f(Dog)",
+            "meaning": "Overload picked at compile time from the declared type"
+          },
+          {
+            "expr": "(Cat) a  →  ClassCastException",
+            "meaning": "Compiles, but the object is a Dog, not a Cat"
+          }
+        ]
+      }
+    ],
+    "java-wrappers-core-apis": [
+      {
+        "type": "formula",
+        "title": "Autoboxing traps",
+        "items": [
+          {
+            "expr": "Integer a = 127, b = 127;  a == b  →  true",
+            "meaning": "valueOf caches -128 to 127, so one shared object"
+          },
+          {
+            "expr": "Integer c = 128, d = 128;  c == d  →  false",
+            "meaning": "Outside the cache: two separate objects"
+          },
+          {
+            "expr": "c.equals(d)  →  true",
+            "meaning": "Compare wrapper values with equals"
+          },
+          {
+            "expr": "Integer n = null; int x = n;",
+            "meaning": "Unboxing null throws NullPointerException"
+          },
+          {
+            "expr": "Integer.MAX_VALUE + 1  →  -2147483648",
+            "meaning": "int overflow wraps silently"
+          }
+        ]
+      },
+      {
+        "type": "cells",
+        "title": "(byte) 200 keeps only the low 8 bits",
+        "cells": [
+          {
+            "value": "1",
+            "label": "-128"
+          },
+          {
+            "value": "1",
+            "label": "64"
+          },
+          {
+            "value": "0",
+            "label": "32"
+          },
+          {
+            "value": "0",
+            "label": "16"
+          },
+          {
+            "value": "1",
+            "label": "8"
+          },
+          {
+            "value": "0",
+            "label": "4"
+          },
+          {
+            "value": "0",
+            "label": "2"
+          },
+          {
+            "value": "0",
+            "label": "1"
+          }
+        ],
+        "pointers": [
+          {
+            "name": "sign bit",
+            "at": 0
+          }
+        ],
+        "note": "200 is 1100 1000 in binary. As a byte the top bit weighs -128, so -128 + 64 + 8 = -56."
+      }
+    ],
+    "java-generics": [
+      {
+        "type": "flow",
+        "title": "What erasure does to List<String>",
+        "steps": [
+          {
+            "label": "You write List<String>",
+            "note": "String s = xs.get(0);"
+          },
+          {
+            "label": "Compiler checks types",
+            "note": "xs.add(42) is rejected at compile time"
+          },
+          {
+            "label": "Type parameters erased",
+            "note": "Becomes raw List; T becomes Object or its bound"
+          },
+          {
+            "label": "Casts inserted",
+            "note": "String s = (String) xs.get(0);"
+          },
+          {
+            "label": "One class at runtime",
+            "note": "List<String> and List<Integer> share ArrayList.class"
+          }
+        ],
+        "caption": "So you cannot write new T(), instanceof List<String> or overload on List<A> vs List<B>."
+      },
+      {
+        "type": "compare",
+        "title": "PECS: producer extends, consumer super",
+        "columns": [
+          {
+            "title": "List<? extends Number>",
+            "points": [
+              "Accepts List<Integer>, List<Double> ...",
+              "Safe to read items as Number",
+              "Cannot add anything except null",
+              "Use when the list produces values"
+            ]
+          },
+          {
+            "title": "List<? super Integer>",
+            "points": [
+              "Accepts List<Integer>, List<Number>, List<Object>",
+              "Safe to add Integer values",
+              "Reads come back only as Object",
+              "Use when the list consumes values"
+            ]
+          }
+        ]
+      }
+    ],
+    "java-exceptions": [
+      {
+        "type": "compare",
+        "title": "Checked vs unchecked exceptions",
+        "columns": [
+          {
+            "title": "Checked",
+            "points": [
+              "Subclasses of Exception, not RuntimeException",
+              "Must be caught or declared with throws",
+              "Expected failures: IOException, SQLException",
+              "Compiler enforces handling"
+            ]
+          },
+          {
+            "title": "Unchecked",
+            "points": [
+              "RuntimeException and its subclasses (plus Error)",
+              "No catch or throws required",
+              "Usually bugs: NullPointerException, bad index",
+              "Fix the code rather than catch"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "tree",
+        "title": "The Throwable hierarchy",
+        "root": "Throwable",
+        "children": [
+          {
+            "label": "Error",
+            "note": "JVM trouble; do not catch",
+            "children": [
+              "OutOfMemoryError",
+              "StackOverflowError"
+            ]
+          },
+          {
+            "label": "Exception: checked",
+            "note": "Catch or declare",
+            "children": [
+              "IOException",
+              "SQLException",
+              "InterruptedException"
+            ]
+          },
+          {
+            "label": "RuntimeException",
+            "note": "Unchecked, extends Exception",
+            "children": [
+              "NullPointerException",
+              "ArithmeticException",
+              "IllegalArgumentException",
+              "IndexOutOfBoundsException"
+            ]
+          }
+        ],
+        "caption": "catch blocks are tried top to bottom, so list subclasses before their parents or the code will not compile."
+      }
+    ],
+    "java-streams": [
+      {
+        "type": "flow",
+        "title": "A stream pipeline",
+        "steps": [
+          {
+            "label": "Source",
+            "note": "list.stream(), Arrays.stream(arr), IntStream.range"
+          },
+          {
+            "label": "filter(predicate)",
+            "note": "Lazy: keeps elements that pass"
+          },
+          {
+            "label": "map(function)",
+            "note": "Lazy: transforms each element"
+          },
+          {
+            "label": "sorted()",
+            "note": "Lazy but stateful: must see every element"
+          },
+          {
+            "label": "Terminal: collect, sum ...",
+            "note": "Starts the flow; the stream cannot be reused"
+          }
+        ],
+        "caption": "Without a terminal operation nothing runs at all."
+      },
+      {
+        "type": "cells",
+        "title": "Trace: filter even, map ×10, sorted",
+        "cells": [
+          {
+            "value": "5",
+            "label": "dropped"
+          },
+          {
+            "value": "2",
+            "label": "→ 20"
+          },
+          {
+            "value": "8",
+            "label": "→ 80"
+          },
+          {
+            "value": "3",
+            "label": "dropped"
+          },
+          {
+            "value": "6",
+            "label": "→ 60"
+          }
+        ],
+        "note": "List.of(5, 2, 8, 3, 6).stream().filter(x -> x % 2 == 0).map(x -> x * 10).sorted().collect(...) gives [20, 60, 80]."
+      }
+    ],
+    "java-multithreading": [
+      {
+        "type": "flow",
+        "title": "How count++ loses an update",
+        "steps": [
+          {
+            "label": "count is 5",
+            "note": "Shared field on the heap"
+          },
+          {
+            "label": "Thread A reads 5"
+          },
+          {
+            "label": "Thread B reads 5",
+            "note": "Before A has written back"
+          },
+          {
+            "label": "A writes 6, B writes 6",
+            "note": "Both computed 5 + 1"
+          },
+          {
+            "label": "Final value 6, not 7",
+            "note": "count++ is read, add, write: three steps"
+          }
+        ],
+        "caption": "Fix it with synchronized, a Lock, or AtomicInteger.incrementAndGet()."
+      },
+      {
+        "type": "compare",
+        "title": "Three ways to share a counter safely",
+        "columns": [
+          {
+            "title": "synchronized",
+            "points": [
+              "Mutual exclusion: one thread at a time",
+              "Also guarantees visibility",
+              "Makes count++ safe",
+              "Threads may block and wait"
+            ]
+          },
+          {
+            "title": "volatile",
+            "points": [
+              "Visibility only: reads see the latest write",
+              "No atomicity: count++ still races",
+              "Good for a stop flag"
+            ]
+          },
+          {
+            "title": "AtomicInteger",
+            "points": [
+              "Lock-free compare-and-set",
+              "incrementAndGet() is atomic",
+              "Best for simple counters"
+            ]
+          }
+        ]
+      }
+    ],
+    "java-jvm": [
+      {
+        "type": "flow",
+        "title": "Life of a class inside the JVM",
+        "steps": [
+          {
+            "label": "Loading",
+            "note": "Bootstrap → Platform → App loader; parent is asked first"
+          },
+          {
+            "label": "Linking",
+            "note": "Verify bytecode, prepare static defaults, resolve references"
+          },
+          {
+            "label": "Initialisation",
+            "note": "Static blocks run on first active use"
+          },
+          {
+            "label": "Interpret, then JIT",
+            "note": "Hot code compiled by C1 then C2"
+          },
+          {
+            "label": "Garbage collection",
+            "note": "Unreachable objects from GC roots are freed"
+          }
+        ]
+      },
+      {
+        "type": "layers",
+        "title": "Runtime memory areas",
+        "layers": [
+          {
+            "label": "Heap: young generation",
+            "note": "Eden + two survivor spaces; new objects start here"
+          },
+          {
+            "label": "Heap: old generation",
+            "note": "Long-lived objects promoted from young"
+          },
+          {
+            "label": "Metaspace",
+            "note": "Class metadata in native memory (replaced PermGen in 8)"
+          },
+          {
+            "label": "JVM stack (per thread)",
+            "note": "Frames: locals, operand stack; deep recursion overflows"
+          },
+          {
+            "label": "PC and native stack",
+            "note": "Per thread: current instruction, native calls"
+          }
+        ],
+        "caption": "Heap and metaspace are shared by all threads; stacks are private to each thread."
+      }
+    ],
+    "java-nested-object-methods": [
+      {
+        "type": "tree",
+        "title": "Classes declared inside classes",
+        "root": "Nested classes",
+        "children": [
+          {
+            "label": "static nested",
+            "note": "No outer object needed",
+            "children": [
+              "new Outer.Nested()"
+            ]
+          },
+          {
+            "label": "inner (non-static)",
+            "note": "Holds a reference to Outer.this",
+            "children": [
+              "outer.new Inner()"
+            ]
+          },
+          {
+            "label": "local",
+            "note": "Declared inside a method",
+            "children": [
+              "Usable only in that method"
+            ]
+          },
+          {
+            "label": "anonymous",
+            "note": "Declared and created in one expression",
+            "children": [
+              "new Runnable() { ... }"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "compare",
+        "title": "Comparable vs Comparator",
+        "columns": [
+          {
+            "title": "Comparable<T>",
+            "points": [
+              "Inside the class: compareTo(T other)",
+              "One natural order",
+              "Used by Collections.sort(list), TreeSet",
+              "java.lang"
+            ]
+          },
+          {
+            "title": "Comparator<T>",
+            "points": [
+              "Separate object: compare(a, b)",
+              "Any number of orders",
+              "Comparator.comparing(...).thenComparing(...)",
+              "java.util"
+            ]
+          }
+        ],
+        "caption": "Both return negative, zero or positive. If you override equals, override hashCode too, or HashMap lookups fail."
+      }
+    ],
+    "java-lambdas-optional": [
+      {
+        "type": "formula",
+        "title": "Core functional interfaces",
+        "items": [
+          {
+            "expr": "Function<T, R>:  T → R",
+            "meaning": "apply(t), for example String::length"
+          },
+          {
+            "expr": "Predicate<T>:  T → boolean",
+            "meaning": "test(t), used by filter"
+          },
+          {
+            "expr": "Supplier<T>:  () → T",
+            "meaning": "get(), for lazy defaults such as orElseGet"
+          },
+          {
+            "expr": "Consumer<T>:  T → void",
+            "meaning": "accept(t), used by forEach"
+          },
+          {
+            "expr": "UnaryOperator<T>:  T → T",
+            "meaning": "A Function whose input and output types match"
+          }
+        ]
+      },
+      {
+        "type": "flow",
+        "title": "An Optional chain",
+        "steps": [
+          {
+            "label": "Optional.ofNullable(x)",
+            "note": "Empty if x is null, otherwise holds x"
+          },
+          {
+            "label": "map(f)",
+            "note": "Applies f only when a value is present"
+          },
+          {
+            "label": "filter(p)",
+            "note": "Becomes empty if the value fails p"
+          },
+          {
+            "label": "orElse(d)",
+            "note": "Returns the value, or d when empty"
+          }
+        ],
+        "caption": "Optional.of(\"java\").map(String::length).filter(n -> n > 3).orElse(-1) is 4; starting from null it is -1."
+      }
+    ],
+    "java-io-serialization": [
+      {
+        "type": "layers",
+        "title": "Wrapping streams to read text lines",
+        "layers": [
+          {
+            "label": "BufferedReader",
+            "note": "Adds a buffer and readLine()"
+          },
+          {
+            "label": "InputStreamReader(in, UTF_8)",
+            "note": "Bridge: decodes bytes into characters"
+          },
+          {
+            "label": "FileInputStream",
+            "note": "Raw bytes from the file"
+          },
+          {
+            "label": "File on disk",
+            "note": "Bytes only; text needs a charset"
+          }
+        ],
+        "caption": "Each wrapper adds one feature (decorator pattern). Files.newBufferedReader(path) builds this stack in one call."
+      },
+      {
+        "type": "flow",
+        "title": "Serialization round trip",
+        "steps": [
+          {
+            "label": "Class is Serializable",
+            "note": "Marker interface; fields must be serializable too"
+          },
+          {
+            "label": "writeObject(obj)",
+            "note": "ObjectOutputStream; transient and static fields skipped"
+          },
+          {
+            "label": "Bytes in a file or socket"
+          },
+          {
+            "label": "readObject()",
+            "note": "ObjectInputStream; Serializable class constructors do not run"
+          },
+          {
+            "label": "Object rebuilt",
+            "note": "transient fields come back as defaults: 0, null, false"
+          }
+        ],
+        "caption": "Deserializing untrusted bytes is a known security risk; new code usually stores JSON."
+      }
+    ],
+    "python-basics": [
+      {
+        "type": "formula",
+        "title": "Assignment binds names, it does not copy",
+        "items": [
+          {
+            "expr": "a = [1, 2];  b = a;  c = a[:]",
+            "meaning": "b is another name for the list; c is a new copy"
+          },
+          {
+            "expr": "b.append(3)  →  a == [1, 2, 3]",
+            "meaning": "a and b see the same object change"
+          },
+          {
+            "expr": "c  →  [1, 2]",
+            "meaning": "The slice copy is unaffected"
+          },
+          {
+            "expr": "a is b → True;  a is c → False",
+            "meaning": "is compares identity"
+          },
+          {
+            "expr": "a == c  →  False",
+            "meaning": "== compares contents: [1, 2, 3] vs [1, 2]"
+          }
+        ]
+      },
+      {
+        "type": "compare",
+        "title": "Mutable vs immutable objects",
+        "columns": [
+          {
+            "title": "Mutable",
+            "points": [
+              "list, dict, set, bytearray",
+              "Changed in place: append, update, add",
+              "Every name bound to it sees the change",
+              "Not hashable: cannot be dict keys"
+            ]
+          },
+          {
+            "title": "Immutable",
+            "points": [
+              "int, float, str, tuple, frozenset",
+              "Operations return a new object",
+              "x += 1 rebinds x to a new int",
+              "Hashable (tuple only if its items are)"
+            ]
+          }
+        ]
+      }
+    ],
+    "python-data-structures": [
+      {
+        "type": "compare",
+        "title": "Pick the right container",
+        "columns": [
+          {
+            "title": "list / tuple",
+            "points": [
+              "Ordered sequence, indexed from 0",
+              "list is mutable, tuple is fixed",
+              "Duplicates allowed",
+              "x in seq scans: O(n)"
+            ]
+          },
+          {
+            "title": "dict",
+            "points": [
+              "Key to value lookup",
+              "Keys must be hashable and unique",
+              "Keeps insertion order (3.7+)",
+              "d[k] and k in d: O(1) average"
+            ]
+          },
+          {
+            "title": "set",
+            "points": [
+              "Unique items, no order",
+              "Fast membership: O(1) average",
+              "Union |, intersection &, difference -"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "formula",
+        "title": "Costs worth memorising",
+        "items": [
+          {
+            "expr": "list: append, pop(), x[i]  →  O(1)",
+            "meaning": "append is amortised O(1)"
+          },
+          {
+            "expr": "list: insert(0, x), pop(0), x in list  →  O(n)",
+            "meaning": "Everything after the position shifts, or a full scan"
+          },
+          {
+            "expr": "dict / set: get, add, del, in  →  O(1) avg",
+            "meaning": "Hash table lookup"
+          },
+          {
+            "expr": "deque: appendleft, popleft  →  O(1)",
+            "meaning": "Use collections.deque for queues"
+          },
+          {
+            "expr": "sorted(x), list.sort()  →  O(n log n)",
+            "meaning": "Timsort, stable"
+          }
+        ]
+      }
+    ],
+    "python-functions": [
+      {
+        "type": "layers",
+        "title": "LEGB: where Python looks for a name",
+        "layers": [
+          {
+            "label": "Local",
+            "note": "Names assigned inside the current function"
+          },
+          {
+            "label": "Enclosing",
+            "note": "Names in any outer function (closures)"
+          },
+          {
+            "label": "Global",
+            "note": "Module-level names"
+          },
+          {
+            "label": "Built-in",
+            "note": "len, print, range ..."
+          }
+        ],
+        "caption": "Searched top to bottom; the first match wins. Assigning makes a name local unless you declare global or nonlocal."
+      },
+      {
+        "type": "formula",
+        "title": "How arguments are collected",
+        "items": [
+          {
+            "expr": "def f(a, *args, **kwargs)",
+            "meaning": "Fixed, extra positional, extra keyword"
+          },
+          {
+            "expr": "f(1, 2, 3, x=4)  →  a = 1",
+            "meaning": "First positional fills the named parameter"
+          },
+          {
+            "expr": "args = (2, 3)",
+            "meaning": "Extra positionals arrive as a tuple"
+          },
+          {
+            "expr": "kwargs = {'x': 4}",
+            "meaning": "Extra keywords arrive as a dict"
+          },
+          {
+            "expr": "def g(x, acc=[]): g(1) → [1], then g(2) → [1, 2]",
+            "meaning": "The default list is created once and shared; use None"
+          }
+        ]
+      }
+    ],
+    "python-comprehensions": [
+      {
+        "type": "cells",
+        "title": "[x*x for x in nums if x % 2 == 0]",
+        "cells": [
+          {
+            "value": "1",
+            "label": "skip"
+          },
+          {
+            "value": "2",
+            "label": "→ 4"
+          },
+          {
+            "value": "3",
+            "label": "skip"
+          },
+          {
+            "value": "4",
+            "label": "→ 16"
+          },
+          {
+            "value": "5",
+            "label": "skip"
+          },
+          {
+            "value": "6",
+            "label": "→ 36"
+          }
+        ],
+        "note": "nums = [1, 2, 3, 4, 5, 6]. The filter runs first, then the expression; the result is [4, 16, 36]."
+      },
+      {
+        "type": "compare",
+        "title": "Four kinds of comprehension",
+        "columns": [
+          {
+            "title": "List and set",
+            "points": [
+              "[f(x) for x in xs] builds a list",
+              "{f(x) for x in xs} builds a set",
+              "Both built eagerly in memory"
+            ]
+          },
+          {
+            "title": "Dict",
+            "points": [
+              "{k: v for k, v in pairs}",
+              "Later duplicate keys overwrite earlier",
+              "Invert a map: {v: k for k, v in d.items()}"
+            ]
+          },
+          {
+            "title": "Generator expression",
+            "points": [
+              "(f(x) for x in xs) is lazy",
+              "Yields one value at a time",
+              "sum(x*x for x in xs) needs no list"
+            ]
+          }
+        ]
+      }
+    ],
+    "python-syntax-strings": [
+      {
+        "type": "cells",
+        "title": "s = \"PYTHON\": every character has two indices",
+        "cells": [
+          {
+            "value": "P",
+            "label": "0 | -6"
+          },
+          {
+            "value": "Y",
+            "label": "1 | -5"
+          },
+          {
+            "value": "T",
+            "label": "2 | -4"
+          },
+          {
+            "value": "H",
+            "label": "3 | -3"
+          },
+          {
+            "value": "O",
+            "label": "4 | -2"
+          },
+          {
+            "value": "N",
+            "label": "5 | -1"
+          }
+        ],
+        "note": "Negative indices count from the end, so s[-1] is 'N' and s[-3] is 'H'."
+      },
+      {
+        "type": "formula",
+        "title": "Slicing s = \"PYTHON\"",
+        "items": [
+          {
+            "expr": "s[1:4]  →  \"YTH\"",
+            "meaning": "Start included, stop excluded"
+          },
+          {
+            "expr": "s[::2]  →  \"PTO\"",
+            "meaning": "Every second character"
+          },
+          {
+            "expr": "s[-2:]  →  \"ON\"",
+            "meaning": "The last two characters"
+          },
+          {
+            "expr": "s[::-1]  →  \"NOHTYP\"",
+            "meaning": "Step -1 walks right to left"
+          },
+          {
+            "expr": "s[10:20]  →  \"\"",
+            "meaning": "Slices clip to the string; only s[10] raises IndexError"
+          }
+        ]
+      }
+    ],
+    "python-modules-environments": [
+      {
+        "type": "flow",
+        "title": "What import tools does",
+        "steps": [
+          {
+            "label": "Check sys.modules",
+            "note": "Already imported? Return the cached module"
+          },
+          {
+            "label": "Search sys.path in order",
+            "note": "First matching tools.py or tools/ package wins"
+          },
+          {
+            "label": "Run top-level code once",
+            "note": "Prints and assignments at module level execute now"
+          },
+          {
+            "label": "Cache it",
+            "note": "Stored in sys.modules['tools']"
+          },
+          {
+            "label": "Bind the name",
+            "note": "tools now refers to the module in your file"
+          }
+        ],
+        "caption": "A second import tools is just a dictionary lookup, so module code does not run twice."
+      },
+      {
+        "type": "layers",
+        "title": "sys.path search order",
+        "layers": [
+          {
+            "label": "Script's folder",
+            "note": "Or the current directory for -c and the REPL"
+          },
+          {
+            "label": "PYTHONPATH entries",
+            "note": "Optional extra folders"
+          },
+          {
+            "label": "Standard library",
+            "note": "os, json, collections ..."
+          },
+          {
+            "label": "site-packages",
+            "note": "pip installs; the venv's own copy when active"
+          }
+        ],
+        "caption": "A file named json.py next to your script shadows the standard json module."
+      }
+    ],
+    "python-files-formats-logging": [
+      {
+        "type": "formula",
+        "title": "open() modes",
+        "items": [
+          {
+            "expr": "'r'  read (default)",
+            "meaning": "FileNotFoundError if the file is missing"
+          },
+          {
+            "expr": "'w'  write",
+            "meaning": "Creates the file or truncates it to empty"
+          },
+          {
+            "expr": "'a'  append",
+            "meaning": "Creates if needed; writes go to the end"
+          },
+          {
+            "expr": "'x'  exclusive create",
+            "meaning": "FileExistsError if the file already exists"
+          },
+          {
+            "expr": "'rb' / 'wb'  binary",
+            "meaning": "bytes in and out: images, zips, pickles"
+          }
+        ],
+        "caption": "In text mode pass encoding='utf-8'; for csv also pass newline=''."
+      },
+      {
+        "type": "flow",
+        "title": "Path of logger.info(\"connected\")",
+        "steps": [
+          {
+            "label": "Logger level check",
+            "note": "Below the logger's level? Dropped here"
+          },
+          {
+            "label": "LogRecord created",
+            "note": "Name, level, message, time, line number"
+          },
+          {
+            "label": "Each handler filters",
+            "note": "StreamHandler WARNING+, FileHandler DEBUG+ ..."
+          },
+          {
+            "label": "Formatter renders",
+            "note": "Turns the record into the final text line"
+          },
+          {
+            "label": "Propagate to parents",
+            "note": "app.db → app → root handlers also see it"
+          }
+        ],
+        "caption": "Levels: DEBUG 10, INFO 20, WARNING 30 (root default), ERROR 40, CRITICAL 50."
+      }
+    ],
+    "python-oop": [
+      {
+        "type": "formula",
+        "title": "Dunder methods connect your class to syntax",
+        "items": [
+          {
+            "expr": "Point(1, 2)  →  __init__(self, 1, 2)",
+            "meaning": "Sets up the new object"
+          },
+          {
+            "expr": "print(p)  →  __str__;  repr(p)  →  __repr__",
+            "meaning": "Readable text vs developer text"
+          },
+          {
+            "expr": "p == q  →  __eq__",
+            "meaning": "Default compares identity; define __hash__ too"
+          },
+          {
+            "expr": "len(c)  →  __len__;  x in c  →  __contains__",
+            "meaning": "Container behaviour"
+          },
+          {
+            "expr": "for x in c  →  __iter__",
+            "meaning": "Makes objects iterable"
+          }
+        ]
+      },
+      {
+        "type": "layers",
+        "title": "MRO for class D(B, C), with B(A) and C(A)",
+        "layers": [
+          {
+            "label": "D",
+            "note": "Searched first"
+          },
+          {
+            "label": "B",
+            "note": "Left parent before right"
+          },
+          {
+            "label": "C",
+            "note": "Before A, because A must follow all its children"
+          },
+          {
+            "label": "A",
+            "note": "Shared base appears once"
+          },
+          {
+            "label": "object",
+            "note": "Always last"
+          }
+        ],
+        "caption": "D.__mro__ is (D, B, C, A, object). super() in B, called on a D, goes to C, not A."
+      }
+    ],
+    "python-decorators": [
+      {
+        "type": "flow",
+        "title": "@log on greet, step by step",
+        "steps": [
+          {
+            "label": "Definition time",
+            "note": "greet = log(greet): wrapper replaces greet"
+          },
+          {
+            "label": "Call greet('Ana')",
+            "note": "Actually calls wrapper('Ana')"
+          },
+          {
+            "label": "Before logic",
+            "note": "Log, time or check access"
+          },
+          {
+            "label": "Original greet runs",
+            "note": "wrapper calls the saved function"
+          },
+          {
+            "label": "After logic, return result",
+            "note": "Forget return and the caller gets None"
+          }
+        ],
+        "caption": "Add @functools.wraps(func) on wrapper to keep the original name and docstring."
+      },
+      {
+        "type": "layers",
+        "title": "Stacked: @a above @b above def f",
+        "layers": [
+          {
+            "label": "a's wrapper: before",
+            "note": "Outermost, runs first"
+          },
+          {
+            "label": "b's wrapper: before"
+          },
+          {
+            "label": "f body"
+          },
+          {
+            "label": "b's wrapper: after",
+            "note": "Inner wrapper finishes first"
+          },
+          {
+            "label": "a's wrapper: after",
+            "note": "Outermost finishes last"
+          }
+        ],
+        "caption": "Stacking means f = a(b(f)): applied bottom-up, run outside-in. Verified by running it."
+      }
+    ],
+    "python-generators": [
+      {
+        "type": "cells",
+        "title": "gen = squares(3): one value per next()",
+        "cells": [
+          {
+            "value": "0",
+            "label": "next #1"
+          },
+          {
+            "value": "1",
+            "label": "next #2"
+          },
+          {
+            "value": "4",
+            "label": "next #3"
+          },
+          {
+            "value": "Stop",
+            "label": "next #4"
+          }
+        ],
+        "note": "squares yields i*i for i in range(3). The body starts only at the first next(); the fourth call raises StopIteration."
+      },
+      {
+        "type": "compare",
+        "title": "Iterable, iterator, generator",
+        "columns": [
+          {
+            "title": "Iterable",
+            "points": [
+              "Has __iter__: list, str, dict, file",
+              "Can be looped many times",
+              "iter(x) returns a fresh iterator"
+            ]
+          },
+          {
+            "title": "Iterator",
+            "points": [
+              "Has __next__ and __iter__",
+              "Remembers its position",
+              "Single pass: exhausted after use"
+            ]
+          },
+          {
+            "title": "Generator",
+            "points": [
+              "Function containing yield",
+              "An iterator written for you",
+              "Pauses at yield, keeps local state",
+              "Lazy: little memory, even if infinite"
+            ]
+          }
+        ]
+      }
+    ],
+    "python-concurrency": [
+      {
+        "type": "compare",
+        "title": "Threads vs processes vs asyncio",
+        "columns": [
+          {
+            "title": "threading",
+            "points": [
+              "Many threads, one GIL",
+              "One runs Python bytecode at a time",
+              "GIL released while waiting on I/O",
+              "Good for blocking I/O"
+            ]
+          },
+          {
+            "title": "multiprocessing",
+            "points": [
+              "Separate processes, a GIL each",
+              "True parallel use of all cores",
+              "Arguments pickled and copied",
+              "Good for CPU-bound work"
+            ]
+          },
+          {
+            "title": "asyncio",
+            "points": [
+              "One thread, an event loop",
+              "await hands control to other tasks",
+              "A blocking call freezes the loop",
+              "Thousands of network waits"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "formula",
+        "title": "Decision guide",
+        "items": [
+          {
+            "expr": "CPU-bound pure Python  →  processes",
+            "meaning": "ProcessPoolExecutor; needs if __name__ == '__main__'"
+          },
+          {
+            "expr": "Some I/O, blocking libraries  →  threads",
+            "meaning": "ThreadPoolExecutor"
+          },
+          {
+            "expr": "Huge I/O concurrency  →  asyncio",
+            "meaning": "Needs async libraries; asyncio.to_thread for blocking"
+          },
+          {
+            "expr": "Shared counter += 1  →  still needs a Lock",
+            "meaning": "The GIL does not make code thread-safe"
+          },
+          {
+            "expr": "Python 3.13+ free-threaded build",
+            "meaning": "Optional build without the GIL (PEP 703)"
+          }
+        ]
+      }
+    ],
+    "python-exceptions": [
+      {
+        "type": "flow",
+        "title": "try, except, else, finally",
+        "steps": [
+          {
+            "label": "try block runs",
+            "note": "Stops at the first exception"
+          },
+          {
+            "label": "Exception? matching except",
+            "note": "First except clause whose type matches handles it"
+          },
+          {
+            "label": "No exception? else runs",
+            "note": "Code that should run only on success"
+          },
+          {
+            "label": "finally always runs",
+            "note": "Even after return, break or an unhandled error"
+          },
+          {
+            "label": "Unhandled? propagate",
+            "note": "Travels up the call stack; traceback at the top"
+          }
+        ]
+      },
+      {
+        "type": "tree",
+        "title": "Built-in exception hierarchy",
+        "root": "BaseException",
+        "children": [
+          {
+            "label": "Exception",
+            "note": "What except Exception catches",
+            "children": [
+              "ValueError, TypeError",
+              "LookupError: KeyError, IndexError",
+              "OSError: FileNotFoundError",
+              "ZeroDivisionError"
+            ]
+          },
+          {
+            "label": "KeyboardInterrupt",
+            "note": "Ctrl+C"
+          },
+          {
+            "label": "SystemExit",
+            "note": "sys.exit()"
+          },
+          {
+            "label": "GeneratorExit",
+            "note": "Generator closed"
+          }
+        ],
+        "caption": "except Exception does not catch Ctrl+C or sys.exit(), which is why bare except: is discouraged."
+      }
+    ],
+    "python-stdlib": [
+      {
+        "type": "tree",
+        "title": "Where the handy tools live",
+        "root": "Standard library",
+        "children": [
+          {
+            "label": "collections",
+            "children": [
+              "Counter, defaultdict",
+              "deque",
+              "namedtuple"
+            ]
+          },
+          {
+            "label": "itertools",
+            "children": [
+              "product, permutations, combinations",
+              "accumulate, chain, groupby",
+              "islice, pairwise"
+            ]
+          },
+          {
+            "label": "functools",
+            "children": [
+              "lru_cache, cache",
+              "partial, reduce",
+              "cmp_to_key, wraps"
+            ]
+          },
+          {
+            "label": "pathlib",
+            "children": [
+              "Path('a') / 'b.txt'",
+              "read_text(), glob(), suffix"
+            ]
+          },
+          {
+            "label": "json",
+            "children": [
+              "dumps / loads: strings",
+              "dump / load: files"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "formula",
+        "title": "Results to recognise",
+        "items": [
+          {
+            "expr": "Counter('banana').most_common(1)",
+            "meaning": "[('a', 3)]"
+          },
+          {
+            "expr": "list(accumulate([1, 2, 3, 4]))",
+            "meaning": "[1, 3, 6, 10]: running totals"
+          },
+          {
+            "expr": "list(combinations('abc', 2))",
+            "meaning": "[('a','b'), ('a','c'), ('b','c')]: order ignored"
+          },
+          {
+            "expr": "reduce(operator.mul, [1, 2, 3, 4])",
+            "meaning": "24: folds the list left to right"
+          },
+          {
+            "expr": "Path('a') / 'b.txt'",
+            "meaning": "a/b.txt on macOS and Linux"
+          }
+        ]
+      }
+    ],
+    "python-regex-datetime-typing": [
+      {
+        "type": "formula",
+        "title": "One search, many answers",
+        "items": [
+          {
+            "expr": "re.search(r\"(?P<user>\\w+)@(?P<host>[\\w.]+)\", t)",
+            "meaning": "t = \"mail ravi@iit.ac.in now\""
+          },
+          {
+            "expr": "m.group(0)  →  'ravi@iit.ac.in'",
+            "meaning": "The whole match"
+          },
+          {
+            "expr": "m['user'] → 'ravi';  m['host'] → 'iit.ac.in'",
+            "meaning": "Named groups"
+          },
+          {
+            "expr": "m.span()  →  (5, 19)",
+            "meaning": "Start index included, end excluded"
+          },
+          {
+            "expr": "<.+> vs <.+?> on '<a><b>'",
+            "meaning": "Greedy: '<a><b>'; lazy: '<a>' then '<b>'"
+          }
+        ]
+      },
+      {
+        "type": "compare",
+        "title": "Naive vs aware datetimes",
+        "columns": [
+          {
+            "title": "Naive",
+            "points": [
+              "No time zone attached",
+              "datetime.now()",
+              "Fine for local-only logic",
+              "Mixing with aware raises TypeError"
+            ]
+          },
+          {
+            "title": "Aware",
+            "points": [
+              "Carries tzinfo",
+              "datetime.now(timezone.utc)",
+              "Aware minus aware gives a timedelta",
+              "Store in UTC, convert for display"
+            ]
+          }
+        ]
+      }
+    ],
+    "python-closures-context-managers": [
+      {
+        "type": "flow",
+        "title": "A counter that remembers",
+        "steps": [
+          {
+            "label": "c = make_counter()",
+            "note": "n = 0 is created, inc is returned"
+          },
+          {
+            "label": "Outer call has finished",
+            "note": "n survives in a cell held by inc"
+          },
+          {
+            "label": "c()  →  1",
+            "note": "nonlocal n lets inc rebind it"
+          },
+          {
+            "label": "c()  →  2",
+            "note": "The same cell, updated again"
+          }
+        ],
+        "caption": "inc.__code__.co_freevars is ('n',). Without nonlocal, n += 1 raises UnboundLocalError."
+      },
+      {
+        "type": "formula",
+        "title": "The with protocol",
+        "items": [
+          {
+            "expr": "with cm as x:  →  x = cm.__enter__()",
+            "meaning": "Setup runs before the body"
+          },
+          {
+            "expr": "Body ends normally",
+            "meaning": "cm.__exit__(None, None, None)"
+          },
+          {
+            "expr": "Body raises",
+            "meaning": "cm.__exit__(type, exc, traceback)"
+          },
+          {
+            "expr": "__exit__ returns a truthy value",
+            "meaning": "The exception is swallowed"
+          },
+          {
+            "expr": "@contextmanager: code before yield = enter",
+            "meaning": "Code after yield = exit; wrap yield in try/finally"
+          }
+        ]
+      }
+    ],
+    "python-internals": [
+      {
+        "type": "cells",
+        "title": "Reference count of one list",
+        "cells": [
+          {
+            "value": "1",
+            "label": "a=[1,2]"
+          },
+          {
+            "value": "2",
+            "label": "b = a"
+          },
+          {
+            "value": "1",
+            "label": "del a"
+          },
+          {
+            "value": "0",
+            "label": "b = None"
+          }
+        ],
+        "note": "When the count reaches 0 CPython frees the list at once. sys.getrefcount reports one extra for its own argument."
+      },
+      {
+        "type": "layers",
+        "title": "obj.attr lookup order",
+        "layers": [
+          {
+            "label": "Data descriptor on the type",
+            "note": "property, or anything defining __set__"
+          },
+          {
+            "label": "Instance __dict__",
+            "note": "Values stored on the object itself"
+          },
+          {
+            "label": "Non-data descriptor, class",
+            "note": "Plain functions become bound methods here"
+          },
+          {
+            "label": "__getattr__ if defined",
+            "note": "Last resort, else AttributeError"
+          }
+        ],
+        "caption": "That is why a property beats an instance attribute of the same name, but a method does not."
+      }
+    ],
+    "python-testing-performance": [
+      {
+        "type": "flow",
+        "title": "Make it right, then make it fast",
+        "steps": [
+          {
+            "label": "Write code and tests",
+            "note": "pytest: test_*.py files, plain assert"
+          },
+          {
+            "label": "Run the tests",
+            "note": "Fix the code until they pass"
+          },
+          {
+            "label": "Fast enough?",
+            "note": "If yes, ship it"
+          },
+          {
+            "label": "Measure first",
+            "note": "timeit for snippets, cProfile for programs"
+          },
+          {
+            "label": "Fix the hot spot",
+            "note": "Rerun tests to keep behaviour unchanged"
+          }
+        ],
+        "caption": "Guessing where time goes is usually wrong; the profiler shows the real bottleneck."
+      },
+      {
+        "type": "layers",
+        "title": "Speed-up ladder: try the top first",
+        "layers": [
+          {
+            "label": "Better algorithm",
+            "note": "O(n²) to O(n) with a set or dict"
+          },
+          {
+            "label": "Cache results",
+            "note": "functools.lru_cache for repeated calls"
+          },
+          {
+            "label": "Built-ins",
+            "note": "sum, sorted, join run in C"
+          },
+          {
+            "label": "NumPy vectorisation",
+            "note": "Whole-array operations, no Python loop"
+          },
+          {
+            "label": "C extension",
+            "note": "Last resort for a proven hot spot"
+          }
+        ]
+      }
+    ],
+    "language-comparison": [
+      {
+        "type": "compare",
+        "title": "How each language runs and manages memory",
+        "columns": [
+          {
+            "title": "C",
+            "points": [
+              "Compiled to native machine code",
+              "Static types, checked at compile time",
+              "Manual memory with malloc and free"
+            ]
+          },
+          {
+            "title": "Java",
+            "points": [
+              "javac to bytecode, JVM interprets + JIT",
+              "Static types",
+              "Garbage collected heap"
+            ]
+          },
+          {
+            "title": "Python",
+            "points": [
+              "CPython compiles to bytecode, then interprets",
+              "Dynamic types, checked at run time",
+              "Reference counting plus a cycle collector"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "formula",
+        "title": "Same expression, different answers",
+        "items": [
+          {
+            "expr": "7 / 2  →  3 (C, Java)  vs  3.5 (Python)",
+            "meaning": "Python's / is true division; // is floor"
+          },
+          {
+            "expr": "-7 / 2 → -3 (C, Java);  -7 // 2 → -4 (Py)",
+            "meaning": "C and Java truncate; Python floors"
+          },
+          {
+            "expr": "-7 % 3  →  -1 (C, Java)  vs  2 (Python)",
+            "meaning": "Sign of dividend vs sign of divisor"
+          },
+          {
+            "expr": "INT_MAX + 1",
+            "meaning": "Java wraps to -2147483648; undefined behaviour in C"
+          },
+          {
+            "expr": "2 ** 100 in Python",
+            "meaning": "Exact: ints have arbitrary precision"
+          }
+        ]
+      }
+    ]
+  }
+}

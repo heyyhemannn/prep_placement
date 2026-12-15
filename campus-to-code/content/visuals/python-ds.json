@@ -1,0 +1,537 @@
+{
+ "module": "python-ds",
+ "visuals": {
+  "notebooks-workflow": [
+   {
+    "type": "cells",
+    "title": "Run order beats screen order",
+    "cells": [
+     {
+      "value": "x = 5",
+      "label": "In [1]"
+     },
+     {
+      "value": "x * 2",
+      "label": "In [2]"
+     },
+     {
+      "value": "x = 50",
+      "label": "In [3]"
+     },
+     {
+      "value": "x * 2",
+      "label": "In [4]"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "now",
+      "at": 3
+     }
+    ],
+    "note": "The kernel keeps x in memory. Cell [2] showed 10; rerunning it after [3] shows 100. Restart and Run All proves the notebook works top to bottom."
+   },
+   {
+    "type": "flow",
+    "title": "From exploration to a reproducible project",
+    "steps": [
+     {
+      "label": "Explore in notebooks/",
+      "note": "Try ideas, look at tables and charts"
+     },
+     {
+      "label": "Move code into src/",
+      "note": "Functions you can test and import"
+     },
+     {
+      "label": "Pin the environment",
+      "note": "requirements.txt or environment.yml"
+     },
+     {
+      "label": "Fix random seeds",
+      "note": "Same split and model every run"
+     },
+     {
+      "label": "Run scripts end to end",
+      "note": "data/raw → data/processed → models/"
+     }
+    ]
+   }
+  ],
+  "eda-workflow": [
+   {
+    "type": "flow",
+    "title": "An EDA pass, in order",
+    "steps": [
+     {
+      "label": "Load and look",
+      "note": "shape, head(), dtypes"
+     },
+     {
+      "label": "Missing values",
+      "note": "isna().mean() per column"
+     },
+     {
+      "label": "Duplicates",
+      "note": "duplicated().sum(), then decide"
+     },
+     {
+      "label": "Outliers",
+      "note": "IQR rule or domain limits"
+     },
+     {
+      "label": "Summarise",
+      "note": "groupby, crosstab, corr, a few plots"
+     },
+     {
+      "label": "Write findings",
+      "note": "What, how many, why, open questions"
+     }
+    ]
+   },
+   {
+    "type": "formula",
+    "title": "IQR rule on 10 11 12 13 14 15 16 40",
+    "items": [
+     {
+      "expr": "Q1 = 11.75,  Q3 = 15.25",
+      "meaning": "pandas quantile with linear interpolation"
+     },
+     {
+      "expr": "IQR = Q3 - Q1 = 3.5",
+      "meaning": "Width of the middle half"
+     },
+     {
+      "expr": "lo = 11.75 - 1.5 × 3.5 = 6.5",
+      "meaning": "Lower fence"
+     },
+     {
+      "expr": "hi = 15.25 + 1.5 × 3.5 = 20.5",
+      "meaning": "Upper fence: 40 is flagged"
+     },
+     {
+      "expr": "flagged ≠ deleted",
+      "meaning": "Check whether 40 is an error or a real extreme"
+     }
+    ]
+   }
+  ],
+  "sql-with-python": [
+   {
+    "type": "flow",
+    "title": "A parameterised query from Python",
+    "steps": [
+     {
+      "label": "Connect",
+      "note": "sqlite3.connect('app.db') or an engine"
+     },
+     {
+      "label": "Write SQL with ?",
+      "note": "... WHERE id = ?"
+     },
+     {
+      "label": "Pass values separately",
+      "note": "conn.execute(sql, (42,))"
+     },
+     {
+      "label": "Database binds values",
+      "note": "Input is data, never code: no injection"
+     },
+     {
+      "label": "Get rows or a DataFrame",
+      "note": "fetchall() or pd.read_sql_query"
+     }
+    ]
+   },
+   {
+    "type": "compare",
+    "title": "Three ways to query",
+    "columns": [
+     {
+      "title": "sqlite3",
+      "points": [
+       "Built into Python",
+       "Cursor returns tuples",
+       "with conn: commits or rolls back",
+       "Good for files and tests"
+      ]
+     },
+     {
+      "title": "pandas.read_sql_query",
+      "points": [
+       "Query result straight to a DataFrame",
+       "params= keeps values safe",
+       "df.to_sql writes a table back"
+      ]
+     },
+     {
+      "title": "SQLAlchemy",
+      "points": [
+       "One engine URL per database",
+       "SQLite, PostgreSQL, MySQL alike",
+       "Connection pooling",
+       "Pass the engine to pandas"
+      ]
+     }
+    ]
+   }
+  ],
+  "data-visualization": [
+   {
+    "type": "tree",
+    "title": "Pick the chart from the question",
+    "root": "What is the question?",
+    "children": [
+     {
+      "label": "Compare categories",
+      "children": [
+       "Bar chart, sorted",
+       "Start bars at zero"
+      ]
+     },
+     {
+      "label": "Change over time",
+      "children": [
+       "Line chart",
+       "Time on the x-axis"
+      ]
+     },
+     {
+      "label": "Distribution",
+      "children": [
+       "Histogram or KDE",
+       "Box plot per group"
+      ]
+     },
+     {
+      "label": "Relationship",
+      "children": [
+       "Scatter plot",
+       "Add a trend line if useful"
+      ]
+     },
+     {
+      "label": "Part of a whole",
+      "children": [
+       "Stacked bar",
+       "Pie only for 2–3 parts"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "compare",
+    "title": "Matplotlib vs Seaborn vs Plotly",
+    "columns": [
+     {
+      "title": "Matplotlib",
+      "points": [
+       "Base layer: Figure holds Axes",
+       "Full control of every element",
+       "Static images for reports",
+       "fig, ax = plt.subplots()"
+      ]
+     },
+     {
+      "title": "Seaborn",
+      "points": [
+       "Built on Matplotlib",
+       "Statistical plots from a DataFrame",
+       "hue= splits by a column",
+       "sns.boxplot(data=df, x=, y=)"
+      ]
+     },
+     {
+      "title": "Plotly Express",
+      "points": [
+       "Interactive: hover and zoom",
+       "Good for dashboards and notebooks",
+       "Saves to HTML",
+       "px.scatter(df, x=, y=)"
+      ]
+     }
+    ]
+   }
+  ],
+  "sklearn-pipelines": [
+   {
+    "type": "flow",
+    "title": "A pipeline keeps test data out of training",
+    "steps": [
+     {
+      "label": "Split first",
+      "note": "train_test_split(stratify=y)"
+     },
+     {
+      "label": "Build the pipeline",
+      "note": "ColumnTransformer → model"
+     },
+     {
+      "label": "pipe.fit(X_train)",
+      "note": "Imputer, scaler and encoder learn from train only"
+     },
+     {
+      "label": "Tune with CV",
+      "note": "GridSearchCV over param grid, 5 folds"
+     },
+     {
+      "label": "pipe.predict(X_test)",
+      "note": "Same fitted steps, transform only"
+     }
+    ]
+   },
+   {
+    "type": "compare",
+    "title": "fit, transform and predict",
+    "columns": [
+     {
+      "title": "fit",
+      "points": [
+       "Learns from data",
+       "Scaler: stores mean and std",
+       "Model: learns weights",
+       "Call on training data only"
+      ]
+     },
+     {
+      "title": "transform",
+      "points": [
+       "Applies what fit learned",
+       "Same on train, val and test",
+       "fit_transform = both, on train"
+      ]
+     },
+     {
+      "title": "predict",
+      "points": [
+       "Model output for new rows",
+       "predict_proba gives probabilities",
+       "Never fit again on test data"
+      ]
+     }
+    ]
+   }
+  ],
+  "feature-engineering": [
+   {
+    "type": "cells",
+    "title": "One timestamp, several features",
+    "cells": [
+     {
+      "value": "6",
+      "label": "dow"
+     },
+     {
+      "value": "1",
+      "label": "weekend"
+     },
+     {
+      "value": "21",
+      "label": "hour"
+     },
+     {
+      "value": "-0.707",
+      "label": "hour_sin"
+     },
+     {
+      "value": "0.707",
+      "label": "hour_cos"
+     }
+    ],
+    "note": "2024-07-14 21:30 was a Sunday (Monday = 0). sin and cos of 2π·hour/24 place 23:00 next to 00:00, which a raw hour number does not."
+   },
+   {
+    "type": "formula",
+    "title": "Common transforms, worked",
+    "items": [
+     {
+      "expr": "log1p(120000) = ln(120001) = 11.70",
+      "meaning": "Tames a long right tail such as income"
+     },
+     {
+      "expr": "city='Pune' → city_Pune=1, city_Delhi=0",
+      "meaning": "One-hot for unordered categories"
+     },
+     {
+      "expr": "low, medium, high → 0, 1, 2",
+      "meaning": "Ordinal codes only when order is real"
+     },
+     {
+      "expr": "balanced weight = n / (classes × count)",
+      "meaning": "97/3 split of 100: no → 0.515, yes → 16.67"
+     },
+     {
+      "expr": "problems / weeks",
+      "meaning": "Ratios often beat the raw columns"
+     }
+    ]
+   }
+  ],
+  "pytorch-basics": [
+   {
+    "type": "cycle",
+    "title": "One training step, repeated per batch",
+    "steps": [
+     {
+      "label": "Get a batch",
+      "note": "xb, yb from the DataLoader, .to(device)"
+     },
+     {
+      "label": "opt.zero_grad()",
+      "note": "Clear gradients from the last step"
+     },
+     {
+      "label": "Forward + loss",
+      "note": "loss = loss_fn(model(xb), yb)"
+     },
+     {
+      "label": "loss.backward()",
+      "note": "Autograd fills p.grad for every weight"
+     },
+     {
+      "label": "opt.step()",
+      "note": "Update: roughly p -= lr * p.grad"
+     }
+    ],
+    "caption": "After each epoch switch to model.eval() and torch.no_grad() to measure validation loss."
+   },
+   {
+    "type": "cells",
+    "title": "Shape of an image batch tensor",
+    "cells": [
+     {
+      "value": "32",
+      "label": "batch"
+     },
+     {
+      "value": "3",
+      "label": "channels"
+     },
+     {
+      "value": "28",
+      "label": "height"
+     },
+     {
+      "value": "28",
+      "label": "width"
+     }
+    ],
+    "note": "torch.Size([32, 3, 28, 28]): 32 × 3 × 28 × 28 = 75,264 numbers. PyTorch puts channels before height and width."
+   }
+  ],
+  "scraping-and-apis": [
+   {
+    "type": "flow",
+    "title": "Collecting data responsibly",
+    "steps": [
+     {
+      "label": "Prefer an official API",
+      "note": "Clean JSON, documented limits"
+     },
+     {
+      "label": "Check robots.txt and terms",
+      "note": "Some pages must not be scraped"
+     },
+     {
+      "label": "Request with care",
+      "note": "timeout=10, a clear User-Agent"
+     },
+     {
+      "label": "Handle errors",
+      "note": "raise_for_status, retry 429 and 5xx"
+     },
+     {
+      "label": "Parse and validate",
+      "note": "JSON or BeautifulSoup, check fields"
+     },
+     {
+      "label": "Store raw, then upsert",
+      "note": "Keep the source, dedupe by id"
+     }
+    ]
+   },
+   {
+    "type": "cells",
+    "title": "Exponential backoff between retries",
+    "cells": [
+     {
+      "value": "1 s",
+      "label": "retry 1"
+     },
+     {
+      "value": "2 s",
+      "label": "retry 2"
+     },
+     {
+      "value": "4 s",
+      "label": "retry 3"
+     },
+     {
+      "value": "8 s",
+      "label": "retry 4"
+     },
+     {
+      "value": "16 s",
+      "label": "retry 5"
+     }
+    ],
+    "note": "Delay doubles each time, plus a little random jitter so clients do not retry in sync. If the server sends Retry-After, wait that long instead."
+   }
+  ],
+  "model-serving-fastapi": [
+   {
+    "type": "flow",
+    "title": "Life of a POST /predict request",
+    "steps": [
+     {
+      "label": "Client sends JSON",
+      "note": "{\"cgpa\": 8.1, \"branch\": \"CSE\"}"
+     },
+     {
+      "label": "pydantic validates",
+      "note": "Bad fields → 422 with field errors"
+     },
+     {
+      "label": "Build a DataFrame",
+      "note": "Same columns the pipeline trained on"
+     },
+     {
+      "label": "pipeline.predict_proba",
+      "note": "Model loaded once at startup"
+     },
+     {
+      "label": "Return JSON",
+      "note": "Probability plus model_version"
+     }
+    ]
+   },
+   {
+    "type": "layers",
+    "title": "What ships in the container, top first",
+    "layers": [
+     {
+      "label": "FastAPI app",
+      "note": "Routes, schemas, /health endpoint"
+     },
+     {
+      "label": "Model file",
+      "note": "Saved pipeline, versioned"
+     },
+     {
+      "label": "uvicorn server",
+      "note": "Runs the app on port 8000"
+     },
+     {
+      "label": "Python + pinned packages",
+      "note": "requirements.txt"
+     },
+     {
+      "label": "Docker base image",
+      "note": "e.g. python:3.12-slim"
+     }
+    ],
+    "caption": "The image runs the same on a laptop and a server, so 'works on my machine' bugs disappear."
+   }
+  ]
+ }
+}

@@ -1,0 +1,1544 @@
+{
+ "module": "reasoning-verbal",
+ "visuals": {
+  "number-letter-series": [
+   {
+    "type": "cells",
+    "title": "Differences reveal the rule: 7, 10, 16, 25, 37, ?",
+    "cells": [
+     {
+      "value": "7"
+     },
+     {
+      "value": "10",
+      "label": "+3"
+     },
+     {
+      "value": "16",
+      "label": "+6"
+     },
+     {
+      "value": "25",
+      "label": "+9"
+     },
+     {
+      "value": "37",
+      "label": "+12"
+     },
+     {
+      "value": "52",
+      "label": "+15"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "answer",
+      "at": 5
+     }
+    ],
+    "note": "First differences 3, 6, 9, 12 rise by 3 each time, so the next difference is 15 and the missing term is 37 + 15 = 52."
+   },
+   {
+    "type": "formula",
+    "title": "Shortcuts for number and letter series",
+    "items": [
+     {
+      "expr": "2nd differences constant",
+      "meaning": "The 1st differences form an arithmetic series; add the next one"
+     },
+     {
+      "expr": "Ratios constant  →  ×k",
+      "meaning": "Terms like 3, 6, 12, 24 double each step"
+     },
+     {
+      "expr": "n² ± k  or  n³ ± k",
+      "meaning": "Check squares 1, 4, 9, 16 and cubes 1, 8, 27, 64 near each term"
+     },
+     {
+      "expr": "E J O T Y = 5 10 15 20 25",
+      "meaning": "Anchor letters to find any position fast"
+     },
+     {
+      "expr": "Opposite letter = 27 − p",
+      "meaning": "A↔Z, B↔Y, M↔N: positions always add to 27"
+     }
+    ]
+   }
+  ],
+  "coding-decoding": [
+   {
+    "type": "cells",
+    "title": "Shift code: TABLE is written UZCKF",
+    "cells": [
+     {
+      "value": "T→U",
+      "label": "+1"
+     },
+     {
+      "value": "A→Z",
+      "label": "−1 wrap"
+     },
+     {
+      "value": "B→C",
+      "label": "+1"
+     },
+     {
+      "value": "L→K",
+      "label": "−1"
+     },
+     {
+      "value": "E→F",
+      "label": "+1"
+     }
+    ],
+    "note": "The shift alternates +1, −1. Going back one from A wraps round to Z. Apply the same pattern letter by letter to any new word."
+   },
+   {
+    "type": "flow",
+    "title": "Cracking a sentence code by common words",
+    "steps": [
+     {
+      "label": "sky is blue = ka lo mi"
+     },
+     {
+      "label": "blue pen here = tu mi ra",
+      "note": "Lines 1 and 2 share 'blue' and 'mi', so blue = mi"
+     },
+     {
+      "label": "pen is cheap = ra ka zo",
+      "note": "Lines 1 and 3 share is = ka; lines 2 and 3 share pen = ra"
+     },
+     {
+      "label": "Fill the leftovers",
+      "note": "sky = lo, here = tu, cheap = zo"
+     }
+    ],
+    "caption": "Each word that appears in two sentences pins down exactly one code word; the rest fall out."
+   }
+  ],
+  "blood-relations": [
+   {
+    "type": "layers",
+    "title": "One row per generation: A, B, C and D",
+    "layers": [
+     {
+      "label": "Gen +2:  D (male)",
+      "note": "C's father, so grandfather of A and B"
+     },
+     {
+      "label": "Gen +1:  C (female)",
+      "note": "Mother of A and B"
+     },
+     {
+      "label": "Gen 0:  A (female), B (?)",
+      "note": "A is B's sister; B's gender is not given"
+     }
+    ],
+    "caption": "A sits two rows below D and is female, so A is D's granddaughter. B can only be called D's grandchild."
+   },
+   {
+    "type": "tree",
+    "title": "Relation words sorted by generation",
+    "root": "Relative of 'me'",
+    "children": [
+     {
+      "label": "Generation +2",
+      "children": [
+       "grandfather",
+       "grandmother"
+      ]
+     },
+     {
+      "label": "Generation +1",
+      "note": "Parents' level",
+      "children": [
+       "father, mother",
+       "uncle, aunt",
+       "father-in-law"
+      ]
+     },
+     {
+      "label": "Generation 0",
+      "note": "My level",
+      "children": [
+       "brother, sister",
+       "cousin",
+       "husband, wife"
+      ]
+     },
+     {
+      "label": "Generation −1",
+      "note": "Children's level",
+      "children": [
+       "son, daughter",
+       "nephew, niece"
+      ]
+     },
+     {
+      "label": "Generation −2",
+      "children": [
+       "grandson",
+       "granddaughter"
+      ]
+     }
+    ]
+   }
+  ],
+  "directions": [
+   {
+    "type": "flow",
+    "title": "Tracking a walk with coordinates",
+    "steps": [
+     {
+      "label": "Start at (0, 0)",
+      "note": "Facing north; north is +y, east is +x"
+     },
+     {
+      "label": "Walk 5 km north",
+      "note": "Now at (0, 5)"
+     },
+     {
+      "label": "Turn right, walk 3 km",
+      "note": "Facing east; now at (3, 5)"
+     },
+     {
+      "label": "Turn right, walk 9 km",
+      "note": "Facing south; now at (3, −4)"
+     },
+     {
+      "label": "Read the answer",
+      "note": "√(3² + 4²) = 5 km, to the south-east of the start"
+     }
+    ]
+   },
+   {
+    "type": "formula",
+    "title": "Direction rules to memorise",
+    "items": [
+     {
+      "expr": "Right turns: N → E → S → W → N",
+      "meaning": "Each right turn moves one step clockwise"
+     },
+     {
+      "expr": "Left turns: N → W → S → E → N",
+      "meaning": "Each left turn moves one step anticlockwise"
+     },
+     {
+      "expr": "Distance = √(x² + y²)",
+      "meaning": "Straight-line distance from the start at (0, 0)"
+     },
+     {
+      "expr": "x > 0, y < 0  →  south-east",
+      "meaning": "Signs of x and y name the quadrant of the end point"
+     },
+     {
+      "expr": "Morning sun in the east",
+      "meaning": "So a morning shadow points west; evening shadow points east"
+     }
+    ]
+   }
+  ],
+  "syllogisms": [
+   {
+    "type": "flow",
+    "title": "Testing a syllogism conclusion",
+    "steps": [
+     {
+      "label": "Draw each statement",
+      "note": "All A are B: A inside B. Some: overlap. No: apart"
+     },
+     {
+      "label": "Combine the circles",
+      "note": "Use the shared term to join the diagrams"
+     },
+     {
+      "label": "Try every possible drawing",
+      "note": "Move circles that are not forced to touch"
+     },
+     {
+      "label": "Keep only certain ones",
+      "note": "True in every drawing, ignoring real-world facts"
+     },
+     {
+      "label": "Check complementary pairs",
+      "note": "'Some A are B' / 'No A is B' may give either-or"
+     }
+    ],
+    "caption": "All pens are books, some books are tables: 'some tables are books' follows; 'some pens are tables' does not."
+   },
+   {
+    "type": "tree",
+    "title": "What each statement type lets you conclude",
+    "root": "Statement",
+    "children": [
+     {
+      "label": "All A are B",
+      "note": "Universal positive",
+      "children": [
+       "Some A are B: follows",
+       "Some B are A: follows",
+       "All B are A: not certain"
+      ]
+     },
+     {
+      "label": "No A is B",
+      "note": "Universal negative",
+      "children": [
+       "No B is A: follows",
+       "Some A are not B: follows"
+      ]
+     },
+     {
+      "label": "Some A are B",
+      "note": "Particular positive",
+      "children": [
+       "Some B are A: follows",
+       "All A are B: not certain"
+      ]
+     },
+     {
+      "label": "Some A are not B",
+      "note": "Particular negative",
+      "children": [
+       "Cannot be reversed"
+      ]
+     }
+    ]
+   }
+  ],
+  "statements-assumptions-conclusions": [
+   {
+    "type": "flow",
+    "title": "Mapping an argument before you answer",
+    "steps": [
+     {
+      "label": "Evidence",
+      "note": "Footfall at the library rose 30%"
+     },
+     {
+      "label": "Hidden gap",
+      "note": "Assumes nothing else changed in that period"
+     },
+     {
+      "label": "Conclusion",
+      "note": "The new opening timings caused the rise"
+     },
+     {
+      "label": "Negation test",
+      "note": "Deny the gap; if the argument collapses, it is an assumption"
+     }
+    ],
+    "caption": "Weaken by attacking the gap (exam season raises footfall anyway); strengthen by closing it."
+   },
+   {
+    "type": "compare",
+    "title": "Assumption vs conclusion vs course of action",
+    "columns": [
+     {
+      "title": "Assumption",
+      "points": [
+       "Unstated, taken for granted by the speaker",
+       "Must hold for the statement to make sense",
+       "Test: negate it and see if the statement breaks"
+      ]
+     },
+     {
+      "title": "Conclusion",
+      "points": [
+       "Follows from the statement itself",
+       "Must be true if the statement is true",
+       "Reject anything that needs outside facts"
+      ]
+     },
+     {
+      "title": "Course of action",
+      "points": [
+       "A practical step that solves the stated problem",
+       "Must be realistic and proportionate",
+       "Reject extreme or unrelated steps"
+      ]
+     }
+    ]
+   }
+  ],
+  "clocks-calendars": [
+   {
+    "type": "formula",
+    "title": "Clock hands in three formulas",
+    "items": [
+     {
+      "expr": "angle = |30H − 5.5M|",
+      "meaning": "Minute hand moves 6° per minute, hour hand 0.5°; gap grows 5.5°"
+     },
+     {
+      "expr": "3:40  →  |90 − 220| = 130°",
+      "meaning": "If the result is over 180°, subtract it from 360°"
+     },
+     {
+      "expr": "Hands meet at M = 60H / 11",
+      "meaning": "After 4 o'clock: 240/11 = 21 9/11 minutes past 4"
+     },
+     {
+      "expr": "Coincide 22 times a day",
+      "meaning": "Hands overlap 11 times in every 12 hours"
+     }
+    ]
+   },
+   {
+    "type": "cells",
+    "title": "Odd-day codes for the day of the week",
+    "cells": [
+     {
+      "value": "Sun",
+      "label": "0"
+     },
+     {
+      "value": "Mon",
+      "label": "1"
+     },
+     {
+      "value": "Tue",
+      "label": "2"
+     },
+     {
+      "value": "Wed",
+      "label": "3"
+     },
+     {
+      "value": "Thu",
+      "label": "4"
+     },
+     {
+      "value": "Fri",
+      "label": "5"
+     },
+     {
+      "value": "Sat",
+      "label": "6"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "1 Jan 01",
+      "at": 1
+     }
+    ],
+    "note": "Normal year 1 odd day, leap year 2; 100 years 5, 200 years 3, 300 years 1, 400 years 0. 2000 years give 0, so 1 Jan 2001 is code 1: Monday."
+   }
+  ],
+  "analogy-classification": [
+   {
+    "type": "flow",
+    "title": "Solving an analogy",
+    "steps": [
+     {
+      "label": "Name the relation",
+      "note": "Doctor : Hospital, a doctor works in a hospital"
+     },
+     {
+      "label": "Make it a sentence",
+      "note": "'A ___ works in a ___'"
+     },
+     {
+      "label": "Test every option",
+      "note": "Teacher : School fits; Teacher : Student does not"
+     },
+     {
+      "label": "Tighten if two fit",
+      "note": "Add detail to the sentence until only one option survives"
+     }
+    ]
+   },
+   {
+    "type": "compare",
+    "title": "Common relation types",
+    "columns": [
+     {
+      "title": "Word pairs",
+      "points": [
+       "Worker : workplace (Chef : Kitchen)",
+       "Tool : action (Knife : Cut)",
+       "Part : whole (Page : Book)",
+       "Young one : adult (Puppy : Dog)"
+      ]
+     },
+     {
+      "title": "Numbers",
+      "points": [
+       "n : n² (7 : 49)",
+       "n : n³ (4 : 64)",
+       "n : n² + 1 (5 : 26)"
+      ]
+     },
+     {
+      "title": "Letters",
+      "points": [
+       "Positions A = 1 … Z = 26",
+       "Opposites add to 27 (C : X)",
+       "Same shift on each letter (AB : DE)"
+      ]
+     }
+    ]
+   }
+  ],
+  "inequalities": [
+   {
+    "type": "cells",
+    "title": "Walk the chain from P to S",
+    "cells": [
+     {
+      "value": "P"
+     },
+     {
+      "value": ">"
+     },
+     {
+      "value": "Q"
+     },
+     {
+      "value": "≥"
+     },
+     {
+      "value": "R"
+     },
+     {
+      "value": "="
+     },
+     {
+      "value": "S"
+     },
+     {
+      "value": "<"
+     },
+     {
+      "value": "T"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "from",
+      "at": 0
+     },
+     {
+      "name": "to",
+      "at": 6
+     }
+    ],
+    "note": "P to S meets >, ≥, =: same direction with one strict sign, so P > S. P to T meets a < that faces the other way, so no relation."
+   },
+   {
+    "type": "formula",
+    "title": "Combining signs along a chain",
+    "items": [
+     {
+      "expr": "> with ≥ or =  →  >",
+      "meaning": "Same direction and at least one strict sign gives strict"
+     },
+     {
+      "expr": "≥ with =  →  ≥",
+      "meaning": "No strict sign, so equality is still possible"
+     },
+     {
+      "expr": "> then <  →  no relation",
+      "meaning": "Signs that face each other break the chain"
+     },
+     {
+      "expr": "A ≥ B: A > B or A = B",
+      "meaning": "Neither follows alone, but 'either-or' follows when both are offered"
+     }
+    ]
+   }
+  ],
+  "seating-arrangements": [
+   {
+    "type": "cells",
+    "title": "A solved row: six people facing north",
+    "cells": [
+     {
+      "value": "P",
+      "label": "seat 1"
+     },
+     {
+      "value": "S",
+      "label": "seat 2"
+     },
+     {
+      "value": "R",
+      "label": "seat 3"
+     },
+     {
+      "value": "U",
+      "label": "seat 4"
+     },
+     {
+      "value": "Q",
+      "label": "seat 5"
+     },
+     {
+      "value": "T",
+      "label": "seat 6"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "left end",
+      "at": 0
+     },
+     {
+      "name": "right end",
+      "at": 5
+     }
+    ],
+    "note": "Facing north, a person's right is the higher seat number: R is immediately right of S, and T sits at the right end."
+   },
+   {
+    "type": "formula",
+    "title": "Circular table rules (n seats, numbered clockwise)",
+    "items": [
+     {
+      "expr": "Facing centre: left = k + 1",
+      "meaning": "Your left hand points clockwise round the table"
+     },
+     {
+      "expr": "Facing centre: right = k − 1",
+      "meaning": "Your right hand points anticlockwise"
+     },
+     {
+      "expr": "Facing outward: swap left and right",
+      "meaning": "Turning round reverses both directions"
+     },
+     {
+      "expr": "Opposite seat = k + n/2",
+      "meaning": "Only for an even number of seats; 6 seats: k + 3"
+     },
+     {
+      "expr": "Wrap seat numbers mod n",
+      "meaning": "With 6 seats, seat 6 + 1 is seat 1"
+     }
+    ]
+   }
+  ],
+  "puzzles": [
+   {
+    "type": "flow",
+    "title": "Method for any grid puzzle",
+    "steps": [
+     {
+      "label": "List people and slots",
+      "note": "Floors, days, subjects: one row each"
+     },
+     {
+      "label": "Draw the grid",
+      "note": "Slots down the side, attributes across"
+     },
+     {
+      "label": "Place definite clues",
+      "note": "'C lives on the top floor' goes in at once"
+     },
+     {
+      "label": "Branch on relative clues",
+      "note": "Write both cases for 'A is just above B'"
+     },
+     {
+      "label": "Strike out contradictions",
+      "note": "Keep the one case where every clue holds"
+     },
+     {
+      "label": "Answer from the table",
+      "note": "All follow-up questions use the same grid"
+     }
+    ]
+   },
+   {
+    "type": "cells",
+    "title": "Finished floor puzzle (floor 1 = bottom)",
+    "cells": [
+     {
+      "value": "D",
+      "label": "floor 1"
+     },
+     {
+      "value": "E",
+      "label": "floor 2"
+     },
+     {
+      "value": "B",
+      "label": "floor 3"
+     },
+     {
+      "value": "A",
+      "label": "floor 4"
+     },
+     {
+      "value": "C",
+      "label": "floor 5"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "top",
+      "at": 4
+     },
+     {
+      "name": "middle",
+      "at": 2
+     }
+    ],
+    "note": "Once filled, questions read straight off the row: B is in the middle, A lives just above B and just below C."
+   }
+  ],
+  "data-sufficiency": [
+   {
+    "type": "flow",
+    "title": "Testing the two statements",
+    "steps": [
+     {
+      "label": "Test statement I alone",
+      "note": "Does it fix one unique answer?"
+     },
+     {
+      "label": "Test statement II alone",
+      "note": "Forget I completely while you do this"
+     },
+     {
+      "label": "Both work alone",
+      "note": "Answer: either statement is enough"
+     },
+     {
+      "label": "Only one works",
+      "note": "Answer: I alone or II alone"
+     },
+     {
+      "label": "Neither works alone",
+      "note": "Combine I and II; if still not unique, neither"
+     }
+    ],
+    "caption": "Stop calculating once you know the answer is fixed; the question asks whether, not what."
+   },
+   {
+    "type": "tree",
+    "title": "The five standard answer choices",
+    "root": "Is the data enough?",
+    "children": [
+     {
+      "label": "I alone",
+      "children": [
+       "II alone is not enough"
+      ]
+     },
+     {
+      "label": "II alone",
+      "children": [
+       "I alone is not enough"
+      ]
+     },
+     {
+      "label": "Either I or II",
+      "note": "Each alone works"
+     },
+     {
+      "label": "Both together",
+      "note": "Neither works alone"
+     },
+     {
+      "label": "Neither",
+      "note": "Even I + II leave doubt"
+     }
+    ]
+   }
+  ],
+  "cubes-dice": [
+   {
+    "type": "formula",
+    "title": "Painted cube cut into n × n × n (n = 4)",
+    "items": [
+     {
+      "expr": "3 faces painted: 8",
+      "meaning": "The corners, always 8 whatever n is"
+     },
+     {
+      "expr": "2 faces painted: 12(n − 2) = 24",
+      "meaning": "Edge cubes without the corners"
+     },
+     {
+      "expr": "1 face painted: 6(n − 2)² = 24",
+      "meaning": "Centre squares of each face"
+     },
+     {
+      "expr": "0 faces painted: (n − 2)³ = 8",
+      "meaning": "The hidden inner core"
+     },
+     {
+      "expr": "Check: 8 + 24 + 24 + 8 = 64 = n³",
+      "meaning": "The four groups add up to every small cube"
+     }
+    ]
+   },
+   {
+    "type": "compare",
+    "title": "Reading dice",
+    "columns": [
+     {
+      "title": "Standard die",
+      "points": [
+       "Opposite faces add to 7",
+       "Pairs: 1–6, 2–5, 3–4",
+       "Only use this if the question says 'standard'"
+      ]
+     },
+     {
+      "title": "Several views of one die",
+      "points": [
+       "Faces seen together in a view are adjacent",
+       "Each face has 4 neighbours",
+       "The one face never seen with a number is its opposite"
+      ]
+     }
+    ]
+   }
+  ],
+  "visual-patterns": [
+   {
+    "type": "cells",
+    "title": "An arrow turning 45° clockwise each step",
+    "cells": [
+     {
+      "value": "N",
+      "label": "step 1"
+     },
+     {
+      "value": "NE",
+      "label": "step 2"
+     },
+     {
+      "value": "E",
+      "label": "step 3"
+     },
+     {
+      "value": "SE",
+      "label": "step 4"
+     },
+     {
+      "value": "S",
+      "label": "step 5"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "next",
+      "at": 4
+     }
+    ],
+    "note": "Track one feature at a time: here only the direction changes, by the same 45° each step."
+   },
+   {
+    "type": "tree",
+    "title": "Changes to look for in figure series",
+    "root": "Figure rule",
+    "children": [
+     {
+      "label": "Rotation",
+      "children": [
+       "45° or 90° steps",
+       "clockwise or anticlockwise"
+      ]
+     },
+     {
+      "label": "Count",
+      "children": [
+       "dots or lines +1 each step",
+       "sides of a shape +1"
+      ]
+     },
+     {
+      "label": "Position",
+      "children": [
+       "shaded cell moves right",
+       "corner moves clockwise"
+      ]
+     },
+     {
+      "label": "Shading",
+      "children": [
+       "alternates filled / empty"
+      ]
+     }
+    ]
+   }
+  ],
+  "selection-decision-making": [
+   {
+    "type": "flow",
+    "title": "Deciding one candidate",
+    "steps": [
+     {
+      "label": "List rules R1 to R4",
+      "note": "BTech ≥ 60%, age 21–26, test ≥ 50, interview ≥ 40"
+     },
+     {
+      "label": "Note the exceptions",
+      "note": "Which failed rule sends a case to whom"
+     },
+     {
+      "label": "Tick each rule",
+      "note": "Met, failed, or not given in the text"
+     },
+     {
+      "label": "Map to a decision",
+      "note": "Selected, not selected, referred or data inadequate"
+     }
+    ]
+   },
+   {
+    "type": "tree",
+    "title": "Four possible decisions",
+    "root": "Candidate outcome",
+    "children": [
+     {
+      "label": "Selected",
+      "note": "Every rule met"
+     },
+     {
+      "label": "Not selected",
+      "note": "A rule failed, no exception",
+      "children": [
+       "Kunal: test below 50"
+      ]
+     },
+     {
+      "label": "Referred",
+      "note": "Failed rule covered by an exception",
+      "children": [
+       "Leela: 56% but M.Tech → HR Head",
+       "Mohan: interview, 2.5 yrs → Director"
+      ]
+     },
+     {
+      "label": "Data inadequate",
+      "note": "A needed fact is missing",
+      "children": [
+       "Jatin: test score not given"
+      ]
+     }
+    ]
+   }
+  ],
+  "grammar-essentials": [
+   {
+    "type": "tree",
+    "title": "The parts of speech tests ask about",
+    "root": "Parts of speech",
+    "children": [
+     {
+      "label": "Noun and pronoun",
+      "note": "Names and stand-ins",
+      "children": [
+       "student, Pune",
+       "she, they, it"
+      ]
+     },
+     {
+      "label": "Verb",
+      "note": "Action or state",
+      "children": [
+       "writes, is, has cleared"
+      ]
+     },
+     {
+      "label": "Adjective and adverb",
+      "note": "Describe",
+      "children": [
+       "quick answer",
+       "answered quickly"
+      ]
+     },
+     {
+      "label": "Preposition and conjunction",
+      "note": "Link words",
+      "children": [
+       "in, at, on",
+       "and, but, although"
+      ]
+     },
+     {
+      "label": "Article",
+      "note": "Points to a noun",
+      "children": [
+       "a, an, the"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "formula",
+    "title": "Five rules that cover most questions",
+    "items": [
+     {
+      "expr": "He writes  /  They write",
+      "meaning": "Singular subject takes the -s verb in the present"
+     },
+     {
+      "expr": "since 2021  /  for two years",
+      "meaning": "since marks a starting point, for a duration"
+     },
+     {
+      "expr": "has done + since/for",
+      "meaning": "Present perfect links a past action to now"
+     },
+     {
+      "expr": "an hour, an MBA",
+      "meaning": "Use 'an' before a vowel SOUND"
+     },
+     {
+      "expr": "a university, a one-time",
+      "meaning": "Use 'a' before a consonant sound, even if spelt with a vowel"
+     }
+    ]
+   }
+  ],
+  "sentence-correction": [
+   {
+    "type": "flow",
+    "title": "Error-spotting pass on each part",
+    "steps": [
+     {
+      "label": "Find subject and verb",
+      "note": "Agreement in number: one of my friends has"
+     },
+     {
+      "label": "Check tense",
+      "note": "Time words must match the verb form"
+     },
+     {
+      "label": "Pronouns and prepositions",
+      "note": "Right case; fixed pairs like 'good at'"
+     },
+     {
+      "label": "Check comparison",
+      "note": "No double comparatives; compare like with like"
+     },
+     {
+      "label": "Check redundancy and words",
+      "note": "Repeated meaning, uncountable nouns, word choice"
+     }
+    ]
+   },
+   {
+    "type": "compare",
+    "title": "Common errors and their fixes",
+    "columns": [
+     {
+      "title": "Wrong",
+      "points": [
+       "One of my friend have cleared",
+       "He returned back home",
+       "This is more better",
+       "She gave me many informations",
+       "We discussed about the plan"
+      ]
+     },
+     {
+      "title": "Right",
+      "points": [
+       "One of my friends has cleared",
+       "He returned home",
+       "This is better",
+       "She gave me a lot of information",
+       "We discussed the plan"
+      ]
+     }
+    ]
+   }
+  ],
+  "fill-in-blanks-cloze": [
+   {
+    "type": "flow",
+    "title": "Filling a blank in four moves",
+    "steps": [
+     {
+      "label": "Read the whole sentence",
+      "note": "Include the words after the blank"
+     },
+     {
+      "label": "Spot the signal word",
+      "note": "although, because, and, however"
+     },
+     {
+      "label": "Predict your own word",
+      "note": "Before looking at the options"
+     },
+     {
+      "label": "Check the grammar form",
+      "note": "Part of speech, tense, singular or plural"
+     },
+     {
+      "label": "Choose and reread",
+      "note": "The full sentence must make sense"
+     }
+    ]
+   },
+   {
+    "type": "compare",
+    "title": "What signal words tell you",
+    "columns": [
+     {
+      "title": "Contrast",
+      "points": [
+       "although, but, however, despite, yet",
+       "Blank goes against the earlier idea",
+       "Although he was tired, he stayed ___ (alert)"
+      ]
+     },
+     {
+      "title": "Continuation",
+      "points": [
+       "and, also, moreover",
+       "Blank agrees with the earlier idea",
+       "She is honest and ___ (reliable)"
+      ]
+     },
+     {
+      "title": "Cause and effect",
+      "points": [
+       "because, so, therefore",
+       "Blank is a reason or a result",
+       "It rained, so the match was ___ (cancelled)"
+      ]
+     }
+    ]
+   }
+  ],
+  "tenses-voice-speech": [
+   {
+    "type": "tree",
+    "title": "Twelve tenses: three times × four aspects",
+    "root": "Tense",
+    "children": [
+     {
+      "label": "Past",
+      "children": [
+       "simple: did",
+       "continuous: was doing",
+       "perfect: had done",
+       "perfect cont.: had been doing"
+      ]
+     },
+     {
+      "label": "Present",
+      "children": [
+       "simple: does",
+       "continuous: is doing",
+       "perfect: has done",
+       "perfect cont.: has been doing"
+      ]
+     },
+     {
+      "label": "Future",
+      "children": [
+       "simple: will do",
+       "continuous: will be doing",
+       "perfect: will have done",
+       "perfect cont.: will have been doing"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "compare",
+    "title": "Active to passive with 'the report'",
+    "columns": [
+     {
+      "title": "Active",
+      "points": [
+       "She writes the report",
+       "She is writing the report",
+       "She has written the report",
+       "She wrote the report",
+       "She will write the report"
+      ]
+     },
+     {
+      "title": "Passive",
+      "points": [
+       "The report is written",
+       "The report is being written",
+       "The report has been written",
+       "The report was written",
+       "The report will be written"
+      ]
+     }
+    ],
+    "caption": "Passive = form of 'be' in the same tense + past participle. Reported speech shifts back: is → was, did → had done, will → would."
+   }
+  ],
+  "articles-prepositions-agreement": [
+   {
+    "type": "compare",
+    "title": "a / an vs the vs no article",
+    "columns": [
+     {
+      "title": "a / an",
+      "points": [
+       "Any one, mentioned for the first time",
+       "Chosen by the next SOUND",
+       "an hour, an MBA",
+       "a university, a one-time offer"
+      ]
+     },
+     {
+      "title": "the",
+      "points": [
+       "A specific or already-known thing",
+       "Unique things: the sun",
+       "Superlatives and ordinals: the best, the first"
+      ]
+     },
+     {
+      "title": "No article",
+      "points": [
+       "go to school, go to bed",
+       "Languages: she speaks Tamil",
+       "Most country names: India"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "formula",
+    "title": "Agreement and time prepositions",
+    "items": [
+     {
+      "expr": "either/or, neither/nor  →  nearer subject",
+      "meaning": "Neither the students nor the teacher is late"
+     },
+     {
+      "expr": "as well as, along with  →  first subject",
+      "meaning": "The manager, along with his team, was present"
+     },
+     {
+      "expr": "each, every, one of  →  singular",
+      "meaning": "Each of the answers is correct"
+     },
+     {
+      "expr": "a number of  →  plural",
+      "meaning": "A number of students were absent; but the number of … is singular"
+     },
+     {
+      "expr": "at 9 a.m. · on Monday · in June",
+      "meaning": "at a clock time, on a day or date, in a month or year"
+     }
+    ]
+   }
+  ],
+  "vocabulary": [
+   {
+    "type": "tree",
+    "title": "Roots unlock families of words",
+    "root": "Root",
+    "children": [
+     {
+      "label": "bene",
+      "note": "good",
+      "children": [
+       "benefit",
+       "benevolent",
+       "beneficiary"
+      ]
+     },
+     {
+      "label": "mal",
+      "note": "bad",
+      "children": [
+       "malfunction",
+       "malicious",
+       "malpractice"
+      ]
+     },
+     {
+      "label": "chron",
+      "note": "time",
+      "children": [
+       "chronic",
+       "chronology",
+       "synchronise"
+      ]
+     },
+     {
+      "label": "poly",
+      "note": "many",
+      "children": [
+       "polyglot",
+       "polygon"
+      ]
+     },
+     {
+      "label": "omni",
+      "note": "all",
+      "children": [
+       "omnipresent",
+       "omniscient",
+       "omnivore"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "compare",
+    "title": "The four question types",
+    "columns": [
+     {
+      "title": "Synonyms and antonyms",
+      "points": [
+       "Fix the tone first: positive or negative",
+       "meticulous → thorough (same)",
+       "meticulous → careless (opposite)"
+      ]
+     },
+     {
+      "title": "One-word substitutes",
+      "points": [
+       "One word for a whole phrase",
+       "Knows many languages → polyglot",
+       "Present everywhere → omnipresent"
+      ]
+     },
+     {
+      "title": "Idioms",
+      "points": [
+       "The meaning is not literal",
+       "Once in a blue moon → very rarely",
+       "Hit the books → study hard"
+      ]
+     }
+    ]
+   }
+  ],
+  "reading-comprehension": [
+   {
+    "type": "layers",
+    "title": "A passage map: one line per part",
+    "layers": [
+     {
+      "label": "Situation",
+      "note": "The library starts lending laptops"
+     },
+     {
+      "label": "Surprise",
+      "note": "Students use them for study, not games"
+     },
+     {
+      "label": "Explanation",
+      "note": "Many have no quiet place to study at home"
+     },
+     {
+      "label": "Irony",
+      "note": "Officials later claim it was a planned success"
+     },
+     {
+      "label": "Lesson",
+      "note": "Ask users what they need first"
+     }
+    ],
+    "caption": "Writing what each part does lets you answer main-idea questions without rereading."
+   },
+   {
+    "type": "tree",
+    "title": "Where to look for each question type",
+    "root": "Question type",
+    "children": [
+     {
+      "label": "Main idea",
+      "note": "Whole map",
+      "children": [
+       "covers every part, not one"
+      ]
+     },
+     {
+      "label": "Detail",
+      "note": "One stated line",
+      "children": [
+       "find it and match words"
+      ]
+     },
+     {
+      "label": "Inference",
+      "note": "One line + one small step",
+      "children": [
+       "never needs outside facts"
+      ]
+     },
+     {
+      "label": "Tone",
+      "note": "Word choice",
+      "children": [
+       "praise, doubt, irony"
+      ]
+     },
+     {
+      "label": "Vocabulary",
+      "note": "The sentence itself",
+      "children": [
+       "meaning in context"
+      ]
+     }
+    ]
+   }
+  ],
+  "para-jumbles": [
+   {
+    "type": "flow",
+    "title": "Ordering P Q R S",
+    "steps": [
+     {
+      "label": "Q: opener",
+      "note": "\"Priya began her preparation ...\" introduces the subject"
+     },
+     {
+      "label": "S: builds on the start",
+      "note": "\"As her confidence grew ...\" follows her early work"
+     },
+     {
+      "label": "P: time marker",
+      "note": "\"Within a month ...\" moves the story forward"
+     },
+     {
+      "label": "R: closer",
+      "note": "\"Encouraged, she moved on ...\" gives the result"
+     }
+    ],
+    "caption": "Answer QSPR. Find the opener, lock any pair you are sure of, then order the rest."
+   },
+   {
+    "type": "compare",
+    "title": "Openers vs linked sentences",
+    "columns": [
+     {
+      "title": "Good opener",
+      "points": [
+       "Introduces a person or idea by name",
+       "Makes sense with nothing before it",
+       "Often a general statement"
+      ]
+     },
+     {
+      "title": "Cannot open",
+      "points": [
+       "Starts with However, Therefore, Also",
+       "Starts with This, These, It, She",
+       "Refers to something not yet said"
+      ]
+     },
+     {
+      "title": "Pair clues",
+      "points": [
+       "Pronoun follows its noun",
+       "Example follows the claim",
+       "Earlier time comes before later time"
+      ]
+     }
+    ]
+   }
+  ],
+  "email-writing": [
+   {
+    "type": "layers",
+    "title": "Email skeleton, top to bottom",
+    "layers": [
+     {
+      "label": "Subject",
+      "note": "Purpose + identifier, e.g. roll number or job ID"
+     },
+     {
+      "label": "Greeting",
+      "note": "Dear Ms Rao, or Dear Hiring Team,"
+     },
+     {
+      "label": "Opening line",
+      "note": "Who you are and why you are writing"
+     },
+     {
+      "label": "Body",
+      "note": "Key details; name any attachment"
+     },
+     {
+      "label": "Request",
+      "note": "A specific action, date or set of options"
+     },
+     {
+      "label": "Close and sign-off",
+      "note": "Thanks, Regards, full name, programme, phone"
+     }
+    ]
+   },
+   {
+    "type": "compare",
+    "title": "Weak vs clear email lines",
+    "columns": [
+     {
+      "title": "Weak",
+      "points": [
+       "Subject: Regarding",
+       "Hi sir,",
+       "I am writing this mail to inform you that…",
+       "Kindly do the needful"
+      ]
+     },
+     {
+      "title": "Clear",
+      "points": [
+       "Subject: Interview reschedule request – Roll 21CS045",
+       "Dear Mr Iyer,",
+       "I request to move my interview from 12 to 14 March.",
+       "Could you confirm a slot on 14 or 15 March?"
+      ]
+     }
+    ]
+   }
+  ],
+  "verbal-communication": [
+   {
+    "type": "flow",
+    "title": "Self-introduction in 60–90 seconds",
+    "steps": [
+     {
+      "label": "Present",
+      "note": "Name, final-year B.Tech CSE, current focus"
+     },
+     {
+      "label": "Past",
+      "note": "One project with its result, internship, skill proof"
+     },
+     {
+      "label": "Future",
+      "note": "What you want next and why this role fits"
+     }
+    ],
+    "caption": "For behavioural questions use STAR: Situation, Task, Action (most of the time), Result with a number."
+   },
+   {
+    "type": "compare",
+    "title": "Spoken-English slips to fix",
+    "columns": [
+     {
+      "title": "Avoid",
+      "points": [
+       "Myself Ravi",
+       "I am having two years experience",
+       "I passed out in 2026",
+       "Revert back to me"
+      ]
+     },
+     {
+      "title": "Say instead",
+      "points": [
+       "I am Ravi / My name is Ravi",
+       "I have two years of experience",
+       "I graduated in 2026",
+       "Please reply to me"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

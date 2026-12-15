@@ -1,0 +1,940 @@
+{
+ "module": "c-cpp",
+ "visuals": {
+  "c-basics": [
+   {
+    "type": "flow",
+    "title": "From hello.c to a running program",
+    "steps": [
+     {
+      "label": "Preprocess  (gcc -E)",
+      "note": "hello.i: headers pasted in, macros expanded"
+     },
+     {
+      "label": "Compile  (gcc -S)",
+      "note": "hello.s: C checked and turned into assembly text"
+     },
+     {
+      "label": "Assemble  (gcc -c)",
+      "note": "hello.o: machine code, printf still unresolved"
+     },
+     {
+      "label": "Link",
+      "note": "Joins hello.o with the C library into one executable"
+     },
+     {
+      "label": "Run",
+      "note": "The OS loads the program and execution starts at main"
+     }
+    ],
+    "caption": "A missing header fails at preprocessing; an undefined function name usually fails only at the link step."
+   },
+   {
+    "type": "cells",
+    "title": "Typical type sizes in bytes (64-bit Linux)",
+    "cells": [
+     {
+      "value": "1",
+      "label": "char"
+     },
+     {
+      "value": "2",
+      "label": "short"
+     },
+     {
+      "value": "4",
+      "label": "int"
+     },
+     {
+      "value": "8",
+      "label": "long"
+     },
+     {
+      "value": "8",
+      "label": "long long"
+     },
+     {
+      "value": "4",
+      "label": "float"
+     },
+     {
+      "value": "8",
+      "label": "double"
+     },
+     {
+      "value": "8",
+      "label": "pointer"
+     }
+    ],
+    "note": "Assumes gcc on 64-bit Linux (LP64). 64-bit Windows keeps long at 4. The standard fixes only sizeof(char) = 1 and minimum ranges."
+   }
+  ],
+  "c-arrays-strings": [
+   {
+    "type": "cells",
+    "title": "char s[] = \"hello\" in memory",
+    "cells": [
+     {
+      "value": "'h'",
+      "label": "1000"
+     },
+     {
+      "value": "'e'",
+      "label": "1001"
+     },
+     {
+      "value": "'l'",
+      "label": "1002"
+     },
+     {
+      "value": "'l'",
+      "label": "1003"
+     },
+     {
+      "value": "'o'",
+      "label": "1004"
+     },
+     {
+      "value": "'\\0'",
+      "label": "1005"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "s",
+      "at": 0
+     }
+    ],
+    "note": "Each char is 1 byte, addresses assumed to start at 1000. sizeof s is 6 (counts '\\0'); strlen(s) is 5 (stops at '\\0')."
+   },
+   {
+    "type": "formula",
+    "title": "Array rules worth memorising",
+    "items": [
+     {
+      "expr": "a[i]  ≡  *(a + i)",
+      "meaning": "Indexing is pointer arithmetic; C never checks that i is in range"
+     },
+     {
+      "expr": "&m[i][j] = base + (i*COLS + j) * sizeof(int)",
+      "meaning": "2D arrays are row-major: int m[2][3] at 2000 puts m[1][2] at 2020"
+     },
+     {
+      "expr": "sizeof a / sizeof a[0]",
+      "meaning": "Element count, but only where the real array is in scope"
+     },
+     {
+      "expr": "void f(int a[])  →  a is int *",
+      "meaning": "Inside a function sizeof a is the pointer size, so pass the length"
+     },
+     {
+      "expr": "char t[5] = \"hello\";",
+      "meaning": "No room for '\\0': t is not a string and strlen(t) is undefined"
+     }
+    ]
+   }
+  ],
+  "c-operators-io": [
+   {
+    "type": "layers",
+    "title": "C precedence: higher rows bind first",
+    "layers": [
+     {
+      "label": "()  []  ->  .  x++  x--",
+      "note": "Postfix, left to right"
+     },
+     {
+      "label": "! ~ ++x -x *p &x sizeof",
+      "note": "Unary and casts, right to left"
+     },
+     {
+      "label": "*  /  %",
+      "note": "Multiplicative"
+     },
+     {
+      "label": "+  -   then  <<  >>",
+      "note": "Additive binds tighter than shifts"
+     },
+     {
+      "label": "<  <=  >  >=   then  ==  !=",
+      "note": "Comparisons give 0 or 1"
+     },
+     {
+      "label": "&  ^  |   then  &&  ||",
+      "note": "Bitwise before logical; && before ||"
+     },
+     {
+      "label": "?:   then  =  +=  -=",
+      "note": "Conditional and assignment, right to left"
+     }
+    ],
+    "caption": "x & 1 == 0 parses as x & (1 == 0), because == sits above &. Bracket bit tests."
+   },
+   {
+    "type": "formula",
+    "title": "Integer division and casts, with a = -7, b = 2",
+    "items": [
+     {
+      "expr": "a / b  →  -3",
+      "meaning": "Integer division truncates toward zero"
+     },
+     {
+      "expr": "a % b  →  -1",
+      "meaning": "The remainder takes the sign of the dividend"
+     },
+     {
+      "expr": "7 % -2  →  1",
+      "meaning": "Dividend 7 is positive, so the remainder is positive"
+     },
+     {
+      "expr": "(double)5 / 2  →  2.50",
+      "meaning": "Cast first, then the division is floating point"
+     },
+     {
+      "expr": "(double)(5 / 2)  →  2.00",
+      "meaning": "Integer division happens first; the cast comes too late"
+     }
+    ]
+   }
+  ],
+  "c-control-flow": [
+   {
+    "type": "compare",
+    "title": "Three loops, three guarantees",
+    "columns": [
+     {
+      "title": "while",
+      "points": [
+       "Checks the condition before each pass",
+       "May run zero times",
+       "Best when the count is not known"
+      ]
+     },
+     {
+      "title": "do-while",
+      "points": [
+       "Runs the body first, checks after",
+       "Always runs at least once",
+       "Good for menus and input retries"
+      ]
+     },
+     {
+      "title": "for",
+      "points": [
+       "Init, condition and update on one line",
+       "Best for counted loops",
+       "for (i = 0; i < n; i++) runs n times"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "formula",
+    "title": "Pattern plan for a centred pyramid, n = 4",
+    "items": [
+     {
+      "expr": "spaces in row i = n - i",
+      "meaning": "Row 1 has 3 leading spaces, row 4 has none"
+     },
+     {
+      "expr": "stars in row i = 2i - 1",
+      "meaning": "Rows print 1, 3, 5 and 7 stars"
+     },
+     {
+      "expr": "number triangle: print j for j = 1..i",
+      "meaning": "Gives 1 / 1 2 / 1 2 3 / 1 2 3 4"
+     },
+     {
+      "expr": "letter triangle: print 'A' + j - 1",
+      "meaning": "Gives A / A B / A B C / A B C D"
+     }
+    ],
+    "caption": "Outer loop picks the row; inner loops print that row's spaces and symbols."
+   }
+  ],
+  "c-functions-recursion": [
+   {
+    "type": "compare",
+    "title": "Passing a value vs passing its address",
+    "columns": [
+     {
+      "title": "swap_copy(x, y)",
+      "points": [
+       "Function gets copies of 1 and 2",
+       "Swaps only its own copies",
+       "main still sees x = 1, y = 2"
+      ]
+     },
+     {
+      "title": "swap_ptr(&x, &y)",
+      "points": [
+       "Function gets copies of the addresses",
+       "Writes through *a and *b",
+       "main now sees x = 2, y = 1"
+      ]
+     }
+    ],
+    "caption": "C is always call by value; passing an address is how a function changes the caller's variable."
+   },
+   {
+    "type": "layers",
+    "title": "Call stack for f(3), oldest frame first",
+    "layers": [
+     {
+      "label": "main",
+      "note": "Calls f(3)"
+     },
+     {
+      "label": "f  n = 3",
+      "note": "Prints 3, calls f(2), prints 3 after it returns"
+     },
+     {
+      "label": "f  n = 2",
+      "note": "Prints 2, calls f(1), prints 2 after it returns"
+     },
+     {
+      "label": "f  n = 1",
+      "note": "Prints 1, calls f(0), prints 1 after it returns"
+     },
+     {
+      "label": "f  n = 0",
+      "note": "Base case: returns without printing"
+     }
+    ],
+    "caption": "f(n): if n == 0 return; print n; f(n-1); print n. Output: 3 2 1 1 2 3. Each frame has its own n."
+   }
+  ],
+  "c-pointers": [
+   {
+    "type": "cells",
+    "title": "int a[4] = {5, 6, 7, 8}; int *p = a;",
+    "cells": [
+     {
+      "value": "5",
+      "label": "1000"
+     },
+     {
+      "value": "6",
+      "label": "1004"
+     },
+     {
+      "value": "7",
+      "label": "1008"
+     },
+     {
+      "value": "8",
+      "label": "1012"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "p",
+      "at": 0
+     },
+     {
+      "name": "p + 2",
+      "at": 2
+     }
+    ],
+    "note": "Assumes 4-byte int at address 1000. p + 2 moves 2 elements, not 2 bytes: 1000 + 2*4 = 1008, so *(p + 2) is 7."
+   },
+   {
+    "type": "formula",
+    "title": "Pointer rules, with int x = 42; int *p = &x;",
+    "items": [
+     {
+      "expr": "&x  →  address of x;  *p  →  42",
+      "meaning": "& takes an address, * follows one"
+     },
+     {
+      "expr": "int **pp = &p;  **pp  →  42",
+      "meaning": "A pointer to a pointer needs two dereferences"
+     },
+     {
+      "expr": "p + k  →  address + k * sizeof *p",
+      "meaning": "Arithmetic is scaled by the element size"
+     },
+     {
+      "expr": "q - p  →  elements between them",
+      "meaning": "Defined only when both point into the same array"
+     },
+     {
+      "expr": "*p++  →  *(p++)",
+      "meaning": "Reads the current element, then moves p forward one element"
+     }
+    ]
+   }
+  ],
+  "c-pointers-functions": [
+   {
+    "type": "cells",
+    "title": "Inside swap(&x, &y)",
+    "cells": [
+     {
+      "value": "1",
+      "label": "x @1000"
+     },
+     {
+      "value": "2",
+      "label": "y @1004"
+     },
+     {
+      "value": "1000",
+      "label": "a (swap)"
+     },
+     {
+      "value": "1004",
+      "label": "b (swap)"
+     }
+    ],
+    "pointers": [
+     {
+      "name": "*a",
+      "at": 0
+     },
+     {
+      "name": "*b",
+      "at": 1
+     }
+    ],
+    "note": "Assumed addresses. swap's a and b are copies of the addresses, so *a = *b writes into main's x. After the call x = 2, y = 1."
+   },
+   {
+    "type": "formula",
+    "title": "Reading const and function-pointer declarations",
+    "items": [
+     {
+      "expr": "const int *p",
+      "meaning": "Pointer to const int: *p = 5 is an error, p++ is allowed"
+     },
+     {
+      "expr": "int *const p",
+      "meaning": "Const pointer: p++ is an error, *p = 5 is allowed"
+     },
+     {
+      "expr": "const int *const p",
+      "meaning": "Neither the pointer nor the value can change"
+     },
+     {
+      "expr": "int (*cmp)(const void *, const void *)",
+      "meaning": "Pointer to a function, as qsort expects for its comparator"
+     },
+     {
+      "expr": "int *f(void)",
+      "meaning": "Not a pointer: a function returning int *"
+     }
+    ],
+    "caption": "Read right to left: const applies to whatever sits immediately to its left (or right, if nothing is left)."
+   }
+  ],
+  "c-structs": [
+   {
+    "type": "cells",
+    "title": "struct A { char c; int i; char d; }",
+    "cells": [
+     {
+      "value": "c",
+      "label": "0"
+     },
+     {
+      "value": "pad",
+      "label": "1"
+     },
+     {
+      "value": "pad",
+      "label": "2"
+     },
+     {
+      "value": "pad",
+      "label": "3"
+     },
+     {
+      "value": "i",
+      "label": "4-7"
+     },
+     {
+      "value": "d",
+      "label": "8"
+     },
+     {
+      "value": "pad",
+      "label": "9"
+     },
+     {
+      "value": "pad",
+      "label": "10"
+     },
+     {
+      "value": "pad",
+      "label": "11"
+     }
+    ],
+    "note": "Byte offsets, assuming 4-byte int aligned to 4. sizeof is 12. Reordered as { int i; char c; char d; } it needs only 8."
+   },
+   {
+    "type": "compare",
+    "title": "struct vs union vs enum",
+    "columns": [
+     {
+      "title": "struct",
+      "points": [
+       "Every member has its own storage",
+       "Size ≥ sum of members (plus padding)",
+       "All members valid at once"
+      ]
+     },
+     {
+      "title": "union",
+      "points": [
+       "All members share one storage area",
+       "Size = largest member, rounded for alignment",
+       "Only the last-written member is meaningful"
+      ]
+     },
+     {
+      "title": "enum",
+      "points": [
+       "Named integer constants",
+       "Values start at 0 and count up by 1",
+       "enum {A, B = 5, C} gives C = 6"
+      ]
+     }
+    ]
+   }
+  ],
+  "c-dynamic-memory": [
+   {
+    "type": "layers",
+    "title": "Process memory, low addresses first",
+    "layers": [
+     {
+      "label": "text",
+      "note": "Machine code, usually read-only"
+     },
+     {
+      "label": "data",
+      "note": "Initialised globals and statics"
+     },
+     {
+      "label": "bss",
+      "note": "Zero-initialised globals and statics"
+     },
+     {
+      "label": "heap  (grows upward)",
+      "note": "malloc, calloc, realloc; lives until free"
+     },
+     {
+      "label": "free space",
+      "note": "Gap between heap and stack"
+     },
+     {
+      "label": "stack  (grows downward)",
+      "note": "Locals and return addresses; freed on return"
+     }
+    ],
+    "caption": "Typical Linux layout. Heap memory outlives the function that asked for it."
+   },
+   {
+    "type": "compare",
+    "title": "malloc vs calloc vs realloc",
+    "columns": [
+     {
+      "title": "malloc(n * sizeof *p)",
+      "points": [
+       "One size argument, in bytes",
+       "Contents are indeterminate",
+       "Returns NULL on failure"
+      ]
+     },
+     {
+      "title": "calloc(n, sizeof *p)",
+      "points": [
+       "Count and element size separately",
+       "Every byte set to zero",
+       "Can detect n * size overflow"
+      ]
+     },
+     {
+      "title": "realloc(p, new_size)",
+      "points": [
+       "May move the block and copy the data",
+       "On failure returns NULL, old block kept",
+       "Assign to a temp first, or you leak p"
+      ]
+     }
+    ],
+    "caption": "free each block exactly once. Using it after free, or freeing it twice, is undefined behaviour."
+   }
+  ],
+  "c-storage-classes": [
+   {
+    "type": "tree",
+    "title": "Storage classes: scope, lifetime, linkage",
+    "root": "Storage classes",
+    "children": [
+     {
+      "label": "auto (default local)",
+      "note": "Block scope, dies at the closing brace",
+      "children": [
+       "No linkage",
+       "Starts indeterminate"
+      ]
+     },
+     {
+      "label": "register",
+      "note": "Like auto; a speed hint",
+      "children": [
+       "Cannot take its address"
+      ]
+     },
+     {
+      "label": "static local",
+      "note": "Block scope, lives for the whole program",
+      "children": [
+       "Initialised once",
+       "Starts at 0 if not given"
+      ]
+     },
+     {
+      "label": "static global",
+      "note": "File scope, internal linkage",
+      "children": [
+       "Hidden from other files"
+      ]
+     },
+     {
+      "label": "extern",
+      "note": "Declares a variable defined elsewhere",
+      "children": [
+       "External linkage",
+       "No storage allocated here"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "cells",
+    "title": "Three calls to next_id()",
+    "cells": [
+     {
+      "value": "100",
+      "label": "call 1"
+     },
+     {
+      "value": "101",
+      "label": "call 2"
+     },
+     {
+      "value": "102",
+      "label": "call 3"
+     }
+    ],
+    "note": "static int id = 100 is set once and keeps its value between calls; the local temp is rebuilt as 0 each call. Output: 100 101 102."
+   }
+  ],
+  "c-preprocessor": [
+   {
+    "type": "flow",
+    "title": "What the preprocessor does before compiling",
+    "steps": [
+     {
+      "label": "#include",
+      "note": "Pastes the whole header file in place"
+     },
+     {
+      "label": "#define",
+      "note": "Replaces each macro name with its text"
+     },
+     {
+      "label": "#if / #ifdef",
+      "note": "Keeps or drops blocks before compiling"
+     },
+     {
+      "label": "Pure C text (.i)",
+      "note": "Handed to the compiler; no macros remain"
+     }
+    ],
+    "caption": "It works on text only: no types, no evaluation, no scope."
+   },
+   {
+    "type": "formula",
+    "title": "Macro expansions to check",
+    "items": [
+     {
+      "expr": "#define SQ(x) x*x;  SQ(2+3)  →  11",
+      "meaning": "Expands to 2+3*2+3, and * binds first"
+     },
+     {
+      "expr": "#define SQ(x) ((x)*(x));  SQ(2+3)  →  25",
+      "meaning": "Brackets around the argument and the whole body fix it"
+     },
+     {
+      "expr": "SQ(i++)  →  ((i++)*(i++))",
+      "meaning": "Modifies i twice without sequencing: undefined behaviour"
+     },
+     {
+      "expr": "#define STR(x) #x;  STR(a+b)  →  \"a+b\"",
+      "meaning": "# turns the argument into a string literal"
+     },
+     {
+      "expr": "#define CAT(a,b) a##b;  CAT(x,1)  →  x1",
+      "meaning": "## pastes two tokens into one name"
+     }
+    ]
+   }
+  ],
+  "c-undefined-behaviour": [
+   {
+    "type": "tree",
+    "title": "How the C standard classifies behaviour",
+    "root": "Behaviour",
+    "children": [
+     {
+      "label": "Defined",
+      "note": "One result on every compiler",
+      "children": [
+       "UINT_MAX + 1u is 0"
+      ]
+     },
+     {
+      "label": "Implementation-defined",
+      "note": "Compiler chooses and documents it",
+      "children": [
+       "sizeof(int)",
+       "Whether char is signed"
+      ]
+     },
+     {
+      "label": "Unspecified",
+      "note": "One of several results, not documented",
+      "children": [
+       "Order of evaluating f(a(), b())"
+      ]
+     },
+     {
+      "label": "Undefined",
+      "note": "No requirement at all",
+      "children": [
+       "Signed overflow",
+       "Out-of-bounds access",
+       "i = i++"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "formula",
+    "title": "Snippets with no correct output",
+    "items": [
+     {
+      "expr": "i = i++ + 1;",
+      "meaning": "i modified twice without sequencing: undefined"
+     },
+     {
+      "expr": "int a[5]; a[5] = 0;",
+      "meaning": "Valid indexes are 0 to 4: out of bounds, undefined"
+     },
+     {
+      "expr": "INT_MAX + 1",
+      "meaning": "Signed overflow is undefined; unsigned wraps and is defined"
+     },
+     {
+      "expr": "free(p); *p = 1;",
+      "meaning": "Use after free: undefined, may appear to work"
+     },
+     {
+      "expr": "int x; printf(\"%d\", x);",
+      "meaning": "Reading an uninitialised local gives no reliable value"
+     }
+    ],
+    "caption": "In an exam, the right answer to these is \"undefined behaviour\", not a number."
+   }
+  ],
+  "c-file-io": [
+   {
+    "type": "flow",
+    "title": "Safe life cycle of a FILE *",
+    "steps": [
+     {
+      "label": "fopen(name, mode)",
+      "note": "Returns a FILE * or NULL"
+     },
+     {
+      "label": "Check for NULL",
+      "note": "Report with perror and stop if it failed"
+     },
+     {
+      "label": "Read or write",
+      "note": "fgets, fgetc, fprintf, fread, fwrite"
+     },
+     {
+      "label": "Check errors",
+      "note": "EOF from fgetc; ferror tells a real error apart"
+     },
+     {
+      "label": "fclose(fp)",
+      "note": "Flushes the buffer and releases the file"
+     }
+    ],
+    "caption": "Store fgetc's result in an int, not a char, so EOF (-1) stays distinct from byte 255."
+   },
+   {
+    "type": "compare",
+    "title": "fopen modes \"r\" vs \"w\" vs \"a\"",
+    "columns": [
+     {
+      "title": "\"r\" read",
+      "points": [
+       "File must exist, else NULL",
+       "Reads from the start",
+       "Cannot write"
+      ]
+     },
+     {
+      "title": "\"w\" write",
+      "points": [
+       "Creates the file if missing",
+       "Truncates existing content to zero",
+       "Cannot read"
+      ]
+     },
+     {
+      "title": "\"a\" append",
+      "points": [
+       "Creates the file if missing",
+       "Keeps existing content",
+       "Every write goes to the end"
+      ]
+     }
+    ],
+    "caption": "Add + for both read and write (\"r+\", \"w+\", \"a+\") and b for binary files."
+   }
+  ],
+  "c-bitwise": [
+   {
+    "type": "cells",
+    "title": "x = 0xB6 bit by bit",
+    "cells": [
+     {
+      "value": "1",
+      "label": "bit 7"
+     },
+     {
+      "value": "0",
+      "label": "bit 6"
+     },
+     {
+      "value": "1",
+      "label": "bit 5"
+     },
+     {
+      "value": "1",
+      "label": "bit 4"
+     },
+     {
+      "value": "0",
+      "label": "bit 3"
+     },
+     {
+      "value": "1",
+      "label": "bit 2"
+     },
+     {
+      "value": "1",
+      "label": "bit 1"
+     },
+     {
+      "value": "0",
+      "label": "bit 0"
+     }
+    ],
+    "note": "0xB6 = 1011 0110 = 182. Bit k has weight 2^k: 128 + 32 + 16 + 4 + 2 = 182. Five bits are set."
+   },
+   {
+    "type": "formula",
+    "title": "Mask operations on x = 0xB6 (1011 0110)",
+    "items": [
+     {
+      "expr": "x | (1u << 0)  →  1011 0111  (0xB7)",
+      "meaning": "Set bit 0"
+     },
+     {
+      "expr": "x & ~(1u << 2)  →  1011 0010  (0xB2)",
+      "meaning": "Clear bit 2"
+     },
+     {
+      "expr": "x ^ (1u << 7)  →  0011 0110  (0x36)",
+      "meaning": "Toggle bit 7"
+     },
+     {
+      "expr": "x & (1u << 4)  →  0001 0000  (non-zero)",
+      "meaning": "Test bit 4: it is 1"
+     },
+     {
+      "expr": "x & (x - 1)  →  1011 0100  (0xB4)",
+      "meaning": "Clears the lowest 1 bit; n > 0 && !(n & (n-1)) tests a power of two"
+     }
+    ]
+   }
+  ],
+  "c-data-structures": [
+   {
+    "type": "compare",
+    "title": "Linked list, stack and queue",
+    "columns": [
+     {
+      "title": "Linked list",
+      "points": [
+       "Nodes hold a value and a next pointer",
+       "Insert at head in O(1)",
+       "Finding the k-th node is O(k)"
+      ]
+     },
+     {
+      "title": "Stack (LIFO)",
+      "points": [
+       "push and pop at the top",
+       "Last in is first out",
+       "Array version can overflow and underflow"
+      ]
+     },
+     {
+      "title": "Queue (FIFO)",
+      "points": [
+       "enqueue at rear, dequeue at front",
+       "First in is first out",
+       "Circular array reuses freed slots"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "flow",
+    "title": "Reversing a singly linked list in place",
+    "steps": [
+     {
+      "label": "prev = NULL, cur = head",
+      "note": "Start with nothing reversed"
+     },
+     {
+      "label": "next = cur->next",
+      "note": "Save the rest of the list first"
+     },
+     {
+      "label": "cur->next = prev",
+      "note": "Point this node backwards"
+     },
+     {
+      "label": "prev = cur; cur = next",
+      "note": "Step both pointers forward"
+     },
+     {
+      "label": "Repeat while cur != NULL",
+      "note": "Then head = prev"
+     }
+    ],
+    "caption": "10 → 20 → 30 becomes 30 → 20 → 10 in one pass: O(n) time, O(1) extra space."
+   }
+  ]
+ }
+}
