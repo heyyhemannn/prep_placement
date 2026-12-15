@@ -37,5 +37,8 @@ jobs:
           select 'tables: ' || count(*) from pg_tables where schemaname = 'public' and tablename in ('study_progress', 'tech_editions', 'leaderboard');
           select 'realtime: ' || string_agg(tablename, ', ') from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public';
           select 'news job: ' || schedule from cron.job where jobname = 'placement-morning';
+          select 'on-demand job: ' || schedule from cron.job where jobname = 'placement-news-on-demand';
+          select 'refresh rpc: ' || has_function_privilege('anon', 'public.request_news_refresh()', 'execute');
+          select 'stories with images: ' || count(*) filter (where s->>'image' is not null) || ' of ' || count(*) from public.tech_editions, jsonb_array_elements(stories) s;
           select 'news sources: ' || count(*) || ', newest ' || max(updated_at) from public.tech_editions;
           SQL
