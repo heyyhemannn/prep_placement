@@ -139,3 +139,25 @@ Topic objects follow the Topic schema above and their `section` must be one of t
 
 Section counts and timings for TCS NQT and Deloitte NLA, with sources in docs/SOURCES.md. The app reads this file,
 so a pattern change is a JSON edit.
+
+## Topic visuals (`content/visuals/<module>.json`)
+
+Every topic gets 1–2 visuals, drawn by `web/src/components/Visual.jsx` in the app's own style. The first appears under "In simple words", the second under "Deep dive". Reference file: `visuals/programming.json`.
+
+```json
+{ "module": "dsa", "visuals": { "<topicId>": [ { "type": "flow", "title": "…", "steps": […], "caption": "…" }, { … } ] } }
+```
+
+Common fields: `type`, `title` (≤ 60 chars), optional `caption` (≤ 180). Labels ≤ 28 chars, notes ≤ 70 chars.
+
+| type | data | use it for |
+|---|---|---|
+| `flow` | `steps`: 3–6 `{label, note?}` | a process in order: compilation, request lifecycle, algorithm steps |
+| `cycle` | `steps`: 3–6 `{label, note?}` | something that repeats: SDLC, TCP handshake loop, training loop, event loop |
+| `layers` | `layers`: 3–7 `{label, note?}`, top first | stacks: OSI model, memory hierarchy, precedence, abstraction levels |
+| `compare` | `columns`: 2–3 `{title ≤ 28, points: 2–5 strings ≤ 70}` | X vs Y: stack vs heap, TCP vs UDP, SQL vs NoSQL, list vs tuple |
+| `tree` | `root` ≤ 28, `children`: 2–5 `{label, note?, children?: ≤ 4 strings ≤ 40}` | taxonomies and hierarchies: types of joins, exceptions, ML families |
+| `cells` | `cells`: 3–10 `{value ≤ 8, label? ≤ 10}`, `pointers?`: `{name ≤ 10, at: index}`, `note?` ≤ 180 | arrays, strings, memory addresses, stacks/queues, a worked trace |
+| `formula` | `items`: 2–5 `{expr ≤ 50, meaning ≤ 80}` | aptitude formulas and shortcuts, complexity facts, key rules |
+
+Rules: content must be correct and match the topic's own text; prefer two different types per topic; no decorative filler (each visual must teach something a reader can check).

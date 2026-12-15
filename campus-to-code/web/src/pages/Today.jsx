@@ -7,7 +7,7 @@ import { HeroArt } from '@/components/Art';
 import Coach from '@/components/Coach';
 import DailyBoard from '@/components/DailyBoard';
 import { Chest, CourseArt, Flame, Scene } from '@/components/Illustrations';
-import { CountUp, Item, Reveal, Stagger } from '@/components/Motion';
+import { Item, Reveal, Stagger } from '@/components/Motion';
 import { goalProgress, greeting, profileOf } from '@/lib/coach';
 import { useProgress, rankStats, studyStreak, activityToday } from '@/lib/store';
 import { plan, phases, strands, skillCourses, skillOrder, skillUnlocked, skillLessons, skillMaxLevel } from '@/lib/shared';
@@ -91,14 +91,8 @@ export default function Today() {
           </div>
         </div>
         <div className="hero-side">
-          <div className="goal-ring" role="img" aria-label={'Daily goal: ' + goal.minutes + ' of ' + goal.goal + ' minutes'}>
-            <svg viewBox="0 0 132 132" aria-hidden="true">
-              <circle cx="66" cy="66" r="56" fill="none" stroke="rgba(255,255,255,.12)" strokeWidth="10" />
-              <motion.circle cx="66" cy="66" r="56" fill="none" stroke={goal.met ? 'var(--good)' : 'var(--sun)'} strokeWidth="10" strokeLinecap="round" transform="rotate(-90 66 66)" initial={{ pathLength: 0 }} animate={{ pathLength: Math.max(0.001, goal.pct) }} transition={{ duration: 1.1, ease: 'easeOut' }} />
-            </svg>
-            <span style={{ display: 'grid', justifyItems: 'center', gap: 4 }}><b><CountUp value={goal.minutes} /><span style={{ fontSize: '.9rem', opacity: .6 }}>/{goal.goal}</span></b><small>min today</small></span>
-          </div>
           <HeroArt progress={finished / totalStudy} />
+          <GoalMeter goal={goal} />
         </div>
       </motion.section>
 
@@ -196,6 +190,25 @@ export default function Today() {
       </div>
 
       <Reveal><News limit={3} /></Reveal>
+    </div>
+  );
+}
+
+// Today's study minutes as a flat meter: one segment per 5 minutes (per 10 when the goal is over an hour).
+function GoalMeter({ goal }) {
+  const step = goal.goal > 60 ? 10 : 5;
+  const n = Math.max(1, Math.ceil(goal.goal / step));
+  const left = Math.max(0, goal.goal - goal.minutes);
+  return (
+    <div className={'goal-meter' + (goal.met ? ' met' : '')} role="img" aria-label={'Daily goal: ' + goal.minutes + ' of ' + goal.goal + ' minutes'}>
+      <div className="goal-meter-head"><small>Today’s focus</small><b>{goal.minutes}<span> / {goal.goal} min</span></b></div>
+      <div className="goal-segs" aria-hidden="true">
+        {Array.from({ length: n }, (_, i) => {
+          const fill = Math.max(0, Math.min(1, (goal.minutes - i * step) / step));
+          return <span key={i}><motion.i initial={{ width: 0 }} animate={{ width: fill * 100 + '%' }} transition={{ duration: 0.6, delay: 0.1 + i * 0.05 }} /></span>;
+        })}
+      </div>
+      <small className="goal-meter-note">{goal.met ? 'Goal reached today' : left + ' min to go'}</small>
     </div>
   );
 }

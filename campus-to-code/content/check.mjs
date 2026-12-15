@@ -175,7 +175,55 @@ if (existsSync(ddir)) for (const name of readdirSync(ddir).filter((f) => f.endsW
   let f; try { f = JSON.parse(readFileSync(file, 'utf8')); } catch (e) { err(name, 'invalid JSON: ' + e.message); continue; }
   drills += checkDrills(file, f, topicIds) || 0;
 }
+// Topic visuals: content/visuals/<module>.json = { module, visuals: { topicId: [visual, visual?] } }.
+const vstr = (x, max) => typeof x === 'string' && x.trim().length > 0 && x.length <= max;
+function checkVisual(w, v) {
+  if (!vstr(v.title, 60)) err(w, 'title 1–60 chars');
+  if (v.caption != null && !vstr(v.caption, 180)) err(w, 'caption ≤ 180 chars');
+  const nodes = (list, lo, hi, what) => {
+    if (!Array.isArray(list) || list.length < lo || list.length > hi) return err(w, what + ': ' + lo + '–' + hi + ' items');
+    list.forEach((n, i) => { if (!vstr(n.label, 28)) err(w, what + '[' + i + '].label 1–28 chars'); if (n.note != null && !vstr(n.note, 70)) err(w, what + '[' + i + '].note ≤ 70 chars'); });
+  };
+  switch (v.type) {
+    case 'flow': case 'cycle': nodes(v.steps, 3, 6, 'steps'); break;
+    case 'layers': nodes(v.layers, 3, 7, 'layers'); break;
+    case 'compare':
+      if (!Array.isArray(v.columns) || v.columns.length < 2 || v.columns.length > 3) { err(w, 'columns: 2–3'); break; }
+      v.columns.forEach((c, i) => { if (!vstr(c.title, 28)) err(w, 'columns[' + i + '].title 1–28'); if (!Array.isArray(c.points) || c.points.length < 2 || c.points.length > 5 || !c.points.every((p) => vstr(p, 70))) err(w, 'columns[' + i + '].points: 2–5 strings ≤ 70'); });
+      break;
+    case 'tree':
+      if (!vstr(v.root, 28)) err(w, 'root 1–28 chars');
+      nodes(v.children, 2, 5, 'children');
+      (v.children || []).forEach((c, i) => { if (c.children != null && (!Array.isArray(c.children) || c.children.length > 4 || !c.children.every((x) => vstr(x, 40)))) err(w, 'children[' + i + '].children: ≤ 4 strings ≤ 40'); });
+      break;
+    case 'cells':
+      if (!Array.isArray(v.cells) || v.cells.length < 3 || v.cells.length > 10) { err(w, 'cells: 3–10'); break; }
+      v.cells.forEach((c, i) => { if (!vstr(String(c.value ?? ''), 8)) err(w, 'cells[' + i + '].value 1–8 chars'); if (c.label != null && !vstr(String(c.label), 10)) err(w, 'cells[' + i + '].label ≤ 10'); });
+      for (const p of v.pointers || []) if (!vstr(p.name, 10) || !(Number.isInteger(p.at) && p.at >= 0 && p.at < v.cells.length)) err(w, 'pointer name ≤ 10 and at a valid cell');
+      if (v.note != null && !vstr(v.note, 180)) err(w, 'note ≤ 180 chars');
+      break;
+    case 'formula':
+      if (!Array.isArray(v.items) || v.items.length < 2 || v.items.length > 5) { err(w, 'items: 2–5'); break; }
+      v.items.forEach((f, i) => { if (!vstr(f.expr, 50)) err(w, 'items[' + i + '].expr 1–50'); if (!vstr(f.meaning, 80)) err(w, 'items[' + i + '].meaning 1–80'); });
+      break;
+    default: err(w, 'unknown type ' + v.type);
+  }
+}
+const vdir = path.join(dir, 'visuals');
+let visuals = 0;
+if (existsSync(vdir)) for (const name of readdirSync(vdir).filter((f) => f.endsWith('.json'))) {
+  const file = path.join(vdir, name);
+  if (want.length && !want.includes(file)) continue;
+  let f; try { f = JSON.parse(readFileSync(file, 'utf8')); } catch (e) { err(name, 'invalid JSON: ' + e.message); continue; }
+  if (f.module + '.json' !== name) err(name, 'module must match the file name');
+  for (const [tid, list] of Object.entries(f.visuals || {})) {
+    if (!topicIds.has(f.module + ':' + tid)) err(name, 'unknown topic ' + tid);
+    if (!Array.isArray(list) || list.length < 1 || list.length > 2) { err(name + '#' + tid, '1–2 visuals'); continue; }
+    list.forEach((v, i) => { checkVisual(name + '#' + tid + '[' + i + ']', v); visuals++; });
+  }
+  for (const k of topicIds) if (k.startsWith(f.module + ':') && !f.visuals?.[k.split(':')[1]]) err(name, 'no visual for ' + k);
+}
 const metaFile = path.join(dir, 'meta.json');
 if (existsSync(metaFile) && (!want.length || want.includes(metaFile))) checkMeta(JSON.parse(readFileSync(metaFile, 'utf8')), topicIds);
 if (errors.length) { console.error(errors.slice(0, 80).join('\n') + (errors.length > 80 ? '\n… ' + (errors.length - 80) + ' more' : '')); process.exit(1); }
-console.log('Content OK: ' + topics + ' topics, ' + problems + ' problems' + (incoming ? ', ' + incoming + ' incoming topics' : '') + (drills ? ', ' + drills + ' drill questions' : '') + ' checked.');
+console.log('Content OK: ' + topics + ' topics, ' + problems + ' problems' + (incoming ? ', ' + incoming + ' incoming topics' : '') + (drills ? ', ' + drills + ' drill questions' : '') + (visuals ? ', ' + visuals + ' visuals' : '') + ' checked.');

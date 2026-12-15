@@ -17,6 +17,12 @@ export function loadModule(id) {
   if (!load) return Promise.reject(Error('Unknown module ' + id));
   return (cache['m:' + id] ??= load());
 }
+// Topic visuals live in content/visuals/<module>.json; a module without a file has none yet.
+const visualFiles = import.meta.glob('../../../content/visuals/*.json', { import: 'default' });
+export function loadVisuals(id) {
+  const load = visualFiles['../../../content/visuals/' + id + '.json'];
+  return (cache['v:' + id] ??= load ? load().then((f) => f.visuals) : Promise.resolve({}));
+}
 export async function loadProblem(id) {
   const meta = problemIndex.find((p) => p.id === id);
   if (!meta) throw Error('Unknown problem ' + id);

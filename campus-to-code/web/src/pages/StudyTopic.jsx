@@ -7,7 +7,8 @@ import Icon from '@/components/Icon';
 import { Badge, Mascot, PageHero } from '@/components/Illustrations';
 import { Block, Code } from '@/components/Study';
 import { useProgress } from '@/lib/store';
-import { loadModule, moduleById, problemIndex, useLoad } from '@/lib/content';
+import { loadModule, loadVisuals, moduleById, problemIndex, useLoad } from '@/lib/content';
+import Visual from '@/components/Visual';
 import { reviewState, review, toggleComplete, topicMastery, INTERVALS } from '@/lib/review';
 import { actAdd } from '@/lib/shared';
 import { StatusPill } from './Module';
@@ -17,6 +18,7 @@ export default function StudyTopic() {
   const meta = moduleById[id];
   const { state, ready, update } = useProgress();
   const { data: mod, error } = useLoad(() => loadModule(id), id);
+  const { data: vis } = useLoad(() => loadVisuals(id), id);
   if (!meta) return <div className="page"><p className="card">That module does not exist. <Link href="/learn">Back to Learn</Link></p></div>;
   if (!ready || (!mod && !error)) return <div className="page" aria-busy="true"><div className="card skeleton" style={{ height: 240 }} /></div>;
   if (error) return <div className="page"><p className="notice">Could not load this topic. Check your connection and reload.</p></div>;
@@ -28,6 +30,7 @@ export default function StudyTopic() {
   const prev = mod.topics[i - 1], next = mod.topics[i + 1];
   const problems = problemIndex.filter((p) => p.topic === key);
   const mastery = topicMastery(state, key);
+  const visuals = vis?.[t.id] || [];
   const tmeta = meta.topics.find((x) => x.id === t.id);
 
   return (
@@ -49,8 +52,11 @@ export default function StudyTopic() {
       <ReviewBar st={st} onToggle={() => toggleComplete(update, key, t.title)} onReview={(ok) => review(update, key, t.title, ok)} />
 
       <div className="lab-steps">
-        <Block kind="concept" title="In simple words" icon="sparkles"><p>{t.simple}</p></Block>
-        <Block kind="concept" title="Deep dive" icon="brain">{t.deep.map((p, k) => <p key={k}>{p}</p>)}</Block>
+        <Block kind="concept" title="In simple words" icon="sparkles"><p>{t.simple}</p>{visuals[0] && <Visual v={visuals[0]} />}</Block>
+        <Block kind="concept" title="Deep dive" icon="brain">
+          {visuals[1] && <Visual v={visuals[1]} />}
+          <KeyPoints paragraphs={t.deep} />
+        </Block>
         {t.diagram && <Block kind="formula" title="Diagram" icon="map"><pre className="diagram" aria-label="Diagram">{t.diagram}</pre></Block>}
         <Block kind="example" title={'Worked example' + (t.examples.length > 1 ? 's' : '')} icon="book">
           {t.examples.map((e, k) => (
@@ -186,5 +192,39 @@ function Deck({ cards }) {
         <button type="button" className="btn small" disabled={i === cards.length - 1} onClick={() => { setI(i + 1); setFlip(false); }}>Next →</button>
       </div>
     </div>
+  );
+}
+
+// Long paragraphs become numbered key points: the first sentence shows, the rest opens on demand.
+const splitLead = (p) => {
+  const re = /[.!?]\s+/g;
+  let m;
+  while ((m = re.exec(p))) {
+    const end = m.index + 1;
+    if (end < 25) continue;
+    if (/\b(e\.g|i\.e|vs|etc|approx|Dr|Mr|Ms|No)\.$/i.test(p.slice(Math.max(0, end - 7), end))) continue;
+    if (/\d\.$/.test(p.slice(end - 2, end)) && /^\d/.test(p.slice(re.lastIndex))) continue;
+    return [p.slice(0, end), p.slice(re.lastIndex)];
+  }
+  return [p, ''];
+};
+function KeyPoints({ paragraphs }) {
+  return (
+    <ol className="kp-list">
+      {paragraphs.map((p, k) => {
+        const [lead, rest] = splitLead(p);
+        return (
+          <li key={k} className="kp">
+            <span className="kp-num" aria-hidden="true">{k + 1}</span>
+            {rest ? (
+              <details>
+                <summary><span>{lead}</span><span className="kp-more">More</span></summary>
+                <p>{rest}</p>
+              </details>
+            ) : <p className="kp-lead">{lead}</p>}
+          </li>
+        );
+      })}
+    </ol>
   );
 }
